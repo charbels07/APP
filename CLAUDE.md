@@ -300,6 +300,8 @@
   "Add to « board »" (both tabs, `useAddToBoard` / `putOnBoard` in `CommPanels.tsx`) puts the word on the board on
   screen (`boardOnScreen`: the open folder or activity board), after the code, then shows where it is; a full main
   board sends it to "my words", no other word moves (`placeWord`). "A new word" says where a word already is.
+- "Show me where" fades every other card of the board while one is lit (`dimmed` in `Grid.tsx`; owner's request,
+  30 November 2026, after a Proloquo2Go video; never in caregiver mode). They stay touchable.
 - Wrong caregiver codes (owner's request, 30 November 2026): three without waiting, then 10 s, 30 s, 1, 2, 5 minutes
   (`pinPause`), forgotten 10 minutes after the last one (`failsNow`). A check code that cannot be sent names the real
   reason (`sendProblem` in `forgotCode.ts`); "asked within the minute" goes on to the code field (the first code works).

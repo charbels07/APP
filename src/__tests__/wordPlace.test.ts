@@ -71,6 +71,11 @@ describe('simple words the board does not have', () => {
     expect(found[0].key).toMatch(/^[a-z]+\//);
   });
 
+  it('only offers words named like what was typed', () => {
+    // "pizza" used to bring "champignon marron" (a picture that merely mentions it).
+    for (const w of libraryWords(index, 'pizza', 'fr', ['pizza'])) expect(w.word.toLowerCase().startsWith('pizza')).toBe(true);
+  });
+
   it('leaves out what the board already shows, and nonsense', () => {
     expect(libraryWords(index, 'chien', 'fr', ['Chien']).map((w) => w.word.toLowerCase())).not.toContain('chien');
     expect(libraryWords(index, 'xyzq', 'fr')).toEqual([]);

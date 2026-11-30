@@ -68,7 +68,8 @@ export function libraryWords(index: PreparedIndex, query: string, lang: Lang, ha
     const key = it?.[10];
     if (!it || !key || (it[8] ?? 0) & PICTO_SENSITIVE) continue;
     const words = it[slot] as string[];
-    const word = (words.find((w) => normalize(w).startsWith(q)) ?? words[0] ?? '').trim();
+    // Named by the word that was typed: a picture that only mentions it elsewhere is not offered.
+    const word = (words.find((w) => normalize(w).startsWith(q)) ?? (lang === 'ar' ? words[0] : undefined) ?? '').trim();
     const n = normalize(word);
     if (!n || seen.has(n)) continue;
     seen.add(n);

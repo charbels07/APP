@@ -31,6 +31,8 @@ export interface PickerOverlay {
   back?: Overlay;
   adult?: boolean;
   create?: boolean;
+  /** With `create`: the word already written in the search, so it is not typed twice. */
+  word?: string;
 }
 
 /** "Write to model". `adult`: the code was typed, a demonstration can be deleted. */
@@ -54,6 +56,8 @@ export type AfterCode =
   | PickerOverlay
   | ModelOverlay
   | { kind: 'recordDemo' }
+  /** A word found in the search goes to a board (src/lib/wordPlace.ts), then the app shows where it is. */
+  | { kind: 'placeWord'; concept: string; board: string }
   | OpenLinkAfterCode;
 
 /** `back` (on the panels that have it): the panel this one was opened from. */
@@ -406,9 +410,13 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   }, [voiceKind, voiceAge, voicesKey, arabic]);
 
   const [view, setView] = useState<View>('board');
+  const viewNow = useRef(view);
+  viewNow.current = view;
   /** Latest navigation, readable from async replays without stale closures. */
   const viewRef = useRef<{ view: View; tlaId?: string }>({ view: 'board' });
   const [path, setPath] = useState<string[]>(['core']);
+  const pathRef = useRef(path);
+  pathRef.current = path;
   const [tlaId, setTlaId] = useState<string | undefined>(initial.lastTla ?? initial.tlaOrder[0]);
   const [overlay, setOverlayState] = useState<Overlay>(null);
   const [editMode, setEditModeState] = useState(false);
@@ -428,6 +436,8 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
         return;
       }
       if (o.then?.kind === 'recordDemo') return startRecordingRef.current();
+      // Never asked of the app's team: the search places the word itself (`putOnBoard`).
+      if (o.then?.kind === 'placeWord') return;
       if (!opensAlone(o.then)) setEditModeState(true);
       setOverlayState(o.then ?? null);
     } else setOverlayState(o);
@@ -886,6 +896,11 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
     (loc: Location) => {
       emit({ type: 'search', concept: profileRef.current.boards[loc.board]?.cells[loc.index]?.concept ?? undefined });
       setOverlay(null);
+      // Already in that folder (a word just added to it): shown there, without going back to the main board.
+      if (loc.path.length > 1 && viewNow.current === 'board' && pathRef.current[pathRef.current.length - 1] === loc.board) {
+        setHighlight({ board: loc.board, index: loc.index });
+        return;
+      }
       if (loc.path[0] === 'core') {
         setView('board');
         setPath(['core']);

@@ -1,16 +1,17 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { availableLangs, isFolderName, isRtl, label, symbolOf } from '../../lib/lexicon';
 import { countFeature } from '../../lib/product';
-import { search, type Location } from '../../lib/search';
+import { locate, search, type Location } from '../../lib/search';
+import { boardOnScreen, libraryWords, placeWord } from '../../lib/wordPlace';
 import { speakText } from '../../lib/speech';
 import { typedChips } from '../../lib/typedWords';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { opensAlone, useApp, useBack } from '../../state/AppState';
-import { codeAccepted, codeOf, keypadStart, mayChooseCode, pinPause, pinTooEasy, provesBeforeChoosing } from '../../lib/caregiverCode';
+import { codeAccepted, codeOf, failsNow, keypadStart, mayChooseCode, pinPause, pinTooEasy, provesBeforeChoosing } from '../../lib/caregiverCode';
 import { useBoard } from '../../state/BoardContext';
 import { Btn, Panel, useNavRtl } from '../common';
-import { usePictoLibrary } from '../PictoPicker';
+import { PictoThumb, usePictoLibrary } from '../PictoPicker';
 import { chipPicture } from '../SentenceStrip';
 import { SymbolView } from '../SymbolView';
 import { C, radius } from '../theme';
@@ -19,6 +20,7 @@ import { VoiceButton } from '../VoiceButton';
 import { useSessionMaybe } from '../../state/Session';
 import { forgotCodeWays } from '../../lib/forgotCode';
 import { ProveItsYou } from '../ProveItsYou';
+import { securityStrings } from '../../i18n/security';
 import { openAppUrl } from '../../lib/appLinks';
 import { afterCodeStop, laterKey, today } from '../../lib/billing';
 import type { AfterCode } from '../../state/AppState';
@@ -33,6 +35,43 @@ export function pathText(loc: Location, app: ReturnType<typeof useApp>): string 
   return `${t.tla} › ${label(profile, profile.boards[loc.board]?.concept ?? '', lang)}`;
 }
 
+/** The name of a board, as the person reads it: "Home", a folder's or an activity board's name. */
+function boardName(app: ReturnType<typeof useApp>, id: string): string {
+  return id === 'core' ? app.t.home : label(app.profile, app.profile.boards[id]?.concept ?? '', app.lang);
+}
+
+/** The word goes to that board (first empty place; nothing else moves) and the app shows where it is. */
+export function putOnBoard(app: ReturnType<typeof useApp>, board: string, concept: string) {
+  // Worked out on a copy first, to know the place: the same steps then run on the profile.
+  const loc = placeWord(structuredClone(app.profile), board, concept);
+  if (!loc) return app.setOverlay(null);
+  app.update((d) => void placeWord(d, board, concept));
+  // Once the board is drawn with its new word.
+  setTimeout(() => app.showMeWhere(loc), 0);
+  app.setOverlay(null);
+}
+
+/**
+ * "Add to « the board on screen »", from the search: a word of the child's vocabulary is placed;
+ * a word the boards do not know opens "Create a new word" already filled in. It changes the
+ * board: outside caregiver mode the code comes first.
+ */
+function useAddToBoard(back: 'search' | 'keyboard') {
+  const app = useApp();
+  const board = boardOnScreen(app.profile, app);
+  const adult = app.editMode || app.freeEdit;
+  const from = app.overlay?.kind === back ? app.overlay : { kind: back };
+  return {
+    board,
+    label: app.t.addToBoard.replace('{board}', boardName(app, board)),
+    known: (concept: string) => (adult ? putOnBoard(app, board, concept) : app.setOverlay({ kind: 'pin', then: { kind: 'placeWord', concept, board }, back: from })),
+    fresh: (word: string) => {
+      const picker = { kind: 'picker' as const, create: true, word: word.trim(), back: from, onPick: (id: string) => putOnBoard(app, board, id) };
+      app.setOverlay(adult ? { ...picker, adult: true } : { kind: 'pin', then: { ...picker, adult: true }, back: from });
+    },
+  };
+}
+
 /**
  * Universal search (spec §11), 1 action from anywhere. First tab of the tools panel (ToolsPanel).
  * The field itself (type, say, draw) is the one used everywhere a word is looked for: `SearchBox`.
@@ -45,7 +84,16 @@ export function SearchBody() {
   // For the app's team (families who agreed): the search was used; it found nothing (counted once
   // the person stops typing); something was chosen. Never the word that was looked for.
   const used = useRef(false);
-  const none = !!q.trim() && results.length === 0;
+  // Words the boards do not have yet, from the offline library ("chien" answered "no word found").
+  const add = useAddToBoard('search');
+  const lib = usePictoLibrary();
+  const later = useDeferredValue(q);
+  const extra = useMemo(
+    () => (lib ? libraryWords(lib, later, lang, results.flatMap((r) => availableLangs(profile.settings).map((l) => label(profile, r.concept, l)))) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lib, later, lang, profile],
+  );
+  const none = !!q.trim() && results.length === 0 && extra.length === 0 && later === q;
   useEffect(() => {
     if (q.trim() && !used.current) {
       used.current = true;
@@ -61,7 +109,7 @@ export function SearchBody() {
   return (
     <>
       <SearchBox autoFocus value={q} onChange={setQ} placeholder={t.searchPlaceholder} lang={lang} />
-      {q.trim() && !results.length ? <Text style={styles.muted}>{t.noResults}</Text> : null}
+      {none ? <Text style={styles.muted}>{t.noResults}</Text> : null}
       {results.map((r) => {
         const loc = r.locations.find((l) => l.path[0] === 'core') ?? r.locations[0];
         const others = availableLangs(profile.settings).filter((l) => l !== lang).map((l) => label(profile, r.concept, l));
@@ -104,15 +152,46 @@ export function SearchBody() {
                 />
               </>
             )}
-            <Btn small kind="primary" icon="target" label={t.showMe} disabled={!loc} onPress={() => {
-                if (!loc) return;
-                countFeature('searchPick');
-                app.showMeWhere(loc);
-              }}
-            />
+            {loc ? (
+              <Btn small kind="primary" icon="target" label={t.showMe} onPress={() => {
+                  countFeature('searchPick');
+                  app.showMeWhere(loc);
+                }}
+              />
+            ) : (
+              // A word of the vocabulary that is on no board: it can be put on the one on screen.
+              !isFolderName(profile, r.concept) && <Btn small kind="primary" icon="plus" label={add.label} onPress={() => add.known(r.concept)} />
+            )}
           </View>
         );
       })}
+      {extra.length > 0 && <Text style={styles.typedNote}>{t.inLibrary}</Text>}
+      {extra.map((w) => (
+        <View key={w.key} style={styles.result}>
+          <PictoThumb id={w.id} size={44} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[styles.resultLabel, { writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]}>
+              {w.word}
+              {w.auto ? ' *' : ''}
+            </Text>
+            <Text style={styles.path} numberOfLines={1}>
+              {t.notOnBoard}
+            </Text>
+          </View>
+          <Btn small icon="volume" accessibilityLabel={t.speak} onPress={() => speakText(w.word, lang, profile.settings)} />
+          <Btn
+            small
+            icon="plus"
+            accessibilityLabel={t.addToSentence}
+            onPress={() => {
+              app.addText(w.word, [{ text: w.word, picto: w.key }]);
+              app.setOverlay(null);
+            }}
+          />
+          <Btn small kind="primary" icon="plus" label={add.label} onPress={() => add.fresh(w.word)} />
+        </View>
+      ))}
+      {extra.some((w) => w.auto) && <Text style={styles.muted}>* {t.pictoToReview}</Text>}
     </>
   );
 }
@@ -126,7 +205,14 @@ export function KeyboardBody() {
   const { t, lang, profile } = app;
   const [text, setText] = useState('');
   const lib = usePictoLibrary();
-  const chips = useMemo(() => typedChips(profile, text, lang, lib || null), [profile, text, lang, lib]);
+  // The pictures follow the typing without holding it back (a long sentence on an old tablet).
+  const later = useDeferredValue(text);
+  const chips = useMemo(() => typedChips(profile, later, lang, lib || null), [profile, later, lang, lib]);
+  // One word written: is it on a board already (and where), or can it be added to the one on screen?
+  const add = useAddToBoard('keyboard');
+  const one = chips.length === 1 && later === text ? chips[0] : undefined;
+  const where = useMemo(() => (one?.word ? locate(profile).get(one.word) ?? [] : []), [profile, one?.word]);
+  const loc = where.find((l) => l.board === add.board) ?? where.find((l) => l.path[0] === 'core') ?? where[0];
   return (
     <>
       {/* Said instead of typed: what is heard is added after what is already written. */}
@@ -160,7 +246,8 @@ export function KeyboardBody() {
           label={t.addToSentence}
           disabled={!text.trim()}
           onPress={() => {
-            app.addText(text, chips);
+            // Worked out on what is written now (the preview may be a letter behind).
+            app.addText(text, typedChips(profile, text, lang, lib || null));
             app.setOverlay(null);
           }}
           style={styles.keyboardMain}
@@ -168,6 +255,20 @@ export function KeyboardBody() {
         <Btn kind="success" icon="volume" label={t.speak} disabled={!text.trim()} onPress={() => speakText(text, lang, profile.settings)} style={styles.keyboardBtn} />
         <Btn kind="danger" icon="trash" label={t.clear} disabled={!text} onPress={() => setText('')} style={styles.keyboardBtn} />
       </View>
+      {one && (
+        <View style={[styles.row, { flexWrap: 'wrap' }]}>
+          {loc ? (
+            <>
+              <Text style={[styles.path, { flexShrink: 1 }]}>{`${t.alreadyOnBoard} ${pathText(loc, app)} › ${label(profile, one.word!, lang)}`}</Text>
+              <Btn small kind="primary" icon="target" label={t.showMe} onPress={() => app.showMeWhere(loc)} />
+            </>
+          ) : null}
+          {/* Not on the board on screen: it can be put there (a word the boards do not know is created first). */}
+          {!where.some((l) => l.board === add.board) && !(one.word && isFolderName(profile, one.word)) && (
+            <Btn small kind={loc ? 'secondary' : 'primary'} icon="plus" label={add.label} onPress={() => (one.word ? add.known(one.word) : add.fresh(text))} />
+          )}
+        </View>
+      )}
     </>
   );
 }
@@ -239,6 +340,7 @@ export function goOnAfterCode(app: ReturnType<typeof useApp>, then: AfterCode | 
     return;
   }
   if (then?.kind === 'recordDemo') return app.startRecording();
+  if (then?.kind === 'placeWord') return putOnBoard(app, then.board, then.concept);
   // The settings, "Lock the screen", the guide, a new word for the timer open on their own: the board stays as the child uses it.
   if (then && opensAlone(then)) return app.setOverlay(then);
   app.setEditMode(true);
@@ -327,7 +429,7 @@ export function PinPanel({ first = false }: { first?: boolean }) {
     if (next.length < 4) return;
     if (step === 'enter') {
       if (!codeAccepted(next, { pin, unset })) {
-        const fails = lock.fails + 1;
+        const fails = failsNow(lock, Date.now()) + 1;
         const pause = pinPause(fails);
         saveLock({ fails, until: Date.now() + pause });
         // During a pause the countdown is what the person must read, not "Wrong code".
@@ -371,6 +473,7 @@ export function PinPanel({ first = false }: { first?: boolean }) {
     setStep('choose');
   };
   const rtlText = rtl ? ({ textAlign: 'right', writingDirection: 'rtl' } as const) : null;
+  const sec = securityStrings(profile.settings.uiLang);
   const hint = waiting
     ? t.pinLocked.replace('{n}', String(wait))
     : msg ?? (step === 'choose' ? (proved ? t.pinForgotOk : t.pinChoose) : step === 'repeat' ? t.pinRepeat : t.pinHint);
@@ -411,6 +514,11 @@ export function PinPanel({ first = false }: { first?: boolean }) {
             wrong: t.pinForgotWrong,
             wrongPassword: t.pinForgotWrongPassword,
             error: t.pinForgotError,
+            already: sec.codeAlready,
+            many: sec.codeMany,
+            offline: sec.codeOffline,
+            mail: sec.codeMail,
+            orPassword: sec.codeOrPassword,
             noWay: t.pinForgotFamily,
           }}
         />

@@ -84,12 +84,25 @@ export const showsCodeField = (o: { own: boolean; proBoard: boolean; family: boo
 /** 1234, 0000, 1111…: refused when a code is chosen. */
 export const pinTooEasy = (code: string): boolean => code === NOT_CHOSEN || /^(\d)\1{3}$/.test(code);
 
-/** After 5 wrong codes: a pause of 30 s, then 1, 2 and 5 minutes for each further wrong code. */
-export const pinPause = (fails: number): number => (fails < 5 ? 0 : [30, 60, 120, 300][Math.min(fails - 5, 3)] * 1000);
+/**
+ * Three wrong codes without waiting; then each further wrong code brings a longer pause, step by
+ * step: 10 s, 30 s, 1, 2 and at most 5 minutes (owner's request, 30 November 2026).
+ */
+export const pinPause = (fails: number): number => (fails < 4 ? 0 : [10, 30, 60, 120, 300][Math.min(fails - 4, 4)] * 1000);
+
+/** Wrong codes are forgotten this long after the last one (after its pause): the steps start again. */
+export const PIN_FORGET_MS = 10 * 60 * 1000;
+
+/**
+ * How many wrong codes count now. Without this an adult who once reached the longest pause got it
+ * again at every later mistake, days after.
+ */
+export const failsNow = (lock: { fails: number; until: number }, now: number): number =>
+  lock.fails > 0 && now - lock.until >= PIN_FORGET_MS ? 0 : lock.fails;
 
 /** After the caregiver code: do these panels open without switching the board to caregiver mode? */
 export const opensAlone = (then: { kind: string } | undefined): boolean =>
-  !!then && ['settings', 'lock', 'guide', 'openLink', 'picker', 'model', 'recordDemo'].includes(then.kind);
+  !!then && ['settings', 'lock', 'guide', 'openLink', 'picker', 'model', 'recordDemo', 'placeWord'].includes(then.kind);
 
 // ── Caregiver mode turns itself off ──
 

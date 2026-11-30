@@ -735,6 +735,8 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
     ar: '',
     emoji: '⭐',
     cls: 'noun',
+    // Written in the search already ("Add to the board"): in the board's language.
+    ...(here?.word ? { [lang]: here.word } : {}),
   });
 
   const ids = useMemo(() => {

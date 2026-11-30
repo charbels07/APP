@@ -9,7 +9,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { BackendError } from '../backend/Backend';
 import { securityStrings, type ProofReason } from '../i18n/security';
 import { codeFrom } from '../lib/codeInput';
-import { proofWays, type ForgotWays } from '../lib/forgotCode';
+import { proofWays, sendProblem, type ForgotWays } from '../lib/forgotCode';
 import { waitsElsewhere } from '../lib/outside';
 import { useSessionMaybe } from '../state/Session';
 import { Btn, useNavRtl } from './common';
@@ -32,6 +32,13 @@ export interface ProofTexts {
   wrong: string;
   wrongPassword: string;
   error: string;
+  /** A code could not be sent: one was sent a moment ago; too many asked; no connection; the e-mail could not leave. */
+  already: string;
+  many: string;
+  offline: string;
+  mail: string;
+  /** Added to them when the account's password can be typed instead. */
+  orPassword: string;
   /** Shown when this account has no way to prove (a linked tablet). */
   noWay: string;
 }
@@ -89,8 +96,11 @@ export function ProveItsYou({ ways, twoStep, texts, onProved }: { ways: ForgotWa
     try {
       const sent = await api.requestPasswordReset(contact);
       set({ sent: true, busy: false, demo: sent.demoCode });
-    } catch {
-      set({ busy: false, err: texts.error });
+    } catch (e) {
+      const why = sendProblem((e as BackendError)?.code);
+      // Asked again within the minute: the code already sent still works, the field is shown.
+      if (why === 'already') set({ sent: true, busy: false, err: texts.already.replace('{to}', to) });
+      else set({ busy: false, err: ways.password && !st.sent ? `${texts[why]} ${texts.orPassword}` : texts[why] });
     }
   };
   const checkCode = async () => {
@@ -184,6 +194,11 @@ export function proofTexts(lang: Parameters<typeof securityStrings>[0], reason: 
     wrong: t.wrongCode,
     wrongPassword: t.wrongPassword,
     error: t.failed,
+    already: t.codeAlready,
+    many: t.codeMany,
+    offline: t.codeOffline,
+    mail: t.codeMail,
+    orPassword: t.codeOrPassword,
     noWay: t.noWay,
   };
 }

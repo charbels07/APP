@@ -11,7 +11,7 @@ import { DEFAULT_PREFS } from '../backend/types';
 import { createDefaultProfile } from '../data/defaults';
 import { GUIDE } from '../data/guide';
 import { strings } from '../i18n/ui';
-import { forgotCodeWays } from '../lib/forgotCode';
+import { forgotCodeWays, sendProblem } from '../lib/forgotCode';
 import { preset } from '../lib/permissions';
 
 const acc = (patch: Partial<Account>): Account => ({
@@ -118,5 +118,17 @@ describe('words of "Forgot the code?"', () => {
       expect(t.pinWhyPro.join(' ')).toContain(t.gCodeData);
       expect(t.pinForgotIntroPw).toContain('{to}');
     }
+  });
+});
+
+describe('a check code that could not be sent', () => {
+  it('names the real reason, and never calls a server answer "no internet"', () => {
+    // Asked again within the minute: the first code still works.
+    expect(sendProblem('wait')).toBe('already');
+    expect(sendProblem('too_many')).toBe('many');
+    expect(sendProblem('offline')).toBe('offline');
+    // "Error sending recovery email" and anything else the login server answers.
+    expect(sendProblem('Error')).toBe('mail');
+    expect(sendProblem(undefined)).toBe('mail');
   });
 });

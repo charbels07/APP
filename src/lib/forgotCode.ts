@@ -32,6 +32,18 @@ export function forgotCodeWays(opts: { account: Account | null | undefined; mana
 }
 
 /**
+ * Why a check code could not be sent, from the server's short code:
+ * - `already`: one was sent less than a minute ago (the server's own pause): that code still
+ *   works, so the screen goes on to the code field instead of stopping on an error;
+ * - `many`: too many e-mails asked for in the hour;
+ * - `offline`: the server could not be reached;
+ * - `mail`: the server answered, and its e-mail could not leave (never "no internet" then).
+ */
+export type SendProblem = 'already' | 'many' | 'offline' | 'mail';
+export const sendProblem = (code: string | undefined): SendProblem =>
+  code === 'wait' ? 'already' : code === 'too_many' ? 'many' : code === 'offline' ? 'offline' : 'mail';
+
+/**
  * Before what cannot be undone (deleting the account or a child's profile, linking a device with
  * full access, downloading all the data): the same two proofs, for any account that has a mailbox
  * or a phone. A tablet linked with a code has none: it is done from a parent's device.

@@ -41,6 +41,25 @@ const ELISION = /^(qu|[jlmntsdc])['’](.+)$/i;
 
 const SLOT: Record<Lang, 4 | 5 | 6> = { fr: 4, en: 5, ar: 6 };
 
+/** Per library and language: keyword → the rows of `norm` that have it (built once; typing looked at every picture for every word). */
+const rowsCache = new WeakMap<PreparedIndex, Map<string, number[]>[]>();
+function rowsOf(index: PreparedIndex, slot: number): Map<string, number[]> {
+  let all = rowsCache.get(index);
+  if (!all) rowsCache.set(index, (all = []));
+  if (!all[slot]) {
+    const m = new Map<string, number[]>();
+    index.norm.forEach(({ kw }, row) => {
+      for (const { k } of kw[slot]) {
+        const at = m.get(k);
+        if (!at) m.set(k, [row]);
+        else if (at[at.length - 1] !== row) at.push(row);
+      }
+    });
+    all[slot] = m;
+  }
+  return all[slot];
+}
+
 /** Picture of the library whose own name is this word, in the language being typed. */
 function libraryPicture(index: PreparedIndex, word: string, lang: Lang): string | undefined {
   const typed = fold(word);
@@ -51,9 +70,12 @@ function libraryPicture(index: PreparedIndex, word: string, lang: Lang): string 
   const auto = lang === 'fr' ? PICTO_FR_AUTO : lang === 'ar' ? PICTO_AR_AUTO : 0;
   let best: string | undefined;
   let bestScore = Infinity;
-  for (const { id, kw } of index.norm) {
+  const rows = rowsOf(index, slot);
+  // In the library's own order, as before (the first of two equal pictures wins).
+  const found = [...new Set([...(rows.get(q) ?? []), ...(qs !== q ? rows.get(qs) ?? [] : [])])].sort((a, b) => a - b);
+  for (const row of found) {
+    const { id, kw } = index.norm[row];
     const list = kw[slot];
-    if (!list.length) continue;
     const pos = list.findIndex((x) => x.k === q || x.k === qs);
     if (pos === -1) continue;
     const it = index.byId.get(id);

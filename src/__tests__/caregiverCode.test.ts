@@ -9,7 +9,7 @@ import path from 'path';
 import { createDefaultProfile } from '../data/defaults';
 import { GUIDE } from '../data/guide';
 import { strings } from '../i18n/ui';
-import { codeAccepted, codeOf, familyCodeUnset, IDLE_MS, idleTooLong, isAdultPanel, keypadStart, lastTouchAt, mayChooseCode, mustChooseFirst, opensAlone, pinPause, pinTooEasy, provesBeforeChoosing, showsCodeField, touched } from '../lib/caregiverCode';
+import { codeAccepted, codeOf, familyCodeUnset, IDLE_MS, idleTooLong, isAdultPanel, keypadStart, lastTouchAt, mayChooseCode, mustChooseFirst, opensAlone, failsNow, PIN_FORGET_MS, pinPause, pinTooEasy, provesBeforeChoosing, showsCodeField, touched } from '../lib/caregiverCode';
 import type { Settings } from '../model/types';
 import { isOutside, outside, resetOutside, waitsElsewhere } from '../lib/outside';
 import { applyPatch, changedKeys, isEmptyPatch, nextPatch, withPatch } from '../lib/settingsPatch';
@@ -119,7 +119,12 @@ describe('the first "choose a code" keypad of a family’s board', () => {
 
 describe('wrong codes: the pauses stay as they were', () => {
   it('5 tries, then 30 s, 1, 2 and 5 minutes', () => {
-    expect([1, 4, 5, 6, 7, 8, 20].map(pinPause)).toEqual([0, 0, 30000, 60000, 120000, 300000, 300000]);
+    // Three wrong codes without waiting, then step by step up to 5 minutes.
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 20].map(pinPause)).toEqual([0, 0, 0, 10000, 30000, 60000, 120000, 300000, 300000]);
+    // Ten minutes after the last pause, the steps start again (never 5 minutes at the first mistake of another day).
+    expect(failsNow({ fails: 9, until: 1000 }, 1000 + PIN_FORGET_MS - 1)).toBe(9);
+    expect(failsNow({ fails: 9, until: 1000 }, 1000 + PIN_FORGET_MS)).toBe(0);
+    expect(failsNow({ fails: 0, until: 0 }, 5)).toBe(0);
   });
   it('the codes refused when one is chosen stay the same', () => {
     for (const easy of ['1234', '0000', '1111', '9999']) expect(pinTooEasy(easy)).toBe(true);
@@ -202,7 +207,7 @@ describe('caregiver mode turns itself off', () => {
 
 describe('after the code: what opens, and how', () => {
   it('the settings, the lock, the guide, a link, a new word for the timer and the demonstrations open without caregiver mode', () => {
-    for (const kind of ['settings', 'lock', 'guide', 'openLink', 'picker', 'model', 'recordDemo']) expect(opensAlone({ kind })).toBe(true);
+    for (const kind of ['settings', 'lock', 'guide', 'openLink', 'picker', 'model', 'recordDemo', 'placeWord']) expect(opensAlone({ kind })).toBe(true);
     // A new activity board and printing happen in caregiver mode.
     for (const kind of ['newTla', 'print']) expect(opensAlone({ kind })).toBe(false);
     expect(opensAlone(undefined)).toBe(false);

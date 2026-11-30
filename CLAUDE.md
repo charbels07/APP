@@ -295,6 +295,14 @@
 - The magnifying glass has three tabs named by what they are for (`t.toolFind`, `t.toolNewWord`,
   `t.toolModel`: "Find on the board", "A new word", "Write to model"); the bar's button and the panel's
   title stay "Search". "Draw" in the first tab only shows while `aiAvailable()` (not removed).
+- Magnifying glass, words the board lacks (owner's request, 30 November 2026): "Find on the board" also lists the
+  library's words (`libraryWords` in `src/lib/wordPlace.ts`, one line per word, `*` when translated automatically);
+  "Add to « board »" (both tabs, `useAddToBoard` / `putOnBoard` in `CommPanels.tsx`) puts the word on the board on
+  screen (`boardOnScreen`: the open folder or activity board), after the code, then shows where it is; a full main
+  board sends it to "my words", no other word moves (`placeWord`). "A new word" says where a word already is.
+- Wrong caregiver codes (owner's request, 30 November 2026): three without waiting, then 10 s, 30 s, 1, 2, 5 minutes
+  (`pinPause`), forgotten 10 minutes after the last one (`failsNow`). A check code that cannot be sent names the real
+  reason (`sendProblem` in `forgotCode.ts`); "asked within the minute" goes on to the code field (the first code works).
 - The in-app guide (`src/data/guide.ts`) is updated with every change a user can see, in the three
   languages, with the names written on screen (`guide.test.ts` checks many of them).
 - No lock inside the app (owner's decision, 26 November 2026: it could not keep a child in). The bar's Lock

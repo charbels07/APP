@@ -463,7 +463,8 @@ export function Grid({ board }: { board: Board }) {
                 display={profile.settings.showLabels ? display(profile, cell.concept) : 'image'}
                 isFolder={!!cell.folder}
                 intensity={cell.intensity}
-                dimmed={hidden}
+                // "Show me where": every other card fades, the one to touch stands out (never while editing).
+                dimmed={hidden || (!editMode && highlight?.board === board.id && highlight.index !== index)}
                 levelBadge={editMode && board.kind === 'core' ? cell.level ?? 1 : undefined}
                 highlighted={highlight?.board === board.id && highlight.index === index}
                 pointing={pointer?.board === board.id && pointer.index === index}

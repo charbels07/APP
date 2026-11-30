@@ -139,13 +139,13 @@ const BASE: BaseChapter[] = [
     steps: {
       fr: [
         'Chercher (la loupe), premier onglet (Trouver dans le tableau), puis au choix : tapez le mot (les fautes sont comprises : « pome » trouve « pomme »), ou touchez Dire le mot et dites-le. Sur certains appareils, un bouton Dessiner s’ajoute : dessinez l’objet avec le doigt puis Trouver. Un mot que le tableau n’a pas encore (« chien », « crocodile ») est proposé juste en dessous, depuis la bibliothèque : vous pouvez le dire, l’ajouter à la phrase, ou toucher Ajouter à « … » : il va dans le tableau ouvert à ce moment-là (l’accueil, le dossier ou le tableau d’activité où vous êtes), après le code, puis l’application montre où il est.',
-        'Montre-moi où fait clignoter le chemin : d’abord le dossier, puis le mot. L’enfant apprend ainsi où il se trouve.',
+        'Montre-moi où fait clignoter le chemin : d’abord le dossier, puis le mot. Les autres cartes s’estompent pendant ce temps : il n’y a qu’à toucher celle qui reste nette. L’enfant apprend ainsi où il se trouve.',
         'Le bouton + ajoute le mot directement à la phrase ; le haut-parleur le dit. Un dossier trouvé n’a que Montre-moi où : son nom n’est pas un mot à dire.',
         'La même recherche est partout où l’on cherche un mot ou une image : Choisir un mot (pour une case ou une étape de séquence), la bibliothèque de pictogrammes, les supports d’un professionnel. Partout : écrivez, ou touchez Dire le mot.',
       ],
       en: [
         'Search (the magnifying glass), first tab (Find on the board), then either type the word (typos are fine: “aple” finds “apple”), or touch Say the word and say it. On some devices, a Draw button is added: draw the thing with a finger, then Find. A word the board does not have yet (“dog”, “crocodile”) is offered just below, from the library: you can say it, add it to the sentence, or touch Add to “…”: it goes to the board open at that moment (home, the folder or the activity board you are in), after the code, then the app shows where it is.',
-        'Show me where lights up the way: first the folder, then the word. This is how the child learns where it is.',
+        'Show me where lights up the way: first the folder, then the word. The other cards fade meanwhile: just touch the one that stays clear. This is how the child learns where it is.',
         'The + button adds the word straight to the sentence; the speaker button says it. A folder that is found only has Show me where: its name is not a word to say.',
         'The same search is everywhere a word or a picture is looked for: Choose a word (for a card or a step of a sequence), the pictogram library, a professional’s materials. Everywhere: type, or touch Say the word.',
       ],
@@ -793,7 +793,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     title: 'البحث عن كلمة',
     steps: [
       '«بحث» (العدسة المكبّرة)، التبويب الأول («البحث في اللوحة»)، ثم اختر: اكتب الكلمة (الأخطاء الإملائية مقبولة)، أو المس «قل الكلمة» وقلها. على بعض الأجهزة يُضاف زر «ارسم»: ارسم الشيء بإصبعك ثم «ابحث». كلمة ليست على اللوحة بعد («كلب»، «تمساح») تُقترح تحتها مباشرة من المكتبة: يمكن قولها، إضافتها إلى الجملة، أو لمس «أضف إلى …»: توضع في اللوحة المفتوحة في تلك اللحظة (الرئيسية، المجلد أو لوحة النشاط حيث أنتم)، بعد الرمز، ثم يُظهر التطبيق مكانها.',
-      '«أرني المكان» يضيء الطريق: المجلد أولاً، ثم الكلمة. هكذا يتعلّم الطفل مكانها.',
+      '«أرني المكان» يضيء الطريق: المجلد أولاً، ثم الكلمة. تبهت البطاقات الأخرى في هذه الأثناء: يكفي لمس البطاقة التي تبقى واضحة. هكذا يتعلّم الطفل مكانها.',
       'زر + يضيف الكلمة مباشرة إلى الجملة، وزر مكبّر الصوت يقولها. المجلد الذي يُعثر عليه له فقط «أرني المكان»: اسمه ليس كلمة تُقال.',
       'البحث نفسه موجود في كل مكان تُبحث فيه كلمة أو صورة: «اختر كلمة» (لبطاقة أو لخطوة في تسلسل)، مكتبة الرموز، موادّ الأخصائي. في كل مكان: اكتب، أو المس «قل الكلمة».',
     ],

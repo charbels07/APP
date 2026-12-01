@@ -27,7 +27,6 @@ import { binItems } from '../../lib/wordBin';
 import { backupStrings } from '../../i18n/backup';
 import { pictoCredit, pictoRef } from '../../lib/pictoLibrary';
 import { countFeature, reportProblem } from '../../lib/product';
-import { searchWords } from '../../lib/search';
 import { prepareVoices, speakText } from '../../lib/speech';
 import { optionParts, voiceOption, type VoiceOption } from '../../lib/voices';
 import type { VoiceChoice } from '../../lib/voices';
@@ -38,7 +37,6 @@ import { Btn, Field, Panel, Section, Segmented, Toggle, useNavRtl } from '../com
 import { Icon, type IconName } from '../Icon';
 import { checked, expanded } from '../a11y';
 import { PictoSearch } from '../PictoPicker';
-import { SearchBox } from '../SearchBox';
 import { useSeen } from '../Seen';
 import { VoiceButton } from '../VoiceButton';
 import { NoVoiceWarning } from '../VoiceCheck';
@@ -718,7 +716,6 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
   const app = useApp();
   const cameFrom = useBack();
   const { profile, lang, t } = app;
-  const [q, setQ] = useState('');
   // Choosing a word is open to the child (the picture of the timer). Making a new one (camera,
   // photos, recording) is the adults': outside caregiver mode the code is asked first, and the
   // picker opens again on the new word.
@@ -741,11 +738,10 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
 
   const ids = useMemo(() => {
     // Words only: a folder's name is not a word to put on a card or in a sequence.
-    if (q.trim()) return searchWords(profile, q, 60).map((r) => r.concept);
     return allConceptIds(profile)
       .filter((id) => getConcept(profile, id)?.cls !== 'folder')
       .sort((a, b) => label(profile, a, lang).localeCompare(label(profile, b, lang)));
-  }, [q, profile, lang]);
+  }, [profile, lang]);
 
   // Pictogram picked automatically from the offline library as the name is typed.
   const [picto, setPicto] = useState<number | undefined>();
@@ -918,10 +914,9 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
       {/* While a new word is being made, only that is on screen ("Back" returns to the list). */}
       {!creating && (
         <>
-          {/* The same ways in as the home search: type the word, or say it. */}
-          <SearchBox autoFocus value={q} onChange={setQ} placeholder={t.searchPlaceholder} lang={lang} />
+          {/* No search on this page (owner's request, 1 December 2026): every word, in alphabetical order. */}
           <View style={s.pickGrid}>
-            {ids.slice(0, 120).map((id) => (
+            {ids.map((id) => (
               <Pressable
                 key={id}
                 onPress={() => onPick(id)}

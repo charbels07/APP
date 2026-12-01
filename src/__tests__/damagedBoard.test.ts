@@ -88,6 +88,14 @@ describe('a damaged profile still gives a board', () => {
     expect(m.boards.core.kind).toBe('core');
   });
 
+  it('the folders of boards and the place of the bar: what cannot be read is left out', () => {
+    expect(damaged((p) => (p.settings.barPlace = 'middle')).settings.barPlace).toBeUndefined();
+    expect(damaged((p) => (p.settings.barPlace = 'right')).settings.barPlace).toBe('right');
+    expect(damaged((p) => (p.settings.boardFolders = 'x')).settings.boardFolders).toBeUndefined();
+    const m = damaged((p) => (p.settings.boardFolders = [null, { id: 'a', kind: 'tla', name: ' Skills ', items: ['tla_park', 5, 'tla_park'] }, { id: 'a', kind: 'tla', name: 'twice' }, { id: 'b', kind: 'other', name: 'x' }, { id: 'c', kind: 'schedule', name: '' }]));
+    expect(m.settings.boardFolders).toEqual([{ id: 'a', kind: 'tla', name: 'Skills', items: ['tla_park'] }]);
+  });
+
   it('"show a word big on a long press" of the wrong kind gets the usual value (on)', () => {
     expect(damaged((p) => (p.settings.bigOnHold = 'yes')).settings.bigOnHold).toBe(true);
     expect(damaged((p) => (p.settings.bigOnHold = false)).settings.bigOnHold).toBe(false);

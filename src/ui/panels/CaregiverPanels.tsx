@@ -5,6 +5,7 @@ import { PictoCredit } from '../PictoCredits';
 import { onboardingStrings } from '../../i18n/onboarding';
 import { editStrings } from '../../i18n/edit';
 import { boardToolsStrings } from '../../i18n/boardTools';
+import { folderStrings } from '../../i18n/folders';
 import { accessStrings } from '../../i18n/access';
 import { DWELL_TIMES } from '../../lib/dwell';
 import { SCAN_LOOPS, SCAN_SPEEDS, scanOf } from '../../lib/scanning';
@@ -1542,6 +1543,12 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
           label={boardToolsStrings(st.uiLang).whiteboard}
           value={st.bar.whiteboard !== false}
           onChange={(v) => set((x) => void (x.bar.whiteboard = v))}
+        />
+        <Text style={s.label}>{folderStrings(st.uiLang).barPlace}</Text>
+        <Segmented
+          value={st.barPlace ?? 'left'}
+          onChange={(v) => set((x) => (v === 'left' ? void delete x.barPlace : void (x.barPlace = v)))}
+          options={(['left', 'right', 'top', 'bottom'] as const).map((value) => ({ value, label: folderStrings(st.uiLang).places[value] }))}
         />
       </Group>
 

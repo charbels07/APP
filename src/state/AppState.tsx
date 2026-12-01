@@ -50,7 +50,7 @@ export interface ModelOverlay {
  * open on their own (the board stays in use mode). `recordDemo`: a demonstration starts recording.
  */
 export type AfterCode =
-  | { kind: 'newTla'; back?: Overlay }
+  | { kind: 'newTla'; back?: Overlay; folder?: string }
   | { kind: 'settings'; back?: Overlay }
   | { kind: 'lock' }
   | { kind: 'guide' }
@@ -94,8 +94,9 @@ export type Overlay =
   | PickerOverlay
   | { kind: 'scheduleEditor'; id: string }
   | ModelOverlay
-  | { kind: 'newTla'; back?: Overlay }
-  | { kind: 'newSequence' }
+  /** `folder`: the folder of boards (or of sequences) the new one goes into. */
+  | { kind: 'newTla'; back?: Overlay; folder?: string }
+  | { kind: 'newSequence'; folder?: string }
   | { kind: 'guide'; back?: Overlay }
   /** Words and activity boards deleted in the last 30 days (src/lib/wordBin.ts). */
   | { kind: 'wordBin'; back?: Overlay }
@@ -198,6 +199,10 @@ interface AppCtx {
   strip: StripItem[];
   canUndo: boolean;
   touchConcept: (conceptId: string, origin?: TapOrigin) => void;
+  /** "One word at a time": the word that waits for the person's touch (null: not running). */
+  guided: { concept: string } | null;
+  startGuided: (steps: DemoStep[]) => void;
+  stopGuided: () => void;
   /** Typed text → picture cards (`chips` from lib/typedWords when the caller has the pictogram library). */
   addText: (text: string, chips?: TypedChip[]) => void;
   speakStrip: () => Promise<void>;
@@ -419,7 +424,8 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   const [path, setPath] = useState<string[]>(['core']);
   const pathRef = useRef(path);
   pathRef.current = path;
-  const [tlaId, setTlaId] = useState<string | undefined>(initial.lastTla ?? initial.tlaOrder[0]);
+  // No activity board is open until one is chosen in the list (owner's request, 1 December 2026).
+  const [tlaId, setTlaId] = useState<string | undefined>(undefined);
   const [overlay, setOverlayState] = useState<Overlay>(null);
   const [editMode, setEditModeState] = useState(false);
   const freeEditRef = useRef(freeEdit);
@@ -555,6 +561,12 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
     }
   }, []);
 
+  // "One word at a time" (the magnifying glass): the words of a sentence, shown one after the other;
+  // each waits for the person's own touch, which puts it in the sentence.
+  const [guided, setGuided] = useState<{ words: string[]; at: number } | null>(null);
+  const guidedRef = useRef(guided);
+  guidedRef.current = guided;
+
   /** Same pictogram pressed again too soon: ignored (Settings → delay between two presses). */
   const repeatGuard = useRef(createRepeatGuard()).current;
 
@@ -591,6 +603,14 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
       pulse(conceptId, item.key);
       // An app pictogram opens its app (not while a demonstration is recorded or replayed).
       if (!playingRef.current && !recordRef.current && appLinkOf(p, conceptId)) launchApp(conceptId);
+      // "One word at a time": the word that was waited for was touched, the next one is shown.
+      const g = guidedRef.current;
+      if (g && g.words[g.at] === conceptId) {
+        const next = g.at + 1 < g.words.length ? { words: g.words, at: g.at + 1 } : null;
+        guidedRef.current = next;
+        setGuided(next);
+        if (!next) setHighlight(null);
+      }
     },
     [editStrip, speakConcept, record, pulse, launchApp, repeatGuard, emit],
   );
@@ -697,14 +717,13 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   const openTla = useCallback(
     (id?: string) => {
       const p = profileRef.current;
-      const target = id ?? p.lastTla ?? p.tlaOrder[0];
+      // Without a board: the list of folders and boards, nothing open.
+      const target = id && p.boards[id] ? id : undefined;
       viewRef.current = { view: 'tla', tlaId: target };
       setView('tla');
       setOverlay(null);
-      if (target) {
-        setTlaId(target);
-        if (p.lastTla !== target) update((d) => void (d.lastTla = target));
-      }
+      setTlaId(target);
+      if (target && p.lastTla !== target) update((d) => void (d.lastTla = target));
     },
     [update],
   );
@@ -803,6 +822,8 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   const playSteps = useCallback(
     async (steps: DemoStep[], opts: { speakAtEnd?: boolean } = {}) => {
       const mine = ++playToken.current;
+      guidedRef.current = null;
+      setGuided(null);
       countFeature('model');
       playingRef.current = true;
       setPlaying(true);
@@ -894,9 +915,9 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   const [selection, setSelection] = useState<{ board: string; indexes: number[] } | null>(null);
   const [clipboard, setClipboard] = useState<Cell[]>([]);
 
-  const showMeWhere = useCallback(
+  /** Lights a place of a board, opening the way to it (the folder first). */
+  const pointAt = useCallback(
     (loc: Location) => {
-      emit({ type: 'search', concept: profileRef.current.boards[loc.board]?.cells[loc.index]?.concept ?? undefined });
       setOverlay(null);
       // Already in that folder (a word just added to it): shown there, without going back to the main board.
       if (loc.path.length > 1 && viewNow.current === 'board' && pathRef.current[pathRef.current.length - 1] === loc.board) {
@@ -917,16 +938,62 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
         setHighlight({ board: loc.board, index: loc.index });
       }
     },
-    [openTla, emit],
+    [openTla],
   );
+  const showMeWhere = useCallback(
+    (loc: Location) => {
+      emit({ type: 'search', concept: profileRef.current.boards[loc.board]?.cells[loc.index]?.concept ?? undefined });
+      pointAt(loc);
+    },
+    [pointAt, emit],
+  );
+
+  const stopGuided = useCallback(() => {
+    guidedRef.current = null;
+    setGuided(null);
+    setHighlight(null);
+  }, []);
+  const startGuided = useCallback(
+    (steps: DemoStep[]) => {
+      const words = steps.flatMap((st) => (st.kind === 'word' || st.kind === 'tap' ? [st.concept] : []));
+      if (!words.length) return;
+      countFeature('model');
+      setOverlay(null);
+      setEditModeState(false);
+      stopSpeech();
+      stripRef.current = [];
+      editStrip((s) => (s.length ? [] : s));
+      guidedRef.current = { words, at: 0 };
+      setGuided(guidedRef.current);
+    },
+    [editStrip],
+  );
+  useEffect(() => {
+    if (!guided) return;
+    const concept = guided.words[guided.at];
+    // A short wait after a touch, so the word is seen going into the sentence first.
+    const id = setTimeout(
+      () => {
+        const loc = bestLocation(concept);
+        if (loc) pointAt(loc);
+        // A word no board shows: it goes into the sentence by itself, and the next one is shown.
+        else touchConcept(concept);
+      },
+      guided.at ? 600 : 0,
+    );
+    return () => clearTimeout(id);
+  }, [guided, bestLocation, pointAt, touchConcept]);
   const clearHighlight = useCallback(() => setHighlight(null), []);
+  const guidedConcept = guided ? guided.words[guided.at] : undefined;
+  const guidedNow = useMemo(() => (guidedConcept ? { concept: guidedConcept } : null), [guidedConcept]);
 
   // Highlights fade after a while so they never block the board.
   useEffect(() => {
-    if (!highlight) return;
+    // While a word waits for its touch ("One word at a time") it stays lit.
+    if (!highlight || guided) return;
     const id = setTimeout(() => setHighlight(null), 12000);
     return () => clearTimeout(id);
-  }, [highlight]);
+  }, [highlight, guided]);
 
   editModeRef.current = editMode;
   // Pages: which board, folder, activity board or planning is on screen.
@@ -1107,6 +1174,9 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
       setClipboard,
       highlight,
       showMeWhere,
+      guided: guidedNow,
+      startGuided,
+      stopGuided,
       clearHighlight,
       timer,
       startTimer,
@@ -1122,7 +1192,7 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
       stripState.history.length, touchConcept, addText, speakStrip, speakConcept, deleteLast, clearStrip, undo, goHome,
       openFolder, goBack, openTla, openSchedule, openWhiteboard, whiteboard, setWhiteboard, sceneShown, setSceneShown, pressHelp, recording, startRecording, finishRecording,
       playing, playSteps, stopPlaying, pointer, demoCaption, wiggle, pulse, appLaunch, launchApp, openLink, openAppNow, cancelAppLaunch,
-      moveSource, selection, clipboard, highlight, showMeWhere, clearHighlight, timer,
+      moveSource, selection, clipboard, highlight, showMeWhere, clearHighlight, timer, guidedNow, startGuided, stopGuided,
       startTimer, setTimerConcept, pauseTimer, resumeTimer, resetTimer, setTimerOpen,
     ],
   );

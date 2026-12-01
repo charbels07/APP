@@ -22,7 +22,7 @@ Run it again at any time: `npm run test:a11y` (about 10 minutes; needs Playwrigh
 ## What was scanned
 
 - **Family side** (28 screens): welcome, who are you, sign-up, code, set-up of the child, the board,
-  a folder, the two tabs of the magnifying glass (search, model), help, activity boards,
+  a folder, the window of the magnifying glass, help, activity boards,
   schedule, timer, guide, caregiver code,
   caregiver mode, word editor, settings (Board, Team, Progress, Account), and the six back-office pages.
 - **Professional side** (15 screens): the four verification steps, the status page, the tour, and

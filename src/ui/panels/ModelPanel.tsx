@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { parseSentence } from '../../lib/parseSentence';
+import { folderStrings } from '../../i18n/folders';
 import { strings } from '../../i18n/ui';
 import { useApp } from '../../state/AppState';
 import { Btn, Field, Section, Segmented } from '../common';
@@ -11,7 +12,7 @@ import { VoiceButton } from '../VoiceButton';
 /**
  * Partner modelling (spec §29 "je modèle"): dictate a sentence and watch the app
  * press each word on the board, or record a demonstration and replay it.
- * Third tab of the tools panel (ToolsPanel).
+ * The window of the magnifying glass (ToolsPanel).
  */
 export function ModelBody() {
   const app = useApp();
@@ -23,30 +24,42 @@ export function ModelBody() {
   const here = app.overlay?.kind === 'model' ? app.overlay : null;
   const adult = app.editMode || app.freeEdit || !!here?.adult;
 
-  const show = (sentence: string) => {
+  const f = folderStrings(profile.settings.uiLang);
+  // Two ways to see a sentence on the board (owner's request, 1 December 2026): the app presses
+  // every word and the sentence fills by itself; or one word is lit at a time and waits for the
+  // person's own touch, which puts it in the sentence.
+  const showAll = (sentence: string) => {
     const steps = parseSentence(profile, sentence, lang);
     if (steps.length) app.playSteps(steps, { speakAtEnd: true });
+  };
+  const showStep = (sentence: string) => {
+    const steps = parseSentence(profile, sentence, lang);
+    if (steps.length) app.startGuided(steps);
   };
 
   return (
     <>
       <Section title={t.dictate}>
         <Text style={styles.note}>{t.dictateHint}</Text>
-        <VoiceButton lang={lang} onFinal={show} />
+        {/* What is heard is written in the field: the way to show it is then chosen. */}
+        <VoiceButton lang={lang} onPartial={setText} onFinal={setText} />
         <View style={styles.row}>
           <View style={styles.grow}>
             <Field
               label={t.orType}
               value={text}
               onChangeText={setText}
-              onSubmitEditing={() => text.trim() && show(text)}
+              onSubmitEditing={() => text.trim() && showAll(text)}
               placeholder={strings(lang).modelExample}
               returnKeyType="go"
               style={lang === 'ar' ? { textAlign: 'right' } : undefined}
             />
           </View>
           <Btn kind="danger" icon="trash" label={t.clear} disabled={!text} onPress={() => setText('')} />
-          <Btn kind="primary" icon="pointer" label={t.showOnBoard} disabled={!text.trim()} onPress={() => show(text)} style={styles.grow} />
+        </View>
+        <View style={styles.row}>
+          <Btn kind="primary" icon="pointer" label={f.showAll} disabled={!text.trim()} onPress={() => showAll(text)} style={styles.grow} />
+          <Btn kind="primary" icon="target" label={f.showStep} disabled={!text.trim()} onPress={() => showStep(text)} style={styles.grow} />
         </View>
       </Section>
 

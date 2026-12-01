@@ -53,7 +53,7 @@ describe('in-app guide', () => {
     const text = (lang: 'fr' | 'en' | 'ar') => GUIDE.flatMap((c) => c.steps[lang]).join(' ');
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const t = strings(lang);
-      for (const label of [t.speak, t.showMe, t.sayWord, t.drawWord, t.newTla, t.markDone, t.firstThen, t.recordDemo, t.saveDemo, t.moveCell, t.createWord, t.srcPictos, t.srcPhoto, t.pickPicture, t.sExport, t.suggest, t.pinForgot])
+      for (const label of [t.speak, t.sayWord, t.newTla, t.markDone, t.firstThen, t.recordDemo, t.saveDemo, t.moveCell, t.createWord, t.srcPictos, t.srcPhoto, t.pickPicture, t.sExport, t.suggest, t.pinForgot])
         expect(text(lang)).toContain(label);
     }
   });
@@ -130,25 +130,30 @@ describe('navigation language, separate from the words language', () => {
     }
     // Arabic navigation is really in Arabic for everything a user reads first.
     const ar = strings('ar');
-    for (const key of ['caa', 'tla', 'schedule', 'timer', 'help', 'search', 'toolFind', 'toolModel', 'language', 'caregiver', 'speak', 'guide', 'settings', 'wordsLang', 'navLang'] as const)
+    for (const key of ['caa', 'tla', 'schedule', 'timer', 'help', 'search', 'language', 'caregiver', 'speak', 'guide', 'settings', 'wordsLang', 'navLang'] as const)
       expect(ar[key]).toMatch(/[\u0600-\u06FF]/);
   });
 
-  it('names the two tabs of the magnifying glass as they are written on screen', () => {
+  it('the magnifying glass: one window, two ways to show a sentence, named as on screen', () => {
+    const { folderStrings } = require('../i18n/folders') as typeof import('../i18n/folders');
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const t = strings(lang);
-      const text = GUIDE.flatMap((c) => [c.title[lang], ...c.steps[lang]]).join(' ');
-      for (const tab of [t.toolFind, t.toolModel]) expect(text).toContain(tab);
-      // "A new word" (the keyboard tab) was removed at the owner's request (1 December 2026).
+      const f = folderStrings(lang);
+      const chapter = (id: string) => GUIDE.find((c) => c.id === id)!.steps[lang].join(' ');
+      for (const id of ['search', 'model']) for (const name of [f.showAll, f.showStep]) expect(chapter(id)).toContain(name);
+      expect(chapter('search')).toContain(t.stopDemo);
+      // The tabs ("Find", "A new word", "Write to model") were removed at the owner's request (1 December 2026).
       expect(GUIDE.some((c) => c.id === 'keyboard')).toBe(false);
-      // A new folder: the guide names the buttons as written on screen.
-      const adding = GUIDE.find((c) => c.id === 'addWord')!.steps[lang].join(' ');
+      // Folders of boards and of sequences, the place of the bar.
+      for (const name of [f.newFolder, f.rename, f.putIn]) expect(chapter('tla')).toContain(name);
+      for (const name of [f.newFolder, f.putIn]) expect(chapter('schedule')).toContain(name);
+      for (const name of [f.barPlace, ...Object.values(f.places)]) expect(chapter('settings')).toContain(name);
+      // A new folder of words: the guide names the buttons as written on screen.
+      const adding = chapter('addWord');
       for (const name of [t.createFolder, t.folderName, t.addWord, t.save]) expect(adding).toContain(name);
     }
-    const fr = strings('fr');
-    expect([fr.toolFind, fr.toolModel]).toEqual(['Trouver', 'Écrire pour modéliser']);
-    // The button of the bar and the title of the panel keep their short name.
-    expect(fr.search).toBe('Chercher');
+    // The button of the bar keeps its short name.
+    expect(strings('fr').search).toBe('Chercher');
   });
 
   it('says nothing about AI while the AI is switched off (gap review Q47), nor that a recording stays on the device', () => {
@@ -169,11 +174,9 @@ describe('navigation language, separate from the words language', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const t = strings(lang);
       // "Say the word" is offered wherever a word is looked for or made, not only in the home search.
-      for (const id of ['search', 'addWord']) expect(chapter(id, lang)).toContain(t.sayWord);
+      for (const id of ['addWord']) expect(chapter(id, lang)).toContain(t.sayWord);
       // The word picker has a way back to where it was opened from.
       for (const id of ['addWord', 'editSchedule']) expect(chapter(id, lang)).toContain(t.back);
-      // The search still shows where a folder is.
-      expect(chapter('search', lang)).toContain(t.showMe);
     }
     // A folder's name is never said; the silence around a recorded word is removed.
     expect(chapter('folders', 'en')).toMatch(/never said/);

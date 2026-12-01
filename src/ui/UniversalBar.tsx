@@ -48,10 +48,10 @@ export function UniversalBar({ vertical }: { vertical: boolean }) {
   const { isAdmin, go } = useSession();
   const iconsOnly = !vertical && width < 520;
   const { t, view, path, overlay, profile, timer, editMode } = app;
-  // The adult's panels: straight in while caregiver mode is open, otherwise the caregiver code first.
-  const behindCode = (kind: 'settings' | 'lock') => () => app.setOverlay(editMode ? { kind } : { kind: 'pin', then: { kind } });
+  // "Lock the screen": straight in while caregiver mode is open, otherwise the caregiver code first.
+  const behindCode = (kind: 'lock') => () => app.setOverlay(editMode ? { kind } : { kind: 'pin', then: { kind } });
   const bar = profile.settings.bar;
-  // The family's subscription: a dot on "Settings" and "Caregiver" only (the message comes after the code).
+  // The family's subscription: a dot on "Caregiver" only (the message comes after the code).
   const dot = remindsToPay(board?.billing?.status) && !isAdmin;
   const dotLabel = (label: string) => (dot ? `${label}, ${billingStrings(profile.settings.uiLang).dotLabel}` : label);
   // For the app's team (families who agreed): which ways to a feature this bar shows.
@@ -94,19 +94,17 @@ export function UniversalBar({ vertical }: { vertical: boolean }) {
     { key: 'help', icon: 'help', label: t.help, onPress: app.pressHelp, active: overlay?.kind === 'help', tone: 'help' },
   ];
   const tools: Item[] = [
-    // One button for three tools (tabs of the same panel): find a word, write, model a sentence.
+    // One window: say or write a sentence, then see it on the board (it is also where a demonstration is recorded).
     {
       key: 'search',
       icon: 'search',
       label: t.search,
-      // While a demonstration is being recorded, it opens on the Model tab (where the recording is).
-      onPress: () => app.setOverlay({ kind: app.recording ? 'model' : 'search' }),
+      onPress: () => app.setOverlay({ kind: 'model' }),
       active: overlay?.kind === 'search' || overlay?.kind === 'model' || app.recording,
     },
     { key: 'guide', icon: 'book', label: t.guide, onPress: () => app.setOverlay({ kind: 'guide' }), active: overlay?.kind === 'guide' },
-    // For the parents, from the board itself, each behind the caregiver code: the settings…
-    { key: 'settings', icon: 'settings', label: t.settings, onPress: behindCode('settings'), active: overlay?.kind === 'settings', dot },
-    // …and how to lock the screen, on a real child's board (the family's, or a professional's draft of
+    // The settings are not on the bar (owner's request, 1 December 2026): they open from caregiver mode's banner.
+    // For the parents, behind the caregiver code: how to lock the screen, on a real child's board (the family's, or a professional's draft of
     // it; not the preview): the device's own lock, whose settings the panel opens (src/lib/lockSettings.ts).
     { key: 'childLock', icon: 'shield', label: t.lockShort, onPress: behindCode('lock'), active: overlay?.kind === 'lock', show: !!board || !!proBoard },
     {
@@ -131,7 +129,7 @@ export function UniversalBar({ vertical }: { vertical: boolean }) {
       active: false,
     });
   const visible = (items: Item[]) => items.filter((m) => m.show !== false);
-  // The tools (search, guide, settings, lock the screen, caregiver): one column with their names when
+  // The tools (search, guide, lock the screen, caregiver): one column with their names when
   // the screen is tall enough for all of them, otherwise icons side by side.
   const toolColumn = height >= 420 + visible(tools).length * 56;
 

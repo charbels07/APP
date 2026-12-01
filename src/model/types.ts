@@ -159,6 +159,16 @@ export interface ScanSettings {
   screen: boolean;
 }
 
+/** A folder that sorts activity boards or sequences (src/lib/boardFolders.ts). */
+export interface BoardFolder {
+  id: string;
+  kind: 'tla' | 'schedule';
+  /** As the family wrote it. */
+  name: string;
+  /** Ids of the activity boards, or of the sequences, it holds. */
+  items: string[];
+}
+
 export interface Settings {
   lang: Lang;
   uiLang: UiLang;
@@ -182,6 +192,10 @@ export interface Settings {
   quickZone: boolean;
   /** Optional universal-bar buttons (CAA and Help can never be hidden). `whiteboard`: shown unless false. */
   bar: { tla: boolean; schedule: boolean; timer: boolean; whiteboard?: boolean };
+  /** Where the universal bar is. Not set: on the left (under the board on an upright screen). */
+  barPlace?: 'left' | 'right' | 'top' | 'bottom';
+  /** Folders that sort the activity boards and the sequences. */
+  boardFolders?: BoardFolder[];
   speechRate: number;
   voices: Partial<Record<Lang, string>>;
   pin: string;

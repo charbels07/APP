@@ -67,13 +67,13 @@ const BASE: BaseChapter[] = [
     title: { fr: 'L’écran en un coup d’œil', en: 'The screen at a glance' },
     steps: {
       fr: [
-        'À gauche, la barre universelle, toujours au même endroit : CAA (accueil), TLA, Planning, Minuteur, Tableau blanc, le gros bouton rouge Aide, puis les outils Chercher (la loupe), Guide, Réglages, Verrou et Accompagnant. La loupe ouvre deux onglets : Trouver (chercher un mot) et Écrire pour modéliser (montrer une phrase sur le tableau).',
+        'À gauche, la barre universelle, toujours au même endroit : CAA (accueil), TLA, Planning, Minuteur, Tableau blanc, le gros bouton rouge Aide, puis les outils Chercher (la loupe), Guide, Verrou et Accompagnant. La loupe ouvre une seule fenêtre : dites ou écrivez une phrase, elle est montrée sur le tableau. La barre peut être placée à droite, en haut ou en bas (Réglages → Tableau → Barre universelle).',
         'En haut, la bande de phrase : chaque mot touché s’y ajoute.',
         'Au centre, la grille de mots. Chaque mot garde toujours sa place : c’est ce qui permet à l’enfant d’apprendre les gestes par cœur.',
         'Les couleurs indiquent le type de mot : jaune = personnes, vert = actions, bleu = descriptions, orange = objets, violet = questions, rose = mots sociaux, rouge = négation, gris = petits mots.',
       ],
       en: [
-        'On the left, the universal bar, always in the same place: AAC (home), Boards, Schedule, Timer, Whiteboard, the big red Help button, then the tools Search (the magnifying glass), Guide, Settings, Lock and Caregiver. The magnifying glass opens two tabs: Find (look for a word) and Write to model (show a sentence on the board).',
+        'On the left, the universal bar, always in the same place: AAC (home), Boards, Schedule, Timer, Whiteboard, the big red Help button, then the tools Search (the magnifying glass), Guide, Lock and Caregiver. The magnifying glass opens one window: say or write a sentence, it is shown on the board. The bar can be put on the right, at the top or at the bottom (Settings → Board → Universal bar).',
         'At the top, the sentence strip: every word you touch is added to it.',
         'In the middle, the word grid. Each word always keeps its place: that is how the child learns the movements by heart.',
         'Colours show the kind of word: yellow = people, green = actions, blue = describing, orange = things, purple = questions, pink = social words, red = negation, grey = little words.',
@@ -115,12 +115,12 @@ const BASE: BaseChapter[] = [
     steps: {
       fr: [
         'Les cases blanches avec un onglet sont des dossiers : personnes, nourriture, émotions, activités, applis…',
-        'Touchez un dossier pour voir ses mots, puis un mot pour l’ajouter à la phrase. Le nom du dossier (« corps », « nourriture »…) n’est jamais dit ni ajouté à la phrase : ce n’est pas un mot, c’est la porte vers ses mots.',
+        'Touchez un dossier pour voir ses mots, puis un mot pour l’ajouter à la phrase. Le nom du dossier (« corps », « nourriture »…) n’est jamais dit ni ajouté à la phrase : ce n’est pas un mot, c’est la porte vers ses mots. À côté des mots du dossier, les mots de base (je, vouloir, encore, pas, stop, aide-moi…) sont toujours là, à la même place dans chaque dossier.',
         'Retour revient en arrière ; Accueil ou CAA ramène au tableau principal.',
       ],
       en: [
         'White cards with a tab are folders: people, food, feelings, activities, apps…',
-        'Touch a folder to see its words, then a word to add it to the sentence. The folder’s name (“body”, “food”…) is never said nor added to the sentence: it is not a word, it is the way in to its words.',
+        'Touch a folder to see its words, then a word to add it to the sentence. The folder’s name (“body”, “food”…) is never said nor added to the sentence: it is not a word, it is the way in to its words. Beside the folder’s words, the core words (I, want, more, not, stop, help me…) are always there, at the same place in every folder.',
         'Back goes back; Home or AAC returns to the main board.',
       ],
     },
@@ -134,19 +134,19 @@ const BASE: BaseChapter[] = [
     id: 'search',
     track: 'start',
     icon: 'search',
-    title: { fr: 'Trouver un mot', en: 'Finding a word' },
+    title: { fr: 'Chercher : montrer un mot ou une phrase', en: 'Search: showing a word or a sentence' },
     steps: {
       fr: [
-        'Chercher (la loupe), premier onglet (Trouver), puis au choix : tapez le mot (les fautes sont comprises : « pome » trouve « pomme »), ou touchez Dire le mot et dites-le. Sur certains appareils, un bouton Dessiner s’ajoute : dessinez l’objet avec le doigt puis Trouver. Un mot que le tableau n’a pas encore (« chien », « crocodile ») est proposé juste en dessous, depuis la bibliothèque : vous pouvez le dire, l’ajouter à la phrase, ou toucher Ajouter à « … » : il va dans le tableau ouvert à ce moment-là (l’accueil, le dossier ou le tableau d’activité où vous êtes), après le code, puis l’application montre où il est.',
-        'Montre-moi où fait clignoter le chemin : d’abord le dossier, puis le mot. Les autres cartes s’estompent pendant ce temps : il n’y a qu’à toucher celle qui reste nette. L’enfant apprend ainsi où il se trouve.',
-        'Le bouton + ajoute le mot directement à la phrase ; le haut-parleur le dit. Un dossier trouvé n’a que Montre-moi où : son nom n’est pas un mot à dire.',
-        'La même recherche est partout où l’on cherche un mot ou une image : la bibliothèque de pictogrammes, les supports d’un professionnel. Partout : écrivez, ou touchez Dire le mot.',
+        'Chercher (la loupe) ouvre une seule fenêtre. Dites le mot ou la phrase (le bouton du micro), ou écrivez-le : ce qui est entendu s’écrit dans le champ.',
+        'Montrer toute la phrase : une main animée appuie sur chaque mot, en ouvrant les dossiers sur le chemin ; les mots vont dans la phrase, puis la phrase est lue.',
+        'Un mot à la fois : le premier mot s’allume et les autres cartes s’estompent ; l’application attend que l’enfant le touche. Le mot va alors dans la phrase, et le mot suivant s’allume. Arrêter, dans le bandeau, met fin à l’exercice.',
+        'Pour un seul mot, c’est pareil : écrivez-le, et l’application montre où il est.',
       ],
       en: [
-        'Search (the magnifying glass), first tab (Find), then either type the word (typos are fine: “aple” finds “apple”), or touch Say the word and say it. On some devices, a Draw button is added: draw the thing with a finger, then Find. A word the board does not have yet (“dog”, “crocodile”) is offered just below, from the library: you can say it, add it to the sentence, or touch Add to “…”: it goes to the board open at that moment (home, the folder or the activity board you are in), after the code, then the app shows where it is.',
-        'Show me where lights up the way: first the folder, then the word. The other cards fade meanwhile: just touch the one that stays clear. This is how the child learns where it is.',
-        'The + button adds the word straight to the sentence; the speaker button says it. A folder that is found only has Show me where: its name is not a word to say.',
-        'The same search is everywhere a word or a picture is looked for: the pictogram library, a professional’s materials. Everywhere: type, or touch Say the word.',
+        'Search (the magnifying glass) opens one window. Say the word or the sentence (the microphone button), or write it: what is heard is written in the field.',
+        'Show the whole sentence: an animated hand presses each word, opening the folders on the way; the words go into the sentence, then the sentence is read.',
+        'One word at a time: the first word lights up and the other cards fade; the app waits for the child to touch it. The word then goes into the sentence, and the next word lights up. Stop, in the banner, ends the exercise.',
+        'For a single word it is the same: write it, and the app shows where it is.',
       ],
     },
     action: 'search',
@@ -199,13 +199,13 @@ const BASE: BaseChapter[] = [
     steps: {
       fr: [
         'Un TLA est un tableau pour une activité précise : repas, parc, dentiste, école…',
-        'TLA dans la barre, puis touchez l’onglet de l’activité.',
+        'TLA dans la barre : vous voyez d’abord les dossiers et les noms des tableaux, rien n’est ouvert. Touchez un dossier pour voir ses tableaux, puis un tableau pour l’ouvrir ; Retour revient à la liste. En mode accompagnant : Nouveau dossier (« Autonomie », par exemple) pour ranger les tableaux, Renommer, la corbeille pour supprimer le dossier (ses tableaux ne sont pas supprimés), et Ranger dans un dossier sous chaque tableau. Un tableau créé depuis un dossier y est rangé.',
         'Les mots de base (je, vouloir, encore, stop, aide-moi…) sont toujours là, en haut de leur colonne : comme sur le tableau principal, chaque sorte de mot a sa colonne (personnes, actions, petits mots…).',
         'Un TLA avec une Scène visuelle montre une grande image à gauche et les pictos à droite (TLA ou Scène visuelle, en haut, change l’affichage). Touchez deux fois un endroit de l’image pour l’entourer d’un cercle et en parler ; Effacer les cercles les enlève.',
       ],
       en: [
         'An activity board is made for one situation: meal, park, dentist, school…',
-        'Boards in the bar, then touch the activity’s tab.',
+        'Boards in the bar: first you see the folders and the boards’ names, nothing is open. Touch a folder to see its boards, then a board to open it; Back returns to the list. In caregiver mode: New folder (“Independence skills”, for example) to sort the boards, Rename, the bin to delete the folder (its boards are not deleted), and Put in a folder under each board. A board made from inside a folder goes into it.',
         'Core words (I, want, more, stop, help me…) are always there, at the top of their column: as on the main board, each kind of word has its own column (people, actions, little words…).',
         'A board with a Visual scene shows a big picture on the left and the pictograms on the right (Board or Visual scene, at the top, changes the view). Touch a place of the picture twice to circle it and talk about it; Clear the circles takes them away.',
       ],
@@ -219,13 +219,13 @@ const BASE: BaseChapter[] = [
     title: { fr: 'Le planning', en: 'The schedule' },
     steps: {
       fr: [
-        'Planning montre la journée en images : Maintenant, Ensuite, puis toutes les étapes.',
+        'Planning montre la journée en images : Maintenant, Ensuite, puis toutes les étapes. Les séquences s’ouvrent comme les TLA : d’abord les dossiers et les noms, puis touchez une séquence ; en mode accompagnant, Nouveau dossier et Ranger dans un dossier.',
         'Fait passe à l’étape suivante. Certaines étapes ouvrent leur TLA ou lancent un minuteur.',
         'D’abord / Ensuite : seulement deux images (« d’abord les devoirs, ensuite le parc »).',
         'Semaine et Mois (si activés dans Réglages → Tableau → Barre universelle, sous Planning) : les activités de chaque jour, et un calendrier des événements. Toucher un jour dit son nom.',
       ],
       en: [
-        'Schedule shows the day in pictures: Now, Next, then all the steps.',
+        'Schedule shows the day in pictures: Now, Next, then all the steps. Sequences open the same way as activity boards: first the folders and the names, then touch a sequence; in caregiver mode, New folder and Put in a folder.',
         'Done moves to the next step. Some steps open their activity board or start a timer.',
         'First / Then: just two pictures (“first homework, then the park”).',
         'Week and Month (if turned on in Settings → Board → Universal bar, under Schedule): each day’s activities, and a calendar of events. Touching a day says its name.',
@@ -303,14 +303,14 @@ const BASE: BaseChapter[] = [
         'Le bandeau jaune indique qu’on peut modifier : toucher une case ouvre ses réglages ; pour un dossier, appui long.',
         'Réglages et Imprimer / PDF sont dans le bandeau. Terminer revient au mode enfant. Le mode accompagnant se ferme aussi tout seul après 5 minutes sans toucher l’écran, et quand vous quittez l’application (ou changez d’onglet) : l’enfant retrouve son tableau. Des réglages modifiés et pas encore enregistrés ne sont pas perdus : vous les retrouvez en rouvrant Réglages.',
         'Tout est gardé sur l’appareil, même après l’avoir éteint ; avec un compte, c’est aussi sauvegardé en ligne et les autres appareils de la famille se mettent à jour.',
-        'Dans la barre, deux boutons pour les parents, chacun protégé par le code accompagnant : Réglages (ouvre les réglages sans passer en mode accompagnant) et Verrou. Verrou ouvre Verrouiller l’écran : seul l’appareil peut garder l’enfant dans l’application, avec l’Accès guidé (iPad, iPhone) ou l’épinglage d’application (Android). La page donne les étapes pour cet appareil et, dans l’application pour tablette, le bouton Ouvrir les réglages de l’appareil (sur iPad et iPhone, Réglages s’ouvre sur la page de Daleth AAC : revenez à la première page, puis Accessibilité → Accès guidé). Une page web ne peut pas ouvrir les réglages : ouvrez vous-même l’application Réglages. Ensuite, dans Daleth AAC : triple-clic sur le bouton latéral → Démarrer (iPad, iPhone), ou épinglez l’application (Android). Pour sortir : triple-clic puis le code de l’Accès guidé, ou le code de l’appareil pour désépingler.',
+        'Dans la barre, un bouton pour les parents, protégé par le code accompagnant : Verrou (les Réglages, eux, sont dans le bandeau du mode accompagnant). Verrou ouvre Verrouiller l’écran : seul l’appareil peut garder l’enfant dans l’application, avec l’Accès guidé (iPad, iPhone) ou l’épinglage d’application (Android). La page donne les étapes pour cet appareil et, dans l’application pour tablette, le bouton Ouvrir les réglages de l’appareil (sur iPad et iPhone, Réglages s’ouvre sur la page de Daleth AAC : revenez à la première page, puis Accessibilité → Accès guidé). Une page web ne peut pas ouvrir les réglages : ouvrez vous-même l’application Réglages. Ensuite, dans Daleth AAC : triple-clic sur le bouton latéral → Démarrer (iPad, iPhone), ou épinglez l’application (Android). Pour sortir : triple-clic puis le code de l’Accès guidé, ou le code de l’appareil pour désépingler.',
       ],
       en: [
         'Caregiver (padlock). You choose your code (4 digits, typed twice) the first time the board opens, before this guide: this first keypad cannot be closed, the code must exist before the board is used (the bar and the Help button stay usable). After that you type it each time; until it is chosen, no code opens anything. On a board already in use that has no code yet, Caregiver first asks for your account’s password (or a code received by e-mail), then you choose the code; a tablet linked with a code never chooses it. Three wrong codes cost no waiting; after that you wait a little, longer each time (10 seconds, then 30, then 1, 2 and at most 5 minutes). You can change it in Settings → Code and data. Forgot the code? (under the keypad): a signed-in parent types their account’s password, or receives a code by e-mail or text message and types it, then chooses a new code; on a linked tablet, do it from a parent’s phone or computer.',
         'The yellow banner means you can edit: touching a card opens its settings; for a folder, long press.',
         'Settings and Print / PDF are in the banner. Done goes back to child mode. Caregiver mode also closes by itself after 5 minutes without a touch, and when you leave the app (or change tab): the child finds their board again. Settings you changed and did not save yet are not lost: you find them again when you open Settings.',
         'Everything is kept on the device, even after switching it off; with an account it is also saved online and the family’s other devices update themselves.',
-        'In the bar, two buttons for the parents, each protected by the caregiver code: Settings (opens the settings without switching to caregiver mode) and Lock. Lock opens Lock the screen: only the device can keep the child inside the app, with Guided Access (iPad, iPhone) or app pinning (Android). The page gives the steps for this device and, in the tablet app, the button Open the device’s settings (on iPad and iPhone, Settings opens on Daleth AAC’s page: go back to the first page, then Accessibility → Guided Access). A web page cannot open the settings: open the Settings app yourself. Then, in Daleth AAC: triple-click the side button → Start (iPad, iPhone), or pin the app (Android). To leave: triple-click, then the Guided Access passcode, or the device’s code to unpin.',
+        'In the bar, one button for the parents, protected by the caregiver code: Lock (Settings are in the banner of caregiver mode). Lock opens Lock the screen: only the device can keep the child inside the app, with Guided Access (iPad, iPhone) or app pinning (Android). The page gives the steps for this device and, in the tablet app, the button Open the device’s settings (on iPad and iPhone, Settings opens on Daleth AAC’s page: go back to the first page, then Accessibility → Guided Access). A web page cannot open the settings: open the Settings app yourself. Then, in Daleth AAC: triple-click the side button → Start (iPad, iPhone), or pin the app (Android). To leave: triple-click, then the Guided Access passcode, or the device’s code to unpin.',
       ],
     },
     action: 'caregiver',
@@ -409,14 +409,14 @@ const BASE: BaseChapter[] = [
     title: { fr: 'Ajouter, remplacer, déplacer, retirer', en: 'Adding, replacing, moving, removing' },
     steps: {
       fr: [
-        'Case vide → Créer un nouveau mot (écrivez-le ou touchez Dire le mot ; le pictogramme est proposé tout seul, même si le mot est mal écrit, avec Vouliez-vous dire pour corriger l’orthographe ; ou choisissez Votre bibliothèque pour une image à vous ; Votre voix pour ce mot est facultative : enregistré, le mot est dit avec votre voix ; sinon, avec la voix choisie) ou choisissez un mot existant dans la liste, rangée par ordre alphabétique (pour chercher un mot : la loupe, onglet Trouver). Retour, en haut de l’écran, revient à l’écran d’avant ; la croix ferme tout.',
+        'Case vide → Créer un nouveau mot (écrivez-le ou touchez Dire le mot ; le pictogramme est proposé tout seul, même si le mot est mal écrit, avec Vouliez-vous dire pour corriger l’orthographe ; ou choisissez Votre bibliothèque pour une image à vous ; Votre voix pour ce mot est facultative : enregistré, le mot est dit avec votre voix ; sinon, avec la voix choisie) ou choisissez un mot existant dans la liste, rangée par ordre alphabétique. Retour, en haut de l’écran, revient à l’écran d’avant ; la croix ferme tout.',
         'Sur une case : Remplacer par un autre mot, ou Retirer de ce tableau.',
         'Déplacer cette case, puis touchez la nouvelle place (une case vide, ou un mot pour les échanger). Pour les mots de base : à décider avec l’orthophoniste.',
         'Le dossier « mes mots » est prévu pour les mots de l’enfant : prénoms, jeux préférés, lieux familiers.',
         'Un dossier à vous : sur l’accueil, touchez une case vide → Créer un nouveau dossier, écrivez le Nom du dossier (« animaux », « fruits », « vêtements »…). Des mots qui vont avec sont proposés : touchez un mot pour le retirer ; pour en ajouter, écrivez-le dans Ajouter un mot puis Ajouter. Enregistrer met le dossier à la place de la case vide ; aucune autre carte ne bouge. Un dossier que vous avez créé se supprime par deux appuis rapides sur sa carte → Supprimer (ses mots restent dans le vocabulaire).',
       ],
       en: [
-        'Empty card → Create a new word (type it or touch Say the word; the pictogram is suggested automatically, even for a misspelt word, with Did you mean to correct the spelling; or choose Your library for a picture of your own; Your voice for this word is optional: once recorded, the word is said with your voice; otherwise, with the voice chosen) or choose an existing word in the list, in alphabetical order (to look for a word: the magnifying glass, Find tab). Back, at the top of the screen, returns to the screen before; the cross closes everything.',
+        'Empty card → Create a new word (type it or touch Say the word; the pictogram is suggested automatically, even for a misspelt word, with Did you mean to correct the spelling; or choose Your library for a picture of your own; Your voice for this word is optional: once recorded, the word is said with your voice; otherwise, with the voice chosen) or choose an existing word in the list, in alphabetical order. Back, at the top of the screen, returns to the screen before; the cross closes everything.',
         'On a card: Replace with another word, or Remove from this board.',
         'Move this card, then touch the new place (an empty slot, or a word to swap them). For core words: decide with the speech therapist.',
         'The “my words” folder is meant for the child’s own words: names, favourite games, familiar places.',
@@ -477,15 +477,15 @@ const BASE: BaseChapter[] = [
     id: 'model',
     track: 'pro',
     icon: 'pointer',
-    title: { fr: 'Modéliser (Écrire pour modéliser)', en: 'Modelling (Write to model)' },
+    title: { fr: 'Modéliser', en: 'Modelling' },
     steps: {
       fr: [
-        'Chercher (la loupe), onglet Écrire pour modéliser. Dicter une phrase, ou l’écrire, puis Montrer sur la grille : une main animée appuie sur chaque mot, en ouvrant les dossiers sur le chemin (leur nom est écrit dans le bandeau, jamais dit), et le bandeau montre où elle va. Puis la phrase est lue.',
+        'Chercher (la loupe). Dictez une phrase, ou écrivez-la, puis Montrer toute la phrase : une main animée appuie sur chaque mot, en ouvrant les dossiers sur le chemin (leur nom est écrit dans le bandeau, jamais dit), et le bandeau montre où elle va ; puis la phrase est lue. Ou Un mot à la fois : chaque mot s’allume à son tour et attend le doigt de l’enfant, qui le met dans la phrase.',
         'Enregistrer une démonstration (hors du mode accompagnant, le code est demandé d’abord) : touchez les mots comme l’enfant devrait le faire, puis Terminer et garder. Rejouer la montre autant de fois que nécessaire ; la supprimer demande aussi le code.',
         'Vitesse : lente, normale ou rapide.',
       ],
       en: [
-        'Search (the magnifying glass), Write to model tab. Dictate a sentence, or type it, then Show on the board: an animated hand presses each word, opening the folders on the way (their name is written in the banner, never said), and the banner shows where it goes. Then the sentence is read.',
+        'Search (the magnifying glass). Dictate a sentence, or type it, then Show the whole sentence: an animated hand presses each word, opening the folders on the way (their name is written in the banner, never said), and the banner shows where it goes; then the sentence is read. Or One word at a time: each word lights up in turn and waits for the child’s finger, which puts it in the sentence.',
         'Record a demonstration (outside caregiver mode, the code is asked first): touch the words the way the child should, then Finish and keep. Replay shows it as often as needed; deleting it asks for the code too.',
         'Speed: slow, normal or fast.',
       ],
@@ -503,7 +503,7 @@ const BASE: BaseChapter[] = [
         'Langues : Langues de l’enfant, Langue de communication (ce que dit l’appareil, ce qui est écrit sur les cases), Arabe (le dialecte, quand l’arabe est coché) et Langue de navigation (menus, boutons, guide).',
         'Phrase : prononcer chaque mot, ajouter à la phrase, grammaire automatique (à couper pour travailler une forme), accords au féminin (seulement avec le français ou l’arabe parmi les langues de l’enfant : l’anglais n’a pas d’accords), zone rapide (oui, non, stop, attends…), ouvrir l’application citée dans la phrase. Toucher : la façon de sélectionner (toucher puis lever le doigt, dès que le doigt touche, ou garder le doigt appuyé avec une durée d’appui), la pause avant de retoucher la même image (2 s : fini les « pas pas pas »).',
         'Mots et images : les mots affichés (niveau), Bibliothèque de symboles (Pictogrammes ou Emoji), Afficher le texte sous les images, taille des images, et Mots et tableaux supprimés (un mot ou un tableau d’activité supprimé est gardé 30 jours : Remettre le replace à sa place). Affichage : boutons et texte plus grands ou contraste élevé, moins d’animations (ce choix arrête le mouvement des images), les images qui bougent quand on les touche (le bouton Essayer montre le mouvement).',
-        'Barre universelle : masquer TLA, Planning, Minuteur ou Tableau blanc si l’enfant n’en a pas besoin (CAA et Aide restent toujours). Sous Planning : le planning de la semaine et celui du mois. Rien ne change tant que vous n’avez pas touché Enregistrer, en bas de la page ; Annuler les modifications revient en arrière.',
+        'Barre universelle : masquer TLA, Planning, Minuteur ou Tableau blanc si l’enfant n’en a pas besoin (CAA et Aide restent toujours). Place de la barre : À gauche (d’origine), À droite, En haut ou En bas. Sous Planning : le planning de la semaine et celui du mois. Rien ne change tant que vous n’avez pas touché Enregistrer, en bas de la page ; Annuler les modifications revient en arrière.',
         'Voix : la vitesse, et Type de voix : Femme, Homme, Fille ou Garçon (Fille et Garçon sont des voix de l’appareil rendues plus aiguës ; les appareils n’ont pas de vraies voix d’enfant). Voix utilisée montre la voix de chaque langue : elle vient de l’appareil, et « voix approchée » signifie qu’il n’a pas de voix de ce type pour cette langue (on peut en installer dans les réglages de l’appareil). Si l’appareil n’a aucune voix pour une langue de l’enfant, un message le dit et explique où en installer une (iPad : Réglages → Accessibilité → Contenu énoncé → Voix ; Android : Paramètres → Système → Langues → Synthèse vocale). Le tableau le dit aussi, en une ligne au-dessus des mots, quand l’appareil n’a pas de voix pour la langue du tableau. Bouton Aide : le message dit en premier, les informations utiles.',
         'Aussi : Bouton Aide (ci-dessus), Code et données (le code accompagnant, Réinitialiser le profil : le tableau de départ revient, le code, le suivi, le partage et les langues restent ; avec un compte, confirmez d’abord que c’est vous ; Exporter le tableau (avec ses photos et sons) est dans la page Compte ; sans compte, il est ici avec Exporter pour une autre appli de CAA (.obz)) et À propos (crédits et licences des pictogrammes). Verrouiller l’écran et le Guide s’ouvrent depuis la barre.',
       ],
@@ -512,7 +512,7 @@ const BASE: BaseChapter[] = [
         'Languages: Child’s languages, Communication language (what the device says, what is written on the cards), Arabic (the dialect, when Arabic is ticked) and Navigation language (menus, buttons, guide).',
         'Sentence: say each word, add to sentence, automatic grammar (turn off to practise a form), feminine agreement (only with French or Arabic among the child’s languages: English has no agreement), quick zone (yes, no, stop, wait…), open the app named in the sentence. Touch: the access method (touch then lift the finger, as soon as the finger touches, or keep the finger pressed with a hold time), the pause before touching the same picture again (2 s: no more “no no no”).',
         'Words and pictures: the words shown (level), Symbol library (Pictograms or Emoji), Show text under images, picture size, and Deleted words and boards (a deleted word or activity board is kept 30 days: Put back returns it to its place). Display: larger buttons and text or high contrast, fewer animations (this choice stops the wiggling), pictures that wiggle when touched (the Try it button shows the movement).',
-        'Universal bar: hide Boards, Schedule, Timer or Whiteboard if the child doesn’t need them (AAC and Help always stay). Under Schedule: the week schedule and the month schedule. Nothing changes until you touch Save, at the bottom of the page; Cancel changes goes back.',
+        'Universal bar: hide Boards, Schedule, Timer or Whiteboard if the child doesn’t need them (AAC and Help always stay). Bar position: Left (as it comes), Right, Top or Bottom. Under Schedule: the week schedule and the month schedule. Nothing changes until you touch Save, at the bottom of the page; Cancel changes goes back.',
         'Voice: the speed, and Voice type: Woman, Man, Girl or Boy (Girl and Boy are voices of the device made higher; devices have no real children’s voices). Voice used shows the voice of each language: it comes from the device, and “approximate voice” means the device has no voice of that type for that language (more can be installed in the device’s own settings). If the device has no voice at all for one of the child’s languages, a message says so and tells where to install one (iPad: Settings → Accessibility → Spoken Content → Voices; Android: Settings → System → Languages → Text-to-speech). The board says it too, in one line above the words, when the device has no voice for the board’s language. Help button: the first message said, the useful information.',
         'Also: Help button (above), Code and data (the caregiver code, Reset profile: the starting board comes back, the code, follow-up, sharing and languages stay; with an account, confirm it is you first; Export the board (with its photos and sounds) is on the Account page; without an account it is here, with Export for another AAC app (.obz)) and About (pictogram credits and licences). Lock the screen and the Guide open from the bar.',
       ],
@@ -687,14 +687,14 @@ const BASE: BaseChapter[] = [
       fr: [
         'Touchez deux fois une carte : Modifier, Remplacer l’image, Enregistrer la prononciation, Ajouter aux favoris (« mes mots »), Dupliquer, Supprimer.',
         'Appui long sur une carte, puis glissez-la : elle prend la place où vous la lâchez (deux cartes s’échangent). « Annuler » apparaît quelques secondes. Sans glisser, l’appui long ouvre la carte (pratique pour un dossier).',
-        'Touchez deux fois l’onglet d’un TLA : modifier son titre, Dupliquer, Ranger comme le tableau principal (remet chaque type de mot dans sa colonne, après en avoir ajouté par exemple), Partager (envoyer à quelqu’un qui a un compte, ou enregistrer un fichier), Imprimer.',
+        'Dans un TLA ouvert, touchez deux fois son nom (en haut) : modifier son titre, Dupliquer, Ranger comme le tableau principal (remet chaque type de mot dans sa colonne, après en avoir ajouté par exemple), Partager (envoyer à quelqu’un qui a un compte, ou enregistrer un fichier), Imprimer.',
         'Sélectionner : touchez plusieurs cartes (Tout sélectionner, Tout désélectionner), puis Copier / Coller, changer la Taille, les envoyer Vers un tableau d’activité, les Imprimer en cartes, ou les retirer avec la corbeille (sur le tableau principal, elle demande de confirmer). Une case + ajoute toujours un mot. Depuis le tableau principal, les cartes envoyées sont copiées : leur place ne change pas.',
         'En mode utilisation, un appui long sur un dossier montre ses mots les plus demandés sans l’ouvrir ; sur un mot, il le montre en grand (la croix ✕ revient au tableau).',
       ],
       en: [
         'Tap a card twice: Edit, Replace the picture, Record the pronunciation, Add to favourites (“my words”), Duplicate, Delete.',
         'Long press a card, then slide it: it takes the place where you let go (two cards swap). “Undo” shows for a few seconds. Without sliding, the long press opens the card (handy for a folder).',
-        'Tap an activity board tab twice: edit its title, Duplicate, Arrange like the main board (puts each kind of word back in its column, after adding some for example), Share (send to someone with an account, or save a file), Print.',
+        'In an open activity board, tap its name (at the top) twice: edit its title, Duplicate, Arrange like the main board (puts each kind of word back in its column, after adding some for example), Share (send to someone with an account, or save a file), Print.',
         'Select: tap several cards (Select all, Deselect all), then Copy / Paste, change the Size, send them To an activity board, Print them as cards, or remove them with the bin (on the main board it asks to confirm). A + case always adds a word. From the main board, cards that are sent are copied: their place does not change.',
         'In use mode, a long press on a folder shows its most asked-for words without opening it; on a word, it shows the word big (the ✕ returns to the board).',
       ],
@@ -753,7 +753,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   screen: {
     title: 'الشاشة بلمحة',
     steps: [
-      'على اليسار، الشريط الدائم، دائماً في المكان نفسه: التواصل (الرئيسية)، اللوحات، الجدول، المؤقت، اللوح الأبيض، زر «مساعدة» الأحمر الكبير، ثم الأدوات: «بحث» (العدسة المكبّرة)، الدليل، «الإعدادات»، «قفل»، المرافق. تفتح العدسة تبويبين: «إيجاد كلمة» و«الكتابة للنمذجة» (إظهار جملة على اللوحة).',
+      'على اليسار، الشريط الدائم، دائماً في المكان نفسه: التواصل (الرئيسية)، اللوحات، الجدول، المؤقت، اللوح الأبيض، زر «مساعدة» الأحمر الكبير، ثم الأدوات: «بحث» (العدسة المكبّرة)، الدليل، «قفل»، المرافق. تفتح العدسة نافذة واحدة: قولوا جملة أو اكتبوها فتُعرض على اللوحة. يمكن وضع الشريط على اليمين أو في الأعلى أو في الأسفل (الإعدادات ← اللوحة ← الشريط الدائم).',
       'في الأعلى، شريط الجملة: تُضاف إليه كل كلمة تلمسها.',
       'في الوسط، شبكة الكلمات. تبقى كل كلمة دائماً في مكانها: هكذا يتعلّم الطفل الحركات عن ظهر قلب.',
       'تدلّ الألوان على نوع الكلمة: الأصفر = الأشخاص، الأخضر = الأفعال، الأزرق = الصفات، البرتقالي = الأشياء، البنفسجي = الأسئلة، الوردي = الكلمات الاجتماعية، الأحمر = النفي، الرمادي = الكلمات الصغيرة.',
@@ -774,18 +774,18 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     title: 'المجلدات',
     steps: [
       'البطاقات البيضاء ذات اللسان هي مجلدات: الأشخاص، الأكل، المشاعر، النشاطات، التطبيقات…',
-      'المس مجلداً لترى كلماته، ثم كلمة لإضافتها إلى الجملة. اسم المجلد («جسمي»، «أكل»…) لا يُقال أبداً ولا يُضاف إلى الجملة: ليس كلمة، بل هو الباب إلى كلماته.',
+      'المس مجلداً لترى كلماته، ثم كلمة لإضافتها إلى الجملة. اسم المجلد («جسمي»، «أكل»…) لا يُقال أبداً ولا يُضاف إلى الجملة: ليس كلمة، بل هو الباب إلى كلماته. بجانب كلمات المجلد تبقى الكلمات الأساسية («أنا»، «بدّي»، «كمان»، «خلص!»، «ساعدني»…) موجودة دائماً، في المكان نفسه في كل مجلد.',
       '«رجوع» يعود خطوة؛ «الرئيسية» أو «التواصل» يعيدان إلى اللوحة الرئيسية.',
     ],
     tip: 'زر «جرّب» يضيء الطريق إلى كلمة «طابة».',
   },
   search: {
-    title: 'البحث عن كلمة',
+    title: 'بحث: إظهار كلمة أو جملة',
     steps: [
-      '«بحث» (العدسة المكبّرة)، التبويب الأول («إيجاد كلمة»)، ثم اختر: اكتب الكلمة (الأخطاء الإملائية مقبولة)، أو المس «قل الكلمة» وقلها. على بعض الأجهزة يُضاف زر «ارسم»: ارسم الشيء بإصبعك ثم «ابحث». كلمة ليست على اللوحة بعد («كلب»، «تمساح») تُقترح تحتها مباشرة من المكتبة: يمكن قولها، إضافتها إلى الجملة، أو لمس «أضف إلى …»: توضع في اللوحة المفتوحة في تلك اللحظة (الرئيسية، المجلد أو لوحة النشاط حيث أنتم)، بعد الرمز، ثم يُظهر التطبيق مكانها.',
-      '«أرني المكان» يضيء الطريق: المجلد أولاً، ثم الكلمة. تبهت البطاقات الأخرى في هذه الأثناء: يكفي لمس البطاقة التي تبقى واضحة. هكذا يتعلّم الطفل مكانها.',
-      'زر + يضيف الكلمة مباشرة إلى الجملة، وزر مكبّر الصوت يقولها. المجلد الذي يُعثر عليه له فقط «أرني المكان»: اسمه ليس كلمة تُقال.',
-      'البحث نفسه موجود في كل مكان تُبحث فيه كلمة أو صورة: مكتبة الرموز، موادّ الأخصائي. في كل مكان: اكتب، أو المس «قل الكلمة».',
+      '«بحث» (العدسة المكبّرة) يفتح نافذة واحدة. قولوا الكلمة أو الجملة (زر الميكروفون)، أو اكتبوها: ما يُسمع يُكتب في الخانة.',
+      '«إظهار الجملة كلها»: يد متحركة تضغط على كل كلمة، وتفتح المجلدات في الطريق؛ تدخل الكلمات إلى الجملة ثم تُقرأ الجملة.',
+      '«كلمة كلمة»: تضيء الكلمة الأولى وتبهت البطاقات الأخرى؛ ينتظر التطبيق أن يلمسها الطفل. تدخل الكلمة عندها إلى الجملة، وتضيء الكلمة التالية. «إيقاف»، في الشريط، ينهي التمرين.',
+      'ولكلمة واحدة الأمر نفسه: اكتبوها، فيُظهر التطبيق مكانها.',
     ],
   },
   language: {
@@ -809,7 +809,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     title: 'اللوحات (لوحات النشاط)',
     steps: [
       'اللوحة مخصّصة لنشاط محدد: الأكل، الحديقة، طبيب الأسنان، المدرسة…',
-      '«اللوحات» في الشريط، ثم المس لسان النشاط.',
+      '«اللوحات» في الشريط: تظهر أولاً المجلدات وأسماء اللوحات، ولا شيء مفتوح. المس مجلداً لترى لوحاته، ثم لوحة لفتحها؛ «رجوع» يعيد إلى القائمة. في وضع المرافق: «مجلد جديد» («الاستقلالية» مثلاً) لترتيب اللوحات، «إعادة التسمية»، سلة المهملات لحذف المجلد (لوحاته لا تُحذف)، و«وضع في مجلد» تحت كل لوحة. اللوحة التي تُنشأ من داخل مجلد توضع فيه.',
       'الكلمات الأساسية («أنا»، «بدّي»، «كمان»، «خلص!»، «ساعدني»…) موجودة دائماً في أعلى عمودها: كما في اللوحة الرئيسية، لكل نوع من الكلمات عموده (أشخاص، أفعال، كلمات صغيرة…).',
       'اللوحة التي لها «مشهد بصري» تُظهر صورة كبيرة على اليسار والرموز على اليمين («لوحة» أو «مشهد بصري»، في الأعلى، يغيّر العرض). المسوا مكاناً من الصورة مرتين لوضع دائرة حوله والتحدّث عنه؛ «مسح الدوائر» يزيلها.',
     ],
@@ -817,7 +817,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   schedule: {
     title: 'الجدول',
     steps: [
-      '«الجدول» يعرض اليوم بالصور: «الآن»، «بعد ذلك»، ثم كل الخطوات.',
+      '«الجدول» يعرض اليوم بالصور: «الآن»، «بعد ذلك»، ثم كل الخطوات. تُفتح التسلسلات كما تُفتح اللوحات: المجلدات والأسماء أولاً، ثم المس تسلسلاً؛ وفي وضع المرافق «مجلد جديد» و«وضع في مجلد».',
       '«تمّ» ينتقل إلى الخطوة التالية. بعض الخطوات تفتح لوحتها أو تشغّل مؤقتاً.',
       '«أولاً / ثم»: صورتان فقط («أولاً الفروض، ثم الحديقة»).',
       '«الأسبوع» و«الشهر» (إذا فُعّلا في الإعدادات ← اللوحة ← الشريط الدائم، تحت «الجدول»): نشاطات كل يوم، ورزنامة المناسبات. لمس يوم يقول اسمه.',
@@ -855,7 +855,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
       'الشريط الأصفر يعني أنك تستطيع التعديل: لمس بطاقة يفتح إعداداتها؛ وللمجلد، ضغطة طويلة.',
       '«الإعدادات» و«طباعة / PDF» في الشريط الأصفر. «إنهاء» يعيد إلى وضع الطفل. يُغلق وضع المرافق وحده أيضاً بعد 5 دقائق من دون لمس الشاشة، وعند مغادرة التطبيق (أو تغيير علامة التبويب): يجد الطفل لوحته من جديد. الإعدادات التي غيّرتها ولم تحفظها بعد لا تضيع: تجدها عند فتح «الإعدادات» من جديد.',
       'يُحفظ كل شيء على الجهاز، حتى بعد إطفائه؛ ومع حساب يُحفظ أيضاً على الإنترنت وتتحدّث أجهزة العائلة الأخرى تلقائياً.',
-      'في الشريط زرّان للأهل، كلٌّ منهما محميّ برمز المرافق: «الإعدادات» (يفتح الإعدادات دون الانتقال إلى وضع المرافق) و«قفل». «قفل» يفتح «قفل الشاشة»: الجهاز وحده يستطيع إبقاء الطفل داخل التطبيق، بـ«الوصول الموجَّه» (آيباد، آيفون) أو «تثبيت التطبيق» (أندرويد). تعرض الصفحة خطوات هذا الجهاز، وفي تطبيق الجهاز اللوحي زر «فتح إعدادات الجهاز» (على الآيباد والآيفون تُفتح الإعدادات على صفحة Daleth AAC: ارجع إلى الصفحة الأولى، ثم تسهيلات الاستخدام ← الوصول الموجَّه). لا تستطيع صفحة الويب فتح الإعدادات: افتح تطبيق الإعدادات بنفسك. ثم في Daleth AAC: ثلاث ضغطات على الزر الجانبي ← بدء (آيباد، آيفون)، أو ثبّت التطبيق (أندرويد). للخروج: ثلاث ضغطات ثم رمز الوصول الموجَّه، أو رمز الجهاز لإلغاء التثبيت.',
+      'في الشريط زرّ للأهل محميّ برمز المرافق: «قفل» (أما «الإعدادات» فهي في الشريط الأصفر لوضع المرافق). «قفل» يفتح «قفل الشاشة»: الجهاز وحده يستطيع إبقاء الطفل داخل التطبيق، بـ«الوصول الموجَّه» (آيباد، آيفون) أو «تثبيت التطبيق» (أندرويد). تعرض الصفحة خطوات هذا الجهاز، وفي تطبيق الجهاز اللوحي زر «فتح إعدادات الجهاز» (على الآيباد والآيفون تُفتح الإعدادات على صفحة Daleth AAC: ارجع إلى الصفحة الأولى، ثم تسهيلات الاستخدام ← الوصول الموجَّه). لا تستطيع صفحة الويب فتح الإعدادات: افتح تطبيق الإعدادات بنفسك. ثم في Daleth AAC: ثلاث ضغطات على الزر الجانبي ← بدء (آيباد، آيفون)، أو ثبّت التطبيق (أندرويد). للخروج: ثلاث ضغطات ثم رمز الوصول الموجَّه، أو رمز الجهاز لإلغاء التثبيت.',
     ],
   },
   principles: {
@@ -898,7 +898,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   addWord: {
     title: 'إضافة، استبدال، نقل، إزالة',
     steps: [
-      'خانة فارغة ← «إنشاء كلمة جديدة» (اكتبها أو المس «قل الكلمة»؛ يُقترح الرمز تلقائياً، حتى لو كُتبت الكلمة بخطأ، مع «هل تقصدون» لتصحيح الكتابة؛ أو اختر «مكتبتك» لصورة من عندك؛ و«صوتك لهذه الكلمة» اختياري: إذا سُجّلت، تُنطق الكلمة بصوتك؛ وإلا فبالصوت المختار) أو اختر كلمة موجودة من القائمة المرتبة أبجدياً (للبحث عن كلمة: العدسة المكبّرة، تبويب «إيجاد كلمة»). «رجوع»، في أعلى الشاشة، يعيد إلى الشاشة السابقة؛ وعلامة الإغلاق تغلق كل شيء.',
+      'خانة فارغة ← «إنشاء كلمة جديدة» (اكتبها أو المس «قل الكلمة»؛ يُقترح الرمز تلقائياً، حتى لو كُتبت الكلمة بخطأ، مع «هل تقصدون» لتصحيح الكتابة؛ أو اختر «مكتبتك» لصورة من عندك؛ و«صوتك لهذه الكلمة» اختياري: إذا سُجّلت، تُنطق الكلمة بصوتك؛ وإلا فبالصوت المختار) أو اختر كلمة موجودة من القائمة المرتبة أبجدياً. «رجوع»، في أعلى الشاشة، يعيد إلى الشاشة السابقة؛ وعلامة الإغلاق تغلق كل شيء.',
       'على البطاقة: «استبدال بكلمة أخرى» أو «إزالة من هذه اللوحة».',
       '«نقل هذه البطاقة»، ثم المس المكان الجديد (خانة فارغة، أو كلمة لتبديل مكانيهما). بالنسبة للكلمات الأساسية: يُقرَّر ذلك مع أخصائية النطق.',
       'مجلد «كلماتي» مخصّص لكلمات الطفل الخاصة: الأسماء، الألعاب المفضلة، الأماكن المألوفة.',
@@ -927,9 +927,9 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     ],
   },
   model: {
-    title: 'النمذجة («الكتابة للنمذجة»)',
+    title: 'النمذجة',
     steps: [
-      '«بحث» (العدسة المكبّرة)، تبويب «الكتابة للنمذجة». «إملاء جملة» أو كتابتها، ثم «أظهر على اللوحة»: يد متحركة تضغط على كل كلمة، وتفتح المجلدات في الطريق (اسمها يُكتب في الشريط ولا يُقال أبداً)، ويُظهر الشريط إلى أين تذهب. ثم تُقرأ الجملة.',
+      '«بحث» (العدسة المكبّرة). أملوا جملة أو اكتبوها، ثم «إظهار الجملة كلها»: يد متحركة تضغط على كل كلمة، وتفتح المجلدات في الطريق (اسمها يُكتب في الشريط ولا يُقال أبداً)، ويُظهر الشريط إلى أين تذهب؛ ثم تُقرأ الجملة. أو «كلمة كلمة»: تضيء كل كلمة بدورها وتنتظر إصبع الطفل، فيضعها في الجملة.',
       '«تسجيل عرض» (خارج وضع المرافق يُطلب الرمز أولاً): المس الكلمات كما يجب أن يفعل الطفل، ثم «إنهاء وحفظ». «إعادة العرض» يُظهره كلما احتجت؛ وحذفه يطلب الرمز أيضاً.',
       'السرعة: بطيئة، عادية أو سريعة.',
     ],
@@ -941,7 +941,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
       '«اللغات»: «لغات الطفل»، «لغة التواصل» (ما يقوله الجهاز وما يُكتب على البطاقات)، «العربية» (اللهجة، إذا كانت العربية محدّدة) و«لغة التنقل» (القوائم والأزرار والدليل).',
       '«الجملة»: نطق كل كلمة، إضافة الكلمات إلى الجملة، القواعد التلقائية (أوقفها للتدرّب على صيغة)، التأنيث (فقط إذا كانت الفرنسية أو العربية من لغات الطفل: لا تأنيث في الإنجليزية)، المنطقة السريعة (نعم، لا، توقف، انتظر…)، فتح التطبيق المذكور في الجملة. «اللمس»: طريقة الاختيار (المس ثم ارفع الإصبع، بمجرد أن يلمس الإصبع، أو إبقاء الإصبع مضغوطاً مع مدة الضغط)، مهلة قبل لمس الصورة نفسها مجدداً (ثانيتان).',
       '«الكلمات والصور»: الكلمات الظاهرة (المستوى)، «مكتبة الرموز» (رموز أو إيموجي)، «إظهار النص تحت الصور»، حجم الصور، و«الكلمات واللوحات المحذوفة» (تُحفظ الكلمة أو لوحة النشاط المحذوفة 30 يومًا: «إعادة» يعيدها إلى مكانها). «العرض»: أزرار ونص أكبر أو تباين عالٍ، حركة أقل (هذا الخيار يوقف حركة الصور)، الصور التي تتحرّك عند لمسها (زر «جرّب» يُظهر الحركة).',
-      'الشريط الدائم: إخفاء «اللوحات» أو «الجدول» أو «المؤقت» أو «اللوح الأبيض» إذا لم يحتجها الطفل («التواصل» و«مساعدة» يبقيان دائماً). تحت «الجدول»: جدول الأسبوع وجدول الشهر. لا يتغيّر شيء قبل لمس «حفظ» أسفل الصفحة؛ «إلغاء التغييرات» يعيد كل شيء كما كان.',
+      'الشريط الدائم: إخفاء «اللوحات» أو «الجدول» أو «المؤقت» أو «اللوح الأبيض» إذا لم يحتجها الطفل («التواصل» و«مساعدة» يبقيان دائماً). «مكان الشريط»: «يسار» (الأصل)، «يمين»، «أعلى» أو «أسفل». تحت «الجدول»: جدول الأسبوع وجدول الشهر. لا يتغيّر شيء قبل لمس «حفظ» أسفل الصفحة؛ «إلغاء التغييرات» يعيد كل شيء كما كان.',
       'الصوت: السرعة، و«نوع الصوت»: امرأة، رجل، بنت أو صبي («بنت» و«صبي» من أصوات الجهاز بعد جعلها أحدّ؛ لا توجد في الأجهزة أصوات أطفال حقيقية). «الصوت المستخدم» يبيّن صوت كل لغة: يأتي من الجهاز، و«صوت تقريبي» يعني أن الجهاز لا يملك صوتاً من هذا النوع لهذه اللغة (يمكن تثبيت أصوات أخرى من إعدادات الجهاز). إذا لم يكن على الجهاز أي صوت لإحدى لغات الطفل، تظهر رسالة تقول ذلك وتشرح أين يُثبَّت صوت (iPad: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات؛ Android: الإعدادات ← النظام ← اللغات ← تحويل النص إلى كلام). وتقول اللوحة ذلك أيضاً، في سطر فوق الكلمات، عندما لا يملك الجهاز صوتاً للغة اللوحة. زر المساعدة: الرسالة الأولى التي تُقال، والمعلومات المفيدة.',
       'أيضاً: «زر المساعدة» (أعلاه)، «الرمز والبيانات» (رمز المرافق، «إعادة ضبط الملف الشخصي»: تعود لوحة البداية ويبقى الرمز والمتابعة والمشاركة واللغات؛ مع حساب، أكّد أولًا أنك أنت؛ «تصدير اللوحة (مع صورها وأصواتها)» في صفحة «الحساب»؛ من دون حساب، يوجد هنا مع «تصدير لتطبيق تواصل بديل آخر (.obz)») و«حول التطبيق» (حقوق وتراخيص الرموز). «قفل الشاشة» والدليل يُفتحان من الشريط.',
     ],
@@ -1021,7 +1021,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     steps: [
       'المس البطاقة مرتين: تعديل، تغيير الصورة، تسجيل اللفظ، إضافة إلى المفضّلة («كلماتي»)، نسخ، حذف.',
       'اضغط مطوّلاً على بطاقة ثم اسحبها: تأخذ المكان الذي تتركها فيه (تتبادل البطاقتان). يظهر «تراجع» لبضع ثوانٍ. من دون سحب، الضغطة الطويلة تفتح البطاقة (مفيدة للمجلد).',
-      'المس تبويب لوحة النشاط مرتين: تعديل العنوان، نسخ، «ترتيب مثل اللوحة الرئيسية» (يعيد كل نوع من الكلمات إلى عموده، بعد إضافة كلمات مثلاً)، مشاركة (إرسال إلى شخص لديه حساب، أو حفظ ملف)، طباعة.',
+      'في لوحة نشاط مفتوحة، المس اسمها (في الأعلى) مرتين: تعديل العنوان، نسخ، «ترتيب مثل اللوحة الرئيسية» (يعيد كل نوع من الكلمات إلى عموده، بعد إضافة كلمات مثلاً)، مشاركة (إرسال إلى شخص لديه حساب، أو حفظ ملف)، طباعة.',
       'تحديد: المس عدة بطاقات («تحديد الكل»، «إلغاء تحديد الكل») ثم نسخ / لصق، تغيير الحجم، إرسالها إلى لوحة نشاط، طباعتها كبطاقات، أو إزالتها بسلة المهملات (على اللوح الرئيسي تطلب تأكيداً). خانة + تضيف كلمة دائماً. من اللوح الرئيسي تُنسخ البطاقات المُرسلة ولا يتغيّر مكانها.',
       'في وضع الاستعمال، الضغطة الطويلة على مجلد تُظهر كلماته الأكثر طلباً من دون فتحه؛ وعلى كلمة تُظهرها بحجم كبير (علامة ✕ تعيد إلى اللوحة).',
     ],

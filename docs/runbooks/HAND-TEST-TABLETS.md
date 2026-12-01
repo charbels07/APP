@@ -42,7 +42,7 @@ Tick a line only when it worked on the device named in its last column.
 | [ ] | In caregiver mode, open a word, **Record** (the first time ever on this device). | The device asks for the microphone once; after "Allow" the recording starts; caregiver mode is **still on** afterwards. | both |
 | [ ] | Touch that word on the board. | The family's recording is played (not the device's voice), with no long silence before or after. | both |
 | [ ] | Record a word in a browser (computer, same account), then open the same child's board on the iPad and touch that word. | The browser-made recording plays on the iPad. If it cannot play, the device's voice says the word within about 1.5 s: never silence. | iPad |
-| [ ] | With the voice on **Girl** or **Boy**: Search → **A new word** → **Create a new word**, fill in the word and a picture, do **not** record, **Save**. | The word is saved without a recording (recording is optional now); **Record** is still offered. | both |
+| [ ] | With the voice on **Girl** or **Boy**: **Caregiver** → an empty card → **Create a new word**, fill in the word and a picture, do **not** record, **Save**. | The word is saved without a recording (recording is optional now); **Record** is still offered. | both |
 
 ## 3. Lock the screen
 

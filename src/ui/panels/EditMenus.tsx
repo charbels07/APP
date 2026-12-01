@@ -27,7 +27,7 @@ import {
   tlaFile,
   type FavouriteResult,
 } from '../../lib/cellActions';
-import { label, symbolOf } from '../../lib/lexicon';
+import { getConcept, label, symbolOf } from '../../lib/lexicon';
 import { pickTextFile } from '../../lib/pickTextFile';
 import { exportText } from '../../lib/platform';
 import { newResourceId } from '../../lib/resources';
@@ -147,7 +147,8 @@ export function CellMenu({ board, index }: { board: string; index: number }) {
           close();
         }}
       />
-      {!cell.folder &&
+      {/* A folder the family made can be deleted (30 days in the bin, like a word); the app's own folders stay. */}
+      {(!cell.folder || getConcept(app.profile, cell.concept)?.custom) &&
         (confirm ? (
           <View style={st.confirm}>
             <Text style={st.confirmText}>{e.confirmDelete}</Text>

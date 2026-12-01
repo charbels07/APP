@@ -20,7 +20,6 @@ export type GuideAction =
   | 'timer'
   | 'whiteboard'
   | 'apps'
-  | 'keyboard'
   | 'caregiver'
   | 'settings'
   | 'newTla'
@@ -68,13 +67,13 @@ const BASE: BaseChapter[] = [
     title: { fr: 'L’écran en un coup d’œil', en: 'The screen at a glance' },
     steps: {
       fr: [
-        'À gauche, la barre universelle, toujours au même endroit : CAA (accueil), TLA, Planning, Minuteur, Tableau blanc, le gros bouton rouge Aide, puis les outils Chercher (la loupe), Guide, Réglages, Verrou et Accompagnant. La loupe ouvre trois onglets : Trouver dans le tableau (chercher un mot), Un nouveau mot (l’écrire au clavier) et Écrire pour modéliser (montrer une phrase sur le tableau).',
+        'À gauche, la barre universelle, toujours au même endroit : CAA (accueil), TLA, Planning, Minuteur, Tableau blanc, le gros bouton rouge Aide, puis les outils Chercher (la loupe), Guide, Réglages, Verrou et Accompagnant. La loupe ouvre deux onglets : Trouver (chercher un mot) et Écrire pour modéliser (montrer une phrase sur le tableau).',
         'En haut, la bande de phrase : chaque mot touché s’y ajoute.',
         'Au centre, la grille de mots. Chaque mot garde toujours sa place : c’est ce qui permet à l’enfant d’apprendre les gestes par cœur.',
         'Les couleurs indiquent le type de mot : jaune = personnes, vert = actions, bleu = descriptions, orange = objets, violet = questions, rose = mots sociaux, rouge = négation, gris = petits mots.',
       ],
       en: [
-        'On the left, the universal bar, always in the same place: AAC (home), Boards, Schedule, Timer, Whiteboard, the big red Help button, then the tools Search (the magnifying glass), Guide, Settings, Lock and Caregiver. The magnifying glass opens three tabs: Find on the board (look for a word), A new word (type it) and Write to model (show a sentence on the board).',
+        'On the left, the universal bar, always in the same place: AAC (home), Boards, Schedule, Timer, Whiteboard, the big red Help button, then the tools Search (the magnifying glass), Guide, Settings, Lock and Caregiver. The magnifying glass opens two tabs: Find (look for a word) and Write to model (show a sentence on the board).',
         'At the top, the sentence strip: every word you touch is added to it.',
         'In the middle, the word grid. Each word always keeps its place: that is how the child learns the movements by heart.',
         'Colours show the kind of word: yellow = people, green = actions, blue = describing, orange = things, purple = questions, pink = social words, red = negation, grey = little words.',
@@ -138,13 +137,13 @@ const BASE: BaseChapter[] = [
     title: { fr: 'Trouver un mot', en: 'Finding a word' },
     steps: {
       fr: [
-        'Chercher (la loupe), premier onglet (Trouver dans le tableau), puis au choix : tapez le mot (les fautes sont comprises : « pome » trouve « pomme »), ou touchez Dire le mot et dites-le. Sur certains appareils, un bouton Dessiner s’ajoute : dessinez l’objet avec le doigt puis Trouver. Un mot que le tableau n’a pas encore (« chien », « crocodile ») est proposé juste en dessous, depuis la bibliothèque : vous pouvez le dire, l’ajouter à la phrase, ou toucher Ajouter à « … » : il va dans le tableau ouvert à ce moment-là (l’accueil, le dossier ou le tableau d’activité où vous êtes), après le code, puis l’application montre où il est.',
+        'Chercher (la loupe), premier onglet (Trouver), puis au choix : tapez le mot (les fautes sont comprises : « pome » trouve « pomme »), ou touchez Dire le mot et dites-le. Sur certains appareils, un bouton Dessiner s’ajoute : dessinez l’objet avec le doigt puis Trouver. Un mot que le tableau n’a pas encore (« chien », « crocodile ») est proposé juste en dessous, depuis la bibliothèque : vous pouvez le dire, l’ajouter à la phrase, ou toucher Ajouter à « … » : il va dans le tableau ouvert à ce moment-là (l’accueil, le dossier ou le tableau d’activité où vous êtes), après le code, puis l’application montre où il est.',
         'Montre-moi où fait clignoter le chemin : d’abord le dossier, puis le mot. Les autres cartes s’estompent pendant ce temps : il n’y a qu’à toucher celle qui reste nette. L’enfant apprend ainsi où il se trouve.',
         'Le bouton + ajoute le mot directement à la phrase ; le haut-parleur le dit. Un dossier trouvé n’a que Montre-moi où : son nom n’est pas un mot à dire.',
         'La même recherche est partout où l’on cherche un mot ou une image : Choisir un mot (pour une case ou une étape de séquence), la bibliothèque de pictogrammes, les supports d’un professionnel. Partout : écrivez, ou touchez Dire le mot.',
       ],
       en: [
-        'Search (the magnifying glass), first tab (Find on the board), then either type the word (typos are fine: “aple” finds “apple”), or touch Say the word and say it. On some devices, a Draw button is added: draw the thing with a finger, then Find. A word the board does not have yet (“dog”, “crocodile”) is offered just below, from the library: you can say it, add it to the sentence, or touch Add to “…”: it goes to the board open at that moment (home, the folder or the activity board you are in), after the code, then the app shows where it is.',
+        'Search (the magnifying glass), first tab (Find), then either type the word (typos are fine: “aple” finds “apple”), or touch Say the word and say it. On some devices, a Draw button is added: draw the thing with a finger, then Find. A word the board does not have yet (“dog”, “crocodile”) is offered just below, from the library: you can say it, add it to the sentence, or touch Add to “…”: it goes to the board open at that moment (home, the folder or the activity board you are in), after the code, then the app shows where it is.',
         'Show me where lights up the way: first the folder, then the word. The other cards fade meanwhile: just touch the one that stays clear. This is how the child learns where it is.',
         'The + button adds the word straight to the sentence; the speaker button says it. A folder that is found only has Show me where: its name is not a word to say.',
         'The same search is everywhere a word or a picture is looked for: Choose a word (for a card or a step of a sequence), the pictogram library, a professional’s materials. Everywhere: type, or touch Say the word.',
@@ -294,17 +293,6 @@ const BASE: BaseChapter[] = [
     action: 'apps',
   },
   {
-    id: 'keyboard',
-    track: 'start',
-    icon: 'keyboard',
-    title: { fr: 'Le clavier', en: 'The keyboard' },
-    steps: {
-      fr: ['Pour ceux qui savent écrire : Chercher (la loupe), onglet Un nouveau mot, écrivez (ou touchez Dire le mot et dites-le), puis Parler ou Ajouter à la phrase. Chaque mot écrit arrive dans la phrase avec son pictogramme (celui du tableau, sinon celui de la bibliothèque) et il est dit tel qu’il est écrit. Un seul mot écrit : s’il est déjà dans le tableau, l’onglet dit où et Montre-moi où y conduit ; sinon Ajouter à « … » le met dans le tableau ouvert (le dossier où vous êtes, par exemple), après le code.'],
-      en: ['For those who can write: Search (the magnifying glass), A new word tab, type (or touch Say the word and say it), then Speak or Add to sentence. Each typed word goes into the sentence with its pictogram (the one of the board, else one from the library) and is said exactly as written. One word written: if it is already on the board, the tab says where and Show me where leads to it; otherwise Add to “…” puts it on the open board (the folder you are in, for example), after the code.'],
-    },
-    action: 'keyboard',
-  },
-  {
     id: 'caregiver',
     track: 'start',
     icon: 'lock',
@@ -425,12 +413,14 @@ const BASE: BaseChapter[] = [
         'Sur une case : Remplacer par un autre mot, ou Retirer de ce tableau.',
         'Déplacer cette case, puis touchez la nouvelle place (une case vide, ou un mot pour les échanger). Pour les mots de base : à décider avec l’orthophoniste.',
         'Le dossier « mes mots » est prévu pour les mots de l’enfant : prénoms, jeux préférés, lieux familiers.',
+        'Un dossier à vous : sur l’accueil, touchez une case vide → Créer un nouveau dossier, écrivez le Nom du dossier (« animaux », « fruits », « vêtements »…). Des mots qui vont avec sont proposés : touchez un mot pour le retirer ; pour en ajouter, écrivez-le dans Ajouter un mot puis Ajouter. Enregistrer met le dossier à la place de la case vide ; aucune autre carte ne bouge. Un dossier que vous avez créé se supprime par deux appuis rapides sur sa carte → Supprimer (ses mots restent dans le vocabulaire).',
       ],
       en: [
         'Empty card → Create a new word (type it or touch Say the word; the pictogram is suggested automatically, even for a misspelt word, with Did you mean to correct the spelling; or choose Your library for a picture of your own; Your voice for this word is optional: once recorded, the word is said with your voice; otherwise, with the voice chosen) or choose an existing word (type or say it to find it). Back, at the top of the screen, returns to the screen before; the cross closes everything.',
         'On a card: Replace with another word, or Remove from this board.',
         'Move this card, then touch the new place (an empty slot, or a word to swap them). For core words: decide with the speech therapist.',
         'The “my words” folder is meant for the child’s own words: names, favourite games, familiar places.',
+        'A folder of your own: on the home board, touch an empty card → Create a new folder, write the Folder name (“animals”, “fruits”, “clothes”…). Words that go with it are suggested: tap a word to remove it; to add one, write it in Add a word, then Add. Save puts the folder in the empty place; no other card moves. A folder you created is deleted with two quick taps on its card → Delete (its words stay in the vocabulary).',
       ],
     },
     action: 'caregiver',
@@ -763,7 +753,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   screen: {
     title: 'الشاشة بلمحة',
     steps: [
-      'على اليسار، الشريط الدائم، دائماً في المكان نفسه: التواصل (الرئيسية)، اللوحات، الجدول، المؤقت، اللوح الأبيض، زر «مساعدة» الأحمر الكبير، ثم الأدوات: «بحث» (العدسة المكبّرة)، الدليل، «الإعدادات»، «قفل»، المرافق. تفتح العدسة ثلاثة تبويبات: «البحث في اللوحة» (إيجاد كلمة)، «كلمة جديدة» (كتابتها) و«الكتابة للنمذجة» (إظهار جملة على اللوحة).',
+      'على اليسار، الشريط الدائم، دائماً في المكان نفسه: التواصل (الرئيسية)، اللوحات، الجدول، المؤقت، اللوح الأبيض، زر «مساعدة» الأحمر الكبير، ثم الأدوات: «بحث» (العدسة المكبّرة)، الدليل، «الإعدادات»، «قفل»، المرافق. تفتح العدسة تبويبين: «إيجاد كلمة» و«الكتابة للنمذجة» (إظهار جملة على اللوحة).',
       'في الأعلى، شريط الجملة: تُضاف إليه كل كلمة تلمسها.',
       'في الوسط، شبكة الكلمات. تبقى كل كلمة دائماً في مكانها: هكذا يتعلّم الطفل الحركات عن ظهر قلب.',
       'تدلّ الألوان على نوع الكلمة: الأصفر = الأشخاص، الأخضر = الأفعال، الأزرق = الصفات، البرتقالي = الأشياء، البنفسجي = الأسئلة، الوردي = الكلمات الاجتماعية، الأحمر = النفي، الرمادي = الكلمات الصغيرة.',
@@ -792,7 +782,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   search: {
     title: 'البحث عن كلمة',
     steps: [
-      '«بحث» (العدسة المكبّرة)، التبويب الأول («البحث في اللوحة»)، ثم اختر: اكتب الكلمة (الأخطاء الإملائية مقبولة)، أو المس «قل الكلمة» وقلها. على بعض الأجهزة يُضاف زر «ارسم»: ارسم الشيء بإصبعك ثم «ابحث». كلمة ليست على اللوحة بعد («كلب»، «تمساح») تُقترح تحتها مباشرة من المكتبة: يمكن قولها، إضافتها إلى الجملة، أو لمس «أضف إلى …»: توضع في اللوحة المفتوحة في تلك اللحظة (الرئيسية، المجلد أو لوحة النشاط حيث أنتم)، بعد الرمز، ثم يُظهر التطبيق مكانها.',
+      '«بحث» (العدسة المكبّرة)، التبويب الأول («إيجاد كلمة»)، ثم اختر: اكتب الكلمة (الأخطاء الإملائية مقبولة)، أو المس «قل الكلمة» وقلها. على بعض الأجهزة يُضاف زر «ارسم»: ارسم الشيء بإصبعك ثم «ابحث». كلمة ليست على اللوحة بعد («كلب»، «تمساح») تُقترح تحتها مباشرة من المكتبة: يمكن قولها، إضافتها إلى الجملة، أو لمس «أضف إلى …»: توضع في اللوحة المفتوحة في تلك اللحظة (الرئيسية، المجلد أو لوحة النشاط حيث أنتم)، بعد الرمز، ثم يُظهر التطبيق مكانها.',
       '«أرني المكان» يضيء الطريق: المجلد أولاً، ثم الكلمة. تبهت البطاقات الأخرى في هذه الأثناء: يكفي لمس البطاقة التي تبقى واضحة. هكذا يتعلّم الطفل مكانها.',
       'زر + يضيف الكلمة مباشرة إلى الجملة، وزر مكبّر الصوت يقولها. المجلد الذي يُعثر عليه له فقط «أرني المكان»: اسمه ليس كلمة تُقال.',
       'البحث نفسه موجود في كل مكان تُبحث فيه كلمة أو صورة: «اختر كلمة» (لبطاقة أو لخطوة في تسلسل)، مكتبة الرموز، موادّ الأخصائي. في كل مكان: اكتب، أو المس «قل الكلمة».',
@@ -858,10 +848,6 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
       'يحتاج واتساب أولاً إلى رقم الشخص الذي نتصل به (انظر «ربط تطبيق»).',
     ],
   },
-  keyboard: {
-    title: 'لوحة المفاتيح',
-    steps: ['لمن يعرف الكتابة: «بحث» (العدسة المكبّرة)، تبويب «كلمة جديدة»، اكتب (أو المس «قل الكلمة» وقلها)، ثم «تكلّم» أو «أضف إلى الجملة». تدخل كل كلمة مكتوبة إلى الجملة مع رمزها (رمز اللوحة، وإلا رمز من المكتبة) وتُقال كما كُتبت. كلمة واحدة مكتوبة: إن كانت على اللوحة يقول التبويب أين هي و«أرني المكان» يوصل إليها؛ وإلا «أضف إلى …» يضعها في اللوحة المفتوحة (المجلد حيث أنتم مثلاً)، بعد الرمز.'],
-  },
   caregiver: {
     title: 'وضع المرافق',
     steps: [
@@ -916,6 +902,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
       'على البطاقة: «استبدال بكلمة أخرى» أو «إزالة من هذه اللوحة».',
       '«نقل هذه البطاقة»، ثم المس المكان الجديد (خانة فارغة، أو كلمة لتبديل مكانيهما). بالنسبة للكلمات الأساسية: يُقرَّر ذلك مع أخصائية النطق.',
       'مجلد «كلماتي» مخصّص لكلمات الطفل الخاصة: الأسماء، الألعاب المفضلة، الأماكن المألوفة.',
+      'مجلد خاص بكم: في الرئيسية، المس خانة فارغة ← «إنشاء مجلد جديد»، واكتب «اسم المجلد» («حيوانات»، «فواكه»، «ثياب»…). تُقترح كلمات تناسبه: المس كلمة لإزالتها؛ ولإضافة كلمة اكتبها في «إضافة كلمة» ثم «إضافة». «حفظ» يضع المجلد مكان الخانة الفارغة، ولا تتحرك أي بطاقة أخرى. المجلد الذي أنشأتموه يُحذف بلمستين سريعتين على بطاقته ← «حذف» (تبقى كلماته في المفردات).',
     ],
   },
   newTla: {

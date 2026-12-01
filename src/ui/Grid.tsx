@@ -55,6 +55,7 @@ export function Grid({ board }: { board: Board }) {
           if (!cell)
             return a.setOverlay({
               kind: 'picker',
+              folderAt: board.kind === 'core' ? { board: board.id, index } : undefined,
               onPick: (conceptId) => {
                 a.update((d) => {
                   d.boards[board.id].cells[index] = { concept: conceptId, level: board.kind === 'core' ? 1 : undefined };
@@ -93,6 +94,8 @@ export function Grid({ board }: { board: Board }) {
         } else
           a.setOverlay({
             kind: 'picker',
+            // On the main board the empty place can also become a new folder.
+            folderAt: board.kind === 'core' ? { board: board.id, index } : undefined,
             onPick: (conceptId) => {
               a.update((d) => {
                 d.boards[board.id].cells[index] = { concept: conceptId, level: board.kind === 'core' ? 1 : undefined };

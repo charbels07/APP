@@ -107,7 +107,7 @@ describe('in-app guide', () => {
       // Removed things are no longer described.
       expect(text(lang)).not.toMatch(/ARASAAC/i);
     }
-    expect(GUIDE.map((c) => c.id)).toEqual(expect.arrayContaining(['pictos', 'proposals', 'keyboard', 'quickActions', 'progress', 'privacy', 'account', 'workspace']));
+    expect(GUIDE.map((c) => c.id)).toEqual(expect.arrayContaining(['pictos', 'proposals', 'quickActions', 'progress', 'privacy', 'account', 'workspace']));
     // The language button left the bar: the bar is listed without it.
     expect(GUIDE.find((c) => c.id === 'screen')!.steps.en[0]).not.toContain('Language');
     expect(GUIDE.find((c) => c.id === 'language')!.action).toBe('settings');
@@ -130,18 +130,23 @@ describe('navigation language, separate from the words language', () => {
     }
     // Arabic navigation is really in Arabic for everything a user reads first.
     const ar = strings('ar');
-    for (const key of ['caa', 'tla', 'schedule', 'timer', 'help', 'search', 'toolFind', 'toolNewWord', 'toolModel', 'language', 'caregiver', 'speak', 'guide', 'settings', 'wordsLang', 'navLang'] as const)
+    for (const key of ['caa', 'tla', 'schedule', 'timer', 'help', 'search', 'toolFind', 'toolModel', 'language', 'caregiver', 'speak', 'guide', 'settings', 'wordsLang', 'navLang'] as const)
       expect(ar[key]).toMatch(/[\u0600-\u06FF]/);
   });
 
-  it('names the three tabs of the magnifying glass as they are written on screen', () => {
+  it('names the two tabs of the magnifying glass as they are written on screen', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const t = strings(lang);
       const text = GUIDE.flatMap((c) => [c.title[lang], ...c.steps[lang]]).join(' ');
-      for (const tab of [t.toolFind, t.toolNewWord, t.toolModel]) expect(text).toContain(tab);
+      for (const tab of [t.toolFind, t.toolModel]) expect(text).toContain(tab);
+      // "A new word" (the keyboard tab) was removed at the owner's request (1 December 2026).
+      expect(GUIDE.some((c) => c.id === 'keyboard')).toBe(false);
+      // A new folder: the guide names the buttons as written on screen.
+      const adding = GUIDE.find((c) => c.id === 'addWord')!.steps[lang].join(' ');
+      for (const name of [t.createFolder, t.folderName, t.addWord, t.save]) expect(adding).toContain(name);
     }
     const fr = strings('fr');
-    expect([fr.toolFind, fr.toolNewWord, fr.toolModel]).toEqual(['Trouver dans le tableau', 'Un nouveau mot', 'Écrire pour modéliser']);
+    expect([fr.toolFind, fr.toolModel]).toEqual(['Trouver', 'Écrire pour modéliser']);
     // The button of the bar and the title of the panel keep their short name.
     expect(fr.search).toBe('Chercher');
   });
@@ -164,7 +169,7 @@ describe('navigation language, separate from the words language', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const t = strings(lang);
       // "Say the word" is offered wherever a word is looked for or made, not only in the home search.
-      for (const id of ['search', 'keyboard', 'addWord']) expect(chapter(id, lang)).toContain(t.sayWord);
+      for (const id of ['search', 'addWord']) expect(chapter(id, lang)).toContain(t.sayWord);
       // The word picker has a way back to where it was opened from.
       for (const id of ['addWord', 'editSchedule']) expect(chapter(id, lang)).toContain(t.back);
       // The search still shows where a folder is.

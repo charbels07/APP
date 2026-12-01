@@ -808,7 +808,13 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
       tone="edit"
     >
       {!creating ? (
-        <Btn icon="plus" label={t.createWord} onPress={startCreating} />
+        <>
+          <Btn icon="plus" label={t.createWord} onPress={startCreating} />
+          {/* An empty card of the main board, in caregiver mode: it can become a folder instead. */}
+          {adult && here?.folderAt && (
+            <Btn icon="grid" label={t.createFolder} onPress={() => app.setOverlay({ kind: 'newFolder', ...here.folderAt!, back: here })} />
+          )}
+        </>
       ) : (
         <View style={s.createBox}>
           {/* The new word can be said instead of typed (in the language of the board). */}

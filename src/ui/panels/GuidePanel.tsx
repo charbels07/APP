@@ -77,7 +77,7 @@ export function GuidePanel() {
       case 'caregiver':
         return app.setOverlay(editMode ? null : { kind: 'pin', back: here });
       default:
-        // search, keyboard, model, help
+        // search, model, help
         return app.setOverlay({ kind: action, back: here });
     }
   };

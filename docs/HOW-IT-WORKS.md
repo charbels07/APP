@@ -713,6 +713,15 @@ and the bar's Lock button leads to the device's own lock.
 | Guide | "Caregiver mode" and "Settings" chapters, three languages. |
 | Tests | `lockSettings.test.ts` (which page opens, a refusal never throws, the browser has no button, nothing of the old lock left); `guide.test.ts` checks the guide names "Lock the screen" and "Open the device's settings". **Not tried on a real iPad or Android tablet from here.** |
 
+## Round 41 — Two tabs in the magnifying glass; a new folder (1 December 2026)
+
+| What | How |
+|---|---|
+| The magnifying glass | Two tabs: "Trouver / Find" and "Écrire pour modéliser / Write to model". The "A new word" tab (a keyboard that wrote into the sentence) was removed at the owner's request, with its guide chapter. A new word is made from an empty card in caregiver mode, or with "Add to « board »" in Find. |
+| Create a new folder | In caregiver mode, an empty card of the main board offers "Create a new folder" under "Create a new word" (`NewFolderPanel.tsx`). The family writes the name; words that go with it are suggested: a hand-written list for 25 usual kinds of folder (`src/data/folderTopics.ts`: animals, fruits, clothes…, recognised in French, English and Arabic), else the activity boards' situations, else pictures found for the name (`src/lib/folderPlan.ts`). A tap removes a word; "Add a word" takes a word written by hand (no search on that page, on purpose). Saving puts the folder in the empty place: no other card moves. Words the child already has are reused. |
+| Deleting it | A folder the family made can be deleted from its card's menu (two quick taps); the app's own folders cannot. |
+| Tests | `folderPlan.test.ts` (every list has its pictures, each word once, nothing sensitive), `guide.test.ts` (the guide names the two tabs and the new buttons). The word lists are a first version: to be read by the speech therapist. |
+
 ## How everything is checked
 
 | Check | What it does |

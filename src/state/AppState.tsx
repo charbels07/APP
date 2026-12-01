@@ -33,6 +33,8 @@ export interface PickerOverlay {
   create?: boolean;
   /** With `create`: the word already written in the search, so it is not typed twice. */
   word?: string;
+  /** The empty card the word is for, where a folder can be made instead (main board, caregiver mode). */
+  folderAt?: { board: string; index: number };
 }
 
 /** "Write to model". `adult`: the code was typed, a demonstration can be deleted. */
@@ -64,7 +66,8 @@ export type AfterCode =
 export type Overlay =
   | null
   | { kind: 'search'; back?: Overlay }
-  | { kind: 'keyboard'; back?: Overlay }
+  /** "Create a new folder", from an empty card of the main board in caregiver mode. */
+  | { kind: 'newFolder'; board: string; index: number; back?: Overlay }
   | { kind: 'help'; back?: Overlay }
   /** Caregiver code. `then`: what opens once the code is right. */
   | { kind: 'pin'; then?: AfterCode; back?: Overlay }
@@ -274,7 +277,6 @@ const Ctx = createContext<AppCtx | null>(null);
 /** The kind of screen each panel counts as, for technical problems (`SCREENS` in src/lib/product.ts). */
 const OVERLAY_SCREEN: Partial<Record<NonNullable<Overlay>['kind'], Screen>> = {
   search: 'search',
-  keyboard: 'keyboard',
   model: 'model',
   editor: 'editor',
   cellMenu: 'editor',
@@ -927,9 +929,9 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   }, [highlight]);
 
   editModeRef.current = editMode;
-  // Pages: which board, folder, activity board, planning or keyboard is on screen.
+  // Pages: which board, folder, activity board or planning is on screen.
   const pageId =
-    overlay?.kind === 'keyboard' ? 'keyboard' : view === 'board' ? path[path.length - 1] : view === 'tla' ? tlaId ?? 'tla' : view === 'whiteboard' ? 'whiteboard' : 'schedule';
+    view === 'board' ? path[path.length - 1] : view === 'tla' ? tlaId ?? 'tla' : view === 'whiteboard' ? 'whiteboard' : 'schedule';
   useEffect(() => {
     emit({ type: 'page', page: pageId });
   }, [pageId, emit]);

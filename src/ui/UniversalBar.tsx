@@ -101,7 +101,7 @@ export function UniversalBar({ vertical }: { vertical: boolean }) {
       label: t.search,
       // While a demonstration is being recorded, it opens on the Model tab (where the recording is).
       onPress: () => app.setOverlay({ kind: app.recording ? 'model' : 'search' }),
-      active: overlay?.kind === 'search' || overlay?.kind === 'keyboard' || overlay?.kind === 'model' || app.recording,
+      active: overlay?.kind === 'search' || overlay?.kind === 'model' || app.recording,
     },
     { key: 'guide', icon: 'book', label: t.guide, onPress: () => app.setOverlay({ kind: 'guide' }), active: overlay?.kind === 'guide' },
     // For the parents, from the board itself, each behind the caregiver code: the settings…

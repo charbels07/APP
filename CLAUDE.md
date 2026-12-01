@@ -292,14 +292,21 @@
   written about "the child", guide parts named by chapter id and step index). A new step or question gets
   its entry there; `setupHelp.test.ts` fails otherwise. If a guide chapter's steps are re-ordered, check
   the indexes used in `setupHelp.ts`.
-- The magnifying glass has three tabs named by what they are for (`t.toolFind`, `t.toolNewWord`,
-  `t.toolModel`: "Find on the board", "A new word", "Write to model"); the bar's button and the panel's
-  title stay "Search". "Draw" in the first tab only shows while `aiAvailable()` (not removed).
+- The magnifying glass has two tabs (`t.toolFind`, `t.toolModel`: "Find", "Write to model"); the bar's
+  button and the panel's title stay "Search". The "A new word" tab (the keyboard) was removed at the owner's
+  request (1 December 2026): do not bring it back unless asked. "Draw" in the first tab only shows while
+  `aiAvailable()` (not removed).
+- "Create a new folder" (owner's request, 1 December 2026): in caregiver mode, an empty card of the main board
+  offers it under "Create a new word" (`folderAt` on the picker, `NewFolderPanel.tsx`). Name → suggested words
+  (`src/lib/folderPlan.ts`: the hand-written lists of `src/data/folderTopics.ts`, else the situations, else
+  the library), a tap removes one, "Add a word" takes a written word; no search box on that page, on purpose.
+  The folder goes in the empty place touched, no other card moves; main board only (`locate` knows one level
+  of folders). A folder the family made (`custom`) can be deleted from its card's menu; the app's own cannot.
 - Magnifying glass, words the board lacks (owner's request, 30 November 2026): "Find on the board" also lists the
   library's words (`libraryWords` in `src/lib/wordPlace.ts`, one line per word, `*` when translated automatically);
-  "Add to « board »" (both tabs, `useAddToBoard` / `putOnBoard` in `CommPanels.tsx`) puts the word on the board on
+  "Add to « board »" (`useAddToBoard` / `putOnBoard` in `CommPanels.tsx`) puts the word on the board on
   screen (`boardOnScreen`: the open folder or activity board), after the code, then shows where it is; a full main
-  board sends it to "my words", no other word moves (`placeWord`). "A new word" says where a word already is.
+  board sends it to "my words", no other word moves (`placeWord`).
 - "Show me where" fades every other card of the board while one is lit (`dimmed` in `Grid.tsx`; owner's request,
   30 November 2026, after a Proloquo2Go video; never in caregiver mode). They stay touchable.
 - Wrong caregiver codes (owner's request, 30 November 2026): three without waiting, then 10 s, 30 s, 1, 2, 5 minutes

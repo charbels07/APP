@@ -152,7 +152,7 @@ describe('caregiver mode turns itself off', () => {
   it('the adults’ panels close with it, the child’s stay', () => {
     for (const kind of ['settings', 'lock', 'print', 'editor', 'cellMenu', 'tlaMenu', 'shareTla', 'moveToTla', 'conceptEditor', 'scheduleEditor', 'newTla', 'newSequence', 'wordBin'])
       expect(isAdultPanel({ kind })).toBe(true);
-    for (const kind of ['help', 'search', 'keyboard', 'guide', 'peek', 'pin', 'model', 'picker']) expect(isAdultPanel({ kind })).toBe(false);
+    for (const kind of ['help', 'search', 'guide', 'peek', 'pin', 'model', 'picker']) expect(isAdultPanel({ kind })).toBe(false);
     expect(isAdultPanel(null)).toBe(false);
   });
 

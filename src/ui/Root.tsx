@@ -17,6 +17,7 @@ import { HelpPanel, PinPanel } from './panels/CommPanels';
 import { PaymentPanel } from './Billing';
 import { ToolsPanel } from './panels/ToolsPanel';
 import { GuidePanel, WelcomeCard } from './panels/GuidePanel';
+import { NewFolderPanel } from './panels/NewFolderPanel';
 import { NewTlaPanel } from './panels/NewTlaPanel';
 import { NewSequencePanel } from './panels/NewSequencePanel';
 import { FolderPeek, SelectionBar, useCurrentBoard } from './panels/EditMenus';
@@ -78,7 +79,8 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
       {view === 'tla' && <TlaScreen />}
       {view === 'schedule' && <ScheduleScreen />}
       {view === 'whiteboard' && <WhiteboardScreen />}
-      {(overlay?.kind === 'search' || overlay?.kind === 'keyboard' || overlay?.kind === 'model') && <ToolsPanel tool={overlay.kind} />}
+      {(overlay?.kind === 'search' || overlay?.kind === 'model') && <ToolsPanel tool={overlay.kind} />}
+      {overlay?.kind === 'newFolder' && <NewFolderPanel board={overlay.board} index={overlay.index} />}
       {overlay?.kind === 'help' && <HelpPanel />}
       {overlay?.kind === 'pin' && <PinPanel />}
       {overlay?.kind === 'payment' && <PaymentPanel />}

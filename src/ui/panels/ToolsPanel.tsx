@@ -1,10 +1,10 @@
 /**
- * The magnifying glass of the universal bar: one panel, three tabs.
- *  - "Find on the board": find a word by typing, saying or drawing it, and see where it is;
- *  - "A new word": write, and put what was written in the sentence as picture cards;
+ * The magnifying glass of the universal bar: one panel, two tabs.
+ *  - "Find": find a word by typing, saying or drawing it, and see where it is;
  *  - "Write to model": dictate or type a sentence and watch the app press each word, record a demonstration.
- * They were three buttons of the bar; the tab that is open is the kind of the overlay
- * (`search`, `keyboard`, `model`), so the guide and the shortcuts still open the right one.
+ * The tab that is open is the kind of the overlay (`search`, `model`), so the guide and the
+ * shortcuts open the right one. "A new word" (a keyboard) was a third tab: removed at the owner's
+ * request (1 December 2026); a new word is made from an empty card in caregiver mode.
  */
 import React from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -14,13 +14,12 @@ import { Panel, useNavRtl } from '../common';
 import { Icon, type IconName } from '../Icon';
 import { useSeen } from '../Seen';
 import { C, radius } from '../theme';
-import { KeyboardBody, SearchBody } from './CommPanels';
+import { SearchBody } from './CommPanels';
 import { ModelBody } from './ModelPanel';
 
-export type Tool = 'search' | 'keyboard' | 'model';
+export type Tool = 'search' | 'model';
 const TOOLS: { tool: Tool; icon: IconName }[] = [
   { tool: 'search', icon: 'search' },
-  { tool: 'keyboard', icon: 'keyboard' },
   { tool: 'model', icon: 'pointer' },
 ];
 
@@ -31,13 +30,12 @@ export function ToolsPanel({ tool }: { tool: Tool }) {
   // Opened from another panel (the guide's "Try it"): the way back follows from one tab to the next.
   const back = app.overlay && 'back' in app.overlay ? app.overlay.back : undefined;
   const rtl = useNavRtl();
-  // Three names of several words do not fit beside their icons on a phone or a small tablet:
-  // there the name goes under the icon, on up to three lines.
-  const narrow = useWindowDimensions().width < 700;
-  // Named by what each one is for: find a word of the board, write a word that is not on it, write a sentence to model.
-  const names: Record<Tool, string> = { search: t.toolFind, keyboard: t.toolNewWord, model: t.toolModel };
-  // For the app's team (families who agreed): the three tabs were on screen.
-  useSeen('search', 'keyboard', 'model');
+  // On a phone the name goes under its icon, on up to three lines.
+  const narrow = useWindowDimensions().width < 500;
+  // Named by what each one is for: find a word, write a sentence to model.
+  const names: Record<Tool, string> = { search: t.toolFind, model: t.toolModel };
+  // For the app's team (families who agreed): the tabs were on screen.
+  useSeen('search', 'model');
   return (
     <Panel title={t.search} onClose={() => app.setOverlay(null)} onBack={onBack}>
       <View style={[styles.tabs, rtl && { flexDirection: 'row-reverse' }]} accessibilityRole="tablist">
@@ -61,7 +59,6 @@ export function ToolsPanel({ tool }: { tool: Tool }) {
         })}
       </View>
       {tool === 'search' && <SearchBody />}
-      {tool === 'keyboard' && <KeyboardBody />}
       {tool === 'model' && <ModelBody />}
     </Panel>
   );

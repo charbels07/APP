@@ -1,18 +1,16 @@
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { availableLangs, isFolderName, isRtl, label, symbolOf } from '../../lib/lexicon';
 import { countFeature } from '../../lib/product';
-import { locate, search, type Location } from '../../lib/search';
+import { search, type Location } from '../../lib/search';
 import { boardOnScreen, libraryWords, placeWord } from '../../lib/wordPlace';
 import { speakText } from '../../lib/speech';
-import { typedChips } from '../../lib/typedWords';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { opensAlone, useApp, useBack } from '../../state/AppState';
 import { codeAccepted, codeOf, failsNow, keypadStart, mayChooseCode, pinPause, pinTooEasy, provesBeforeChoosing } from '../../lib/caregiverCode';
 import { useBoard } from '../../state/BoardContext';
 import { Btn, Panel, useNavRtl } from '../common';
 import { PictoThumb, usePictoLibrary } from '../PictoPicker';
-import { chipPicture } from '../SentenceStrip';
 import { SymbolView } from '../SymbolView';
 import { C, radius } from '../theme';
 import { SearchBox } from '../SearchBox';
@@ -56,7 +54,8 @@ export function putOnBoard(app: ReturnType<typeof useApp>, board: string, concep
  * a word the boards do not know opens "Create a new word" already filled in. It changes the
  * board: outside caregiver mode the code comes first.
  */
-function useAddToBoard(back: 'search' | 'keyboard') {
+function useAddToBoard() {
+  const back = 'search' as const;
   const app = useApp();
   const board = boardOnScreen(app.profile, app);
   const adult = app.editMode || app.freeEdit;
@@ -85,7 +84,7 @@ export function SearchBody() {
   // the person stops typing); something was chosen. Never the word that was looked for.
   const used = useRef(false);
   // Words the boards do not have yet, from the offline library ("chien" answered "no word found").
-  const add = useAddToBoard('search');
+  const add = useAddToBoard();
   const lib = usePictoLibrary();
   const later = useDeferredValue(q);
   const extra = useMemo(
@@ -192,83 +191,6 @@ export function SearchBody() {
         </View>
       ))}
       {extra.some((w) => w.auto) && <Text style={styles.muted}>* {t.pictoToReview}</Text>}
-    </>
-  );
-}
-
-/**
- * Keyboard always available for literate users (spec §10). What is typed goes into the sentence
- * as picture cards: each word with the pictogram of the boards or of the offline library.
- */
-export function KeyboardBody() {
-  const app = useApp();
-  const { t, lang, profile } = app;
-  const [text, setText] = useState('');
-  const lib = usePictoLibrary();
-  // The pictures follow the typing without holding it back (a long sentence on an old tablet).
-  const later = useDeferredValue(text);
-  const chips = useMemo(() => typedChips(profile, later, lang, lib || null), [profile, later, lang, lib]);
-  // One word written: is it on a board already (and where), or can it be added to the one on screen?
-  const add = useAddToBoard('keyboard');
-  const one = chips.length === 1 && later === text ? chips[0] : undefined;
-  const where = useMemo(() => (one?.word ? locate(profile).get(one.word) ?? [] : []), [profile, one?.word]);
-  const loc = where.find((l) => l.board === add.board) ?? where.find((l) => l.path[0] === 'core') ?? where[0];
-  return (
-    <>
-      {/* Said instead of typed: what is heard is added after what is already written. */}
-      <VoiceButton compact lang={lang} label={t.sayWord} onFinal={(said) => setText((cur) => (cur.trim() ? `${cur.trim()} ` : '') + said)} />
-      <TextInput
-        autoFocus
-        multiline
-        value={text}
-        onChangeText={setText}
-        placeholder={t.typeHere}
-        placeholderTextColor={C.placeholder}
-        style={[styles.keyboardInput, { textAlign: isRtl(lang) ? 'right' : 'left', writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]}
-      />
-      {chips.length > 0 && (
-        <View style={{ gap: 6 }}>
-          <Text style={styles.typedNote}>{t.typedPreview}</Text>
-          <View style={[styles.typedRow, isRtl(lang) && { flexDirection: 'row-reverse' }]} accessibilityLabel={t.typedPreview}>
-            {chips.map((c, i) => (
-              <View key={`${i}-${c.text}`} style={styles.typedChip}>
-                {c.word || c.picto ? <SymbolView symbol={chipPicture(profile, { picture: c })} size={44} /> : null}
-                <Text style={[styles.typedText, { writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]}>{c.text}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-      )}
-      <View style={[styles.row, { flexWrap: 'wrap' }]}>
-        <Btn
-          kind="primary"
-          icon="plus"
-          label={t.addToSentence}
-          disabled={!text.trim()}
-          onPress={() => {
-            // Worked out on what is written now (the preview may be a letter behind).
-            app.addText(text, typedChips(profile, text, lang, lib || null));
-            app.setOverlay(null);
-          }}
-          style={styles.keyboardMain}
-        />
-        <Btn kind="success" icon="volume" label={t.speak} disabled={!text.trim()} onPress={() => speakText(text, lang, profile.settings)} style={styles.keyboardBtn} />
-        <Btn kind="danger" icon="trash" label={t.clear} disabled={!text} onPress={() => setText('')} style={styles.keyboardBtn} />
-      </View>
-      {one && (
-        <View style={[styles.row, { flexWrap: 'wrap' }]}>
-          {loc ? (
-            <>
-              <Text style={[styles.path, { flexShrink: 1 }]}>{`${t.alreadyOnBoard} ${pathText(loc, app)} › ${label(profile, one.word!, lang)}`}</Text>
-              <Btn small kind="primary" icon="target" label={t.showMe} onPress={() => app.showMeWhere(loc)} />
-            </>
-          ) : null}
-          {/* Not on the board on screen: it can be put there (a word the boards do not know is created first). */}
-          {!where.some((l) => l.board === add.board) && !(one.word && isFolderName(profile, one.word)) && (
-            <Btn small kind={loc ? 'secondary' : 'primary'} icon="plus" label={add.label} onPress={() => (one.word ? add.known(one.word) : add.fresh(text))} />
-          )}
-        </View>
-      )}
     </>
   );
 }
@@ -609,35 +531,7 @@ const styles = StyleSheet.create({
   resultLabel: { fontSize: 19, fontWeight: '800', color: C.text },
   path: { fontSize: 13, color: C.accent, fontWeight: '600' },
   row: { flexDirection: 'row', gap: 10 },
-  /** One row on a tablet; on a phone the main button first, the two others under it. */
-  keyboardMain: { flexGrow: 2, flexBasis: 200 },
-  keyboardBtn: { flexGrow: 1, flexBasis: 110 },
   typedNote: { fontSize: 13, color: C.textMuted },
-  typedRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  typedChip: {
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    gap: 2,
-    minWidth: 56,
-    minHeight: 44,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: C.border,
-    backgroundColor: C.surface,
-  },
-  typedText: { fontSize: 15, fontWeight: '700', color: C.text },
-  keyboardInput: {
-    minHeight: 120,
-    fontSize: 24,
-    borderWidth: 2,
-    borderColor: C.border,
-    borderRadius: radius.md,
-    padding: 12,
-    color: C.text,
-    textAlignVertical: 'top',
-  },
   helpGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   helpBtn: {
     flexGrow: 1,

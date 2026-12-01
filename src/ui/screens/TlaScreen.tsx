@@ -13,6 +13,7 @@ import { sceneSize, stepScene, toggleMark, type Mark } from '../../lib/sceneMark
 import { SymbolView } from '../SymbolView';
 import { C, radius } from '../theme';
 import { FolderList } from '../BoardFolders';
+import { FullBoard } from '../FullBoard';
 
 /** Aided language boards (spec §14): contextual extensions, never a separate app. */
 export function TlaScreen() {
@@ -168,6 +169,7 @@ export function TlaScreen() {
           ]}
         />
       )}
+      <FullBoard board={current} />
       {current && showScene ? (
         <View style={[styles.sceneRow, width < 560 && styles.sceneStacked]}>
           <ScenePane

@@ -5,8 +5,10 @@ import { useApp } from '../../state/AppState';
 import { useDwellTarget, useRestMs, useScanned } from '../../state/access';
 import { DwellFill, ScanRing } from '../AccessMarks';
 import { Btn } from '../common';
+import { folderStrings } from '../../i18n/folders';
 import { coreWordsFor } from '../../lib/coreWords';
 import { CoreBlock } from '../CoreBlock';
+import { FullBoard } from '../FullBoard';
 import { Grid } from '../Grid';
 import { Icon } from '../Icon';
 import { SymbolView } from '../SymbolView';
@@ -26,13 +28,16 @@ export function BoardScreen() {
   const core = useMemo(() => (inFolder ? coreWordsFor(profile, board) : []), [inFolder, profile, board]);
   const [area, setArea] = useState({ w: 0, h: 0 });
   const stacked = area.w < 600;
-  // Beside the folder: two cards per line, about as wide as the folder's own cards.
-  // Above it (narrow screen): two lines.
-  const across = stacked ? Math.ceil(core.length / 2) : 2;
-  const cardW = Math.max(56, Math.min(130, (area.w - 6 * (board.cols + 2)) / (board.cols + 2)));
-  const blockW = stacked ? area.w : cardW * 2 + 6;
-  const blockH = stacked ? Math.min(150, area.h * 0.3) : area.h;
-
+  // Every card the same size (owner's request, 1 December 2026): the core words take as many lines as
+  // the folder beside it (as many cards per line as the folder above it, on a narrow screen), and
+  // the room is shared so that a core card is exactly as wide and as high as a card of the folder.
+  const GAP = 6;
+  const across = stacked ? board.cols : Math.ceil(core.length / board.rows);
+  const lines = stacked ? Math.ceil(core.length / board.cols) : board.rows;
+  const cardW = stacked ? 0 : (area.w - GAP * (across + board.cols - 1)) / (across + board.cols);
+  const cardH = stacked ? (area.h - GAP * (lines + board.rows - 1)) / (lines + board.rows) : 0;
+  const blockW = stacked ? area.w : cardW * across + GAP * (across - 1);
+  const blockH = stacked ? cardH * lines + GAP * (lines - 1) : area.h;
   return (
     <View style={{ flex: 1, gap: 6 }}>
       {inFolder && (
@@ -59,10 +64,11 @@ export function BoardScreen() {
             {label(profile, board.concept, lang)}
           </Text>
           {editMode && (
-            <Btn small icon="pencil" label={t.editWord} onPress={() => app.setOverlay({ kind: 'conceptEditor', concept: board.concept })} />
+            <Btn small icon="pencil" label={folderStrings(profile.settings.uiLang).editFolder} onPress={() => app.setOverlay({ kind: 'conceptEditor', concept: board.concept })} />
           )}
         </View>
       )}
+      {inFolder && <FullBoard board={board} />}
       {inFolder && core.length > 0 ? (
         // A folder: the core words first (beside it, or above it on a narrow screen), then its own cards.
         <View
@@ -72,7 +78,7 @@ export function BoardScreen() {
             if (Math.abs(width - area.w) > 1 || Math.abs(height - area.h) > 1) setArea({ w: width, h: height });
           }}
         >
-          {area.w > 0 && <CoreBlock words={core} across={across} width={blockW} height={blockH} />}
+          {area.w > 0 && <CoreBlock words={core} across={across} lines={lines} width={blockW} height={blockH} />}
           <View style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
             <Grid board={board} />
           </View>

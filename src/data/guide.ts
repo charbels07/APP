@@ -115,12 +115,12 @@ const BASE: BaseChapter[] = [
     steps: {
       fr: [
         'Les cases blanches avec un onglet sont des dossiers : personnes, nourriture, émotions, activités, applis…',
-        'Touchez un dossier pour voir ses mots, puis un mot pour l’ajouter à la phrase. Le nom du dossier (« corps », « nourriture »…) n’est jamais dit ni ajouté à la phrase : ce n’est pas un mot, c’est la porte vers ses mots. À côté des mots du dossier, les mots de base (je, vouloir, encore, pas, stop, aide-moi…) sont toujours là, à la même place dans chaque dossier.',
+        'Touchez un dossier pour voir ses mots, puis un mot pour l’ajouter à la phrase. Le nom du dossier (« corps », « nourriture »…) n’est jamais dit ni ajouté à la phrase : ce n’est pas un mot, c’est la porte vers ses mots. À côté des mots du dossier, les mots de base (je, vouloir, encore, pas, stop, aide-moi…) sont toujours là, de la même taille que les autres cartes.',
         'Retour revient en arrière ; Accueil ou CAA ramène au tableau principal.',
       ],
       en: [
         'White cards with a tab are folders: people, food, feelings, activities, apps…',
-        'Touch a folder to see its words, then a word to add it to the sentence. The folder’s name (“body”, “food”…) is never said nor added to the sentence: it is not a word, it is the way in to its words. Beside the folder’s words, the core words (I, want, more, not, stop, help me…) are always there, at the same place in every folder.',
+        'Touch a folder to see its words, then a word to add it to the sentence. The folder’s name (“body”, “food”…) is never said nor added to the sentence: it is not a word, it is the way in to its words. Beside the folder’s words, the core words (I, want, more, not, stop, help me…) are always there, the same size as the other cards.',
         'Back goes back; Home or AAC returns to the main board.',
       ],
     },
@@ -199,13 +199,13 @@ const BASE: BaseChapter[] = [
     steps: {
       fr: [
         'Un TLA est un tableau pour une activité précise : repas, parc, dentiste, école…',
-        'TLA dans la barre : vous voyez d’abord les dossiers et les noms des tableaux, rien n’est ouvert. Touchez un dossier pour voir ses tableaux, puis un tableau pour l’ouvrir ; Retour revient à la liste. En mode accompagnant : Nouveau dossier (« Autonomie », par exemple) pour ranger les tableaux, Renommer, la corbeille pour supprimer le dossier (ses tableaux ne sont pas supprimés), et Ranger dans un dossier sous chaque tableau. Un tableau créé depuis un dossier y est rangé.',
+        'TLA dans la barre : vous voyez d’abord les dossiers et les noms des tableaux, rien n’est ouvert. Touchez un dossier pour voir ses tableaux, puis un tableau pour l’ouvrir ; Retour revient à la liste. En mode accompagnant : Nouveau dossier (« Autonomie », par exemple) pour ranger les tableaux (son image est proposée tout de suite), puis, dans le dossier ouvert, Renommer, Image (une photo ou un pictogramme à côté du nom du dossier), la corbeille pour supprimer le dossier (ses tableaux ne sont pas supprimés). Pour ranger un tableau : appui long dessus, puis glissez-le sur un dossier ; ou Ranger dans un dossier, sous chaque tableau. Un tableau créé depuis un dossier y est rangé.',
         'Les mots de base (je, vouloir, encore, stop, aide-moi…) sont toujours là, en haut de leur colonne : comme sur le tableau principal, chaque sorte de mot a sa colonne (personnes, actions, petits mots…).',
         'Un TLA avec une Scène visuelle montre une grande image à gauche et les pictos à droite (TLA ou Scène visuelle, en haut, change l’affichage). Touchez deux fois un endroit de l’image pour l’entourer d’un cercle et en parler ; Effacer les cercles les enlève.',
       ],
       en: [
         'An activity board is made for one situation: meal, park, dentist, school…',
-        'Boards in the bar: first you see the folders and the boards’ names, nothing is open. Touch a folder to see its boards, then a board to open it; Back returns to the list. In caregiver mode: New folder (“Independence skills”, for example) to sort the boards, Rename, the bin to delete the folder (its boards are not deleted), and Put in a folder under each board. A board made from inside a folder goes into it.',
+        'Boards in the bar: first you see the folders and the boards’ names, nothing is open. Touch a folder to see its boards, then a board to open it; Back returns to the list. In caregiver mode: New folder (“Independence skills”, for example) to sort the boards (its picture is offered at once), then, in the open folder, Rename, Picture (a photo or a pictogram beside the folder’s name), the bin to delete the folder (its boards are not deleted). To put a board away: hold it, then slide it onto a folder; or Put in a folder, under each board. A board made from inside a folder goes into it.',
         'Core words (I, want, more, stop, help me…) are always there, at the top of their column: as on the main board, each kind of word has its own column (people, actions, little words…).',
         'A board with a Visual scene shows a big picture on the left and the pictograms on the right (Board or Visual scene, at the top, changes the view). Touch a place of the picture twice to circle it and talk about it; Clear the circles takes them away.',
       ],
@@ -413,14 +413,16 @@ const BASE: BaseChapter[] = [
         'Sur une case : Remplacer par un autre mot, ou Retirer de ce tableau.',
         'Déplacer cette case, puis touchez la nouvelle place (une case vide, ou un mot pour les échanger). Pour les mots de base : à décider avec l’orthophoniste.',
         'Le dossier « mes mots » est prévu pour les mots de l’enfant : prénoms, jeux préférés, lieux familiers.',
-        'Un dossier à vous : sur l’accueil, touchez une case vide → Créer un nouveau dossier, écrivez le Nom du dossier (« animaux », « fruits », « vêtements »…). Des mots qui vont avec sont proposés : touchez un mot pour le retirer ; pour en ajouter, écrivez-le dans Ajouter un mot puis Ajouter. Enregistrer met le dossier à la place de la case vide ; aucune autre carte ne bouge. Un dossier que vous avez créé se supprime par deux appuis rapides sur sa carte → Supprimer (ses mots restent dans le vocabulaire).',
+        'Un dossier à vous : sur l’accueil, touchez une case vide → Créer un nouveau dossier, écrivez le Nom du dossier (« animaux », « fruits », « vêtements »…). Image du dossier : une image est proposée, vous pouvez en choisir une autre ou une photo à vous (Votre bibliothèque). Des mots qui vont avec sont proposés : touchez un mot pour le retirer ; pour en ajouter, écrivez-le dans Ajouter un mot puis Ajouter. Enregistrer met le dossier à la place de la case vide ; aucune autre carte ne bouge. Un dossier que vous avez créé se supprime par deux appuis rapides sur sa carte → Supprimer (ses mots restent dans le vocabulaire). Pour le renommer ou changer son image plus tard : ouvrez le dossier en mode accompagnant, puis Nom et image du dossier.',
+        'Un dossier ou un TLA plein : en mode accompagnant, un bandeau propose Ajouter une ligne ou Ajouter une colonne. Des cases vides apparaissent, les pictogrammes deviennent un peu plus petits, et chaque mot garde sa ligne et sa colonne. Le tableau principal, lui, ne s’agrandit pas.',
       ],
       en: [
         'Empty card → Create a new word (type it or touch Say the word; the pictogram is suggested automatically, even for a misspelt word, with Did you mean to correct the spelling; or choose Your library for a picture of your own; Your voice for this word is optional: once recorded, the word is said with your voice; otherwise, with the voice chosen) or choose an existing word in the list, in alphabetical order. Back, at the top of the screen, returns to the screen before; the cross closes everything.',
         'On a card: Replace with another word, or Remove from this board.',
         'Move this card, then touch the new place (an empty slot, or a word to swap them). For core words: decide with the speech therapist.',
         'The “my words” folder is meant for the child’s own words: names, favourite games, familiar places.',
-        'A folder of your own: on the home board, touch an empty card → Create a new folder, write the Folder name (“animals”, “fruits”, “clothes”…). Words that go with it are suggested: tap a word to remove it; to add one, write it in Add a word, then Add. Save puts the folder in the empty place; no other card moves. A folder you created is deleted with two quick taps on its card → Delete (its words stay in the vocabulary).',
+        'A folder of your own: on the home board, touch an empty card → Create a new folder, write the Folder name (“animals”, “fruits”, “clothes”…). Folder picture: a picture is suggested, you can choose another one or a photo of your own (Your library). Words that go with it are suggested: tap a word to remove it; to add one, write it in Add a word, then Add. Save puts the folder in the empty place; no other card moves. A folder you created is deleted with two quick taps on its card → Delete (its words stay in the vocabulary). To rename it or change its picture later: open the folder in caregiver mode, then Folder name and picture.',
+        'A full folder or activity board: in caregiver mode, a banner offers Add a line or Add a column. Empty places appear, the pictograms get a little smaller, and every word keeps its line and its column. The main board does not grow.',
       ],
     },
     action: 'caregiver',
@@ -774,7 +776,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     title: 'المجلدات',
     steps: [
       'البطاقات البيضاء ذات اللسان هي مجلدات: الأشخاص، الأكل، المشاعر، النشاطات، التطبيقات…',
-      'المس مجلداً لترى كلماته، ثم كلمة لإضافتها إلى الجملة. اسم المجلد («جسمي»، «أكل»…) لا يُقال أبداً ولا يُضاف إلى الجملة: ليس كلمة، بل هو الباب إلى كلماته. بجانب كلمات المجلد تبقى الكلمات الأساسية («أنا»، «بدّي»، «كمان»، «خلص!»، «ساعدني»…) موجودة دائماً، في المكان نفسه في كل مجلد.',
+      'المس مجلداً لترى كلماته، ثم كلمة لإضافتها إلى الجملة. اسم المجلد («جسمي»، «أكل»…) لا يُقال أبداً ولا يُضاف إلى الجملة: ليس كلمة، بل هو الباب إلى كلماته. بجانب كلمات المجلد تبقى الكلمات الأساسية («أنا»، «بدّي»، «كمان»، «خلص!»، «ساعدني»…) موجودة دائماً، بحجم البطاقات الأخرى نفسه.',
       '«رجوع» يعود خطوة؛ «الرئيسية» أو «التواصل» يعيدان إلى اللوحة الرئيسية.',
     ],
     tip: 'زر «جرّب» يضيء الطريق إلى كلمة «طابة».',
@@ -809,7 +811,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     title: 'اللوحات (لوحات النشاط)',
     steps: [
       'اللوحة مخصّصة لنشاط محدد: الأكل، الحديقة، طبيب الأسنان، المدرسة…',
-      '«اللوحات» في الشريط: تظهر أولاً المجلدات وأسماء اللوحات، ولا شيء مفتوح. المس مجلداً لترى لوحاته، ثم لوحة لفتحها؛ «رجوع» يعيد إلى القائمة. في وضع المرافق: «مجلد جديد» («الاستقلالية» مثلاً) لترتيب اللوحات، «إعادة التسمية»، سلة المهملات لحذف المجلد (لوحاته لا تُحذف)، و«وضع في مجلد» تحت كل لوحة. اللوحة التي تُنشأ من داخل مجلد توضع فيه.',
+      '«اللوحات» في الشريط: تظهر أولاً المجلدات وأسماء اللوحات، ولا شيء مفتوح. المس مجلداً لترى لوحاته، ثم لوحة لفتحها؛ «رجوع» يعيد إلى القائمة. في وضع المرافق: «مجلد جديد» («الاستقلالية» مثلاً) لترتيب اللوحات (تُعرض صورته فوراً)، ثم داخل المجلد المفتوح: «إعادة التسمية»، «صورة» (صورة أو رمز بجانب اسم المجلد)، سلة المهملات لحذف المجلد (لوحاته لا تُحذف). لترتيب لوحة: اضغط عليها مطوّلاً ثم اسحبها إلى مجلد؛ أو «وضع في مجلد» تحت كل لوحة. اللوحة التي تُنشأ من داخل مجلد توضع فيه.',
       'الكلمات الأساسية («أنا»، «بدّي»، «كمان»، «خلص!»، «ساعدني»…) موجودة دائماً في أعلى عمودها: كما في اللوحة الرئيسية، لكل نوع من الكلمات عموده (أشخاص، أفعال، كلمات صغيرة…).',
       'اللوحة التي لها «مشهد بصري» تُظهر صورة كبيرة على اليسار والرموز على اليمين («لوحة» أو «مشهد بصري»، في الأعلى، يغيّر العرض). المسوا مكاناً من الصورة مرتين لوضع دائرة حوله والتحدّث عنه؛ «مسح الدوائر» يزيلها.',
     ],
@@ -902,7 +904,8 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
       'على البطاقة: «استبدال بكلمة أخرى» أو «إزالة من هذه اللوحة».',
       '«نقل هذه البطاقة»، ثم المس المكان الجديد (خانة فارغة، أو كلمة لتبديل مكانيهما). بالنسبة للكلمات الأساسية: يُقرَّر ذلك مع أخصائية النطق.',
       'مجلد «كلماتي» مخصّص لكلمات الطفل الخاصة: الأسماء، الألعاب المفضلة، الأماكن المألوفة.',
-      'مجلد خاص بكم: في الرئيسية، المس خانة فارغة ← «إنشاء مجلد جديد»، واكتب «اسم المجلد» («حيوانات»، «فواكه»، «ثياب»…). تُقترح كلمات تناسبه: المس كلمة لإزالتها؛ ولإضافة كلمة اكتبها في «إضافة كلمة» ثم «إضافة». «حفظ» يضع المجلد مكان الخانة الفارغة، ولا تتحرك أي بطاقة أخرى. المجلد الذي أنشأتموه يُحذف بلمستين سريعتين على بطاقته ← «حذف» (تبقى كلماته في المفردات).',
+      'مجلد خاص بكم: في الرئيسية، المس خانة فارغة ← «إنشاء مجلد جديد»، واكتب «اسم المجلد» («حيوانات»، «فواكه»، «ثياب»…). «صورة المجلد»: تُقترح صورة، ويمكن اختيار غيرها أو صورة من عندكم («مكتبتك»). تُقترح كلمات تناسبه: المس كلمة لإزالتها؛ ولإضافة كلمة اكتبها في «إضافة كلمة» ثم «إضافة». «حفظ» يضع المجلد مكان الخانة الفارغة، ولا تتحرك أي بطاقة أخرى. المجلد الذي أنشأتموه يُحذف بلمستين سريعتين على بطاقته ← «حذف» (تبقى كلماته في المفردات). لإعادة تسميته أو تغيير صورته لاحقاً: افتحوا المجلد في وضع المرافق، ثم «اسم المجلد وصورته».',
+      'مجلد أو لوحة نشاط ممتلئة: في وضع المرافق يعرض شريط «إضافة سطر» أو «إضافة عمود». تظهر خانات فارغة، وتصغر الرموز قليلاً، وتبقى كل كلمة في سطرها وعمودها. أما اللوحة الرئيسية فلا تكبر.',
     ],
   },
   newTla: {

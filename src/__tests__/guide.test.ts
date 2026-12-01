@@ -145,12 +145,12 @@ describe('navigation language, separate from the words language', () => {
       // The tabs ("Find", "A new word", "Write to model") were removed at the owner's request (1 December 2026).
       expect(GUIDE.some((c) => c.id === 'keyboard')).toBe(false);
       // Folders of boards and of sequences, the place of the bar.
-      for (const name of [f.newFolder, f.rename, f.putIn]) expect(chapter('tla')).toContain(name);
+      for (const name of [f.newFolder, f.rename, f.picture, f.putIn]) expect(chapter('tla')).toContain(name);
       for (const name of [f.newFolder, f.putIn]) expect(chapter('schedule')).toContain(name);
       for (const name of [f.barPlace, ...Object.values(f.places)]) expect(chapter('settings')).toContain(name);
       // A new folder of words: the guide names the buttons as written on screen.
       const adding = chapter('addWord');
-      for (const name of [t.createFolder, t.folderName, t.addWord, t.save]) expect(adding).toContain(name);
+      for (const name of [t.createFolder, t.folderName, t.addWord, t.save, f.folderPicture, f.editFolder, f.addRow, f.addCol]) expect(adding).toContain(name);
     }
     // The button of the bar keeps its short name.
     expect(strings('fr').search).toBe('Chercher');

@@ -307,17 +307,28 @@
   nothing open (`tlaId` undefined; `FolderList` in `src/ui/BoardFolders.tsx`), then a touch opens. Folders that
   sort them live in `settings.boardFolders` (`src/lib/boardFolders.ts`: one folder at most per item, deleting
   a folder deletes nothing it held; checked in `profileShape.ts`). Do not bring the row of tabs back.
-- Core words beside every folder of words (owner's request, 1 December 2026): `CoreBlock` draws `TLA_CORE` +
-  `TLA_FUNCTIONS` next to the folder's grid (`coreWordsFor`). Display only, like `compactPlaces`: never write
-  them into the folder's cells. Not lit by switch scanning yet.
+  A folder can have a picture (`image`, a pictogram's key or a photo under the media rules; offered as soon
+  as the folder is made, `FolderPicturePanel`). In caregiver mode an item is put away by holding it and
+  sliding it onto a folder; "Put in a folder" stays as the way without sliding (keep both).
+- Core words beside every folder of words (owner's request, 1 December 2026): `CoreBlock` draws `FOLDER_CORE`
+  (`src/lib/coreWords.ts`: `TLA_CORE` + `TLA_FUNCTIONS`, plus "be" after "want", asked the same day for the
+  folders only: the activity boards' block is a release check, change it only with the speech therapist) next
+  to the folder's grid. Every card on screen has the same size: the block takes as many lines as the folder
+  (`BoardScreen.tsx`). Display only, like `compactPlaces`: never write them into the folder's cells. Not lit
+  by switch scanning yet.
 - "Create a new folder" (owner's request, 1 December 2026): in caregiver mode, an empty card of the main board
-  offers it under "Create a new word" (`folderAt` on the picker, `NewFolderPanel.tsx`). Name → suggested words
+  offers it under "Create a new word" (`folderAt` on the picker, `NewFolderPanel.tsx`). Name → the folder's
+  picture (suggested pictogram, another one, or a photo) and suggested words; later, "Folder name and picture"
+  in the open folder (caregiver mode) renames it or changes the picture. Suggested words
   (`src/lib/folderPlan.ts`: the hand-written lists of `src/data/folderTopics.ts`, else the situations, else
   the library), a tap removes one, "Add a word" takes a written word; no search box on that page, on purpose.
   "Choose a word" (the picker) has no search either, same day's request: every word is listed in alphabetical
   order; do not put a search box back there unless asked.
   The folder goes in the empty place touched, no other card moves; main board only (`locate` knows one level
   of folders). A folder the family made (`custom`) can be deleted from its card's menu; the app's own cannot.
+- A full folder or activity board (owner's request, 1 December 2026): in caregiver mode `FullBoard`
+  (`src/ui/FullBoard.tsx`) offers "Add a line" / "Add a column" (`growBoard` in `cellActions.ts`, up to
+  `MAX_ROWS` × `MAX_COLS`); cards get smaller, each keeps its line and column. Never the main board.
 - "Show me where" fades every other card of the board while one is lit (`dimmed` in `Grid.tsx`; owner's request,
   30 November 2026, after a Proloquo2Go video; never in caregiver mode). They stay touchable.
 - Wrong caregiver codes (owner's request, 30 November 2026): three without waiting, then 10 s, 30 s, 1, 2, 5 minutes

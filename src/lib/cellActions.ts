@@ -41,6 +41,31 @@ function makeRoom(b: Board, needed: number) {
   }
 }
 
+/** Most columns a folder or an activity board grows to (as wide as the main board). */
+export const MAX_COLS = 12;
+
+/** Can a line, or a column, still be added? Never on the main board (its places are the motor plan). */
+export const canGrow = (b: Board, way: 'row' | 'col'): boolean => b.kind !== 'core' && (way === 'row' ? b.rows < MAX_ROWS : b.cols < MAX_COLS);
+
+/**
+ * One more line (under the last one) or one more column (on the right) of empty places, asked by
+ * the caregiver when a folder or an activity board is full (owner's request, 1 December 2026).
+ * Every card keeps its line and its column: they only get smaller on screen.
+ */
+export function growBoard(b: Board, way: 'row' | 'col'): boolean {
+  if (!canGrow(b, way)) return false;
+  if (way === 'row') {
+    b.cells.push(...Array.from({ length: b.cols }, () => null));
+    b.rows += 1;
+    return true;
+  }
+  const cells: (Cell | null)[] = [];
+  for (let r = 0; r < b.rows; r++) cells.push(...b.cells.slice(r * b.cols, (r + 1) * b.cols), null);
+  b.cells = cells;
+  b.cols += 1;
+  return true;
+}
+
 /** Puts copies of the cards in the board's empty slots (adding rows if needed); returns how many fitted. */
 export function placeCells(d: Profile, boardId: string, cells: Cell[], after = -1): number {
   const b = d.boards[boardId];

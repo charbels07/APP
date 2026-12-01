@@ -265,7 +265,7 @@ export function settingsOf(v: unknown, defaults: Settings): Record<string, unkno
   if (out.pin !== undefined && !(str(out.pin) && /^\d{4}$/.test(out.pin))) delete out.pin;
   for (const k of ['shareTerms', 'voicePitch']) if (out[k] !== undefined && !num(out[k])) delete out[k];
   if (out.boardFolders !== undefined) {
-    const folders = boardFoldersOf(out.boardFolders);
+    const folders = boardFoldersOf(out.boardFolders, symbolOk);
     if (!folders?.length) delete out.boardFolders;
     else if (JSON.stringify(folders) !== JSON.stringify(out.boardFolders)) out.boardFolders = folders;
   }

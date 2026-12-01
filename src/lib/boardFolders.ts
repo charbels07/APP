@@ -4,7 +4,7 @@
  * sequence is in one folder at most, and deleting a folder deletes nothing it held.
  * Kept in the settings (`settings.boardFolders`), so it travels and merges like any setting.
  */
-import type { BoardFolder, Settings } from '../model/types';
+import type { BoardFolder, Settings, SymbolRef } from '../model/types';
 
 export type FolderKind = BoardFolder['kind'];
 /** A folder's name, as the family wrote it (one line, not endless). */
@@ -62,8 +62,17 @@ export function putInFolder(s: Settings, kind: FolderKind, item: string, folderI
   });
 }
 
+/** The folder's picture (undefined: none, the folder shows its icon). */
+export function setFolderImage(s: Settings, id: string, image: SymbolRef | undefined): void {
+  s.boardFolders = all(s).map((f) => {
+    if (f.id !== id) return f;
+    const { image: _old, ...rest } = f;
+    return image ? { ...rest, image } : rest;
+  });
+}
+
 /** A saved value of unknown shape → the folders the screens expect (damaged entries are left out). */
-export function boardFoldersOf(v: unknown): BoardFolder[] | undefined {
+export function boardFoldersOf(v: unknown, symbolOk: (x: unknown) => x is SymbolRef = (x): x is SymbolRef => false): BoardFolder[] | undefined {
   if (!Array.isArray(v)) return undefined;
   const seen = new Set<string>();
   const out: BoardFolder[] = [];
@@ -73,7 +82,8 @@ export function boardFoldersOf(v: unknown): BoardFolder[] | undefined {
     const name = typeof f.name === 'string' ? folderName(f.name) : '';
     if (!name) continue;
     seen.add(f.id);
-    out.push({ id: f.id, kind: f.kind, name, items: Array.isArray(f.items) ? [...new Set(f.items.filter((x): x is string => typeof x === 'string' && !!x))] : [] });
+    const items = Array.isArray(f.items) ? [...new Set(f.items.filter((x): x is string => typeof x === 'string' && !!x))] : [];
+    out.push({ id: f.id, kind: f.kind, name, items, ...(symbolOk(f.image) ? { image: f.image } : {}) });
   }
   return out;
 }

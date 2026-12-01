@@ -103,7 +103,9 @@ export type Overlay =
   /** Use mode, long press on a word: the word big over the board part of the screen (✕ returns). */
   | { kind: 'bigWord'; concept: string }
   /** The visual scene of an activity board: its big picture, chosen or changed (caregiver mode). */
-  | { kind: 'scene'; id: string; back?: Overlay };
+  | { kind: 'scene'; id: string; back?: Overlay }
+  /** The picture of a folder of boards or of sequences (src/ui/BoardFolders.tsx). */
+  | { kind: 'folderPicture'; id: string };
 
 /**
  * After the caregiver code: open another app or a web page (`name`: what the sentence of the keypad

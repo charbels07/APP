@@ -167,6 +167,8 @@ export interface BoardFolder {
   name: string;
   /** Ids of the activity boards, or of the sequences, it holds. */
   items: string[];
+  /** A picture shown with the name (a pictogram of the library, or a photo: the media rules apply). */
+  image?: SymbolRef;
 }
 
 export interface Settings {

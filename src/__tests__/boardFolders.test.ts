@@ -1,6 +1,8 @@
 /** Folders that sort the activity boards and the sequences (owner's request, 1 December 2026). */
 import { createDefaultProfile } from '../data/defaults';
-import { addFolder, arrange, folderOf, foldersOf, putInFolder, removeFolder, renameFolder } from '../lib/boardFolders';
+import { addFolder, arrange, boardFoldersOf, folderOf, foldersOf, putInFolder, removeFolder, renameFolder, setFolderImage } from '../lib/boardFolders';
+import { symbolOk } from '../lib/profileShape';
+import { canGrow, growBoard, MAX_COLS, MAX_ROWS } from '../lib/cellActions';
 import { coreWordsFor } from '../lib/coreWords';
 import { TLA_CORE, TLA_FUNCTIONS } from '../data/tlaCore';
 
@@ -30,6 +32,13 @@ describe('folders of boards and of sequences', () => {
     expect(foldersOf(p.settings, 'tla')[0].name).toBe('Autonomie');
     putInFolder(p.settings, 'tla', b, null);
     expect(folderOf(p.settings, 'tla', b)).toBeUndefined();
+    // A picture beside the name; a damaged one is left out, the folder stays.
+    setFolderImage(p.settings, skills, { kind: 'picto', key: 'mulberry/apple' });
+    expect(foldersOf(p.settings, 'tla')[0].image).toEqual({ kind: 'picto', key: 'mulberry/apple' });
+    expect(boardFoldersOf(p.settings.boardFolders, symbolOk)![0].image).toEqual({ kind: 'picto', key: 'mulberry/apple' });
+    expect(boardFoldersOf([{ id: 'x', kind: 'tla', name: 'n', items: [], image: { kind: 'nothing' } }], symbolOk)).toEqual([{ id: 'x', kind: 'tla', name: 'n', items: [] }]);
+    setFolderImage(p.settings, skills, undefined);
+    expect('image' in foldersOf(p.settings, 'tla')[0]).toBe(false);
     removeFolder(p.settings, skills);
     expect(arrange(p.settings, 'tla', p.tlaOrder).loose).toEqual(p.tlaOrder);
     expect(p.boards[a]).toBeTruthy();
@@ -39,10 +48,32 @@ describe('folders of boards and of sequences', () => {
   it('every folder of words shows the core words it does not already hold', () => {
     const p = createDefaultProfile();
     const all = [...TLA_CORE.flat(), ...TLA_FUNCTIONS];
+    all.splice(2, 0, 'be');
+    expect(all.slice(0, 3)).toEqual(['i', 'want', 'be']);
     expect(coreWordsFor(p, p.boards.food)).toEqual(all);
     const withStop = { ...p.boards.food, cells: [...p.boards.food.cells, { concept: 'stop' }] };
     expect(coreWordsFor(p, withStop)).toEqual(all.filter((id) => id !== 'stop'));
     // Drawn only: the folder's own cards are untouched.
     expect(p.boards.food.cells.some((c) => c && all.includes(c.concept))).toBe(false);
+  });
+
+  it('a full folder or activity board gets one more line or column; every card keeps its line and column; never the main board', () => {
+    const p = createDefaultProfile();
+    const b = p.boards.feelings;
+    const at = (concept: string) => { const i = b.cells.findIndex((c) => c?.concept === concept); return [Math.floor(i / b.cols), i % b.cols]; };
+    const names = b.cells.filter(Boolean).map((c) => c!.concept);
+    const before = names.map(at);
+    const { rows, cols } = b;
+    expect(growBoard(b, 'col')).toBe(true);
+    expect(growBoard(b, 'row')).toBe(true);
+    expect([b.rows, b.cols, b.cells.length]).toEqual([rows + 1, cols + 1, (rows + 1) * (cols + 1)]);
+    expect(names.map(at)).toEqual(before);
+    while (growBoard(b, 'row'));
+    while (growBoard(b, 'col'));
+    expect([b.rows, b.cols]).toEqual([MAX_ROWS, MAX_COLS]);
+    expect(canGrow(b, 'row') || canGrow(b, 'col')).toBe(false);
+    const core = structuredClone(p.boards.core);
+    expect(growBoard(p.boards.core, 'row')).toBe(false);
+    expect(p.boards.core).toEqual(core);
   });
 });

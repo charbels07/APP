@@ -300,6 +300,8 @@
   offers it under "Create a new word" (`folderAt` on the picker, `NewFolderPanel.tsx`). Name → suggested words
   (`src/lib/folderPlan.ts`: the hand-written lists of `src/data/folderTopics.ts`, else the situations, else
   the library), a tap removes one, "Add a word" takes a written word; no search box on that page, on purpose.
+  "Choose a word" (the picker) has no search either, same day's request: every word is listed in alphabetical
+  order; do not put a search box back there unless asked.
   The folder goes in the empty place touched, no other card moves; main board only (`locate` knows one level
   of folders). A folder the family made (`custom`) can be deleted from its card's menu; the app's own cannot.
 - Magnifying glass, words the board lacks (owner's request, 30 November 2026): "Find on the board" also lists the

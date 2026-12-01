@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -18,7 +18,8 @@ import { useSeen } from "../Seen";
 import { SymbolView } from "../SymbolView";
 import { C, radius } from "../theme";
 import { MonthView, WeekView } from "./PlansViews";
-import { checked, selected } from '../a11y';
+import { checked } from '../a11y';
+import { FolderList } from '../BoardFolders';
 
 export const scheduleTitle = (
   s: Schedule,
@@ -70,7 +71,17 @@ export function ScheduleScreen() {
       s?.steps.forEach((st) => (st.done = false));
     });
   // A new sequence: its topic first, the app proposes the steps (like a new activity board).
-  const newSchedule = () => app.setOverlay({ kind: "newSequence" });
+  const newSchedule = () =>
+    app.setOverlay({ kind: "newSequence", folder: folder ?? undefined });
+  // No sequence is shown until one is chosen in the list; a sequence just made opens by itself.
+  const [opened, setOpened] = useState(false);
+  const [folder, setFolder] = useState<string | null>(null);
+  const count = profile.schedules.length;
+  const countBefore = useRef(count);
+  useEffect(() => {
+    if (count > countBefore.current) setOpened(true);
+    countBefore.current = count;
+  }, [count]);
 
   const steps = schedule?.steps ?? [];
   const currentIndex = steps.findIndex((s) => !s.done);
@@ -96,50 +107,23 @@ export function ScheduleScreen() {
   return (
     <View style={{ flex: 1, gap: 8 }}>
       <View style={styles.header}>
-        {dayPlan && (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 6 }}
-            style={{ flexShrink: 1 }}
-            accessibilityRole="tablist"
-          >
-            {profile.schedules.map((s) => {
-              const active = s.id === schedule?.id;
-              return (
-                <Pressable
-                  key={s.id}
-                  accessibilityRole="tab"
-                  {...selected(active)}
-                  onPress={() =>
-                    active && editMode
-                      ? app.setOverlay({ kind: "scheduleEditor", id: s.id })
-                      : setActive(s.id)
-                  }
-                  style={({ pressed }) => [
-                    styles.tab,
-                    active && styles.tabActive,
-                    pressed && { opacity: 0.7 },
-                  ]}
-                >
-                  <SymbolView symbol={symbolOf(profile, s.concept)} size={28} />
-                  <Text style={[styles.tabText, active && { color: C.accent }]}>
-                    {scheduleTitle(s, profile, lang)}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        )}
-        {dayPlan && editMode && (
-          <View style={{ flexDirection: "row", gap: 6 }}>
-            <Btn
-              small
-              icon="plus"
-              label={t.newSchedule}
-              onPress={newSchedule}
-            />
-            {schedule && (
+        {/* A sequence is open: the way back to the list, its name, and its tools in caregiver mode. */}
+        {shown === "sequence" && opened && schedule && (
+          <>
+            <Pressable
+              onPress={() => setOpened(false)}
+              style={({ pressed }) => [styles.back, pressed && { opacity: 0.6 }]}
+              accessibilityRole="button"
+              accessibilityLabel={t.back}
+            >
+              <Icon name="chevronLeft" size={26} />
+              <Text style={styles.backText}>{t.back}</Text>
+            </Pressable>
+            <SymbolView symbol={symbolOf(profile, schedule.concept)} size={30} />
+            <Text style={styles.seqTitle} numberOfLines={1}>
+              {scheduleTitle(schedule, profile, lang)}
+            </Text>
+            {editMode && (
               <Btn
                 small
                 icon="pencil"
@@ -149,8 +133,9 @@ export function ScheduleScreen() {
                 }
               />
             )}
-          </View>
+          </>
         )}
+        <View style={{ flex: 1 }} />
         <View style={{ minWidth: 260 }}>
           <Segmented
             value={shown}
@@ -167,7 +152,7 @@ export function ScheduleScreen() {
             ]}
           />
         </View>
-        {dayPlan && (
+        {dayPlan && (shown === "firstThen" || opened) && (
           <Btn
             small
             icon="undo"
@@ -217,6 +202,28 @@ export function ScheduleScreen() {
             />
           )}
         </View>
+      ) : !opened ? (
+        // Nothing is open yet: the folders and the sequences' names (owner's request, 1 December 2026).
+        <FolderList
+          kind="schedule"
+          items={profile.schedules.map((s) => ({
+            id: s.id,
+            title: scheduleTitle(s, profile, lang),
+            symbol: symbolOf(profile, s.concept),
+          }))}
+          onOpen={(id) => {
+            setActive(id);
+            setOpened(true);
+          }}
+          folder={folder}
+          onFolder={setFolder}
+          empty={t.noSequence}
+          actions={
+            editMode ? (
+              <Btn small icon="plus" label={t.newSchedule} onPress={newSchedule} />
+            ) : undefined
+          }
+        />
       ) : (
         <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.dayPlan}>
           <View style={[styles.bigRow, styles.bigRowMin, { flex: 1.25 }]}>
@@ -485,19 +492,20 @@ const styles = StyleSheet.create({
     gap: 8,
     flexWrap: "wrap",
   },
-  tab: {
+  back: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 2,
     height: 48,
-    paddingHorizontal: 12,
+    paddingLeft: 6,
+    paddingRight: 14,
     borderRadius: radius.md,
     backgroundColor: C.surface,
     borderWidth: 1.5,
     borderColor: C.border,
   },
-  tabActive: { borderColor: C.accent, backgroundColor: C.accentSoft },
-  tabText: { fontSize: 16, fontWeight: "700", color: C.text },
+  backText: { fontSize: 17, fontWeight: "700", color: C.text },
+  seqTitle: { fontSize: 20, fontWeight: "800", color: C.text, flexShrink: 1 },
   /** Day plan: fills the screen on a tablet, scrolls on a short screen (phone). */
   dayPlan: { flexGrow: 1, gap: 8 },
   bigRow: { flex: 1, flexDirection: "row", alignItems: "stretch", gap: 10 },

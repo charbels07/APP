@@ -1,10 +1,12 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { isRtl, label, symbolOf } from '../../lib/lexicon';
 import { useApp } from '../../state/AppState';
 import { useDwellTarget, useRestMs, useScanned } from '../../state/access';
 import { DwellFill, ScanRing } from '../AccessMarks';
 import { Btn } from '../common';
+import { coreWordsFor } from '../../lib/coreWords';
+import { CoreBlock } from '../CoreBlock';
 import { Grid } from '../Grid';
 import { Icon } from '../Icon';
 import { SymbolView } from '../SymbolView';
@@ -20,6 +22,16 @@ export function BoardScreen() {
   // Settings → Touch: Back can be lit by the scan, and chosen by resting the pointer on it.
   const backLit = useScanned('a:back');
   const backRest = useDwellTarget('a:back', useRestMs(), goBack);
+  // The core words every folder shows beside its own cards (src/ui/CoreBlock.tsx).
+  const core = useMemo(() => (inFolder ? coreWordsFor(profile, board) : []), [inFolder, profile, board]);
+  const [area, setArea] = useState({ w: 0, h: 0 });
+  const stacked = area.w < 600;
+  // Beside the folder: two cards per line, about as wide as the folder's own cards.
+  // Above it (narrow screen): two lines.
+  const across = stacked ? Math.ceil(core.length / 2) : 2;
+  const cardW = Math.max(56, Math.min(130, (area.w - 6 * (board.cols + 2)) / (board.cols + 2)));
+  const blockW = stacked ? area.w : cardW * 2 + 6;
+  const blockH = stacked ? Math.min(150, area.h * 0.3) : area.h;
 
   return (
     <View style={{ flex: 1, gap: 6 }}>
@@ -51,7 +63,23 @@ export function BoardScreen() {
           )}
         </View>
       )}
-      <Grid board={board} />
+      {inFolder && core.length > 0 ? (
+        // A folder: the core words first (beside it, or above it on a narrow screen), then its own cards.
+        <View
+          style={{ flex: 1, flexDirection: stacked ? 'column' : 'row', gap: 6 }}
+          onLayout={(e: LayoutChangeEvent) => {
+            const { width, height } = e.nativeEvent.layout;
+            if (Math.abs(width - area.w) > 1 || Math.abs(height - area.h) > 1) setArea({ w: width, h: height });
+          }}
+        >
+          {area.w > 0 && <CoreBlock words={core} across={across} width={blockW} height={blockH} />}
+          <View style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
+            <Grid board={board} />
+          </View>
+        </View>
+      ) : (
+        <Grid board={board} />
+      )}
     </View>
   );
 }

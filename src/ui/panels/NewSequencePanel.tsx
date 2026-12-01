@@ -18,12 +18,15 @@ import { usePictoLibrary } from '../PictoPicker';
 import { useSeen } from '../Seen';
 import { C, radius } from '../theme';
 import { conceptMaker, StepsEditor } from './NewTlaPanel';
+import { putInFolder } from '../../lib/boardFolders';
 
 export function NewSequencePanel() {
   const app = useApp();
   const { t, profile } = app;
   const lib = usePictoLibrary();
   const ui = profile.settings.uiLang;
+  // Made from inside a folder of sequences: it goes there.
+  const intoFolder = app.overlay?.kind === 'newSequence' ? app.overlay.folder : undefined;
   const [topic, setTopic] = useState('');
   /** null: nothing asked yet. */
   const [plan, setPlan] = useState<Pick<TlaPlan, 'anchor' | 'title' | 'source'> | null>(null);
@@ -107,6 +110,7 @@ export function NewSequencePanel() {
       write?.(d);
       d.schedules.push(schedule);
       d.activeSchedule = id;
+      if (intoFolder) putInFolder(d.settings, 'schedule', id, intoFolder);
     });
     countFeature('seqDone');
     setBusy(false);

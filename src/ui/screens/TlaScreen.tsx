@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { binBoard } from '../../lib/wordBin';
 import { isRtl, label, symbolOf } from '../../lib/lexicon';
 import { useApp } from '../../state/AppState';
@@ -12,7 +12,7 @@ import { SceneImage } from '../SceneImage';
 import { sceneSize, stepScene, toggleMark, type Mark } from '../../lib/sceneMarks';
 import { SymbolView } from '../SymbolView';
 import { C, radius } from '../theme';
-import { selected } from '../a11y';
+import { FolderList } from '../BoardFolders';
 
 /** Aided language boards (spec §14): contextual extensions, never a separate app. */
 export function TlaScreen() {
@@ -22,7 +22,13 @@ export function TlaScreen() {
   const { width } = useWindowDimensions();
   const narrow = width < 500;
   const x = boardToolsStrings(profile.settings.uiLang);
-  const current = tlaId && profile.boards[tlaId] ? profile.boards[tlaId] : profile.boards[profile.tlaOrder[0]];
+  // No board is shown until one is chosen: first the folders and the boards' names.
+  const current = tlaId && profile.boards[tlaId]?.kind === 'tla' ? profile.boards[tlaId] : undefined;
+  const [folder, setFolder] = useState<string | null>(null);
+  const newBoard = () => {
+    const panel = { kind: 'newTla' as const, folder: folder ?? undefined };
+    app.setOverlay(editMode ? panel : { kind: 'pin', then: panel });
+  };
   // A visual scene: the big picture on the left, the board's pictograms on the right (one above
   // the other on a narrow screen). "Board" shows the board alone.
   const hasScene = !!current?.scene;
@@ -84,33 +90,46 @@ export function TlaScreen() {
       for (const s of d.schedules) for (const st of s.steps) if (st.tla === id) delete st.tla;
     });
     setConfirmDelete(false);
-    app.openTla(profile.tlaOrder.find((x) => x !== id));
+    // Back to the list.
+    app.openTla();
   };
+
+  if (!current)
+    return (
+      <FolderList
+        kind="tla"
+        items={profile.tlaOrder
+          .filter((id) => profile.boards[id])
+          .map((id) => ({ id, title: label(profile, profile.boards[id].concept, lang), symbol: symbolOf(profile, profile.boards[id].concept) }))}
+        onOpen={(id) => app.openTla(id)}
+        folder={folder}
+        onFolder={setFolder}
+        empty={t.noTla}
+        // Always there, so a parent finds it; outside caregiver mode it first asks for the code.
+        actions={<Btn small icon="plus" label={t.newTla} onPress={newBoard} />}
+      />
+    );
 
   return (
     <View style={{ flex: 1, gap: 6 }}>
       <View style={styles.tabsRow}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={styles.tabs} accessibilityRole="tablist">
-          {profile.tlaOrder.map((id) => {
-            const b = profile.boards[id];
-            if (!b) return null;
-            const active = current?.id === id;
-            return (
-              <Pressable
-                key={id}
-                onPress={() => pressTab(id, b.concept, active)}
-                style={({ pressed }) => [styles.tab, active && styles.tabActive, pressed && { opacity: 0.7 }]}
-                accessibilityRole="tab"
-                {...selected(active)}
-              >
-                <SymbolView symbol={symbolOf(profile, b.concept)} size={30} />
-                <Text style={[styles.tabText, active && { color: C.accent }, { writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]}>
-                  {label(profile, b.concept, lang)}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+        {/* Back to the list of folders and boards; the board's name (caregiver mode: a touch renames it, two open its menu). */}
+        <Pressable onPress={() => app.openTla()} style={({ pressed }) => [styles.back, pressed && { opacity: 0.6 }]} accessibilityRole="button" accessibilityLabel={t.back}>
+          <Icon name="chevronLeft" size={26} />
+          <Text style={styles.backText}>{t.back}</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => pressTab(current.id, current.concept, true)}
+          disabled={!editMode}
+          style={styles.name}
+          accessibilityRole={editMode ? 'button' : 'header'}
+          accessibilityLabel={label(profile, current.concept, lang)}
+        >
+          <SymbolView symbol={symbolOf(profile, current.concept)} size={34} />
+          <Text style={[styles.title, { writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]} numberOfLines={1}>
+            {label(profile, current.concept, lang)}
+          </Text>
+        </Pressable>
         {/* Always there, so a parent finds it; outside caregiver mode it first asks for the code. */}
         {hasScene && current && !narrow && (
           <Segmented
@@ -123,13 +142,6 @@ export function TlaScreen() {
           />
         )}
         <View style={{ flexDirection: 'row', gap: 6 }}>
-          <Btn
-            small
-            icon="plus"
-            label={narrow ? undefined : t.newTla}
-            accessibilityLabel={t.newTla}
-            onPress={() => app.setOverlay(editMode ? { kind: 'newTla' } : { kind: 'pin', then: { kind: 'newTla' } })}
-          />
           {/* Caregiver mode: a big picture beside this board (a visual scene). */}
           {editMode && current && (
             <Btn
@@ -171,13 +183,8 @@ export function TlaScreen() {
             <Grid board={current} />
           </View>
         </View>
-      ) : current ? (
-        <Grid board={current} />
       ) : (
-        // No activity board left (all deleted): say so, and where a new one is made.
-        <View style={styles.empty}>
-          <Text style={styles.emptyText}>{t.noTla}</Text>
-        </View>
+        <Grid board={current} />
       )}
     </View>
   );
@@ -263,20 +270,19 @@ const styles = StyleSheet.create({
   sceneEmpty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 12 },
   sceneHint: { fontSize: 16, fontWeight: '700', color: C.text, textAlign: 'center' },
   tabsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  tabs: { gap: 6, paddingRight: 8 },
-  tab: {
+  back: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 2,
     height: 48,
-    paddingHorizontal: 12,
+    paddingLeft: 6,
+    paddingRight: 14,
     borderRadius: radius.md,
     backgroundColor: C.surface,
     borderWidth: 1.5,
     borderColor: C.border,
   },
-  tabActive: { borderColor: C.accent, backgroundColor: C.accentSoft },
-  tabText: { fontSize: 16, fontWeight: '700', color: C.text, userSelect: 'none' },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  emptyText: { fontSize: 18, color: C.textMuted, textAlign: 'center', maxWidth: 520 },
+  backText: { fontSize: 17, fontWeight: '700', color: C.text },
+  name: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
+  title: { fontSize: 20, fontWeight: '800', color: C.text, flexShrink: 1, userSelect: 'none' },
 });

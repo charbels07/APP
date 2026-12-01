@@ -98,8 +98,11 @@ export function Panel({
   scrollLocked,
   footer,
   onBack,
+  hideTitle,
 }: {
   title: string;
+  /** The title is not written (a screen reader still gets it as the window's name). */
+  hideTitle?: boolean;
   /**
    * Not given: the panel cannot be closed (no cross, Escape and a touch beside do nothing). Only
    * for the first choice of the caregiver code; the bar, and Help on it, stay reachable.
@@ -137,7 +140,7 @@ export function Panel({
             </Pressable>
           ) : null}
           <Text style={[styles.panelTitle, rtl && RIGHT]} numberOfLines={1}>
-            {title}
+            {hideTitle ? '' : title}
           </Text>
           {headerRight}
           {onClose ? (

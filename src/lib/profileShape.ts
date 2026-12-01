@@ -8,6 +8,7 @@
  * read, and touch nothing that is sound: a word that is fine never moves and never changes.
  */
 import { LANGS, type Board, type Cell, type Concept, type ConceptOverride, type Demo, type HelpConfig, type Lang, type MonthEvent, type PlanItem, type Profile, type Schedule, type Settings, type SymbolRef, type WordClass, type BinItem } from '../model/types';
+import { boardFoldersOf } from './boardFolders';
 import { intBetween, plain } from './safety';
 
 type Obj = Record<string, unknown>;
@@ -237,6 +238,7 @@ const CHOICES: Partial<Record<keyof Settings, readonly unknown[]>> = {
   touchPoint: ['lift', 'land', undefined],
   dataCollection: ['off', 'usage', 'vocabulary', 'language'],
   shareStats: ['none', 'anonymous'],
+  barPlace: ['left', 'right', 'top', 'bottom'],
   arabic: ['none', 'lb', 'sy', 'jo', 'eg', 'sa', 'gulf', 'iq', 'msa'],
 };
 
@@ -262,6 +264,11 @@ export function settingsOf(v: unknown, defaults: Settings): Record<string, unkno
   }
   if (out.pin !== undefined && !(str(out.pin) && /^\d{4}$/.test(out.pin))) delete out.pin;
   for (const k of ['shareTerms', 'voicePitch']) if (out[k] !== undefined && !num(out[k])) delete out[k];
+  if (out.boardFolders !== undefined) {
+    const folders = boardFoldersOf(out.boardFolders);
+    if (!folders?.length) delete out.boardFolders;
+    else if (JSON.stringify(folders) !== JSON.stringify(out.boardFolders)) out.boardFolders = folders;
+  }
   if (out.dialectVoice !== undefined && typeof out.dialectVoice !== 'boolean') delete out.dialectVoice;
   if (out.langs !== undefined) {
     const langs = (out.langs as unknown[]).filter((l): l is Lang => LANGS.includes(l as Lang));

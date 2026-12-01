@@ -12,6 +12,7 @@ import { pictoCredit, pictoRef } from '../../lib/pictoLibrary';
 import { guessSpelling, type PreparedIndex } from '../../lib/pictoSearch';
 import { boardToolsStrings } from '../../i18n/boardTools';
 import { normalize } from '../../lib/search';
+import { putInFolder } from '../../lib/boardFolders';
 import { planAutomatically, planFromAi, planFromLibrary, type PlanItem, type TlaPlan } from '../../lib/tlaPlanner';
 import type { Board, Concept, Profile, Schedule, SymbolRef, WordClass } from '../../model/types';
 import { useApp, useBack } from '../../state/AppState';
@@ -341,6 +342,8 @@ export function NewTlaPanel() {
       const board: Board = { id: boardId, kind: 'tla', concept: titleId, ...tlaLayout(d, words) };
       d.boards[boardId] = board;
       d.tlaOrder.push(boardId);
+      // Made from inside a folder of boards: it goes there.
+      if (intoFolder) putInFolder(d.settings, 'tla', boardId, intoFolder);
       if (schedule) {
         d.schedules.push(schedule);
         d.activeSchedule = schedule.id;
@@ -355,6 +358,7 @@ export function NewTlaPanel() {
     app.openTla(boardId);
   };
 
+  const intoFolder = app.overlay?.kind === 'newTla' ? app.overlay.folder : undefined;
   const bt = boardToolsStrings(ui);
   const sourceText =
     plan?.source === 'library' ? t.sourceLibrary : plan?.source === 'ai' ? t.sourceAi : plan?.sentence ? bt.sourceSentence : plan ? t.sourceAuto : '';

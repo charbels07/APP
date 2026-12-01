@@ -279,9 +279,9 @@
   only: no name, word or sentence, and the back-office rule for usage (consenting families, 5 children or
   more). Nothing of it is reachable from the app; a new kind of message is written in SQL with its checks
   in `supabase/tests/team_mail_scenario.sql`.
-- The board's bar has "Settings" and "Lock" ("Lock the screen") for the parents: outside caregiver mode they
-  always go through the code (`{ kind: 'pin', then: { kind: 'settings' | 'lock' } }`), and open without
-  turning caregiver mode on (`opensAlone`). Never open the settings or the lock from the bar without the code
+- The board's bar has "Lock" ("Lock the screen") for the parents: outside caregiver mode it
+  always goes through the code (`{ kind: 'pin', then: { kind: 'lock' } }`), and opens without
+  turning caregiver mode on (`opensAlone`). Never open the settings or the lock without the code
   (the only exception is an account of the app's team, see `freeEdit`; a professional types her own code).
 - The way back to the back office is a button only the app's team sees (`isAdmin` from the session, which
   asks the database): at the bottom of the bar of their own board (no code: the team is never asked one)
@@ -292,10 +292,24 @@
   written about "the child", guide parts named by chapter id and step index). A new step or question gets
   its entry there; `setupHelp.test.ts` fails otherwise. If a guide chapter's steps are re-ordered, check
   the indexes used in `setupHelp.ts`.
-- The magnifying glass has two tabs (`t.toolFind`, `t.toolModel`: "Find", "Write to model"); the bar's
-  button and the panel's title stay "Search". The "A new word" tab (the keyboard) was removed at the owner's
-  request (1 December 2026): do not bring it back unless asked. "Draw" in the first tab only shows while
-  `aiAvailable()` (not removed).
+- The magnifying glass opens ONE window, without tabs or a title (owner's request, 1 December 2026;
+  `ToolsPanel.tsx` → `ModelBody`): say or write a sentence, then "Show the whole sentence" (`playSteps`, the
+  animated hand) or "One word at a time" (`startGuided` in `AppState.tsx`: each word is lit like "Show me
+  where" and waits for the person's own touch, which puts it in the sentence; banner with "Stop"). The owner
+  was offered other names for these two buttons (`src/i18n/folders.ts`): change them only as she chooses.
+  The tabs "Find" (word search, "Add to « board »") and "A new word" (keyboard) were removed the same day: do
+  not bring them back unless asked. Overlay kinds `search` and `model` both open the window.
+- Settings are not on the bar (owner's request, 1 December 2026): they open from caregiver mode's banner.
+  The bar keeps Search, Guide, Lock, Caregiver; the payment dot is on Caregiver only. The bar's place is the
+  family's choice (`settings.barPlace`: left when not set, right, top, bottom; Settings → Universal bar;
+  a side bar goes under the board on an upright screen).
+- Activity boards and sequences open on a list (owner's request, 1 December 2026): folders and names first,
+  nothing open (`tlaId` undefined; `FolderList` in `src/ui/BoardFolders.tsx`), then a touch opens. Folders that
+  sort them live in `settings.boardFolders` (`src/lib/boardFolders.ts`: one folder at most per item, deleting
+  a folder deletes nothing it held; checked in `profileShape.ts`). Do not bring the row of tabs back.
+- Core words beside every folder of words (owner's request, 1 December 2026): `CoreBlock` draws `TLA_CORE` +
+  `TLA_FUNCTIONS` next to the folder's grid (`coreWordsFor`). Display only, like `compactPlaces`: never write
+  them into the folder's cells. Not lit by switch scanning yet.
 - "Create a new folder" (owner's request, 1 December 2026): in caregiver mode, an empty card of the main board
   offers it under "Create a new word" (`folderAt` on the picker, `NewFolderPanel.tsx`). Name → suggested words
   (`src/lib/folderPlan.ts`: the hand-written lists of `src/data/folderTopics.ts`, else the situations, else
@@ -304,11 +318,6 @@
   order; do not put a search box back there unless asked.
   The folder goes in the empty place touched, no other card moves; main board only (`locate` knows one level
   of folders). A folder the family made (`custom`) can be deleted from its card's menu; the app's own cannot.
-- Magnifying glass, words the board lacks (owner's request, 30 November 2026): "Find on the board" also lists the
-  library's words (`libraryWords` in `src/lib/wordPlace.ts`, one line per word, `*` when translated automatically);
-  "Add to « board »" (`useAddToBoard` / `putOnBoard` in `CommPanels.tsx`) puts the word on the board on
-  screen (`boardOnScreen`: the open folder or activity board), after the code, then shows where it is; a full main
-  board sends it to "my words", no other word moves (`placeWord`).
 - "Show me where" fades every other card of the board while one is lit (`dimmed` in `Grid.tsx`; owner's request,
   30 November 2026, after a Proloquo2Go video; never in caregiver mode). They stay touchable.
 - Wrong caregiver codes (owner's request, 30 November 2026): three without waiting, then 10 s, 30 s, 1, 2, 5 minutes
@@ -488,8 +497,8 @@
   voice, the Account page, "Download all my data", deleting or handing the child to the other parent; nothing
   is deleted, paying gives everything back. A professional's own draft is free; her licence (`pro_paid`) is
   needed to be on a team as a therapist or teacher. Who paid is written only by `caa-billing` with RevenueCat's
-  own answer (`billing_record`, service key), never by the app. Reminders never on the board: a dot on Settings
-  and Caregiver (`remindsToPay`), the message after the code (`afterCodeStop`, overlay `payment`; "Later" once
+  own answer (`billing_record`, service key), never by the app. Reminders never on the board: a dot on
+  Caregiver (`remindsToPay`), the message after the code (`afterCodeStop`, overlay `payment`; "Later" once
   a day), the 18:00 notification (`billing_reminders`, three languages in `push_words`). While paused or
   frozen the code opens the message, and Settings opens on Account only. Prices are always the store's
   (`priceString`), never written in the app. Every store sheet goes through `outside()`. The demo server mirrors

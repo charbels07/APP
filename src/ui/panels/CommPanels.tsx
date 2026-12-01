@@ -1,20 +1,14 @@
-import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { availableLangs, isFolderName, isRtl, label, symbolOf } from '../../lib/lexicon';
-import { countFeature } from '../../lib/product';
-import { search, type Location } from '../../lib/search';
-import { boardOnScreen, libraryWords, placeWord } from '../../lib/wordPlace';
-import { speakText } from '../../lib/speech';
+import { isRtl, label, symbolOf } from '../../lib/lexicon';
+import { placeWord } from '../../lib/wordPlace';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { opensAlone, useApp, useBack } from '../../state/AppState';
 import { codeAccepted, codeOf, failsNow, keypadStart, mayChooseCode, pinPause, pinTooEasy, provesBeforeChoosing } from '../../lib/caregiverCode';
 import { useBoard } from '../../state/BoardContext';
 import { Btn, Panel, useNavRtl } from '../common';
-import { PictoThumb, usePictoLibrary } from '../PictoPicker';
 import { SymbolView } from '../SymbolView';
 import { C, radius } from '../theme';
-import { SearchBox } from '../SearchBox';
-import { VoiceButton } from '../VoiceButton';
 import { useSessionMaybe } from '../../state/Session';
 import { forgotCodeWays } from '../../lib/forgotCode';
 import { ProveItsYou } from '../ProveItsYou';
@@ -22,21 +16,6 @@ import { securityStrings } from '../../i18n/security';
 import { openAppUrl } from '../../lib/appLinks';
 import { afterCodeStop, laterKey, today } from '../../lib/billing';
 import type { AfterCode } from '../../state/AppState';
-
-export function pathText(loc: Location, app: ReturnType<typeof useApp>): string {
-  const { profile, lang, t } = app;
-  if (loc.path[0] === 'core') {
-    const parts = [t.home];
-    if (loc.path.length > 1) parts.push(label(profile, profile.boards[loc.board].concept, lang));
-    return parts.join(' › ');
-  }
-  return `${t.tla} › ${label(profile, profile.boards[loc.board]?.concept ?? '', lang)}`;
-}
-
-/** The name of a board, as the person reads it: "Home", a folder's or an activity board's name. */
-function boardName(app: ReturnType<typeof useApp>, id: string): string {
-  return id === 'core' ? app.t.home : label(app.profile, app.profile.boards[id]?.concept ?? '', app.lang);
-}
 
 /** The word goes to that board (first empty place; nothing else moves) and the app shows where it is. */
 export function putOnBoard(app: ReturnType<typeof useApp>, board: string, concept: string) {
@@ -47,152 +26,6 @@ export function putOnBoard(app: ReturnType<typeof useApp>, board: string, concep
   // Once the board is drawn with its new word.
   setTimeout(() => app.showMeWhere(loc), 0);
   app.setOverlay(null);
-}
-
-/**
- * "Add to « the board on screen »", from the search: a word of the child's vocabulary is placed;
- * a word the boards do not know opens "Create a new word" already filled in. It changes the
- * board: outside caregiver mode the code comes first.
- */
-function useAddToBoard() {
-  const back = 'search' as const;
-  const app = useApp();
-  const board = boardOnScreen(app.profile, app);
-  const adult = app.editMode || app.freeEdit;
-  const from = app.overlay?.kind === back ? app.overlay : { kind: back };
-  return {
-    board,
-    label: app.t.addToBoard.replace('{board}', boardName(app, board)),
-    known: (concept: string) => (adult ? putOnBoard(app, board, concept) : app.setOverlay({ kind: 'pin', then: { kind: 'placeWord', concept, board }, back: from })),
-    fresh: (word: string) => {
-      const picker = { kind: 'picker' as const, create: true, word: word.trim(), back: from, onPick: (id: string) => putOnBoard(app, board, id) };
-      app.setOverlay(adult ? { ...picker, adult: true } : { kind: 'pin', then: { ...picker, adult: true }, back: from });
-    },
-  };
-}
-
-/**
- * Universal search (spec §11), 1 action from anywhere. First tab of the tools panel (ToolsPanel).
- * The field itself (type, say, draw) is the one used everywhere a word is looked for: `SearchBox`.
- */
-export function SearchBody() {
-  const app = useApp();
-  const { profile, lang, t } = app;
-  const [q, setQ] = useState('');
-  const results = useMemo(() => search(profile, q), [profile, q]);
-  // For the app's team (families who agreed): the search was used; it found nothing (counted once
-  // the person stops typing); something was chosen. Never the word that was looked for.
-  const used = useRef(false);
-  // Words the boards do not have yet, from the offline library ("chien" answered "no word found").
-  const add = useAddToBoard();
-  const lib = usePictoLibrary();
-  const later = useDeferredValue(q);
-  const extra = useMemo(
-    () => (lib ? libraryWords(lib, later, lang, results.flatMap((r) => availableLangs(profile.settings).map((l) => label(profile, r.concept, l)))) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lib, later, lang, profile],
-  );
-  const none = !!q.trim() && results.length === 0 && extra.length === 0 && later === q;
-  useEffect(() => {
-    if (q.trim() && !used.current) {
-      used.current = true;
-      countFeature('search');
-    }
-  }, [q]);
-  useEffect(() => {
-    if (!none) return;
-    const id = setTimeout(() => countFeature('searchNone'), 1500);
-    return () => clearTimeout(id);
-  }, [none, q]);
-
-  return (
-    <>
-      <SearchBox autoFocus value={q} onChange={setQ} placeholder={t.searchPlaceholder} lang={lang} />
-      {none ? <Text style={styles.muted}>{t.noResults}</Text> : null}
-      {results.map((r) => {
-        const loc = r.locations.find((l) => l.path[0] === 'core') ?? r.locations[0];
-        const others = availableLangs(profile.settings).filter((l) => l !== lang).map((l) => label(profile, r.concept, l));
-        return (
-          <View key={r.concept} style={styles.result}>
-            <SymbolView symbol={symbolOf(profile, r.concept)} size={52} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[styles.resultLabel, { writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]}>
-                {label(profile, r.concept, lang)}
-              </Text>
-              <Text style={styles.muted} numberOfLines={1}>
-                {others.join(' · ')}
-              </Text>
-              <Text style={styles.path} numberOfLines={1}>
-                {loc ? `${pathText(loc, app)} › ${label(profile, r.concept, lang)}` : t.notOnBoard}
-                {loc && !loc.visible ? `  (${t.hiddenAtLevel})` : ''}
-              </Text>
-            </View>
-            {/* A folder is found to see where it is: its name is not a word to say or to add. */}
-            {!isFolderName(profile, r.concept) && (
-              <>
-                <Btn
-                  small
-                  icon="volume"
-                  accessibilityLabel={t.speak}
-                  onPress={() => {
-                    countFeature('searchPick');
-                    app.speakConcept(r.concept);
-                  }}
-                />
-                <Btn
-                  small
-                  icon="plus"
-                  accessibilityLabel={t.add}
-                  onPress={() => {
-                    countFeature('searchPick');
-                    app.touchConcept(r.concept);
-                    app.setOverlay(null);
-                  }}
-                />
-              </>
-            )}
-            {loc ? (
-              <Btn small kind="primary" icon="target" label={t.showMe} onPress={() => {
-                  countFeature('searchPick');
-                  app.showMeWhere(loc);
-                }}
-              />
-            ) : (
-              // A word of the vocabulary that is on no board: it can be put on the one on screen.
-              !isFolderName(profile, r.concept) && <Btn small kind="primary" icon="plus" label={add.label} onPress={() => add.known(r.concept)} />
-            )}
-          </View>
-        );
-      })}
-      {extra.length > 0 && <Text style={styles.typedNote}>{t.inLibrary}</Text>}
-      {extra.map((w) => (
-        <View key={w.key} style={styles.result}>
-          <PictoThumb id={w.id} size={44} />
-          <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[styles.resultLabel, { writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]}>
-              {w.word}
-              {w.auto ? ' *' : ''}
-            </Text>
-            <Text style={styles.path} numberOfLines={1}>
-              {t.notOnBoard}
-            </Text>
-          </View>
-          <Btn small icon="volume" accessibilityLabel={t.speak} onPress={() => speakText(w.word, lang, profile.settings)} />
-          <Btn
-            small
-            icon="plus"
-            accessibilityLabel={t.addToSentence}
-            onPress={() => {
-              app.addText(w.word, [{ text: w.word, picto: w.key }]);
-              app.setOverlay(null);
-            }}
-          />
-          <Btn small kind="primary" icon="plus" label={add.label} onPress={() => add.fresh(w.word)} />
-        </View>
-      ))}
-      {extra.some((w) => w.auto) && <Text style={styles.muted}>* {t.pictoToReview}</Text>}
-    </>
-  );
 }
 
 /** Help button (spec §18): level 1 already spoken; level 2 choices; level 3 info on request. */

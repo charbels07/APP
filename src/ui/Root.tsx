@@ -37,6 +37,7 @@ import { NoVoiceNotice } from './VoiceCheck';
 import { DeviceFullNotice } from './DeviceFullNotice';
 import { CreditsHost, PictoCreditsPanel, type CreditsPage } from './PictoCredits';
 import { linkTarget } from '../lib/safety';
+import { folderStrings } from '../i18n/folders';
 import { AccessProvider } from '../state/access';
 import { Scanner } from './Scanner';
 
@@ -46,6 +47,8 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
   const app = useApp();
   const { view, overlay, editMode, t, profile } = app;
   const landscape = width >= height && width >= 700;
+  const place = profile.settings.barPlace ?? 'left';
+  const barSide = landscape && (place === 'left' || place === 'right');
   const currentBoard = useCurrentBoard();
   const compact = width < 700 || height < 600;
   // The pictogram credits, opened from a panel (Settings → About, the guide): drawn here, over
@@ -79,7 +82,7 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
       {view === 'tla' && <TlaScreen />}
       {view === 'schedule' && <ScheduleScreen />}
       {view === 'whiteboard' && <WhiteboardScreen />}
-      {(overlay?.kind === 'search' || overlay?.kind === 'model') && <ToolsPanel tool={overlay.kind} />}
+      {(overlay?.kind === 'search' || overlay?.kind === 'model') && <ToolsPanel />}
       {overlay?.kind === 'newFolder' && <NewFolderPanel board={overlay.board} index={overlay.index} />}
       {overlay?.kind === 'help' && <HelpPanel />}
       {overlay?.kind === 'pin' && <PinPanel />}
@@ -121,6 +124,16 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
             {app.demoCaption?.text ?? t.playingBanner}
           </Text>
           <Btn small kind="primary" icon="pause" label={t.stopDemo} onPress={app.stopPlaying} />
+        </View>
+      )}
+      {/* "One word at a time": the word to touch now; the board waits for the person's own touch. */}
+      {app.guided && (
+        <View style={[styles.banner, styles.playBanner]} accessibilityLiveRegion="polite">
+          <SymbolView symbol={symbolOf(profile, app.guided.concept)} size={34} />
+          <Text style={[styles.bannerText, styles.captionText]} numberOfLines={1}>
+            {folderStrings(profile.settings.uiLang).guidedTouch(label(profile, app.guided.concept, app.lang))}
+          </Text>
+          <Btn small kind="primary" icon="pause" label={t.stopDemo} onPress={app.stopGuided} />
         </View>
       )}
       {app.appLaunch && <AppLaunchBanner />}
@@ -180,13 +193,14 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
             return false;
           }}
         >
-          {landscape ? (
-            <View style={{ flex: 1, flexDirection: 'row' }}>
+          {/* Where the family put the bar (Settings → Universal bar); on an upright screen a side bar goes under the board. */}
+          {barSide ? (
+            <View style={{ flex: 1, flexDirection: place === 'right' ? 'row-reverse' : 'row' }}>
               <UniversalBar vertical />
               {main}
             </View>
           ) : (
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1, flexDirection: place === 'top' ? 'column-reverse' : 'column' }}>
               {main}
               <UniversalBar vertical={false} />
             </View>

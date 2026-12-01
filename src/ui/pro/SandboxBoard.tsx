@@ -33,7 +33,8 @@ function StartAt({ edit, view, overlay, onStarted }: { edit?: boolean; view?: 't
   const app = useApp();
   useEffect(() => {
     if (edit) app.setEditMode(true);
-    if (view === 'tla') app.openTla();
+    // A material that is one activity board opens on it; otherwise the list of boards.
+    if (view === 'tla') app.openTla(app.profile.tlaOrder.length === 1 ? app.profile.tlaOrder[0] : undefined);
     if (view === 'schedule') app.openSchedule();
     if (overlay)
       setTimeout(() => {

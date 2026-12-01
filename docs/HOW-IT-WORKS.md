@@ -722,6 +722,18 @@ and the bar's Lock button leads to the device's own lock.
 | Deleting it | A folder the family made can be deleted from its card's menu (two quick taps); the app's own folders cannot. |
 | Tests | `folderPlan.test.ts` (every list has its pictures, each word once, nothing sensitive), `guide.test.ts` (the guide names the two tabs and the new buttons). The word lists are a first version: to be read by the speech therapist. |
 
+## Round 42 — Folders of boards, core words in every folder, the bar where the family wants it (1 December 2026)
+
+| What | How |
+|---|---|
+| Core words in every folder | A folder of words shows, beside its own cards, the fourteen words every activity board carries (I, want, you, like, more, not, all done, stop, help me, what, look!, my turn, I like it, where): two columns on the left, two lines above on a narrow screen (`src/ui/CoreBlock.tsx`, `src/lib/coreWords.ts`). Drawn only: nothing is written in the folder, none of its cards moves. Switch scanning does not light them yet. |
+| Boards and sequences open on a list | "Boards" and the Schedule's sequences first show folders and names, nothing open; a touch opens a folder, then a board or a sequence; "Back" returns to the list (`src/ui/BoardFolders.tsx`). |
+| Folders for boards and sequences | In caregiver mode: "New folder", "Rename", delete (what it held stays), "Put in a folder" under each item; a board or a sequence made from inside a folder goes into it. Kept in `settings.boardFolders` (`src/lib/boardFolders.ts`), so it is saved, sent and merged like any setting. |
+| Where the bar is | Settings → Universal bar → "Bar position": Left (as before), Right, Top, Bottom (`settings.barPlace`). On an upright screen a side bar still goes under the board. |
+| Settings | No longer on the bar: they open from the banner of caregiver mode. The payment reminder's dot is on "Caregiver" only. |
+| The magnifying glass | One window, no tabs, no title: say or write a sentence, then "Show the whole sentence" (the animated hand, as before) or "One word at a time" (each word is lit and waits for the child's own touch, which puts it in the sentence; `startGuided` in `AppState.tsx`). "Find" (search a word, "Show me where", "Add to « board »") was removed with its tab. |
+| Tests | `boardFolders.test.ts`, `damagedBoard.test.ts` (folders and bar place of a wrong shape), `guide.test.ts`; the whole path tried in a browser on the demo build. |
+
 ## How everything is checked
 
 | Check | What it does |

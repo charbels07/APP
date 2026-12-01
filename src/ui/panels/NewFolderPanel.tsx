@@ -5,15 +5,19 @@
  * No search on this page, on purpose. Saving puts the folder card in the empty place that was
  * touched: no other card moves.
  */
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FOLDER_WORDS, folderPlan, folderWord } from '../../lib/folderPlan';
 import { pictoCredit, pictoRef } from '../../lib/pictoLibrary';
-import { pictoForWord, type PlanItem } from '../../lib/tlaPlanner';
+import type { PlanItem } from '../../lib/tlaPlanner';
 import type { Board, Cell } from '../../model/types';
 import { useApp, useBack } from '../../state/AppState';
 import { Btn, Field, Panel } from '../common';
-import { PictoThumb, usePictoLibrary } from '../PictoPicker';
+import { PictoSearch, PictoThumb, usePictoLibrary } from '../PictoPicker';
+import { folderStrings } from '../../i18n/folders';
+import { deleteMedia } from '../../lib/media';
+import { pickPhoto } from '../../lib/photos';
+import { MediaThumb, OwnLibrary, PictureSources, type PictureSource } from './CaregiverPanels';
 import { C } from '../theme';
 import { conceptMaker, planCaption } from './NewTlaPanel';
 
@@ -36,6 +40,23 @@ export function NewFolderPanel({ board, index }: { board: string; index: number 
   const [word, setWord] = useState('');
   const [noPicture, setNoPicture] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The folder's own picture: the pictogram of its name is suggested, another one can be chosen, or
+  // a picture of the family's ("Your library").
+  const f = folderStrings(ui);
+  const [source, setSource] = useState<PictureSource>('pictos');
+  const [picto, setPicto] = useState<number | undefined>();
+  const [pictoTouched, setPictoTouched] = useState(false);
+  const [photo, setPhoto] = useState<string | undefined>();
+  const kept = useRef(false);
+  const photoRef = useRef(photo);
+  photoRef.current = photo;
+  // A photo chosen for a folder that was not made in the end is not left on the device.
+  useEffect(
+    () => () => {
+      if (photoRef.current && !kept.current) deleteMedia(photoRef.current);
+    },
+    [],
+  );
   const words = useMemo(
     () => [...suggested.filter((x) => !removed.includes(x.id) && !added.some((a) => a.id === x.id)), ...added].slice(0, FOLDER_WORDS),
     [suggested, removed, added],
@@ -68,10 +89,9 @@ export function NewFolderPanel({ board, index }: { board: string; index: number 
       const cid = await conceptFor(item);
       if (cid && !concepts.includes(cid)) concepts.push(cid);
     }
-    // The folder's own picture: the one of its name, when the library has it.
-    const picture = pictoForWord(lib, title, lang);
-    const symbol = picture !== undefined ? await pictoRef(picture).catch(() => undefined) : undefined;
-    const credit = symbol && picture !== undefined ? await pictoCredit(picture).catch(() => undefined) : undefined;
+    // The folder's own picture: the family's photo, else the pictogram chosen (or suggested) for its name.
+    const symbol = photo ? ({ kind: 'media', name: photo } as const) : picto !== undefined ? await pictoRef(picto).catch(() => undefined) : undefined;
+    const credit = !photo && symbol && picto !== undefined ? await pictoCredit(picto).catch(() => undefined) : undefined;
     const cols = concepts.length > 12 ? 6 : 4;
     const rows = Math.max(3, Math.ceil(concepts.length / cols));
     const cells: (Cell | null)[] = Array.from({ length: rows * cols }, (_, i) => (concepts[i] ? { concept: concepts[i] } : null));
@@ -86,6 +106,7 @@ export function NewFolderPanel({ board, index }: { board: string; index: number 
       d.boards[folderId] = made;
       target.cells[index] = { concept: conceptId, folder: folderId, ...(target.kind === 'core' ? { level: 1 as const } : {}) };
     });
+    kept.current = true;
     setBusy(false);
     app.setOverlay(null);
   };
@@ -96,6 +117,49 @@ export function NewFolderPanel({ board, index }: { board: string; index: number 
       {lib === null && <Text style={styles.note}>{t.pictoLoading}</Text>}
       {name.trim() ? (
         <>
+          <Text style={styles.title}>{f.folderPicture}</Text>
+          <PictureSources value={source} onChange={setSource} />
+          {photo && (
+            <View style={styles.row}>
+              <MediaThumb name={photo} size={64} />
+              <Text style={[styles.note, { flex: 1 }]}>{t.pictureChosen}</Text>
+              <Btn
+                small
+                icon="x"
+                accessibilityLabel={f.removePicture}
+                onPress={() => {
+                  deleteMedia(photo);
+                  setPhoto(undefined);
+                }}
+              />
+            </View>
+          )}
+          {source === 'photo' && (
+            <OwnLibrary
+              onPick={async (from) => {
+                const n = await pickPhoto(from);
+                if (!n) return;
+                if (photo) deleteMedia(photo);
+                setPhoto(n);
+              }}
+            />
+          )}
+          {source === 'pictos' && !photo && (
+            <PictoSearch
+              query={later}
+              showInput={false}
+              max={12}
+              lang={lang}
+              selectedId={picto}
+              onResults={(ids) => {
+                if (!pictoTouched) setPicto(ids[0]);
+              }}
+              onPick={(id) => {
+                setPictoTouched(true);
+                setPicto(id);
+              }}
+            />
+          )}
           <Text style={styles.title}>{`${t.topicWords} (${words.length})`}</Text>
           <Text style={styles.note}>{t.folderHint}</Text>
           <View style={styles.grid}>

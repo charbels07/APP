@@ -734,6 +734,16 @@ and the bar's Lock button leads to the device's own lock.
 | The magnifying glass | One window, no tabs, no title: say or write a sentence, then "Show the whole sentence" (the animated hand, as before) or "One word at a time" (each word is lit and waits for the child's own touch, which puts it in the sentence; `startGuided` in `AppState.tsx`). "Find" (search a word, "Show me where", "Add to « board »") was removed with its tab. |
 | Tests | `boardFolders.test.ts`, `damagedBoard.test.ts` (folders and bar place of a wrong shape), `guide.test.ts`; the whole path tried in a browser on the demo build. |
 
+## Round 43 — Same-size cards in folders, pictures for folders, sliding boards into folders (1 December 2026)
+
+| What | How |
+|---|---|
+| Same size | In a folder of words the core words are drawn exactly as big as the folder's own cards: they take as many lines as the folder, and the width is shared (`BoardScreen.tsx`, `CoreBlock.tsx`). "be" joins them, after "want" (`FOLDER_CORE`); the activity boards' own core block is unchanged. |
+| A picture for a folder | A new folder of words chooses its picture when it is made (suggested pictogram, another one, or a photo); "Folder name and picture" in the open folder changes it later. A folder of boards or of sequences is offered a picture as soon as it is created, and "Picture" in the open folder changes it (`BoardFolder.image`, `FolderPicturePanel`). |
+| Sliding into a folder | Caregiver mode, list of boards or of sequences: hold a card, slide it onto a folder (`BoardFolders.tsx`, same gesture as moving a card on a board). "Put in a folder" stays under each card. |
+| A full folder or activity board | In caregiver mode a banner offers "Add a line" or "Add a column": empty places appear, the pictograms get a little smaller, every word keeps its line and column (`FullBoard.tsx`, `growBoard`). The main board does not grow. Not tried in a browser, only by its test. |
+| Tests | `boardFolders.test.ts`; a browser run with a mouse and with simulated touches. Not tried on a real iPad from here. |
+
 ## How everything is checked
 
 | Check | What it does |

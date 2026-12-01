@@ -1,6 +1,6 @@
 /**
  * The core words beside every folder (owner's request, 1 December 2026): the same fourteen words
- * every activity board carries (`TLA_CORE`, `TLA_FUNCTIONS`), always at the same place, so the
+ * every activity board carries (`TLA_CORE`, `TLA_FUNCTIONS`), always in the same order, so the
  * child can say "I want", "more", "not" without going back to the main board.
  * Drawn only: the folder's stored cards are not changed and none of them moves.
  */
@@ -12,11 +12,10 @@ import { useApp } from '../state/AppState';
 import { CellView } from './Grid';
 
 const GAP = 6;
-/** `across`: how many cards per line (2 beside the folder, more above it on a narrow screen). */
-export function CoreBlock({ words, across, width, height }: { words: string[]; across: number; width: number; height: number }) {
+/** `across` cards per line on `lines` lines: chosen by the folder's screen so that these cards are exactly as big as the folder's own. */
+export function CoreBlock({ words, across, lines, width, height }: { words: string[]; across: number; lines: number; width: number; height: number }) {
   const app = useApp();
   const { profile, lang, editMode, wiggle } = app;
-  const lines = Math.ceil(words.length / across);
   const w = (width - GAP * (across - 1)) / across;
   const h = (height - GAP * (lines - 1)) / lines;
   const press = useCallback(

@@ -6,6 +6,7 @@ import { onboardingStrings } from '../../i18n/onboarding';
 import { editStrings } from '../../i18n/edit';
 import { boardToolsStrings } from '../../i18n/boardTools';
 import { folderStrings } from '../../i18n/folders';
+import { setFolderImage } from '../../lib/boardFolders';
 import { accessStrings } from '../../i18n/access';
 import { DWELL_TIMES } from '../../lib/dwell';
 import { SCAN_LOOPS, SCAN_SPEEDS, scanOf } from '../../lib/scanning';
@@ -64,7 +65,7 @@ import { normalize } from '../../lib/search';
  * allowed to see of the person's pictures (the tablet asks the first time; a browser has nothing
  * to ask, it only hands over the chosen picture).
  */
-function OwnLibrary({ onPick }: { onPick: (from: 'library' | 'camera') => void | Promise<void> }) {
+export function OwnLibrary({ onPick }: { onPick: (from: 'library' | 'camera') => void | Promise<void> }) {
   const { t } = useApp();
   const [access, setAccess] = useState<LibraryAccess | null>(null);
   const look = useCallback(() => void libraryAccess().then(setAccess), []);
@@ -170,6 +171,8 @@ export function CaregiverOverlay() {
       return <MoveToTlaPanel />;
     case 'scene':
       return <ScenePanel id={overlay.id} />;
+    case 'folderPicture':
+      return <FolderPicturePanel id={overlay.id} />;
     default:
       return null;
   }
@@ -245,6 +248,60 @@ function ScenePanel({ id }: { id: string }) {
           }}
           style={{ flexGrow: 1 }}
         />
+        <Btn kind="primary" icon="check" label={t.close} onPress={done} style={{ flexGrow: 1 }} />
+      </View>
+    </Panel>
+  );
+}
+
+/** The picture of a folder of boards or of sequences: a photo of the family's, or a pictogram of the library. */
+function FolderPicturePanel({ id }: { id: string }) {
+  const app = useApp();
+  const { profile, t } = app;
+  const f = folderStrings(profile.settings.uiLang);
+  const [source, setSource] = useState<PictureSource>('photo');
+  const folder = (profile.settings.boardFolders ?? []).find((x) => x.id === id);
+  if (!folder) return null;
+  const done = () => app.setOverlay(null);
+  const setImage = (next: SymbolRef | undefined) => {
+    app.update((d) => {
+      const old = (d.settings.boardFolders ?? []).find((x) => x.id === id)?.image;
+      // A photo that is replaced or removed is kept 30 days, like any other.
+      if (old?.kind === 'media' && (!next || next.kind !== 'media' || next.name !== old.name)) void eraseLater([old.name]);
+      setFolderImage(d.settings, id, next);
+    });
+    done();
+  };
+  return (
+    <Panel title={`${f.picture} — ${folder.name}`} onClose={done} tone="edit">
+      {folder.image ? (
+        <View style={{ alignItems: 'center' }}>
+          <SymbolView symbol={folder.image} size={96} />
+        </View>
+      ) : null}
+      <PictureSources value={source} onChange={setSource} />
+      {source === 'photo' && (
+        <OwnLibrary
+          onPick={async (from) => {
+            const name = await pickPhoto(from);
+            if (!name) return;
+            countFeature('photo');
+            setImage({ kind: 'media', name });
+          }}
+        />
+      )}
+      {source === 'pictos' && (
+        <PictoSearch
+          initialQuery={folder.name}
+          lang={profile.settings.uiLang}
+          onPick={async (pid) => {
+            const ref = await pictoRef(pid).catch(() => undefined);
+            if (ref) setImage(ref);
+          }}
+        />
+      )}
+      <View style={[s.row, { flexWrap: 'wrap' }]}>
+        {folder.image && <Btn kind="danger" icon="trash" label={f.removePicture} onPress={() => setImage(undefined)} style={{ flexGrow: 1 }} />}
         <Btn kind="primary" icon="check" label={t.close} onPress={done} style={{ flexGrow: 1 }} />
       </View>
     </Panel>
@@ -617,10 +674,10 @@ function VoicesUsed({ st }: { st: Profile['settings'] }) {
   );
 }
 
-type PictureSource = 'pictos' | 'photo';
+export type PictureSource = 'pictos' | 'photo';
 
 /** Where a word's picture comes from: the app's library of pictograms, or the person's own pictures. */
-function PictureSources({ value, onChange }: { value: PictureSource; onChange: (v: PictureSource) => void }) {
+export function PictureSources({ value, onChange }: { value: PictureSource; onChange: (v: PictureSource) => void }) {
   const { t } = useApp();
   // For the app's team (families who agreed): the way to a photo ("Your library") was on screen.
   useSeen('photo');
@@ -702,7 +759,7 @@ function AppLinkEditor({ conceptId }: { conceptId: string }) {
 }
 
 /** Thumbnail of a picture already saved for a word being created. */
-function MediaThumb({ name, size }: { name: string; size: number }) {
+export function MediaThumb({ name, size }: { name: string; size: number }) {
   const uri = useMediaUri(name);
   return uri ? (
     <Image source={{ uri }} style={{ width: size, height: size, borderRadius: 8 }} resizeMode="cover" />

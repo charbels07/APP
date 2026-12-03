@@ -219,14 +219,14 @@ const BASE: BaseChapter[] = [
     title: { fr: 'Le planning', en: 'The schedule' },
     steps: {
       fr: [
-        'Planning montre la journée en images : Maintenant, Ensuite, puis toutes les étapes. Les séquences s’ouvrent comme les TLA : d’abord les dossiers et les noms, puis touchez une séquence ; en mode accompagnant, Nouveau dossier et Ranger dans un dossier.',
-        'Fait passe à l’étape suivante. Certaines étapes ouvrent leur TLA ou lancent un minuteur.',
+        'Planning montre la journée en images. Une séquence ouverte montre ses étapes côte à côte, une flèche de l’une à l’autre : D’abord, Ensuite, Puis… Enfin. Toucher une étape la dit et l’encadre. Les séquences s’ouvrent comme les TLA : d’abord les dossiers et les noms, puis touchez une séquence ; en mode accompagnant, Nouveau dossier et Ranger dans un dossier.',
+        'Sous les étapes, Fait coche l’étape encadrée et passe à la suivante. Certaines étapes ouvrent leur TLA ou lancent un minuteur.',
         'D’abord / Ensuite : seulement deux images (« d’abord les devoirs, ensuite le parc »).',
         'Semaine et Mois (si activés dans Réglages → Tableau → Barre universelle, sous Planning) : les activités de chaque jour, et un calendrier des événements. Toucher un jour dit son nom.',
       ],
       en: [
-        'Schedule shows the day in pictures: Now, Next, then all the steps. Sequences open the same way as activity boards: first the folders and the names, then touch a sequence; in caregiver mode, New folder and Put in a folder.',
-        'Done moves to the next step. Some steps open their activity board or start a timer.',
+        'Schedule shows the day in pictures. An open sequence shows its steps side by side, an arrow from each to the next: First, Next, Then… Last. Touching a step says it and frames it. Sequences open the same way as activity boards: first the folders and the names, then touch a sequence; in caregiver mode, New folder and Put in a folder.',
+        'Under the steps, Done ticks the framed step and moves to the next one. Some steps open their activity board or start a timer.',
         'First / Then: just two pictures (“first homework, then the park”).',
         'Week and Month (if turned on in Settings → Board → Universal bar, under Schedule): each day’s activities, and a calendar of events. Touching a day says its name.',
       ],
@@ -819,8 +819,8 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   schedule: {
     title: 'الجدول',
     steps: [
-      '«الجدول» يعرض اليوم بالصور: «الآن»، «بعد ذلك»، ثم كل الخطوات. تُفتح التسلسلات كما تُفتح اللوحات: المجلدات والأسماء أولاً، ثم المس تسلسلاً؛ وفي وضع المرافق «مجلد جديد» و«وضع في مجلد».',
-      '«تمّ» ينتقل إلى الخطوة التالية. بعض الخطوات تفتح لوحتها أو تشغّل مؤقتاً.',
+      '«الجدول» يعرض اليوم بالصور. التسلسل المفتوح يعرض خطواته جنباً إلى جنب، وسهم من كل خطوة إلى التي تليها: «أولاً»، «بعد ذلك»، «ثم»… «أخيراً». لمس خطوة يقولها ويضع حولها إطاراً. تُفتح التسلسلات كما تُفتح اللوحات: المجلدات والأسماء أولاً، ثم المس تسلسلاً؛ وفي وضع المرافق «مجلد جديد» و«وضع في مجلد».',
+      'تحت الخطوات، «تمّ» يضع علامة على الخطوة المؤطَّرة وينتقل إلى التالية. بعض الخطوات تفتح لوحتها أو تشغّل مؤقتاً.',
       '«أولاً / ثم»: صورتان فقط («أولاً الفروض، ثم الحديقة»).',
       '«الأسبوع» و«الشهر» (إذا فُعّلا في الإعدادات ← اللوحة ← الشريط الدائم، تحت «الجدول»): نشاطات كل يوم، ورزنامة المناسبات. لمس يوم يقول اسمه.',
     ],

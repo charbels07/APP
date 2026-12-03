@@ -86,6 +86,11 @@
   the device has no man's. Chrome's
   "Google" voices cannot change height: a child's voice prefers another voice of the device. The boy has not
   been confirmed by the owner's ear: change its numbers only with them.
+- A voice that needs internet (owner's request, 3 December 2026; `needsInternet` in `src/lib/voices.ts`: a
+  browser's remote voices, Edge's "Online (Natural)", Android's "-network") keeps a voice of the device beside
+  it (`spare` in `src/lib/speech.ts`): used at once when the browser says "offline", and when the chosen voice
+  fails or has not started after 2 s (then for 2 minutes). Which voice is chosen with a connection did not
+  change (only Android's "-local" before the same "-network"): do not re-rank voices for this.
 - Vibration: removed on purpose (owner's decision, November 2026): no vibration anywhere (touch, timer,
   dragging) and no switch for it. Do not add `expo-haptics` or `navigator.vibrate` back unless asked.
 - "Create a new word" offers a recording in the board's language ("Your voice for this word (optional)",

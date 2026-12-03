@@ -8,7 +8,7 @@ import { Platform } from 'react-native';
 import type { Lang, Settings } from '../model/types';
 import type { Segment } from './grammar';
 import { speechTag } from './lexicon';
-import { chooseVoice, forVoice, langsWithoutVoice, plainKind, voiceGender, type VoiceChoice, type VoiceGender, type VoiceInfo } from './voices';
+import { chooseVoice, forVoice, langsWithoutVoice, needsInternet, plainKind, voiceGender, type VoiceChoice, type VoiceGender, type VoiceInfo } from './voices';
 import { mediaUri } from './media';
 import { countSpeed } from './product';
 import { spanOfName, type Span } from './trimSilence';
@@ -36,17 +36,42 @@ export function stopSpeech(): void {
 /** Progress while speaking: segment index and character offset of the word being said. */
 export type SpeechProgress = (segment: number, charIndex: number) => void;
 
-function speakOne(text: string, lang: Lang, settings: Settings, onWord?: (charIndex: number) => void, onStart?: () => void): Promise<void> {
+/** How long a voice that needs internet may take to start before a voice of the device says the word. */
+const START_WAIT = 2000;
+/** After a voice failed, the device's own voice is used straight away for this long (no wait at each word). */
+const SPARE_FOR = 2 * 60 * 1000;
+let spareUntil = 0;
+
+/** The browser says there is no connection (tablet apps cannot tell: `undefined`). */
+const knownOffline = () => (globalThis as { navigator?: { onLine?: boolean } }).navigator?.onLine === false;
+
+/** The voice to use now: the chosen one, or the device's own while the chosen one cannot answer. */
+function voiceNow(lang: Lang, settings: Settings): VoiceChoice {
   // Until the device's voices are known, the pitch already follows the chosen voice.
-  const choice =
-    plan[lang] ?? chooseVoice([], lang, speechTag(lang), plainKind(settings), settings.voiceAge ?? 'adult');
+  const choice = plan[lang] ?? chooseVoice([], lang, speechTag(lang), plainKind(settings), settings.voiceAge ?? 'adult');
+  return choice.online && (knownOffline() || Date.now() < spareUntil) ? spareFor(lang, choice) : choice;
+}
+/** What says the word when `choice` cannot: a voice that is on the device, else the device's default voice. */
+const spareFor = (lang: Lang, choice: VoiceChoice): VoiceChoice => spare[lang] ?? { pitch: choice.pitch, exact: false };
+
+/** Answers false when the voice said nothing at all (an error before any sound, or no start in time). */
+function sayWith(
+  choice: VoiceChoice,
+  text: string,
+  lang: Lang,
+  settings: Settings,
+  onWord?: (charIndex: number) => void,
+  onStart?: () => void,
+): Promise<boolean> {
   return new Promise((resolve) => {
     let settled = false;
-    const done = () => {
-      if (!settled) {
-        settled = true;
-        resolve();
-      }
+    let begun = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const done = (said = true) => {
+      if (settled) return;
+      settled = true;
+      timers.forEach(clearTimeout);
+      resolve(said);
     };
     Speech.speak(forVoice(text), {
       language: speechTag(lang),
@@ -54,16 +79,46 @@ function speakOne(text: string, lang: Lang, settings: Settings, onWord?: (charIn
       voice: choice.id,
       // The voice as it is (1), raised for a child, or lowered / raised when the device has no voice of the chosen kind.
       pitch: choice.pitch,
-      onStart,
-      onDone: done,
-      onStopped: done,
-      onError: done,
+      onStart: () => {
+        begun = true;
+        onStart?.();
+      },
+      onDone: () => done(),
+      onStopped: () => done(),
+      onError: () => done(begun),
       // iOS / Android / browsers report each word as it starts (charIndex in `text`).
-      onBoundary: onWord ? (ev: unknown) => onWord((ev as { charIndex?: number })?.charIndex ?? 0) : undefined,
+      onBoundary: (ev: unknown) => {
+        begun = true;
+        onWord?.((ev as { charIndex?: number })?.charIndex ?? 0);
+      },
     });
+    // A voice that needs internet and has not started: it will not (no connection, a slow one).
+    if (choice.online)
+      timers.push(
+        setTimeout(() => {
+          if (settled || begun) return;
+          done(false);
+          Speech.stop().catch(() => {});
+        }, START_WAIT),
+      );
     // Some browser engines never fire end events: don't block the queue forever.
-    setTimeout(done, 2500 + text.length * 140);
+    timers.push(setTimeout(done, 2500 + text.length * 140));
   });
+}
+
+/**
+ * Says a text with the chosen voice. A voice that fails before any sound (a voice that needs internet
+ * on a device without connection, a voice the device no longer has) is replaced at once by a voice of
+ * the device: the child is never left without a voice.
+ */
+async function speakOne(text: string, lang: Lang, settings: Settings, onWord?: (charIndex: number) => void, onStart?: () => void): Promise<void> {
+  const mine = generation;
+  const choice = voiceNow(lang, settings);
+  if (await sayWith(choice, text, lang, settings, onWord, onStart)) return;
+  // Stopped on purpose (another word, "Stop"): nothing is said again. No other voice to try: nothing either.
+  if (mine !== generation || !choice.id) return;
+  if (choice.online) spareUntil = Date.now() + SPARE_FOR;
+  await sayWith(spareFor(lang, choice), text, lang, settings, onWord, onStart);
 }
 
 /** How long a recording may take to load before the device's voice says the word instead. */
@@ -208,7 +263,7 @@ async function saySegments(segments: Segment[], settings: Settings, mine: number
 export function speakPreview(text: string, lang: Lang, settings: Settings): void {
   if (talking === generation || !text.trim()) return;
   Speech.stop().catch(() => {});
-  const choice = plan[lang] ?? chooseVoice([], lang, speechTag(lang), plainKind(settings), settings.voiceAge ?? 'adult');
+  const choice = voiceNow(lang, settings);
   Speech.speak(forVoice(text), {
     language: speechTag(lang),
     rate: Math.min(2, (settings.speechRate || 1) * 1.3),
@@ -233,7 +288,7 @@ let voiceList: Promise<VoiceInfo[]> | null = null;
 function deviceVoices(): Promise<VoiceInfo[]> {
   voiceList ??= Promise.race([
     Speech.getAvailableVoicesAsync()
-      .then((vs) => vs.map((v) => ({ id: v.identifier, name: v.name, language: v.language ?? '', quality: String(v.quality ?? '') })))
+      .then((vs) => vs.map((v) => ({ id: v.identifier, name: v.name, language: v.language ?? '', quality: String(v.quality ?? ''), online: (v as { localService?: boolean }).localService === false })))
       .catch(() => [] as VoiceInfo[]),
     new Promise<VoiceInfo[]>((r) => setTimeout(() => r([]), 3000)),
   ]).then((vs) => {
@@ -250,15 +305,22 @@ export async function missingVoices(langs: Lang[]): Promise<Lang[]> {
 
 /** Voice and pitch used for each language, from Settings → Voice (woman, man, girl or boy). */
 let plan: Partial<Record<Lang, VoiceChoice>> = {};
+/** For a chosen voice that needs internet: the same kind of voice among those that are on the device. */
+let spare: Partial<Record<Lang, VoiceChoice>> = {};
 
 // Arabic uses the device's standard Arabic voice whatever the family's dialect: the voices of each
 // country were listened to by a native speaker and judged not good enough (the dialect only changes the words).
 export async function prepareVoices(settings: Settings): Promise<Record<Lang, VoiceChoice>> {
   const voices = await deviceVoices();
   const next = {} as Record<Lang, VoiceChoice>;
-  for (const l of ['fr', 'en', 'ar'] as Lang[])
+  const onDevice = voices.filter((v) => !needsInternet(v));
+  const kept: Partial<Record<Lang, VoiceChoice>> = {};
+  for (const l of ['fr', 'en', 'ar'] as Lang[]) {
     next[l] = chooseVoice(voices, l, speechTag(l), plainKind(settings), settings.voiceAge ?? 'adult');
+    if (next[l].online) kept[l] = chooseVoice(onDevice, l, speechTag(l), plainKind(settings), settings.voiceAge ?? 'adult');
+  }
   plan = next;
+  spare = kept;
   return next;
 }
 

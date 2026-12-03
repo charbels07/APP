@@ -26,7 +26,17 @@ export interface VoiceInfo {
   name: string;
   language: string;
   quality?: string;
+  /** The device says this voice is not on it (a browser's `localService: false`). */
+  online?: boolean;
 }
+
+/**
+ * True for a voice that only speaks with internet: a browser's remote voices (Chrome's "Google …",
+ * Edge's "… Online (Natural)") and Android's "…-network" voices. Without a connection they say
+ * nothing, so the board keeps a voice of the device ready beside them (`prepareVoices`).
+ */
+export const needsInternet = (v: Pick<VoiceInfo, 'id' | 'name' | 'online'>) =>
+  v.online === true || /-network\b|online \(natural\)/i.test(`${v.id} ${v.name}`);
 
 const FEMALE = new Set([
   // French
@@ -106,6 +116,8 @@ export interface VoiceChoice {
   pitch: number;
   /** A voice of the requested kind exists; false = default voice pitched towards it. */
   exact: boolean;
+  /** Only there (true) when the voice needs internet: see `needsInternet`. */
+  online?: true;
 }
 
 /**
@@ -172,7 +184,7 @@ export function optionParts(o: VoiceOption): { voiceKind: VoiceGender; voiceAge:
 }
 const clamp = (p: number) => Math.min(2, Math.max(0.5, +p.toFixed(2)));
 
-export function chooseVoice(
+function choose(
   voices: VoiceInfo[],
   lang: Lang,
   tag: string,
@@ -199,7 +211,10 @@ export function chooseVoice(
   // voice of the device comes first when there is one.
   const fixedHeight = (v: VoiceInfo) => child && /^google /i.test(v.name);
   const score = (v: VoiceInfo) =>
-    (local(v) ? 8 : 0) + (isRobotic(v) ? -16 : 0) + (fixedHeight(v) ? -6 : 0) + (isNatural(v) ? 4 : 0) + (locale(v) === tag.toLowerCase() ? 2 : 0);
+    (local(v) ? 8 : 0) + (isRobotic(v) ? -16 : 0) + (fixedHeight(v) ? -6 : 0) + (isNatural(v) ? 4 : 0) + (locale(v) === tag.toLowerCase() ? 2 : 0) +
+    // Android offers most voices twice, on the tablet ("-local") and over the internet ("-network"):
+    // the one on the tablet first. Elsewhere the choice is unchanged (the voices were judged by ear).
+    (androidCode(v) && needsInternet(v) ? -1 : 0);
   if (kind === 'device') {
     // The device's default voice, unless it has a voice of the family's own dialect.
     const own = forLang.filter(local).sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name))[0];
@@ -233,6 +248,12 @@ export function chooseVoice(
   // the pitch it always had.
   const towards = kind === 'm' ? (lang !== 'ar' ? 0.7 : 0.8) : 1.2;
   return { pitch: clamp(towards), exact: false };
+}
+
+export function chooseVoice(...args: Parameters<typeof choose>): VoiceChoice {
+  const c = choose(...args);
+  const v = c.id ? args[0].find((x) => x.id === c.id) : undefined;
+  return v && needsInternet(v) ? { ...c, online: true } : c;
 }
 
 /**

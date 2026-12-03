@@ -18,7 +18,8 @@ import { useSeen } from "../Seen";
 import { SymbolView } from "../SymbolView";
 import { C, radius } from "../theme";
 import { MonthView, WeekView } from "./PlansViews";
-import { checked } from '../a11y';
+import { pressed } from '../a11y';
+import { stepPlace } from '../../lib/stepNames';
 import { FolderList } from '../BoardFolders';
 
 export const scheduleTitle = (
@@ -33,11 +34,6 @@ export function ScheduleScreen() {
   const { profile, lang, t, editMode } = app;
   // Phone width: a wider "now" card, small buttons, no arrow between the two cards.
   const narrow = useWindowDimensions().width < 500;
-  // Height of the row of steps: its pictures take the room that is left.
-  const [seqH, setSeqH] = useState(0);
-  const stepSize = seqH
-    ? Math.round(Math.max(30, Math.min(64, seqH - 110)))
-    : 64;
   const [mode, setMode] = useState<"sequence" | "firstThen" | "week" | "month">(
     "sequence",
   );
@@ -119,10 +115,6 @@ export function ScheduleScreen() {
               <Icon name="chevronLeft" size={26} />
               <Text style={styles.backText}>{t.back}</Text>
             </Pressable>
-            <SymbolView symbol={symbolOf(profile, schedule.concept)} size={30} />
-            <Text style={styles.seqTitle} numberOfLines={1}>
-              {scheduleTitle(schedule, profile, lang)}
-            </Text>
             {editMode && (
               <Btn
                 small
@@ -225,121 +217,174 @@ export function ScheduleScreen() {
           }
         />
       ) : (
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.dayPlan}>
-          <View style={[styles.bigRow, styles.bigRowMin, { flex: 1.25 }]}>
-            {!steps.length ? (
-              // No sequence, or one without steps: never "All done" for what was never there.
-              <View style={[styles.big, styles.empty]}>
-                <Text style={styles.emptyText}>{schedule ? t.noStepsYet : t.noSequence}</Text>
-              </View>
-            ) : current ? (
-              <BigCard
-                heading={t.now}
-                conceptId={current.concept}
-                tone="now"
-                onPress={() => app.speakConcept(current.concept)}
-                narrow={narrow}
-                actions={
-                  <StepActions
-                    step={current}
-                    onDone={() => toggleDone(current.id)}
-                    compact={narrow}
-                  />
-                }
+        <SequenceSheet
+          key={schedule?.id}
+          title={schedule ? scheduleTitle(schedule, profile, lang) : ""}
+          steps={steps}
+          empty={schedule ? t.noStepsYet : t.noSequence}
+          onDone={toggleDone}
+          narrow={narrow}
+        />
+      )}
+    </View>
+  );
+}
+
+/**
+ * An open sequence (owner's request, 3 December 2026, after a TD Snap video): one sheet, the
+ * sequence's name, then the steps side by side under First / Next / Then / Last, an arrow from
+ * each to the next. A touch says the step and frames it; what the framed step offers (Done, its
+ * activity board, its timer) is under the row. Before any touch the step to do now is framed.
+ */
+function SequenceSheet({
+  title,
+  steps,
+  empty,
+  onDone,
+  narrow,
+}: {
+  title: string;
+  steps: ScheduleStep[];
+  empty: string;
+  onDone: (stepId: string) => void;
+  narrow: boolean;
+}) {
+  const app = useApp();
+  const { profile, lang, t } = app;
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const framed =
+    steps.find((s) => s.id === picked) ?? steps.find((s) => !s.done);
+  const n = steps.length;
+  const arrow = narrow ? 26 : 44;
+  // Every step on one line when the screen allows it; otherwise lines of the same length
+  // (seven steps: four then three), each ending with the arrow that leads to the next line.
+  const minCard = narrow ? 104 : 124;
+  const width = box ? box.w - 24 : 0;
+  const fits = Math.max(1, Math.floor((width + arrow + 4) / (minCard + arrow + 4)));
+  const lines = Math.max(1, Math.ceil(n / fits));
+  const perLine = Math.max(1, Math.ceil(n / lines));
+  const widest = box
+    ? Math.round(
+        Math.max(minCard, Math.min(230, (width - perLine * (arrow + 4)) / perLine)),
+      )
+    : 170;
+  // The pictures take the height that is left; a short screen scrolls.
+  const pic = Math.round(
+    Math.max(
+      56,
+      Math.min(widest - 20, box ? (box.h - 130) / lines - 96 : widest - 20),
+    ),
+  );
+  // On a low screen the pictures are small: the cards stay close to them.
+  const cardW = Math.max(minCard, Math.min(widest, pic + 70));
+  const rows = Array.from({ length: lines }, (_, r) =>
+    steps.slice(r * perLine, (r + 1) * perLine),
+  );
+  const names = { first: t.first, next: t.next, then: t.seqThen, last: t.last };
+  return (
+    <View
+      style={styles.sheet}
+      onLayout={(e: LayoutChangeEvent) => {
+        const { width, height } = e.nativeEvent.layout;
+        setBox((b) =>
+          b && Math.abs(b.w - width) < 1 && Math.abs(b.h - height) < 1
+            ? b
+            : { w: width, h: height },
+        );
+      }}
+    >
+      <ScrollView contentContainerStyle={styles.sheetBody}>
+        <Text style={styles.sheetTitle} accessibilityRole="header">
+          {title}
+        </Text>
+        {!n ? (
+          // No sequence, or one without steps: never "All done" for what was never there.
+          <Text style={styles.emptyText}>{empty}</Text>
+        ) : (
+          <>
+            {rows.map((row, r) => (
+            <View key={r} style={styles.stepRow}>
+              {row.map((st, k) => {
+                const i = r * perLine + k;
+                const word = label(profile, st.concept, lang);
+                const name = names[stepPlace(i, n)];
+                const on = framed?.id === st.id;
+                return (
+                  <React.Fragment key={st.id}>
+                    <View style={{ width: cardW, alignItems: "center", gap: 6 }}>
+                      <Text style={styles.stepName} numberOfLines={1}>
+                        {name}
+                      </Text>
+                      <Pressable
+                        onPress={() => {
+                          setPicked(st.id);
+                          app.speakConcept(st.concept);
+                        }}
+                        style={[
+                          styles.stepCard,
+                          on && styles.stepOn,
+                          st.done && styles.stepDone,
+                        ]}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${name} : ${word}${st.done ? `, ${t.doneLabel}` : ""}`}
+                        {...pressed(on)}
+                      >
+                        <SymbolView
+                          symbol={symbolOf(profile, st.concept)}
+                          size={pic}
+                        />
+                        <Text
+                          style={[
+                            styles.stepLabel,
+                            narrow && { fontSize: 14, lineHeight: 18, minHeight: 36 },
+                            { writingDirection: isRtl(lang) ? "rtl" : "ltr" },
+                          ]}
+                          numberOfLines={2}
+                        >
+                          {word}
+                        </Text>
+                        {st.done && (
+                          <View style={styles.doneMark}>
+                            <Icon name="check" size={18} color="#fff" strokeWidth={3} />
+                          </View>
+                        )}
+                      </Pressable>
+                    </View>
+                    {i < n - 1 && (
+                      <View style={[styles.arrow, { width: arrow }]}>
+                        <Icon
+                          name="arrowCurve"
+                          size={arrow}
+                          color={C.textMuted}
+                          strokeWidth={1.6}
+                        />
+                      </View>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </View>
+            ))}
+            {framed ? (
+              <StepActions
+                step={framed}
+                onDone={() => {
+                  onDone(framed.id);
+                  // The frame goes back to the step to do now.
+                  setPicked(null);
+                }}
+                compact={narrow}
               />
             ) : (
-              <View style={[styles.big, styles.allDone]}>
-                <Icon
-                  name="check"
-                  size={64}
-                  color={C.success}
-                  strokeWidth={3}
-                />
+              <View style={styles.allDone}>
+                <Icon name="check" size={36} color={C.success} strokeWidth={3} />
                 <Text style={styles.allDoneText}>{t.allDone}</Text>
               </View>
             )}
-            {current && (
-              <>
-                {!narrow && (
-                  <Icon name="chevronRight" size={40} color={C.textMuted} />
-                )}
-                <BigCard
-                  heading={t.next}
-                  conceptId={next?.concept}
-                  tone="next"
-                  onPress={() => next && app.speakConcept(next.concept)}
-                  narrow={narrow}
-                />
-              </>
-            )}
-          </View>
-          <ScrollView
-            horizontal
-            contentContainerStyle={styles.sequence}
-            style={[{ flex: 1 }, styles.sequenceMin]}
-            onLayout={(e: LayoutChangeEvent) =>
-              setSeqH(e.nativeEvent.layout.height)
-            }
-          >
-            {steps.map((st, i) => {
-              const isCurrent = i === currentIndex;
-              return (
-                <View
-                  key={st.id}
-                  style={[
-                    styles.stepCard,
-                    isCurrent && styles.stepCurrent,
-                    st.done && styles.stepDone,
-                  ]}
-                >
-                  <Pressable
-                    onPress={() => app.speakConcept(st.concept)}
-                    style={styles.stepMain}
-                    accessibilityRole="button"
-                    accessibilityLabel={label(profile, st.concept, lang)}
-                  >
-                    <Text style={styles.stepNum}>{i + 1}</Text>
-                    <SymbolView
-                      symbol={symbolOf(profile, st.concept)}
-                      size={stepSize}
-                    />
-                    <Text
-                      style={[
-                        styles.stepLabel,
-                        { writingDirection: isRtl(lang) ? "rtl" : "ltr" },
-                      ]}
-                      numberOfLines={2}
-                    >
-                      {label(profile, st.concept, lang)}
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    onPress={() => toggleDone(st.id)}
-                    style={[
-                      styles.check,
-                      st.done && {
-                        backgroundColor: C.success,
-                        borderColor: C.success,
-                      },
-                    ]}
-                    accessibilityRole="checkbox"
-                    {...checked(st.done)}
-                    accessibilityLabel={t.markDone}
-                  >
-                    <Icon
-                      name="check"
-                      size={22}
-                      color={st.done ? "#fff" : C.textMuted}
-                      strokeWidth={3}
-                    />
-                  </Pressable>
-                  {st.done && <Text style={styles.doneTag}>{t.doneLabel}</Text>}
-                </View>
-              );
-            })}
-          </ScrollView>
-        </ScrollView>
-      )}
+          </>
+        )}
+      </ScrollView>
     </View>
   );
 }
@@ -505,12 +550,7 @@ const styles = StyleSheet.create({
     borderColor: C.border,
   },
   backText: { fontSize: 17, fontWeight: "700", color: C.text },
-  seqTitle: { fontSize: 20, fontWeight: "800", color: C.text, flexShrink: 1 },
-  /** Day plan: fills the screen on a tablet, scrolls on a short screen (phone). */
-  dayPlan: { flexGrow: 1, gap: 8 },
   bigRow: { flex: 1, flexDirection: "row", alignItems: "stretch", gap: 10 },
-  bigRowMin: { minHeight: 250 },
-  sequenceMin: { minHeight: 160 },
   big: {
     flex: 1,
     borderRadius: radius.lg,
@@ -552,53 +592,65 @@ const styles = StyleSheet.create({
     gap: 8,
     justifyContent: "center",
   },
-  allDone: { borderColor: C.success, justifyContent: "center" },
-  allDoneText: { fontSize: 28, fontWeight: "800", color: C.success },
-  empty: { borderColor: C.border, justifyContent: "center", alignItems: "center", padding: 16 },
   emptyText: { fontSize: 18, color: C.textMuted, textAlign: "center" },
-  sequence: { gap: 10, alignItems: "stretch", paddingBottom: 4 },
+  /** An open sequence: one light sheet, everything centred. */
+  sheet: {
+    flex: 1,
+    borderRadius: radius.lg,
+    backgroundColor: C.surface,
+    borderWidth: 1.5,
+    borderColor: C.border,
+    overflow: "hidden",
+  },
+  sheetBody: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 12,
+    gap: 18,
+  },
+  sheetTitle: { fontSize: 24, fontWeight: "700", color: C.text, textAlign: "center" },
+  stepRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    gap: 4,
+  },
+  stepName: { fontSize: 18, fontWeight: "700", color: C.textMuted },
   stepCard: {
-    width: 150,
+    alignSelf: "stretch",
     borderRadius: radius.md,
     backgroundColor: C.surface,
-    borderWidth: 2,
+    borderWidth: 4,
     borderColor: C.border,
-    padding: 8,
+    padding: 6,
     alignItems: "center",
-    justifyContent: "space-between",
+    gap: 4,
   },
-  stepCurrent: { borderColor: C.highlight, borderWidth: 3 },
-  stepDone: { opacity: 0.5 },
-  stepMain: { alignItems: "center", gap: 4, flex: 1, justifyContent: "center" },
-  stepNum: {
-    position: "absolute",
-    top: -2,
-    left: -2,
-    fontSize: 13,
-    fontWeight: "800",
-    color: C.textMuted,
-  },
+  stepOn: { borderColor: C.highlight },
+  stepDone: { opacity: 0.55 },
   stepLabel: {
-    fontSize: 15,
+    fontSize: 16,
+    lineHeight: 20,
+    // Room for two lines, so every card of a sequence has the same height.
+    minHeight: 40,
     fontWeight: "700",
     textAlign: "center",
     color: C.text,
   },
-  check: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 2,
-    borderColor: C.border,
+  doneMark: {
+    position: "absolute",
+    top: 6,
+    right: 6,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: C.success,
     alignItems: "center",
     justifyContent: "center",
   },
-  doneTag: {
-    position: "absolute",
-    top: 6,
-    right: 8,
-    fontSize: 11,
-    fontWeight: "800",
-    color: C.success,
-  },
+  /** The arrow sits low, between two cards, as if it left one to reach the next. */
+  arrow: { alignSelf: "flex-end", marginBottom: 4 },
+  allDone: { flexDirection: "row", alignItems: "center", gap: 10 },
+  allDoneText: { fontSize: 26, fontWeight: "800", color: C.success },
 });

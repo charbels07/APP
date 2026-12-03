@@ -310,6 +310,11 @@
   A folder can have a picture (`image`, a pictogram's key or a photo under the media rules; offered as soon
   as the folder is made, `FolderPicturePanel`). In caregiver mode an item is put away by holding it and
   sliding it onto a folder; "Put in a folder" stays as the way without sliding (keep both).
+- An open sequence (owner's request, 3 December 2026, after a TD Snap video; `SequenceSheet` in
+  `ScheduleScreen.tsx`): one sheet with the sequence's name, the steps side by side under First / Next / Then …
+  Last (`src/lib/stepNames.ts`), a curved arrow from each to the next. A touch says the step and frames it; the
+  step to do now is framed before any touch. "Done", the linked board and the timer of the framed step are under
+  the row. Do not bring back the big "Now / Next" cards or the numbered strip unless asked.
 - Core words beside every folder of words (owner's request, 1 December 2026): `CoreBlock` draws `FOLDER_CORE`
   (`src/lib/coreWords.ts`: `TLA_CORE` + `TLA_FUNCTIONS`, plus "be" after "want", asked the same day for the
   folders only: the activity boards' block is a release check, change it only with the speech therapist) next

@@ -5,13 +5,13 @@
 > version must exist in French, English and Arabic. Store terms (Apple, Google) also apply to
 > purchases; these terms must not contradict them.
 
-# Terms of use — Daleth AAC
+# Terms of use — Dālt
 
 Version `[number]`, `[date]`. Published by `[owner's full name]`, trading as DALETH (sole proprietorship, مؤسسة فردية), Beirut, Lebanon ("we").
 
 ## 1. What the app is
 
-Daleth AAC is an augmentative and alternative communication (AAC) app: a board of
+Dālt is an augmentative and alternative communication (AAC) app: a board of
 pictures and words that speaks for a child who cannot rely on speech. It works on iPhone, iPad
 and Android, in French, English and Arabic, and is sold in the App Store and Google Play only. A
 web version is open today to chosen testers; it is not offered to families. *(Reviewer: whether

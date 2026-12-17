@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Daleth AAC",
+    "name": "Dālt",
     "slug": "empower-communication",
     "version": "0.1.0",
     "orientation": "default",
@@ -34,8 +34,8 @@
       "allowBackup": false
     },
     "web": {
-      "name": "Daleth AAC",
-      "shortName": "Daleth AAC",
+      "name": "Dālt",
+      "shortName": "Dālt",
       "favicon": "./assets/favicon.png"
     },
     "locales": {

@@ -423,7 +423,7 @@ export function SessionProvider({ children, api = backend() }: { children: React
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.documentElement.lang = uiLang;
-    document.title = 'Daleth AAC';
+    document.title = 'Dālt';
   }, [uiLang]);
   const setUiLang = useCallback(
     (l: UiLang) => {

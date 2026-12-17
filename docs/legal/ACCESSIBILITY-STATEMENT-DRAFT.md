@@ -6,13 +6,13 @@
 > compliant" with confidence: the status below is a proposal. Publish in French, English and
 > Arabic.
 
-# Accessibility statement — Daleth AAC
+# Accessibility statement — Dālt
 
-DALETH wants Daleth AAC to be usable by everyone: children who
+DALETH wants Dālt to be usable by everyone: children who
 communicate with it, and the adults around them, including people who use a screen reader, a
 keyboard, a switch or a large text size.
 
-This statement covers the Daleth AAC apps for iPhone, iPad and Android, version
+This statement covers the Dālt apps for iPhone, iPad and Android, version
 `[version]`, and the pages `[website]/support/` and `[website]/delete-account/`.
 
 ## Status
@@ -63,7 +63,7 @@ EN 301 549.
 
 If something in the app is hard or impossible to use for you or your child:
 
-- in the app: Settings → Account → "Help us improve Daleth AAC" → "Report an accessibility
+- in the app: Settings → Account → "Help us improve Dālt" → "Report an accessibility
   difficulty" (professionals: Account & licence);
 - by e-mail: `daleth.contact@gmail.com`.
 

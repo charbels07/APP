@@ -707,7 +707,7 @@ export class SupabaseBackend implements Backend {
     for (const old of f?.all ?? []) {
       if (old.status !== 'verified') await this.sb.auth.mfa.unenroll({ factorId: old.id }).catch(() => {});
     }
-    const { data: d, error } = await this.sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Daleth AAC', issuer: 'Daleth AAC' });
+    const { data: d, error } = await this.sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Dālt', issuer: 'Dālt' });
     if (error || !d) fail(error);
     return { factorId: d.id, secret: d.totp.secret, uri: d.totp.uri, qrSvg: svgOfDataUrl(d.totp.qr_code) };
   }

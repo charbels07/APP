@@ -127,7 +127,7 @@ Processors used by several purposes (their agreements to sign or check):
 
 | | |
 |---|---|
-| Purpose | Answer people and improve the app ("Help us improve Daleth AAC") |
+| Purpose | Answer people and improve the app ("Help us improve Dālt") |
 | People | Parents, professionals |
 | Data | Subject, text, app version, system, account; votes (one per account, with the account type) |
 | Recipients | The app's team |

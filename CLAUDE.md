@@ -251,14 +251,17 @@
   nothing on screen, in the guide or in the set-up help mentions AI, and Settings has no AI switch (a family's
   earlier "off", `settings.aiSuggestions === false`, is still respected, by "Draw" too). Before turning it on:
   a ceiling in SQL, the consent text and the documents saying what is sent, the families asked again.
-- The app's name is "Daleth AAC" everywhere (Q51; renamed from "Empower Communication" on 25 November 2026, company
-  "DALETH", formerly "Empower Hub"): `app.json` name, the web manifest (under the icon
-  too), `APP_NAME`, the texts, the noon reminder's title (`push_words`). One version number: `app.json` =
+- The app's name is "Dālt" everywhere a user reads it (Q51; owner's decision, 17 December 2026; it was "Daleth AAC"
+  from 25 November 2026 and "Empower Communication" before; the company stays "DALETH", formerly "Empower Hub"). What
+  only the app's team reads kept "Daleth AAC" (the team e-mails' subjects and sender, older documents): `app.json` name, the web manifest (under the icon
+  too), `APP_NAME`, the texts, the notifications' title and words (`push_words`, migration `20261217000000_dalt_name.sql`), the authenticator's label,
+  the name of the "Download all my data" file (`dalt-data-…`). One version number: `app.json` =
   `package.json` (`appIdentity.test.ts`). The store identifiers are `com.daleth.aac` on both
   stores (owner's choice, 26 November 2026; never change them once published); builds go through `eas.json`
   (development / preview / production, `docs/runbooks/STORE-BUILDS.md`). Support e-mail `daleth.contact@gmail.com`, company "DALETH", Beirut, Lebanon (a sole proprietorship, مؤسسة فردية, in the owner's name: the Apple account is an individual one, so the App Store shows the owner's name as the seller; `STORE-BUILDS.md`). The Cloudflare
   project is `daleth-aac` (`wrangler.jsonc` must match the dashboard's name; web address
-  `daleth-aac.sarrouhcharbel.workers.dev`). Kept on purpose (technical names, renaming them breaks something): the app's `scheme` `empowercommunication` and `slug` (Supabase redirect URLs), the backup
+  `daleth-aac.sarrouhcharbel.workers.dev`). Kept on purpose (technical names, renaming them breaks something): the
+  store identifiers, the Cloudflare project and web address, the labels inside files (`daleth-board`, `daleth-aac/export-1`), the app's `scheme` `empowercommunication` and `slug` (Supabase redirect URLs), the backup
   names `empower-db-*` / `empower-backups`. New files are labelled `daleth-board` / `daleth-aac/export-1`; a board file
   labelled `empower-board` (made before the rename) must still import (`OLD_BOARD_FORMATS` in `backupFile.ts`).
 - Activity boards (TLA) order their topic words like the child's main board (`src/lib/boardOrder.ts`:
@@ -406,7 +409,7 @@
   Professionals, Administration, Product, Requests, Bugs, Content, Security. A new figure goes to the page
   it belongs to, with a one-line intro kept short. The demo server answers with invented figures
   (`src/lib/demoBackOffice.ts`, flagged `example`). Content is counted from the app's own data files.
-- "Help us improve Daleth AAC" (`src/ui/admin/WriteTeam.tsx`): six subjects (`FeedbackKind`) plus votes
+- "Help us improve Dālt" (`src/ui/admin/WriteTeam.tsx`): six subjects (`FeedbackKind`) plus votes
   (`roadmap`, one vote per account, ideas written by the team in three languages). It is a message sent on
   purpose: it never depends on the sharing switch. Keep the "no personal or medical information" reminder.
 - Services and keys: `docs/API-KEYS.md` (keep it up to date when a feature starts needing one).

@@ -2,7 +2,7 @@
 -- Run after scenario.sql (test.ok / test.expect_error).
 \set ON_ERROR_STOP 1
 
-select test.ok((select title from push_words('reminder', 'en')) = 'Daleth AAC', 'the noon reminder is titled "Daleth AAC"');
+select test.ok((select title from push_words('reminder', 'en')) = 'Dālt', 'the noon reminder carries the app''s name ("Dālt" since 17 December 2026)');
 select test.ok(not exists (select 1 from pg_proc where proname in ('push_words', 'team_mail_application', 'team_mail_weekly', 'team_mail_test') and prosrc like '%Empower%'),
   'nothing the server writes says the old name');
 select test.ok(exists (select 1 from pg_proc where proname = 'team_mail_application' and prosrc like '%Daleth AAC: a professional is waiting for verification%'), 'the request e-mail''s subject');

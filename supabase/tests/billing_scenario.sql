@@ -145,7 +145,7 @@ insert into push_subs (user_id, endpoint, p256dh, auth, lang, tz) values
   (:'omar', 'https://fcm.googleapis.com/fcm/send/omar', 'x', 'y', 'en', :'six');
 select billing_reminders();
 select test.ok((select count(*) = 1 from push_out where kind = 'billing'), 'one reminder, to the parent who pays');
-select test.ok((select body not like '%Lina%' and title = 'Daleth AAC' from push_out where kind = 'billing'), 'never the child''s name');
+select test.ok((select body not like '%Lina%' and title = 'Dālt' from push_out where kind = 'billing'), 'never the child''s name');
 select billing_reminders();
 select test.ok((select count(*) = 1 from push_out where kind = 'billing'), 'once a day at most');
 

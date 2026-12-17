@@ -45,7 +45,7 @@ const fr = {
   codeOrPassword: 'Vous pouvez aussi taper le mot de passe de votre compte ci-dessus.',
   // At sign-in
   codeTitle: 'Code de connexion',
-  codeIntro: 'La connexion en deux étapes est activée pour ce compte. Ouvrez votre application d’authentification et tapez le code à 6 chiffres d’Daleth AAC.',
+  codeIntro: 'La connexion en deux étapes est activée pour ce compte. Ouvrez votre application d’authentification et tapez le code à 6 chiffres de Dālt.',
   codeGo: 'Continuer',
   signOut: 'Se déconnecter',
   // Back office
@@ -116,7 +116,7 @@ const en: Dict = {
   codeMail: 'The e-mail could not be sent right now. Try again later.',
   codeOrPassword: 'You can also type your account’s password above.',
   codeTitle: 'Sign-in code',
-  codeIntro: 'Two-step sign-in is on for this account. Open your authenticator app and type the 6-digit code for Daleth AAC.',
+  codeIntro: 'Two-step sign-in is on for this account. Open your authenticator app and type the 6-digit code for Dālt.',
   codeGo: 'Continue',
   signOut: 'Sign out',
   boRequired: 'The back office holds the professionals’ certificates: it only opens with two-step sign-in. Turn it on below.',
@@ -183,7 +183,7 @@ const ar: Dict = {
   codeMail: 'تعذّر إرسال البريد الإلكتروني الآن. أعد المحاولة لاحقاً.',
   codeOrPassword: 'يمكنك أيضاً كتابة كلمة مرور حسابك أعلاه.',
   codeTitle: 'رمز تسجيل الدخول',
-  codeIntro: 'تسجيل الدخول بخطوتين مفعّل لهذا الحساب. افتح تطبيق المصادقة واكتب الرمز المكوّن من 6 أرقام الخاص بـ Daleth AAC.',
+  codeIntro: 'تسجيل الدخول بخطوتين مفعّل لهذا الحساب. افتح تطبيق المصادقة واكتب الرمز المكوّن من 6 أرقام الخاص بـ Dālt.',
   codeGo: 'متابعة',
   signOut: 'تسجيل الخروج',
   boRequired: 'تحتوي لوحة الإدارة على شهادات المختصين: لا تُفتح إلا بتسجيل الدخول بخطوتين. فعّله أدناه.',

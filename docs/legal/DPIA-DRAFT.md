@@ -5,7 +5,7 @@
 > PIA method: 1. context, 2. fundamental principles, 3. risks, 4. validation. The measures listed
 > are those found in the code on 18 November 2026; the levels of risk are proposals for the DPO.
 
-# Impact assessment (DPIA) — Daleth AAC
+# Impact assessment (DPIA) — Dālt
 
 | | |
 |---|---|

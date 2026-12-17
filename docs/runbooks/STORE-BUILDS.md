@@ -119,7 +119,7 @@ an external group, after Apple's short beta review).
 
 ## 3. The store records
 
-**App Store Connect** → My Apps → New App: platform iOS, name "Daleth AAC", bundle ID
+**App Store Connect** → My Apps → New App: platform iOS, name "Dālt", bundle ID
 `com.daleth.aac`, primary language. Age rating and the **Kids category**: if you choose it, Apple
 requires a parental gate before any purchase or link out (the caregiver code is that gate: every
 purchase screen is behind it) and no third-party analytics or advertising (RevenueCat is for
@@ -132,7 +132,7 @@ at the first build. In Supabase → Authentication → Providers → Apple: swit
 are for signing in in a browser, which the app does not offer (that secret expires every 6 months).
 While the provider is off, the button does not show (`signInMethods`).
 
-**Google Play Console** → Create app: "Daleth AAC", app, free (the subscription is inside), then
+**Google Play Console** → Create app: "Dālt", app, free (the subscription is inside), then
 the Data safety form, the target audience (choose "parents", not "children" if the app is meant to
 be set up by adults; the Families policy applies if children are a target audience), and upload the
 first `production` build to **Internal testing** (`npx eas-cli submit -p android`).

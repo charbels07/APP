@@ -24,7 +24,7 @@ function family() {
 }
 
 describe('the board file', () => {
-  it('is labelled Daleth AAC, and a file exported before the rename still opens', () => {
+  it('keeps its label, and a file exported before the rename still opens', () => {
     const wrap = (format: string) => new TextEncoder().encode(JSON.stringify({ format, version: 1, profile: boardForFile(family()) }));
     expect(readBoardFile(wrap('daleth-board')).profile.boards.core.cells).toEqual(family().boards.core.cells);
     expect(readBoardFile(wrap('empower-board')).profile.boards.core.cells).toEqual(family().boards.core.cells);

@@ -5,13 +5,13 @@
 > removed before publication. The published version must exist in French, English and Arabic,
 > at a public address given to the App Store and Google Play.
 
-# Privacy policy — Daleth AAC
+# Privacy policy — Dālt
 
 Version `[number]`, `[date]`.
 
 ## 1. Who we are
 
-Daleth AAC is an app that helps children who cannot rely on speech to communicate
+Dālt is an app that helps children who cannot rely on speech to communicate
 with pictures and a voice (augmentative and alternative communication, "AAC"). It is published by
 `[owner's full name]`, trading as DALETH (sole proprietorship, مؤسسة فردية), Beirut, Lebanon, `[registration number]` ("we").
 
@@ -60,7 +60,7 @@ For children's data that can reveal a disability, see section 6.*
 | **Observations**: notes written by adults about communication moments (context, partner, autonomy, result) | To follow the child's progress with the team | Explicit consent of the parent *(to confirm)* |
 | **Linked devices**: name, kind, system, last sync; tablets linked with a code have an account without e-mail | To show you which devices have access, and to remove one | Contract |
 | **Professionals' verification**: full name, country, profession, organisation, diploma or licence, identity document | To check that a professional is who they say before they can join a child's team | Legitimate interest (protecting children) *(to confirm)* |
-| **Messages to our team** ("Help us improve Daleth AAC"): the subject, your text, the app version and system; votes for ideas | To answer you and improve the app | Legitimate interest |
+| **Messages to our team** ("Help us improve Dālt"): the subject, your text, the app version and system; votes for ideas | To answer you and improve the app | Legitimate interest |
 | **Feature counters and technical problems**, only if you agree to "Help improve the app": how many times each feature is used (from a fixed list, never which words), technical problems (which screen, which version; not linked to anyone) | To decide the next updates and fix problems | Consent of the parent |
 | **Anonymous figures** for our team (numbers from the follow-up and settings), only if you agree to "Help improve the app" | To improve the app | Consent of the parent |
 | **Your agreement** when you create a child's profile (date and version of the text) | To prove the agreement | Legal obligation |

@@ -108,10 +108,10 @@ export const OFFERINGS = { family: 'family', pro: 'pro' } as const;
  * be published on the website before payment is switched on (docs/runbooks/STORE-BUILDS.md).
  */
 export const LEGAL_LINKS = {
-  privacy: 'https://dalt.sarrouhcharbel.workers.dev/privacy/',
+  privacy: 'https://dalt-aac.sarrouhcharbel.workers.dev/privacy/',
   /** Apple's standard licence on iPhone and iPad; the app's own terms elsewhere. */
   termsApple: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
-  terms: 'https://dalt.sarrouhcharbel.workers.dev/terms/',
+  terms: 'https://dalt-aac.sarrouhcharbel.workers.dev/terms/',
 } as const;
 
 /** "Later" was chosen today on this device for this child: the message after the code waits until tomorrow. */

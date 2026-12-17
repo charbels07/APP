@@ -203,7 +203,7 @@ supabase functions deploy caa-billing --no-verify-jwt
 
 ## 8. Before switching payment on in production
 
-- Publish the **privacy policy** at `https://dalt.sarrouhcharbel.workers.dev/privacy/`
+- Publish the **privacy policy** at `https://dalt-aac.sarrouhcharbel.workers.dev/privacy/`
   and the **terms** at `/terms/` (the purchase screens link to them: `LEGAL_LINKS` in
   `src/lib/billing.ts`; on iPhone and iPad the terms link is Apple's standard licence). The drafts
   in `docs/legal/` mention RevenueCat and the stores as processors: have them checked by the lawyer first.

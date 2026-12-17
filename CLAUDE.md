@@ -259,9 +259,9 @@
   `package.json` (`appIdentity.test.ts`). The store identifiers are `com.daleth.aac` on both
   stores (owner's choice, 26 November 2026; never change them once published); builds go through `eas.json`
   (development / preview / production, `docs/runbooks/STORE-BUILDS.md`). Support e-mail `daleth.contact@gmail.com`, company "DALETH", Beirut, Lebanon (a sole proprietorship, مؤسسة فردية, in the owner's name: the Apple account is an individual one, so the App Store shows the owner's name as the seller; `STORE-BUILDS.md`). The Cloudflare
-  project is `daleth-aac` (`wrangler.jsonc` must match the dashboard's name; web address
-  `daleth-aac.sarrouhcharbel.workers.dev`). Kept on purpose (technical names, renaming them breaks something): the
-  store identifiers, the Cloudflare project and web address, the labels inside files (`daleth-board`, `daleth-aac/export-1`), the app's `scheme` `empowercommunication` and `slug` (Supabase redirect URLs), the backup
+  project is `dalt-aac` (renamed 17 December 2026, it was `daleth-aac`) (`wrangler.jsonc` must match the dashboard's name; web address
+  `dalt-aac.sarrouhcharbel.workers.dev`). Kept on purpose (technical names, renaming them breaks something): the
+  store identifiers, the labels inside files (`daleth-board`, `daleth-aac/export-1`), the app's `scheme` `empowercommunication` and `slug` (Supabase redirect URLs), the backup
   names `empower-db-*` / `empower-backups`. New files are labelled `daleth-board` / `daleth-aac/export-1`; a board file
   labelled `empower-board` (made before the rename) must still import (`OLD_BOARD_FORMATS` in `backupFile.ts`).
 - Activity boards (TLA) order their topic words like the child's main board (`src/lib/boardOrder.ts`:

@@ -11,8 +11,9 @@
  */
 import type { Lang, Profile, StripItem } from '../model/types';
 import { EN_3SG, EN_BE, FR, VOWEL } from '../data/verbForms';
+import { en3sg, frPresent } from './conjugate';
 import { clipFor } from './dialectVoice';
-import { audioOf, baseLabel, hasOverrideLabel, label, wordClass } from './lexicon';
+import { audioOf, baseLabel, getConcept, hasOverrideLabel, label, wordClass } from './lexicon';
 
 /** je, tu, il/elle, nous, vous, ils/elles */
 const PERSON: Record<string, number> = { i: 0, you: 1, he: 2, she: 2, we: 3, you_pl: 4, they: 5 };
@@ -90,6 +91,13 @@ export function renderStrip(items: StripItem[], profile: Profile): Token[] {
     if (cur.lang === 'en') {
       if (cur.concept === 'be') form = EN_BE[person];
       else if (person === 2) form = EN_3SG[cur.concept];
+    }
+    // A verb the family added has no table: the rules of the language (« ranger » → « je range »).
+    if (!form && getConcept(profile, cur.concept)?.custom) {
+      const written = baseLabel(profile, cur.concept, cur.lang);
+      if (cur.lang === 'fr') form = frPresent(written, person);
+      if (cur.lang === 'en' && person === 2) form = en3sg(written);
+      if (form === written) form = undefined;
     }
     if (form) {
       tokens[k].text = form;

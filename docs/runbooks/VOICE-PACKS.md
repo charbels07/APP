@@ -7,9 +7,9 @@ ready for the day the paid accounts are open.
 ## What was decided (December 2026)
 
 - French and English: Microsoft Azure for the four voices (it costs less). The Girl is a real child's
-  voice (Eloise, Ana); no boy's voice exists, so the Boy is a man's voice raised.
+  voice (Eloise, Ana); no boy's voice exists, so the Boy is a man's voice raised 30 %.
 - Arabic, every dialect: ElevenLabs for the four voices (Sarah, Brian, Jessica raised 10 % for
-  the Girl, Liam raised 20 % for the Boy). These are voices of its standard set, the ones the owner listened to. Native
+  the Girl, Liam raised 30 % for the Boy). These are voices of its standard set, the ones the owner listened to. Native
   voices of each country exist in its library (paid plan): they are kept under "alternatives" in
   `voices/plan.json`, never heard yet.
 - The choice of every voice is one line in `voices/plan.json`. **Each one must be listened to by a

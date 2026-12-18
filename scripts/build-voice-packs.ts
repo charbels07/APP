@@ -388,6 +388,29 @@ const TONGUE_NAMES: Record<Tongue, string> = {
   sa: 'عربي — Saudi', gulf: 'عربي — Gulf', iq: 'عربي — Iraqi', msa: 'عربي — Standard',
 };
 const VOICE_TITLES: Record<VoiceName, string> = { woman: 'Woman', man: 'Man', girl: 'Girl', boy: 'Boy' };
+/** A short sentence made of the board's own words, for the listening page. */
+function sentenceOf(t: Tongue): { parts: string[]; whole: string } {
+  if (t === 'fr') return { parts: ['je', 'veux', 'manger', 'pomme'], whole: 'Je veux manger une pomme.' };
+  if (t === 'en') return { parts: ['I', 'want', 'eat', 'apple'], whole: 'I want to eat an apple.' };
+  // Arabic: « I want water more », with this dialect's own words.
+  const parts = ['i', 'want', 'water', 'more'].map((id) => (DIALECT_WORDS[t][id] ?? BUILTIN_CONCEPTS[id].labels.ar).split('|')[0].trim());
+  return { parts, whole: `${parts.join(' ')}.` };
+}
+
+/** Word clips one after the other with a short gap, as the app plays a sentence. */
+function joined(clips: Buffer[]): Buffer {
+  work ??= mkdtempSync(join(tmpdir(), 'voice-'));
+  const files = clips.map((c, i) => {
+    const f = join(work!, `part${i}.mp3`);
+    writeFileSync(f, c);
+    return f;
+  });
+  const out = join(work, 'sentence.mp3');
+  const graph = `${files.map((_, i) => `[${i}:a]apad=pad_dur=0.07[a${i}]`).join(';')};${files.map((_, i) => `[a${i}]`).join('')}concat=n=${files.length}:v=0:a=1[o]`;
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap((f) => ['-i', f]), '-filter_complex', graph, '-map', '[o]', '-ac', '1', '-ar', '24000', '-b:a', String(BITRATE), out]);
+  return r.status === 0 ? readFileSync(out) : Buffer.concat(clips);
+}
+
 const htmlSafe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count: number): Promise<void> {
@@ -413,6 +436,18 @@ async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count
               : `<p><span>${htmlSafe(w)}</span><em>no sound came back</em></p>`,
           );
         });
+        // A sentence too: word by word, as the app will say it, and in one go, to judge the voice itself.
+        const sentence = sentenceOf(t);
+        const parts = (await sayAll(sentence.parts, p, t, plan)).clips;
+        const byWords = parts.every(Boolean) ? joined(parts as Buffer[]) : undefined;
+        const whole = (await clipOf(sentence.whole, p, t, plan)).clip;
+        for (const [title, c] of [['Sentence, word by word (as the app will say it)', byWords], ['Sentence, in one go (to judge the voice)', whole]] as const) {
+          page.push(
+            c
+              ? `<p class="s"><span>${htmlSafe(title)}<br><b>${htmlSafe(c === whole ? sentence.whole : sentence.parts.join(' '))}</b></span><audio controls preload="none" src="data:audio/mpeg;base64,${c.toString('base64')}"></audio></p>`
+              : `<p class="s"><span>${htmlSafe(title)}</span><em>no sound came back</em></p>`,
+          );
+        }
         console.log(`- ${t}.${v}: ${clips.filter(Boolean).length} of ${words.length} samples with ${label(p)}`);
       } catch (e) {
         if (!(e instanceof Refused)) throw e;
@@ -424,7 +459,7 @@ async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, 'index.html'),
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice samples</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px}h2{border-bottom:2px solid #222;margin-top:32px}h3 small{font-weight:normal;color:#666;font-size:13px}p{display:flex;align-items:center;gap:12px;margin:6px 0}span{flex:0 0 160px;font-size:18px}audio{flex:1;height:34px}</style></head><body><h1>Voice samples</h1>${page.join('\n')}</body></html>`,
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice samples</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px}h2{border-bottom:2px solid #222;margin-top:32px}h3 small{font-weight:normal;color:#666;font-size:13px}p{display:flex;align-items:center;gap:12px;margin:6px 0}span{flex:0 0 160px;font-size:18px}p.s{background:#f1efe8;border-radius:8px;padding:8px}p.s span{flex:0 0 250px;font-size:13px;color:#555}p.s b{font-size:17px;color:#111}audio{flex:1;height:34px}</style></head><body><h1>Voice samples</h1>${page.join('\n')}</body></html>`,
   );
   console.log(`Open ${join(dir, 'index.html')} and have each voice listened to by a native speaker before building the packs.`);
 }

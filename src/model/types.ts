@@ -222,7 +222,7 @@ export interface Settings {
   langs: Lang[];
   /** Which Arabic the words use; 'none' removes Arabic from the languages offered. */
   arabic: ArabicDialect;
-  /** Say the board's Arabic words with the dialect's own voice when the app has one (default: yes). */
+  /** Old switch, no longer read (kept so that older profiles stay valid): the packs have no switch. */
   dialectVoice?: boolean;
   /** Standard, larger text and buttons, or high contrast (dark cards, bright borders). */
   visual: 'standard' | 'large' | 'contrast';

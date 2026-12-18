@@ -34,10 +34,11 @@ describe('dialect voices', () => {
     expect(ar({ voiceKind: 'm', voiceAge: 'child' })).toBeUndefined();
     expect(ar({ arabic: 'sa', voiceKind: 'f' })).toBeUndefined();
     expect(ar({ arabic: 'sa', voiceKind: 'm' })).toBe('sa.man');
-    // No pack for that dialect, no Arabic, or turned off: the device's voice.
+    // No pack for that dialect, or no Arabic: the device's voice.
     expect(ar({ arabic: 'iq' })).toBeUndefined();
     expect(ar({ arabic: 'none' })).toBeUndefined();
-    expect(ar({ dialectVoice: false })).toBeUndefined();
+    // No switch: a profile that turned the old "dialect voice" off gets the packs like everyone.
+    expect(ar({ dialectVoice: false, voiceKind: 'f' })).toBe('eg.woman');
     // French and English have their own packs, whatever the Arabic chosen.
     expect(voicePack(child({ voiceKind: 'f', voiceAge: 'child', arabic: 'none' }).settings, 'fr')).toBe('fr.girl');
     expect(voicePack(child({ voiceKind: 'f', voiceAge: 'child' }).settings, 'en')).toBeUndefined();
@@ -102,10 +103,5 @@ describe('dialect voices', () => {
     const reworded = child({});
     reworded.overrides.want = { labels: { ar: 'نفسي' } };
     expect(tokenSegment(renderStrip([word('want')], reworded)[0])).toEqual({ kind: 'tts', text: 'نفسي', lang: 'ar' });
-  });
-
-  it('changes nothing when the family turns the packs off', () => {
-    const tokens = renderStrip([word('want'), word('banana', 1)], child({ dialectVoice: false }));
-    expect(toSegments(tokens)).toEqual([{ kind: 'tts', text: 'عايز موزة', lang: 'ar' }]);
   });
 });

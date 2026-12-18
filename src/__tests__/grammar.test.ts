@@ -61,3 +61,63 @@ describe('code-switching (spec §26)', () => {
     expect(segments[segments.length - 1]).toMatchObject({ kind: 'audio', media: 'teta.m4a' });
   });
 });
+
+describe('a verb the family added', () => {
+  const { frPresent, en3sg } = require('../lib/conjugate');
+  const withVerb = (fr: string, en = fr) => {
+    const p = createDefaultProfile();
+    p.customConcepts.c_new = { id: 'c_new', cls: 'verb', labels: { fr, en, ar: fr }, emoji: '📦', custom: true };
+    return p;
+  };
+  const say = (p: ReturnType<typeof createDefaultProfile>, lang: Lang, ...ids: string[]) =>
+    joinTokens(renderStrip(ids.map((concept, k) => ({ kind: 'concept', key: String(k), concept, lang }) as StripItem), p));
+
+  it('is conjugated after the pronoun (« je ranger » → « je range »)', () => {
+    const p = withVerb('Ranger', 'tidy');
+    expect(say(p, 'fr', 'i', 'c_new')).toBe('je range');
+    expect(say(p, 'fr', 'we', 'c_new')).toBe('nous rangeons');
+    expect(say(p, 'fr', 'i', 'c_new', 'not')).toBe('je ne range pas');
+    expect(say(p, 'en', 'she', 'c_new')).toBe('she tidies');
+    expect(say(p, 'en', 'i', 'c_new')).toBe('I tidy');
+    expect(say(withVerb('écouter'), 'fr', 'i', 'c_new')).toBe("j'écoute");
+    expect(say(withVerb('se laver'), 'fr', 'i', 'c_new')).toBe('je me lave');
+  });
+
+  it('stays as written when it is not a verb, or when the rules do not say', () => {
+    const p = withVerb('Ranger');
+    p.customConcepts.c_new.cls = 'noun';
+    expect(say(p, 'fr', 'i', 'c_new')).toBe('je Ranger');
+    expect(frPresent('résoudre', 0)).toBeUndefined();
+    expect(frPresent('123', 0)).toBeUndefined();
+    expect(en3sg('can')).toBeUndefined();
+  });
+
+  it('follows the spelling rules of French', () => {
+    const six = (v: string) => [0, 1, 2, 3, 4, 5].map((n) => frPresent(v, n)).join(' ');
+    expect(six('ranger')).toBe('range ranges range rangeons rangez rangent');
+    expect(six('lancer')).toBe('lance lances lance lançons lancez lancent');
+    expect(six('nettoyer')).toBe('nettoie nettoies nettoie nettoyons nettoyez nettoient');
+    expect(six('acheter')).toBe('achète achètes achète achetons achetez achètent');
+    expect(six('appeler')).toBe('appelle appelles appelle appelons appelez appellent');
+    expect(six('répéter')).toBe('répète répètes répète répétons répétez répètent');
+    expect(six('protéger')).toBe('protège protèges protège protégeons protégez protègent');
+    expect(six('choisir')).toBe('choisis choisis choisit choisissons choisissez choisissent');
+    expect(six('descendre')).toBe('descends descends descend descendons descendez descendent');
+    expect(six('apprendre')).toBe('apprends apprends apprend apprenons apprenez apprennent');
+    expect(six('revenir')).toBe('reviens reviens revient revenons revenez reviennent');
+    expect(six('dormir')).toBe('dors dors dort dormons dormez dorment');
+    expect(six("s'amuser")).toBe("m'amuse t'amuses s'amuse nous amusons vous amusez s'amusent");
+    for (const [v, f] of [['rester', 'reste'], ['chercher', 'cherche'], ['créer', 'crée'], ['vexer', 'vexe'], ['laver', 'lave'], ['regarder', 'regarde'], ['couper', 'coupe'], ['ouvrir', 'ouvre'], ['ranger les jouets', 'range les jouets'], ['applaudir', 'applaudis'], ['pleurer', 'pleure'], ['jeter', 'jette'], ['lever', 'lève'], ['sécher', 'sèche']])
+      expect(frPresent(v, 0)).toBe(f);
+  });
+
+  it('agrees with the tables of the app’s own verbs', () => {
+    const { FR } = require('../data/verbForms');
+    const p = createDefaultProfile();
+    for (const id of Object.keys(FR)) {
+      const inf = p.customConcepts[id]?.labels.fr ?? require('../data/concepts').BUILTIN_CONCEPTS[id].labels.fr;
+      const mine = [0, 1, 2, 3, 4, 5].map((n) => frPresent(inf, n));
+      if (mine[0] !== undefined) expect([id, ...mine]).toEqual([id, ...FR[id]]);
+    }
+  });
+});

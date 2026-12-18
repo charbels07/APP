@@ -15,6 +15,9 @@
   always be in reach of the child (owner's decision, November 2026): on a board, never open a page in a
   full-screen `Modal`; a page opened from a panel is drawn by `Root` over that panel (the pictogram
   credits: `CreditsHost` / `PictoCreditsPanel` in `src/ui/PictoCredits.tsx`).
+- Sentence grammar: the app's own verbs are conjugated from their tables (`src/data/verbForms.ts`); a verb the
+  family added (`custom`, class verb) from the rules of `src/lib/conjugate.ts` (« ranger » → « je range »), said
+  by the device's voice. A verb the rules do not decide stays as written: never guess a form.
 - Vocabulary is concept-based (`src/data/concepts.ts`); never move core cells
   (`src/data/defaults.ts`) when editing: positions are the user's motor plan.
 - Part of the words shown (levels 1 and 2): outside caregiver mode the main board is drawn without

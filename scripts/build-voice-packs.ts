@@ -57,7 +57,7 @@ export interface PlannedVoice {
   voice: string;
   /** ElevenLabs: the voice's name, for people. */
   name?: string;
-  /** Azure: '+20%' raises the voice. */
+  /** '+20%' raises the voice (Azure: by the service; ElevenLabs: on the clip, with ffmpeg). */
   pitch?: string;
   /** ElevenLabs: another model than the plan's. */
   model?: string;
@@ -189,17 +189,19 @@ function needFfmpeg(): void {
   process.exit(1);
 }
 
-/** The clip without the silence around it, as a small MP3. */
-function trimmed(raw: Buffer): Buffer {
+/** The clip without the silence around it, as a small MP3; `raise` (1.1 = 10 % higher) lifts the voice without changing its speed. */
+function trimmed(raw: Buffer, raise = 1): Buffer {
   work ??= mkdtempSync(join(tmpdir(), 'voice-'));
   const src = join(work, 'in.mp3');
   const out = join(work, 'out.mp3');
   writeFileSync(src, raw);
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-af', `${TRIM},areverse,${TRIM},areverse`, '-ac', '1', '-ar', '24000', '-b:a', String(BITRATE), out]);
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-af', `${raise === 1 ? '' : `aresample=44100,asetrate=${Math.round(44100 * raise)},aresample=44100,atempo=${(1 / raise).toFixed(4)},`}${TRIM},areverse,${TRIM},areverse`, '-ac', '1', '-ar', '24000', '-b:a', String(BITRATE), out]);
   // Nothing but silence: ffmpeg has nothing to write.
   return r.status === 0 && existsSync(out) ? readFileSync(out) : Buffer.alloc(0);
 }
 
+/** ElevenLabs has no setting for the height of a voice: the clip itself is raised. */
+const raiseOf = (v: PlannedVoice) => (v.service === 'elevenlabs' && v.pitch ? 1 + Number(v.pitch.slice(0, -1)) / 100 : 1);
 const seconds = (clip: Buffer) => (clip.length * 8) / BITRATE;
 /** A clip is sound when something is said in it and it is not far longer than its text. */
 export function soundClip(text: string, secs: number): boolean {
@@ -221,7 +223,7 @@ async function clipOf(text: string, v: PlannedVoice, tongue: Tongue, plan: Plan)
   for (let attempt = 0; attempt < 3; attempt++) {
     const raw = v.service === 'azure' ? await azureSay(text, v) : await elevenSay(text, v, langOf(tongue), model);
     sent += text.length;
-    const clip = trimmed(raw);
+    const clip = trimmed(raw, raiseOf(v));
     if (soundClip(text, seconds(clip))) {
       mkdirSync(cacheDir, { recursive: true });
       writeFileSync(file, clip);
@@ -368,7 +370,7 @@ async function check(plan: Plan, tongues: Tongue[], voices: VoiceName[]): Promis
         const word = langOf(t) === 'fr' ? 'bonjour' : langOf(t) === 'en' ? 'hello' : 'مرحبا';
         try {
           const raw = p.service === 'azure' ? await azureSay(word, p) : await elevenSay(word, p, langOf(t), p.model ?? plan.elevenlabs.model);
-          seen.set(k, soundClip(word, seconds(trimmed(raw))) ? 'ready' : 'answers, but the test word came back silent');
+          seen.set(k, soundClip(word, seconds(trimmed(raw, raiseOf(p)))) ? 'ready' : 'answers, but the test word came back silent');
         } catch (e) {
           seen.set(k, `NOT READY — ${e instanceof Error ? e.message : String(e)}`);
         }
@@ -381,6 +383,11 @@ async function check(plan: Plan, tongues: Tongue[], voices: VoiceName[]): Promis
   console.log(bad ? `${bad} pack(s) cannot be built yet.` : 'Every planned voice answers: the packs can be built.');
 }
 
+const TONGUE_NAMES: Record<Tongue, string> = {
+  fr: 'Français', en: 'English', lb: 'عربي — Lebanese', sy: 'عربي — Syrian', jo: 'عربي — Jordanian', eg: 'عربي — Egyptian',
+  sa: 'عربي — Saudi', gulf: 'عربي — Gulf', iq: 'عربي — Iraqi', msa: 'عربي — Standard',
+};
+const VOICE_TITLES: Record<VoiceName, string> = { woman: 'Woman', man: 'Man', girl: 'Girl', boy: 'Boy' };
 const htmlSafe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count: number): Promise<void> {
@@ -390,13 +397,13 @@ async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count
     // For a dialect, the words that differ from Lebanese first: they are the ones worth listening to.
     const own = t === 'fr' || t === 'en' ? [] : Object.values(DIALECT_WORDS[t]).flatMap((w) => w.split('|'));
     const words = [...new Set([...own, ...spokenWords(t)])].slice(0, count);
-    page.push(`<h2>${t}</h2>`);
+    page.push(`<h2>${TONGUE_NAMES[t]}</h2>`);
     for (const v of voices) {
       const p = plan.voices[t][v];
       try {
         const { clips } = await sayAll(words, p, t, plan);
         mkdirSync(join(dir, `${t}-${v}`), { recursive: true });
-        page.push(`<h3>${v} — ${htmlSafe(label(p))}</h3>`);
+        page.push(`<h3>${VOICE_TITLES[v]} <small>${htmlSafe(label(p))}</small></h3>`);
         words.forEach((w, i) => {
           const c = clips[i];
           if (c) writeFileSync(join(dir, `${t}-${v}`, `${String(i + 1).padStart(2, '0')} ${w.replace(/[\\/:*?"<>|!؟']/g, '')}.mp3`), c);
@@ -409,7 +416,7 @@ async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count
         console.log(`- ${t}.${v}: ${clips.filter(Boolean).length} of ${words.length} samples with ${label(p)}`);
       } catch (e) {
         if (!(e instanceof Refused)) throw e;
-        page.push(`<h3>${v} — ${htmlSafe(label(p))}</h3><p><em>${htmlSafe(e.message)}</em></p>`);
+        page.push(`<h3>${VOICE_TITLES[v]} <small>${htmlSafe(label(p))}</small></h3><p><em>${htmlSafe(e.message)}</em></p>`);
         console.log(`- ${t}.${v}: skipped — ${e.message}`);
       }
     }
@@ -417,7 +424,7 @@ async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     join(dir, 'index.html'),
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice samples</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px}h2{border-bottom:2px solid #222;margin-top:32px}p{display:flex;align-items:center;gap:12px;margin:6px 0}span{flex:0 0 160px;font-size:18px}audio{flex:1;height:34px}</style></head><body><h1>Voice samples</h1>${page.join('\n')}</body></html>`,
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice samples</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:16px}h2{border-bottom:2px solid #222;margin-top:32px}h3 small{font-weight:normal;color:#666;font-size:13px}p{display:flex;align-items:center;gap:12px;margin:6px 0}span{flex:0 0 160px;font-size:18px}audio{flex:1;height:34px}</style></head><body><h1>Voice samples</h1>${page.join('\n')}</body></html>`,
   );
   console.log(`Open ${join(dir, 'index.html')} and have each voice listened to by a native speaker before building the packs.`);
 }

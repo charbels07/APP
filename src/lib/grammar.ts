@@ -10,64 +10,13 @@
  * speech-language therapist and native speakers before it is implemented.
  */
 import type { Lang, Profile, StripItem } from '../model/types';
+import { EN_3SG, EN_BE, FR, VOWEL } from '../data/verbForms';
 import { clipFor } from './dialectVoice';
 import { audioOf, baseLabel, hasOverrideLabel, label, wordClass } from './lexicon';
 
 /** je, tu, il/elle, nous, vous, ils/elles */
 const PERSON: Record<string, number> = { i: 0, you: 1, he: 2, she: 2, we: 3, you_pl: 4, they: 5 };
 
-const FR: Record<string, [string, string, string, string, string, string]> = {
-  want: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
-  go: ['vais', 'vas', 'va', 'allons', 'allez', 'vont'],
-  do: ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'],
-  have: ['ai', 'as', 'a', 'avons', 'avez', 'ont'],
-  be: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
-  like: ['aime', 'aimes', 'aime', 'aimons', 'aimez', 'aiment'],
-  can: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
-  help: ['aide', 'aides', 'aide', 'aidons', 'aidez', 'aident'],
-  give: ['donne', 'donnes', 'donne', 'donnons', 'donnez', 'donnent'],
-  look: ['regarde', 'regardes', 'regarde', 'regardons', 'regardez', 'regardent'],
-  come: ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
-  say: ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'],
-  know: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
-  take: ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
-  eat: ['mange', 'manges', 'mange', 'mangeons', 'mangez', 'mangent'],
-  drink: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'],
-  play: ['joue', 'joues', 'joue', 'jouons', 'jouez', 'jouent'],
-  put: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'],
-  open: ['ouvre', 'ouvres', 'ouvre', 'ouvrons', 'ouvrez', 'ouvrent'],
-  stop_v: ['arrête', 'arrêtes', 'arrête', 'arrêtons', 'arrêtez', 'arrêtent'],
-  finish: ['finis', 'finis', 'finit', 'finissons', 'finissez', 'finissent'],
-  read: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
-  write: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'],
-  wait: ['attends', 'attends', 'attend', 'attendons', 'attendez', 'attendent'],
-  sing: ['chante', 'chantes', 'chante', 'chantons', 'chantez', 'chantent'],
-  dance: ['danse', 'danses', 'danse', 'dansons', 'dansez', 'dansent'],
-  draw: ['dessine', 'dessines', 'dessine', 'dessinons', 'dessinez', 'dessinent'],
-  spit: ['crache', 'craches', 'crache', 'crachons', 'crachez', 'crachent'],
-  wake_up: ['me réveille', 'te réveilles', 'se réveille', 'nous réveillons', 'vous réveillez', 'se réveillent'],
-  get_dressed: ["m'habille", "t'habilles", "s'habille", 'nous habillons', 'vous habillez', "s'habillent"],
-  brush_teeth: [
-    'me brosse les dents',
-    'te brosses les dents',
-    'se brosse les dents',
-    'nous brossons les dents',
-    'vous brossez les dents',
-    'se brossent les dents',
-  ],
-};
-
-/** English: [3rd person singular] (+ special forms for "be"). */
-const EN_3SG: Record<string, string> = {
-  want: 'wants', go: 'goes', do: 'does', have: 'has', like: 'likes', help: 'helps', give: 'gives',
-  look: 'looks', come: 'comes', say: 'says', know: 'knows', take: 'takes', eat: 'eats', drink: 'drinks',
-  play: 'plays', put: 'puts', open: 'opens', stop_v: 'stops', finish: 'finishes', read: 'reads',
-  write: 'writes', wait: 'waits', sing: 'sings', dance: 'dances', draw: 'draws', spit: 'spits',
-  wake_up: 'wakes up', get_dressed: 'gets dressed', brush_teeth: 'brushes teeth',
-};
-const EN_BE = ['am', 'are', 'is', 'are', 'are', 'are'];
-
-const VOWEL = /^[aeéèêëiîïoôuùûyh]/i;
 
 export interface Token {
   key: string;
@@ -77,16 +26,36 @@ export interface Token {
   concept?: string;
   /** Recorded audio to play instead of synthesis, if the surface form is unchanged. */
   audio?: string;
-  /** Dialect voice pack that has a clip saying exactly this word (see lib/dialectVoice). */
+  /** Voice pack that has a clip saying exactly this word (see lib/dialectVoice). */
   clip?: string;
+  /** What the clip says when it covers the next word too (« j'aime »). */
+  clipText?: string;
+  /** Already said by the clip of the word before: nothing more to say for this one. */
+  saidBefore?: boolean;
   /** Typed text: the picture shown with it (a word of the boards, or a library pictogram). */
   picture?: { word?: string; picto?: string };
 }
 
-/** Arabic words that the dialect voice can say (and that the family has not recorded themselves). */
+/**
+ * Words a voice pack can say (and that the family has not recorded themselves).
+ * « j' » is never said alone: with the verb after it, as one clip (« j'aime ») or by the device's voice.
+ */
 function withClips(tokens: Token[], profile: Profile): Token[] {
-  for (const t of tokens) {
+  for (let k = 0; k < tokens.length; k++) {
+    const t = tokens[k];
     if (t.audio) continue;
+    const next = tokens[k + 1];
+    if (t.text.endsWith("'") && next && next.lang === t.lang && !next.audio) {
+      const both = t.text + next.text;
+      const pack = clipFor(profile.settings, t.lang, both);
+      if (pack) {
+        t.clip = pack;
+        t.clipText = both;
+        next.saidBefore = true;
+      }
+      k++;
+      continue;
+    }
     const pack = clipFor(profile.settings, t.lang, t.text);
     if (pack) t.clip = pack;
   }
@@ -170,12 +139,16 @@ export type Segment =
   | { kind: 'tts'; text: string; lang: Lang }
   /** The family's recording; `text` / `lang`: said by the device's voice while the file has not reached this device. */
   | { kind: 'audio'; media: string; text?: string; lang?: Lang }
-  /** A word said by the dialect's own voice (falls back to synthesis if the clip cannot be read). */
+  /** A word said by a voice pack (falls back to synthesis if the clip cannot be read). */
   | { kind: 'clip'; pack: string; text: string; lang: Lang };
 
-/** How one word is said: the family's recording, else the dialect voice, else synthesis. */
-export const tokenSegment = (t: Pick<Token, 'text' | 'lang' | 'audio' | 'clip'>): Segment =>
-  t.audio ? { kind: 'audio', media: t.audio, text: t.text, lang: t.lang } : t.clip ? { kind: 'clip', pack: t.clip, text: t.text, lang: t.lang } : { kind: 'tts', text: t.text, lang: t.lang };
+/** How one word is said: the family's recording, else a voice pack, else synthesis. */
+export const tokenSegment = (t: Pick<Token, 'text' | 'lang' | 'audio' | 'clip' | 'clipText'>): Segment =>
+  t.audio
+    ? { kind: 'audio', media: t.audio, text: t.text, lang: t.lang }
+    : t.clip
+      ? { kind: 'clip', pack: t.clip, text: t.clipText ?? t.text, lang: t.lang }
+      : { kind: 'tts', text: t.text, lang: t.lang };
 
 export function toSegments(tokens: Token[]): Segment[] {
   const segs: Segment[] = [];
@@ -185,6 +158,7 @@ export function toSegments(tokens: Token[]): Segment[] {
     buf = [];
   };
   for (const t of tokens) {
+    if (t.saidBefore) continue;
     if (t.audio || t.clip) {
       flush();
       segs.push(tokenSegment(t));
@@ -220,7 +194,10 @@ export function toSpeechPlan(tokens: Token[]): { segments: Segment[]; marks: { t
     buf = [];
   };
   tokens.forEach((t, k) => {
-    if (t.audio || t.clip) {
+    if (t.saidBefore) {
+      // « j'aime » in one clip: the second word belongs to the clip of the first.
+      marks[marks.length - 1]?.push({ token: k, start: tokens[k - 1].text.length });
+    } else if (t.audio || t.clip) {
       flush();
       segments.push(tokenSegment(t));
       marks.push([{ token: k, start: 0 }]);

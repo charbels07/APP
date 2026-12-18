@@ -68,12 +68,19 @@
   words; `src/data/dialectWords.ts` lists what differs per dialect (data only: also read by the build script).
   Always read Arabic labels through `getConcept` / `label`, languages through `availableLangs`, and the
   language name through `langName` — never `BUILTIN_CONCEPTS[id].labels.ar` or `LANGS` directly in screens.
-- Dialect voices: NOT used (decision of November 2026: the generated voices were judged bad by a native
-  listener). Arabic is read by the device's standard Arabic voice whatever the dialect; do not generate or
-  ship voice packs, and do not make the Arabic voice follow the dialect, unless asked. The code stays, switched
-  off by the empty index (`npm run build:voices`, `src/lib/dialectVoice.ts`, `src/data/voicePackIndex.ts`).
+- Voice packs (owner's decision, December 2026, replacing "no voice packs" of November): the app's own words
+  said once by synthetic voices and shipped in the app. Azure where it is as good (cheaper), ElevenLabs for the
+  Arabic dialects and, as a first try, the Girl and the Boy; one line per language and voice in `voices/plan.json`
+  (10 languages: fr, en, each dialect × woman, man, girl, boy). READY BUT EMPTY: nothing is generated until the
+  owner pays the two services and a native listener approves each voice (`docs/runbooks/VOICE-PACKS.md`,
+  `npm run build:voices -- --dry | --check | --sample 12`); never commit packs nobody listened to. Packs are
+  `<language>.<voice>` (`src/lib/dialectVoice.ts`: only the very voice the family chose, never another's
+  clips); a word without a clip, typed text and new words keep the device's voice; the family's recording always
+  wins. Every form the strip can say needs its clip (`src/data/verbForms.ts`, `spokenVerbForms`: a new
+  conjugation table goes there); « j' » is said with its verb as one clip. No live speech service and no server
+  function for speech: families' own words through a service is a later step, not built (consent text first).
 - Voice (owner's decisions, November 2026): every voice is the device's own, or a family's recording of a
-  word (`overrides[id].audio[lang]`, which always wins). No paid speech service: Microsoft Azure children's
+  word (`overrides[id].audio[lang]`, which always wins), until voice packs are generated (above). No live speech service: Microsoft Azure children's
   voices were built and removed the same day; do not add a speech service, a server function for speech or a
   key for one unless asked. The family chooses one of FOUR voices, in every language: Woman, Man, Girl, Boy
   (`voiceOption` / `optionParts` in `src/lib/voices.ts`; Settings → Voice and the set-up), plus the speed.

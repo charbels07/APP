@@ -47,8 +47,9 @@ coverage/
 # secrets for the real server (see supabase/README.md)
 .env
 
-# dialect voice samples to listen to (npm run build:voices -- --sample 20)
+# voice samples to listen to (npm run build:voices -- --sample 12) and the clips already made
 voice-samples/
+voice-cache/
 
 # Parallel work copies (git worktrees)
 .claude/worktrees/

@@ -210,6 +210,8 @@ so the clips are generated once by a speech service and shipped inside the app.
 | What is not covered | Words the family adds, typed text and anything not in the pack keep the tablet's standard voice — in one sentence the two voices can follow each other. A word the family recorded themselves always comes first. |
 | Turning it off | Settings → Voice → *Dialect voice for the Arabic words of the board* (shown only when a pack exists for the family's dialect). |
 | Telling people | Settings → About says the dialect voices are synthetic and which service made them. |
+
+December 2026: the same mechanism now covers French, English and every Arabic dialect, with four voices each (woman, man, girl, boy) and two services (Azure and ElevenLabs). Packs are named `<language>.<voice>` (`fr.girl`, `lb.woman`), the voice of each is one line of `voices/plan.json`, and the French sentence strip has its verb forms in the packs (« veux », « n'aime », « j'aime » as one clip). Nothing is generated yet; the steps are in `docs/runbooks/VOICE-PACKS.md`.
 | State today | **Decided not to use them (November 2026).** 320 sample clips were generated and a native speaker listened: the dialect voices were judged bad. No pack is shipped, so the app speaks Arabic with the device's standard Arabic voice whatever the dialect (the dialect still changes the *words*). The generator and the playing code stay in the project, switched off by the empty index, in case better voices appear. |
 
 To generate the packs (once, then again only when words change):

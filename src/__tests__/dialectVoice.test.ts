@@ -1,42 +1,51 @@
 import type { VoicePackInfo } from '../data/voicePackIndex';
 
-// A pretend set of generated packs: Egyptian woman and man, Saudi man only.
+// A pretend set of generated packs: Egyptian woman, man and girl, Saudi man only, French girl.
 const FAKE: Record<string, VoicePackInfo> = {
-  'eg.f': { voice: 'ar-EG-SalmaNeural', locale: 'ar-EG', clips: { عايز: [0, 10], عايزة: [10, 12], موزة: [22, 9] } },
-  'eg.m': { voice: 'ar-EG-ShakirNeural', locale: 'ar-EG', clips: { عايز: [0, 11], عايزة: [11, 12], موزة: [23, 9] } },
-  'sa.m': { voice: 'ar-SA-HamedNeural', locale: 'ar-SA', clips: { أبغى: [0, 8] } },
+  'eg.woman': { service: 'Test', voice: 'Salma', clips: { عايز: [0, 10], عايزة: [10, 12], موزة: [22, 9] } },
+  'eg.man': { service: 'Test', voice: 'Shakir', clips: { عايز: [0, 11], عايزة: [11, 12], موزة: [23, 9] } },
+  'eg.girl': { service: 'Test', voice: 'Jessica', clips: { عايزة: [0, 12] } },
+  'sa.man': { service: 'Test', voice: 'Hamed', clips: { أبغى: [0, 8] } },
+  'fr.girl': { service: 'Test', voice: 'Jessica', clips: { je: [0, 5], veux: [5, 5], "j'aime": [10, 9], "n'aime": [19, 9], pas: [28, 4], banane: [32, 8] } },
 };
-jest.mock('../data/voicePackIndex', () => ({ VOICE_INDEX: FAKE, VOICE_BUILT: '2026-11-13', VOICE_PROVIDER: { name: 'Test', url: '' } }));
+jest.mock('../data/voicePackIndex', () => ({ VOICE_INDEX: FAKE, VOICE_BUILT: '2026-11-13', VOICE_PROVIDERS: ['Test'] }));
 
 import { createDefaultProfile } from '../data/defaults';
-import { clipFor, dialectPack } from '../lib/dialectVoice';
+import { clipFor, voicePack } from '../lib/dialectVoice';
 import { renderStrip, tokenSegment, toSegments, toSpeechPlan } from '../lib/grammar';
 import type { Profile, StripItem } from '../model/types';
 
 const child = (patch: Partial<Profile['settings']>): Profile => {
   const p = createDefaultProfile();
-  Object.assign(p.settings, { lang: 'ar', arabic: 'eg', gender: 'm', voiceKind: 'device' }, patch);
+  Object.assign(p.settings, { lang: 'ar', arabic: 'eg', gender: 'm', voiceKind: 'device', voiceAge: 'adult' }, patch);
   return p;
 };
 const word = (concept: string, i = 0): StripItem => ({ key: `k${i}`, kind: 'concept', concept, lang: 'ar' });
 
 describe('dialect voices', () => {
-  it('chooses the pack of the family’s dialect: woman or man as in Settings, else like the child', () => {
-    expect(dialectPack(child({ voiceKind: 'f' }).settings)).toBe('eg.f');
-    expect(dialectPack(child({ voiceKind: 'm' }).settings)).toBe('eg.m');
-    expect(dialectPack(child({ voiceKind: 'device', gender: 'f' }).settings)).toBe('eg.f');
-    expect(dialectPack(child({ voiceKind: 'device', gender: 'm' }).settings)).toBe('eg.m');
-    // Only a man's voice exists for Saudi: better than the wrong accent.
-    expect(dialectPack(child({ arabic: 'sa', voiceKind: 'f' }).settings)).toBe('sa.m');
-    // No pack for that dialect, no Arabic, or turned off: the tablet's voice.
-    expect(dialectPack(child({ arabic: 'iq' }).settings)).toBeUndefined();
-    expect(dialectPack(child({ arabic: 'none' }).settings)).toBeUndefined();
-    expect(dialectPack(child({ dialectVoice: false }).settings)).toBeUndefined();
+  it('chooses the pack of the language and of the voice chosen in Settings, and no other', () => {
+    const ar = (patch: Partial<Profile['settings']>) => voicePack(child(patch).settings, 'ar');
+    expect(ar({ voiceKind: 'f' })).toBe('eg.woman');
+    expect(ar({ voiceKind: 'm' })).toBe('eg.man');
+    expect(ar({ voiceKind: 'device', gender: 'f' })).toBe('eg.woman');
+    expect(ar({ voiceKind: 'device', gender: 'm' })).toBe('eg.man');
+    expect(ar({ voiceKind: 'f', voiceAge: 'child' })).toBe('eg.girl');
+    // Never another voice's clips in the child's sentence: the device's voice then.
+    expect(ar({ voiceKind: 'm', voiceAge: 'child' })).toBeUndefined();
+    expect(ar({ arabic: 'sa', voiceKind: 'f' })).toBeUndefined();
+    expect(ar({ arabic: 'sa', voiceKind: 'm' })).toBe('sa.man');
+    // No pack for that dialect, no Arabic, or turned off: the device's voice.
+    expect(ar({ arabic: 'iq' })).toBeUndefined();
+    expect(ar({ arabic: 'none' })).toBeUndefined();
+    expect(ar({ dialectVoice: false })).toBeUndefined();
+    // French and English have their own packs, whatever the Arabic chosen.
+    expect(voicePack(child({ voiceKind: 'f', voiceAge: 'child', arabic: 'none' }).settings, 'fr')).toBe('fr.girl');
+    expect(voicePack(child({ voiceKind: 'f', voiceAge: 'child' }).settings, 'en')).toBeUndefined();
   });
 
-  it('only covers Arabic words the pack really has', () => {
+  it('only covers words the pack really has', () => {
     const st = child({ voiceKind: 'f' }).settings;
-    expect(clipFor(st, 'ar', 'عايز')).toBe('eg.f');
+    expect(clipFor(st, 'ar', 'عايز')).toBe('eg.woman');
     expect(clipFor(st, 'ar', 'كلمة جديدة')).toBeUndefined();
     expect(clipFor(st, 'fr', 'عايز')).toBeUndefined();
   });
@@ -45,20 +54,43 @@ describe('dialect voices', () => {
     const p = child({ voiceKind: 'f' });
     const items: StripItem[] = [word('want', 0), { key: 'k1', kind: 'text', text: 'بيتزا هت', lang: 'ar' }, word('banana', 2)];
     const tokens = renderStrip(items, p);
-    expect(tokens.map((t) => t.clip)).toEqual(['eg.f', undefined, 'eg.f']);
+    expect(tokens.map((t) => t.clip)).toEqual(['eg.woman', undefined, 'eg.woman']);
     expect(toSegments(tokens)).toEqual([
-      { kind: 'clip', pack: 'eg.f', text: 'عايز', lang: 'ar' },
+      { kind: 'clip', pack: 'eg.woman', text: 'عايز', lang: 'ar' },
       { kind: 'tts', text: 'بيتزا هت', lang: 'ar' },
-      { kind: 'clip', pack: 'eg.f', text: 'موزة', lang: 'ar' },
+      { kind: 'clip', pack: 'eg.woman', text: 'موزة', lang: 'ar' },
     ]);
     // Following along while speaking: one mark per segment, in order.
     expect(toSpeechPlan(tokens).marks.map((m) => m[0].token)).toEqual([0, 1, 2]);
   });
 
-  it('follows the girl’s form, and French or English are never touched', () => {
-    expect(renderStrip([word('want')], child({ gender: 'f' }))[0]).toMatchObject({ text: 'عايزة', clip: 'eg.f' });
+  it('follows the girl’s form, and leaves a language without a pack to the device', () => {
+    expect(renderStrip([word('want')], child({ gender: 'f' }))[0]).toMatchObject({ text: 'عايزة', clip: 'eg.woman' });
     const fr = child({ lang: 'fr' });
     expect(renderStrip([{ key: 'k', kind: 'concept', concept: 'want', lang: 'fr' }], fr)[0].clip).toBeUndefined();
+  });
+
+  it('says a French sentence word by word from the pack, « j’aime » and « n’aime » as one clip each', () => {
+    const p = child({ lang: 'fr', voiceKind: 'f', voiceAge: 'child' });
+    p.settings.grammar = true;
+    const fr = (concept: string, i: number): StripItem => ({ key: `k${i}`, kind: 'concept', concept, lang: 'fr' });
+    expect(toSegments(renderStrip([fr('i', 0), fr('want', 1), fr('banana', 2)], p))).toEqual([
+      { kind: 'clip', pack: 'fr.girl', text: 'je', lang: 'fr' },
+      { kind: 'clip', pack: 'fr.girl', text: 'veux', lang: 'fr' },
+      { kind: 'clip', pack: 'fr.girl', text: 'banane', lang: 'fr' },
+    ]);
+    const liked = renderStrip([fr('i', 0), fr('like', 1), fr('banana', 2)], p);
+    expect(toSegments(liked)).toEqual([
+      { kind: 'clip', pack: 'fr.girl', text: "j'aime", lang: 'fr' },
+      { kind: 'clip', pack: 'fr.girl', text: 'banane', lang: 'fr' },
+    ]);
+    // Following along: the two words of « j'aime » share its clip.
+    const plan = toSpeechPlan(liked);
+    expect(plan.segments).toEqual(toSegments(liked));
+    expect(plan.marks.map((m) => m.map((x) => x.token))).toEqual([[0, 1], [2]]);
+    expect(toSegments(renderStrip([fr('i', 0), fr('like', 1), fr('not', 2)], p)).map((s) => (s as { text: string }).text)).toEqual(['je', "n'aime", 'pas']);
+    // « j' » before a verb the pack does not have: the device's voice says both together.
+    expect(toSegments(renderStrip([fr('i', 0), fr('have', 1)], p))).toEqual([{ kind: 'tts', text: "j'ai", lang: 'fr' }]);
   });
 
   it('lets the family’s own recording or wording win', () => {
@@ -72,7 +104,7 @@ describe('dialect voices', () => {
     expect(tokenSegment(renderStrip([word('want')], reworded)[0])).toEqual({ kind: 'tts', text: 'نفسي', lang: 'ar' });
   });
 
-  it('changes nothing when the family turns the dialect voice off', () => {
+  it('changes nothing when the family turns the packs off', () => {
     const tokens = renderStrip([word('want'), word('banana', 1)], child({ dialectVoice: false }));
     expect(toSegments(tokens)).toEqual([{ kind: 'tts', text: 'عايز موزة', lang: 'ar' }]);
   });

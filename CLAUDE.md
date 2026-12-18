@@ -70,7 +70,7 @@
   language name through `langName` — never `BUILTIN_CONCEPTS[id].labels.ar` or `LANGS` directly in screens.
 - Voice packs (owner's decision, December 2026, replacing "no voice packs" of November): the app's own words
   said once by synthetic voices and shipped in the app. French and English with Azure (cheaper), every Arabic dialect with
-  ElevenLabs, the boy raised a bit (owner's choice, 18 December 2026); one line per language and voice in `voices/plan.json`
+  ElevenLabs, the girl and the boy raised a bit (owner's choice, 18 December 2026); one line per language and voice in `voices/plan.json`
   (10 languages: fr, en, each dialect × woman, man, girl, boy). READY BUT EMPTY: nothing is generated until the
   owner pays the two services and a native listener approves each voice (`docs/runbooks/VOICE-PACKS.md`,
   `npm run build:voices -- --dry | --check | --sample 12`); never commit packs nobody listened to. Packs are

@@ -2,100 +2,129 @@
  * Present tense of a verb the app has no table for: a verb the family added (« ranger » → « je range »).
  * The app's own verbs keep their tables (src/data/verbForms.ts). Pure: takes the word written on the card.
  *
- * Only what the rules of the language decide surely: a verb they do not cover is left as written
- * (an infinitive is better than a wrong form).
+ * Regular verbs by rule, the irregular ones by family (« venir », « prendre », « peindre »…) or one by one.
+ * The few verbs French itself leaves without these forms (« clore », « frire »…) stay as written.
  */
 import { VOWEL } from '../data/verbForms';
 
 type Six = [string, string, string, string, string, string];
 
-/** Common verbs outside the regular patterns, by infinitive (their compounds follow: « revenir », « apprendre »). */
-const FR_IRREGULAR: Record<string, Six> = {
+/** Verbs that follow no family, by infinitive. '' = a form that does not exist (« il faut » only). */
+const FR_EXACT: Record<string, Six> = {
   aller: ['vais', 'vas', 'va', 'allons', 'allez', 'vont'],
   avoir: ['ai', 'as', 'a', 'avons', 'avez', 'ont'],
   être: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
-  faire: ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'],
   dire: ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'],
+  redire: ['redis', 'redis', 'redit', 'redisons', 'redites', 'redisent'],
+  maudire: ['maudis', 'maudis', 'maudit', 'maudissons', 'maudissez', 'maudissent'],
+  rire: ['ris', 'ris', 'rit', 'rions', 'riez', 'rient'],
+  sourire: ['souris', 'souris', 'sourit', 'sourions', 'souriez', 'sourient'],
   voir: ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
+  revoir: ['revois', 'revois', 'revoit', 'revoyons', 'revoyez', 'revoient'],
+  prévoir: ['prévois', 'prévois', 'prévoit', 'prévoyons', 'prévoyez', 'prévoient'],
+  entrevoir: ['entrevois', 'entrevois', 'entrevoit', 'entrevoyons', 'entrevoyez', 'entrevoient'],
+  pourvoir: ['pourvois', 'pourvois', 'pourvoit', 'pourvoyons', 'pourvoyez', 'pourvoient'],
   savoir: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
   pouvoir: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
   vouloir: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
   devoir: ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'],
-  recevoir: ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'],
+  falloir: ['', '', 'faut', '', '', ''],
+  pleuvoir: ['', '', 'pleut', '', '', 'pleuvent'],
   boire: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'],
   croire: ['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'],
-  lire: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
-  écrire: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'],
-  revoir: ['revois', 'revois', 'revoit', 'revoyons', 'revoyez', 'revoient'],
-  prévoir: ['prévois', 'prévois', 'prévoit', 'prévoyons', 'prévoyez', 'prévoient'],
-  inscrire: ['inscris', 'inscris', 'inscrit', 'inscrivons', 'inscrivez', 'inscrivent'],
-  sourire: ['souris', 'souris', 'sourit', 'sourions', 'souriez', 'sourient'],
-  rire: ['ris', 'ris', 'rit', 'rions', 'riez', 'rient'],
-  vivre: ['vis', 'vis', 'vit', 'vivons', 'vivez', 'vivent'],
-  suivre: ['suis', 'suis', 'suit', 'suivons', 'suivez', 'suivent'],
-  conduire: ['conduis', 'conduis', 'conduit', 'conduisons', 'conduisez', 'conduisent'],
-  construire: ['construis', 'construis', 'construit', 'construisons', 'construisez', 'construisent'],
-  cuire: ['cuis', 'cuis', 'cuit', 'cuisons', 'cuisez', 'cuisent'],
-  connaître: ['connais', 'connais', 'connaît', 'connaissons', 'connaissez', 'connaissent'],
-  mettre: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'],
-  battre: ['bats', 'bats', 'bat', 'battons', 'battez', 'battent'],
-  prendre: ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
-  venir: ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
-  tenir: ['tiens', 'tiens', 'tient', 'tenons', 'tenez', 'tiennent'],
-  courir: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
+  croître: ['croîs', 'croîs', 'croît', 'croissons', 'croissez', 'croissent'],
+  accroître: ['accrois', 'accrois', 'accroît', 'accroissons', 'accroissez', 'accroissent'],
+  décroître: ['décrois', 'décrois', 'décroît', 'décroissons', 'décroissez', 'décroissent'],
   mourir: ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'],
-  partir: ['pars', 'pars', 'part', 'partons', 'partez', 'partent'],
-  sortir: ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'],
-  dormir: ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
-  sentir: ['sens', 'sens', 'sent', 'sentons', 'sentez', 'sentent'],
-  mentir: ['mens', 'mens', 'ment', 'mentons', 'mentez', 'mentent'],
-  servir: ['sers', 'sers', 'sert', 'servons', 'servez', 'servent'],
-  asseoir: ['assieds', 'assieds', 'assied', 'asseyons', 'asseyez', 'asseyent'],
-  plaire: ['plais', 'plais', 'plaît', 'plaisons', 'plaisez', 'plaisent'],
-  peindre: ['peins', 'peins', 'peint', 'peignons', 'peignez', 'peignent'],
-  éteindre: ['éteins', 'éteins', 'éteint', 'éteignons', 'éteignez', 'éteignent'],
-  craindre: ['crains', 'crains', 'craint', 'craignons', 'craignez', 'craignent'],
-  joindre: ['joins', 'joins', 'joint', 'joignons', 'joignez', 'joignent'],
+  bouillir: ['bous', 'bous', 'bout', 'bouillons', 'bouillez', 'bouillent'],
+  haïr: ['hais', 'hais', 'hait', 'haïssons', 'haïssez', 'haïssent'],
 };
-/** Longest first, so « revenir » meets « venir » and « apprendre » meets « prendre ». */
-const IRREGULAR_ENDS = Object.keys(FR_IRREGULAR).sort((a, b) => b.length - a.length);
-/** Compounds are only looked for where the family really exists (« dire » is not in « applaudir »). */
-const WITH_COMPOUNDS = new Set(['venir', 'tenir', 'prendre', 'mettre', 'battre', 'faire', 'écrire', 'courir', 'partir', 'sortir', 'dormir', 'sentir', 'mentir', 'servir', 'connaître', 'conduire', 'construire', 'recevoir', 'vivre', 'suivre', 'lire', 'plaire']);
-/** Verbs in -ir said like the -er ones (« j'ouvre », « je cueille »). */
-const IR_LIKE_ER = /(ouvrir|couvrir|offrir|souffrir|cueillir)$/;
-/** Endings the rules cannot decide: left as written. */
-const FR_UNSURE = /(fuir|bouillir|quérir|vêtir|haïr|ouïr|faillir|oir|oire|aître|oître|indre|oudre|aire|uire|ivre|ore|ure|rompre|vaincre)$/;
+/** « partir », « sortir », « servir » and their real compounds (« répartir », « assortir », « asservir » are like « finir »). */
+for (const v of ['partir', 'repartir', 'départir', 'sortir', 'ressortir', 'servir', 'resservir', 'desservir']) {
+  const one = v.slice(0, -3);
+  const all = v.slice(0, -2);
+  FR_EXACT[v] = [`${one}s`, `${one}s`, `${one}t`, `${all}ons`, `${all}ez`, `${all}ent`];
+}
+
+const likeEr: Six = ['e', 'es', 'e', 'ons', 'ez', 'ent'];
+/**
+ * Families: every verb that ends this way is said this way (« revenir », « apprendre », « éteindre »).
+ * [what the infinitive ends with, how many of its last letters go, the six endings]. The first that fits wins.
+ */
+const FR_FAMILIES: [string, number, Six][] = [
+  ['cevoir', 6, ['çois', 'çois', 'çoit', 'cevons', 'cevez', 'çoivent']],
+  ['mouvoir', 7, ['meus', 'meus', 'meut', 'mouvons', 'mouvez', 'meuvent']],
+  ['valoir', 6, ['vaux', 'vaux', 'vaut', 'valons', 'valez', 'valent']],
+  ['asseoir', 7, ['assieds', 'assieds', 'assied', 'asseyons', 'asseyez', 'asseyent']],
+  ['venir', 4, ['iens', 'iens', 'ient', 'enons', 'enez', 'iennent']],
+  ['tenir', 4, ['iens', 'iens', 'ient', 'enons', 'enez', 'iennent']],
+  ['courir', 2, ['s', 's', 't', 'ons', 'ez', 'ent']],
+  ['quérir', 4, ['iers', 'iers', 'iert', 'érons', 'érez', 'ièrent']],
+  ['sentir', 3, ['s', 's', 't', 'tons', 'tez', 'tent']],
+  ['mentir', 3, ['s', 's', 't', 'tons', 'tez', 'tent']],
+  ['repentir', 3, ['s', 's', 't', 'tons', 'tez', 'tent']],
+  ['dormir', 3, ['s', 's', 't', 'mons', 'mez', 'ment']],
+  ['vêtir', 2, ['s', 's', '', 'ons', 'ez', 'ent']],
+  ['fuir', 2, ['is', 'is', 'it', 'yons', 'yez', 'ient']],
+  ['ouvrir', 2, likeEr],
+  ['offrir', 2, likeEr],
+  ['souffrir', 2, likeEr],
+  ['cueillir', 2, likeEr],
+  ['assaillir', 2, likeEr],
+  ['tressaillir', 2, likeEr],
+  ['défaillir', 2, likeEr],
+  ['faire', 4, ['ais', 'ais', 'ait', 'aisons', 'aites', 'ont']],
+  ['plaire', 3, ['is', 'is', 'ît', 'isons', 'isez', 'isent']],
+  ['traire', 3, ['is', 'is', 'it', 'yons', 'yez', 'ient']],
+  ['taire', 3, ['is', 'is', 'it', 'isons', 'isez', 'isent']],
+  ['crire', 2, ['s', 's', 't', 'vons', 'vez', 'vent']],
+  ['dire', 2, ['s', 's', 't', 'sons', 'sez', 'sent']],
+  ['lire', 2, ['s', 's', 't', 'sons', 'sez', 'sent']],
+  ['suffire', 2, ['s', 's', 't', 'sons', 'sez', 'sent']],
+  ['confire', 2, ['s', 's', 't', 'sons', 'sez', 'sent']],
+  ['uire', 2, ['s', 's', 't', 'sons', 'sez', 'sent']],
+  ['ivre', 3, ['s', 's', 't', 'vons', 'vez', 'vent']],
+  ['clure', 2, ['s', 's', 't', 'ons', 'ez', 'ent']],
+  ['rompre', 2, ['s', 's', 't', 'ons', 'ez', 'ent']],
+  ['vaincre', 3, ['cs', 'cs', 'c', 'quons', 'quez', 'quent']],
+  ['mettre', 3, ['s', 's', '', 'tons', 'tez', 'tent']],
+  ['battre', 3, ['s', 's', '', 'tons', 'tez', 'tent']],
+  ['aître', 4, ['is', 'is', 'ît', 'issons', 'issez', 'issent']],
+  ['aindre', 4, ['ns', 'ns', 'nt', 'gnons', 'gnez', 'gnent']],
+  ['eindre', 4, ['ns', 'ns', 'nt', 'gnons', 'gnez', 'gnent']],
+  ['oindre', 4, ['ns', 'ns', 'nt', 'gnons', 'gnez', 'gnent']],
+  ['soudre', 4, ['us', 'us', 'ut', 'lvons', 'lvez', 'lvent']],
+  ['coudre', 3, ['ds', 'ds', 'd', 'sons', 'sez', 'sent']],
+  ['moudre', 3, ['ds', 'ds', 'd', 'lons', 'lez', 'lent']],
+  ['prendre', 3, ['ds', 'ds', 'd', 'ons', 'ez', 'nent']],
+  ['dre', 2, ['s', 's', '', 'ons', 'ez', 'ent']],
+];
+
+/** Verbs in -eler / -eter written with « è » (« j'achète », « il gèle »); the others double the letter (« j'appelle », « je jette »). */
+const E_GRAVE = new Set(['celer', 'déceler', 'receler', 'ciseler', 'démanteler', 'écarteler', 'geler', 'congeler', 'dégeler', 'regeler', 'surgeler', 'marteler', 'modeler', 'remodeler', 'peler', 'harceler', 'acheter', 'racheter', 'crocheter', 'fileter', 'fureter', 'haleter', 'corseter']);
 
 function frOneWord(verb: string): Six | undefined {
-  if (FR_IRREGULAR[verb]) return FR_IRREGULAR[verb];
-  for (const end of IRREGULAR_ENDS) {
-    if (!WITH_COMPOUNDS.has(end) || !verb.endsWith(end) || verb.length - end.length > 4) continue;
-    const head = verb.slice(0, -end.length);
-    return FR_IRREGULAR[end].map((f) => head + f) as Six;
+  if (FR_EXACT[verb]) return FR_EXACT[verb];
+  for (const [end, cut, six] of FR_FAMILIES) {
+    if (!verb.endsWith(end)) continue;
+    const head = verb.slice(0, verb.length - cut);
+    return six.map((e) => head + e) as Six;
   }
-  if (IR_LIKE_ER.test(verb)) {
-    const s = verb.slice(0, -2);
-    return [`${s}e`, `${s}es`, `${s}e`, `${s}ons`, `${s}ez`, `${s}ent`];
-  }
-  if (FR_UNSURE.test(verb)) return undefined;
   if (verb.endsWith('er') && verb.length > 3) {
     const s = verb.slice(0, -2);
     // Before a silent ending: « nettoyer » → nettoie, « répéter » → répète, « lever » → lève, « appeler » → appelle.
     let soft = s;
-    if (/[ou]y$/.test(s)) soft = `${s.slice(0, -1)}i`;
-    else if (/(appel|jet)$/.test(s)) soft = s + s.slice(-1);
+    if (/[aou]y$/.test(s)) soft = `${s.slice(0, -1)}i`;
     else if (/é[^aeiouyéèêàâîôû]+$/.test(s)) soft = s.replace(/é([^é]+)$/, 'è$1');
+    else if (/e[lt]$/.test(s) && !E_GRAVE.has(verb)) soft = s + s.slice(-1);
     else if (/e([bcdfgjklmnprstvz]|[bcdfgptv][lr])$/.test(s)) soft = s.replace(/e([^e]+)$/, 'è$1');
     const nous = s.endsWith('g') ? `${s}eons` : s.endsWith('c') ? `${s.slice(0, -1)}çons` : `${s}ons`;
     return [`${soft}e`, `${soft}es`, `${soft}e`, nous, `${s}ez`, `${soft}ent`];
   }
+  // Every other verb in -ir is said like « finir ».
   if (verb.endsWith('ir') && verb.length > 3) {
     const s = verb.slice(0, -2);
     return [`${s}is`, `${s}is`, `${s}it`, `${s}issons`, `${s}issez`, `${s}issent`];
-  }
-  if (verb.endsWith('dre')) {
-    const s = verb.slice(0, -2);
-    return [`${s}s`, `${s}s`, s, `${s}ons`, `${s}ez`, `${s}ent`];
   }
   return undefined;
 }
@@ -109,7 +138,11 @@ const FR_SELF = ['me', 'te', 'se', 'nous', 'vous', 'se'];
 export function frPresent(written: string, person: number): string | undefined {
   const words = written.trim().toLowerCase().replace(/’/g, "'").split(/\s+/);
   let self = false;
-  if (words[0] === 'se' && words.length > 1) {
+  let en = false;
+  if (words[0] === "s'en" && words.length > 1) {
+    self = en = true;
+    words.shift();
+  } else if (words[0] === 'se' && words.length > 1) {
     self = true;
     words.shift();
   } else if (words[0]?.startsWith("s'") && words[0].length > 2) {
@@ -124,7 +157,8 @@ export function frPresent(written: string, person: number): string | undefined {
   let out = form;
   if (self) {
     const me = FR_SELF[person];
-    out = me.endsWith('e') && VOWEL.test(form) ? `${me[0]}'${form}` : `${me} ${form}`;
+    if (en) out = me.endsWith('e') ? `${me[0]}'en ${form}` : `${me} en ${form}`;
+    else out = me.endsWith('e') && VOWEL.test(form) ? `${me[0]}'${form}` : `${me} ${form}`;
   }
   return rest ? `${out} ${rest}` : out;
 }

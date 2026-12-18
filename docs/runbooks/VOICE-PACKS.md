@@ -6,11 +6,14 @@ ready for the day the paid accounts are open.
 
 ## What was decided (December 2026)
 
-- Microsoft Azure says everything it does as well as ElevenLabs, because it costs less.
-- ElevenLabs says the Arabic dialects (native voices of each country) and, as a first try, the
-  Girl and the Boy in every language (the two youngest voices of its standard set).
-- The choice of every voice is one line in `voices/plan.json`. They were chosen from written
-  descriptions: **each one must be listened to by a native speaker before its pack is published.**
+- French and English: Microsoft Azure for the four voices (it costs less). The Girl is a real child's
+  voice (Eloise, Ana); no boy's voice exists, so the Boy is a man's voice raised.
+- Arabic, every dialect: ElevenLabs for the four voices (Sarah, Brian, Jessica, and Liam raised a
+  bit for the Boy). These are voices of its standard set, the ones the owner listened to. Native
+  voices of each country exist in its library (paid plan): they are kept under "alternatives" in
+  `voices/plan.json`, never heard yet.
+- The choice of every voice is one line in `voices/plan.json`. **Each one must be listened to by a
+  native speaker before its pack is published.**
 - A family's own recording of a word always wins. Words the family adds, typed text and anything a
   pack does not have keep the device's voice.
 
@@ -18,8 +21,8 @@ ready for the day the paid accounts are open.
 
 Only the app's own word list (about 270 words per language, more in French because of the verb
 forms). Nothing about any child. `npm run build:voices -- --dry` gives the figures without sending
-anything; in December 2026: 40 packs, about 12,000 characters for Azure (under $1) and about 55,000
-for ElevenLabs (about 28,000 credits: within one month of its smallest paid plan). About 45 MB
+anything; in December 2026: 40 packs, about 24,000 characters for Azure (under $1) and about 43,000
+for ElevenLabs (about 22,000 credits: within one month of its smallest paid plan). About 45 MB
 added to the app.
 
 Both services ask for a paid account before the audio may be shipped in a product. Check their terms

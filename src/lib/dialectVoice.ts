@@ -12,11 +12,14 @@
 import { VOICE_INDEX } from '../data/voicePackIndex';
 import type { Lang, Settings } from '../model/types';
 
-type VoiceSettings = Pick<Settings, 'arabic' | 'voiceKind' | 'voiceAge' | 'gender' | 'dialectVoice'>;
+type VoiceSettings = Pick<Settings, 'arabic' | 'voiceKind' | 'voiceAge' | 'gender'>;
 
-/** The pack that speaks this language for this child (`lb.girl`), if it was generated and the family left it on. */
+/**
+ * The pack that speaks this language for this child (`lb.girl`), if it was generated.
+ * No switch (owner's decision, 18 December 2026): a family chooses the language and one of the four
+ * voices, never between "the device's voice" and "ours". The old `settings.dialectVoice` is not read.
+ */
 export function voicePack(settings: VoiceSettings, lang: Lang, index = VOICE_INDEX): string | undefined {
-  if (settings.dialectVoice === false) return undefined;
   const tongue = lang === 'ar' ? settings.arabic : lang;
   if (!tongue || tongue === 'none') return undefined;
   // The voice chosen in Settings → Voice; a profile left on "device voice" follows the child's gender.

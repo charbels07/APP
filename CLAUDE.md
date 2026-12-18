@@ -77,7 +77,9 @@
   `<language>.<voice>` (`src/lib/dialectVoice.ts`: only the very voice the family chose, never another's
   clips); a word without a clip, typed text and new words keep the device's voice; the family's recording always
   wins. Every form the strip can say needs its clip (`src/data/verbForms.ts`, `spokenVerbForms`: a new
-  conjugation table goes there); « j' » is said with its verb as one clip. No live speech service and no server
+  conjugation table goes there); « j' » is said with its verb as one clip. No switch between "the device's
+  voice" and the packs, in Settings or the set-up (owner's decision, 18 December 2026): the family chooses the
+  language and Woman / Man / Girl / Boy, nothing else; `settings.dialectVoice` is an old field, no longer read. No live speech service and no server
   function for speech: families' own words through a service is a later step, not built (consent text first).
 - Voice (owner's decisions, November 2026): every voice is the device's own, or a family's recording of a
   word (`overrides[id].audio[lang]`, which always wins), until voice packs are generated (above). No live speech service: Microsoft Azure children's

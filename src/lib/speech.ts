@@ -125,7 +125,7 @@ async function speakOne(text: string, lang: Lang, settings: Settings, onWord?: (
 const LOAD_WAIT = 1500;
 
 /**
- * `rate`: above 1 for the child voice of a dialect clip (faster and higher, like the synthetic child voice).
+ * `rate`: above 1 plays faster and higher.
  * `span`: only this piece is played (a recorded word without the silence around it).
  * Answers false when the sound could not be played at all (a format this device cannot read,
  * a file that is damaged or never loads): the caller then says the word with the device's voice.
@@ -239,7 +239,7 @@ async function saySegments(segments: Segment[], settings: Settings, mine: number
       if (seg.text.trim())
         await speakOne(seg.text, seg.lang, settings, onProgress && ((c) => mine === generation && onProgress(i, c)), i === 0 ? started : undefined);
     } else if (seg.kind === 'clip') {
-      // The dialect's own voice; if the clip cannot be read, the tablet's voice says the word.
+      // A voice pack's clip; if it cannot be read, the device's voice says the word.
       const uri = await clipUri(seg.pack, seg.text);
       if (mine !== generation) return;
       const played = !!uri && (await playOne(uri));

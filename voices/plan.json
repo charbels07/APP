@@ -1,0 +1,73 @@
+{
+  "about": [
+    "Which synthetic voice says the app's own words, for each language and each of the four voices a family can choose.",
+    "Read by scripts/build-voice-packs.ts (npm run build:voices). Change a line, then build that language again.",
+    "service: 'azure' (Microsoft Azure AI Speech) or 'elevenlabs'. voice: Azure's voice name, or the ElevenLabs voice id.",
+    "pitch (Azure only): '+20%' raises the voice. model (ElevenLabs only): the model, else the one of 'elevenlabs.model'.",
+    "plan 'paid': an ElevenLabs library voice, refused to a free account.",
+    "FIRST CHOICE, made from descriptions: every voice must be listened to by a native speaker before its pack ships (npm run build:voices -- --sample 12)."
+  ],
+  "elevenlabs": { "model": "eleven_flash_v2_5" },
+  "voices": {
+    "fr": {
+      "woman": { "service": "azure", "voice": "fr-FR-DeniseNeural" },
+      "man": { "service": "azure", "voice": "fr-FR-HenriNeural" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "en": {
+      "woman": { "service": "azure", "voice": "en-US-AvaNeural" },
+      "man": { "service": "azure", "voice": "en-US-AndrewNeural" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "lb": {
+      "woman": { "service": "elevenlabs", "voice": "NQyF5U0t336unYhQXcuv", "name": "Mimi", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "oJQlz7pz2yWd7MRmDUXm", "name": "Fadi", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "sy": {
+      "woman": { "service": "elevenlabs", "voice": "Wim44P0dU9HtjyzNnFsv", "name": "Ghaida", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "pIPrJAPlpTZzoh1Pzjgr", "name": "Yazan", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "jo": {
+      "woman": { "service": "elevenlabs", "voice": "jAAHNNqlbAX9iWjJPEtE", "name": "Sara", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "yj98XMKoIiQ9r3DGZiml", "name": "Mohammad Zain", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "eg": {
+      "woman": { "service": "elevenlabs", "voice": "I3u6waC588j43py1kDN2", "name": "Fatima", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "LXrTqFIgiubkrMkwvOUr", "name": "Masry", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "sa": {
+      "woman": { "service": "elevenlabs", "voice": "4uJbyDJGijiDphW2T3vP", "name": "Jumana", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "yXEnnEln9armDCyhkXcA", "name": "Jeddawi", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "gulf": {
+      "woman": { "service": "elevenlabs", "voice": "pOXs6KAN1CzLNjepoMnn", "name": "Dana", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "rUaPbzcZIu8df8iNL9WZ", "name": "Sultan", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "iq": {
+      "woman": { "service": "elevenlabs", "voice": "lyCai1IuK6JS9oyYHRWs", "name": "Zahraa Nazar", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "7GuGTyc18I5wWanLbbNq", "name": "Ali Al-Bazzaz", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    },
+    "msa": {
+      "woman": { "service": "elevenlabs", "voice": "XTa3iQyMA6f1qrI4F6kZ", "name": "Sara", "plan": "paid" },
+      "man": { "service": "elevenlabs", "voice": "R6nda3uM038xEEKi7GFl", "name": "Anas", "plan": "paid" },
+      "girl": { "service": "elevenlabs", "voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica" },
+      "boy": { "service": "elevenlabs", "voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam" }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-/** Loads a clip of a dialect voice pack as something the audio player can play. */
+/** Loads a clip of a voice pack as something the audio player can play. */
 import { VOICE_ASSETS } from '../data/voicePackAssets';
 import { VOICE_INDEX } from '../data/voicePackIndex';
 import { base64ToBytes } from './pictoLibrary';

@@ -13,7 +13,7 @@ import { SCAN_LOOPS, SCAN_SPEEDS, scanOf } from '../../lib/scanning';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { DIALECT_ORDER, dialectName } from '../../data/dialects';
-import { VOICE_INDEX, VOICE_PROVIDER } from '../../data/voicePackIndex';
+import { VOICE_INDEX, VOICE_PROVIDERS } from '../../data/voicePackIndex';
 
 import { CLASS_NAMES, CLASS_ORDER, CLASS_COLORS, C, radius } from '../theme';
 import { allConceptIds, availableLangs, display, getConcept, isRtl, label, langName, symbolOf, wordClass } from '../../lib/lexicon';
@@ -1673,7 +1673,7 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
         <Text style={s.note}>{t.aboutText}</Text>
         {Object.keys(VOICE_INDEX).length > 0 && (
           <Text style={s.note}>
-            {t.aboutVoices} {VOICE_PROVIDER.name}.
+            {t.aboutVoices} {VOICE_PROVIDERS.join(', ')}.
           </Text>
         )}
         <PictoCredit lang={profile.settings.uiLang} />

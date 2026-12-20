@@ -9,14 +9,17 @@ ready for the day the paid accounts are open.
 - French and English: Microsoft Azure for the four voices (it costs less). The Girl is a real child's
   voice (Eloise, Ana); no boy's voice exists, so the Boy is the Girl's voice lowered 15 % (20 December 2026;
   before: a man's voice raised 30 %, Rémy and Kai).
-- Arabic (final choice, 20 December 2026), with ElevenLabs: a Woman and a Man in every dialect (Sarah,
-  Brian); a Girl and a Boy in Lebanese only (the Girl is Jessica raised 10 %). The Lebanese Boy will be a
+- Arabic (final choice, 20 December 2026), with ElevenLabs: a Woman and a Man of its own country in every dialect
+  (below), except Standard Arabic, which has no pack (the device's own Arabic voice is a standard one); a Girl and a Boy in Lebanese only (the Girl is Jessica raised 10 %). The Lebanese Boy will be a
   clone of a real boy's voice, the owner's brother ("The Lebanese boy" below); until his line is in the
   plan the device says him. In the app, Arabic has its own voice choice beside the dialect (Settings →
   Languages, and the set-up's voice step): Woman or Man, plus Girl and Boy when the dialect is Lebanese.
-  Sarah and Brian are voices of the standard set, the ones the owner listened to. Native
-  voices of each country exist in its library (paid plan): they are kept under "alternatives" in
-  `voices/plan.json`, never heard yet.
+  The owner found that the same two voices (Sarah, Brian) sounded the same in every dialect, so each
+  dialect now has voices of its country from the ElevenLabs library, chosen from their descriptions and
+  how much they are used: Lebanese Mimi / Fadi, Syrian Ghaida / Yazan, Jordanian Naya / Samir, Egyptian
+  Fatima / Masry, Saudi Jumana / Jeddawi, Gulf Dana / Sultan, Iraqi Zahraa Nazar / Ali Al-Bazzaz.
+  **Nobody has heard them yet**: the library is refused to a free account (`"plan": "paid"`). Once the
+  plan is paid, `--sample 15` first; a voice judged wrong is replaced by another of the same country.
 - The choice of every voice is one line in `voices/plan.json`. **Each one must be listened to by a
   native speaker before its pack is published.**
 - A family's own recording of a word always wins. Words the family adds, typed text and anything a
@@ -26,7 +29,7 @@ ready for the day the paid accounts are open.
 
 Only the app's own word list (about 270 words per language, more in French because of the verb
 forms). Nothing about any child. `npm run build:voices -- --dry` gives the figures without sending
-anything; in December 2026: 25 packs (26 with the Lebanese boy), about 24,000 characters for Azure
+anything; in December 2026: 23 packs (24 with the Lebanese boy), about 24,000 characters for Azure
 (under $1) and about 23,000 for ElevenLabs (about 11,500 credits: within one month of its smallest
 paid plan). About 30 MB added to the app.
 

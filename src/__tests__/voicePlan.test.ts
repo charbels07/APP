@@ -15,16 +15,18 @@ const plan = JSON.parse(readFileSync(join(__dirname, '../../voices/plan.json'), 
 describe('voice plan (voices/plan.json)', () => {
   it('names a service and a voice for every language and each voice offered there', () => {
     const tongues = ['fr', 'en', ...Object.keys(DIALECT_WORDS)];
-    expect(Object.keys(plan.voices).sort()).toEqual([...tongues].sort());
+    // Standard Arabic has no pack: the device's own Arabic voice is a standard one.
+    expect(Object.keys(plan.voices).sort()).toEqual(tongues.filter((t) => t !== 'msa').sort());
     for (const t of tongues) {
       // French and English: the four. Arabic: a woman and a man; the girl and the boy in Lebanese only
       // (the Lebanese boy is a clone still to be made: his line may be missing).
-      const named = Object.keys(plan.voices[t]).sort();
+      const named = Object.keys(plan.voices[t] ?? {}).sort();
       if (t === 'fr' || t === 'en') expect(named).toEqual(['boy', 'girl', 'man', 'woman']);
+      else if (t === 'msa') expect(named).toEqual([]);
       else if (t === 'lb') expect(named.filter((v) => v !== 'boy')).toEqual(['girl', 'man', 'woman']);
       else expect(named).toEqual(['man', 'woman']);
       for (const v of named) expect(arabicVoices(t).concat(t === 'fr' || t === 'en' ? ['girl', 'boy'] : [])).toContain(v);
-      for (const v of Object.values(plan.voices[t])) {
+      for (const v of Object.values(plan.voices[t] ?? {})) {
         expect(['azure', 'elevenlabs']).toContain(v.service);
         expect(v.voice.trim()).toBeTruthy();
         if (v.pitch !== undefined) expect(v.pitch).toMatch(/^[+-]\d{1,2}%$/);

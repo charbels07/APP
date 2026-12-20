@@ -412,11 +412,11 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
   const t = strings(uiLang);
 
   // Pick the device voice for each language (woman / man, adult / child) when those settings change.
-  const { voiceKind, voiceAge, voices, arabic } = profile.settings;
+  const { voiceKind, voiceAge, voices, arabic, arabicVoice } = profile.settings;
   const voicesKey = JSON.stringify(voices);
   useEffect(() => {
     prepareVoices(profileRef.current.settings);
-  }, [voiceKind, voiceAge, voicesKey, arabic]);
+  }, [voiceKind, voiceAge, voicesKey, arabic, arabicVoice]);
 
   const [view, setView] = useState<View>('board');
   const viewNow = useRef(view);

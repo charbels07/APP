@@ -11,8 +11,9 @@
  */
 import { VOICE_INDEX } from '../data/voicePackIndex';
 import type { Lang, Settings } from '../model/types';
+import { voiceIn } from './voices';
 
-type VoiceSettings = Pick<Settings, 'arabic' | 'voiceKind' | 'voiceAge' | 'gender'>;
+type VoiceSettings = Pick<Settings, 'arabic' | 'arabicVoice' | 'voiceKind' | 'voiceAge' | 'gender'>;
 
 /**
  * The pack that speaks this language for this child (`lb.girl`), if it was generated.
@@ -22,9 +23,9 @@ type VoiceSettings = Pick<Settings, 'arabic' | 'voiceKind' | 'voiceAge' | 'gende
 export function voicePack(settings: VoiceSettings, lang: Lang, index = VOICE_INDEX): string | undefined {
   const tongue = lang === 'ar' ? settings.arabic : lang;
   if (!tongue || tongue === 'none') return undefined;
-  // The voice chosen in Settings → Voice; a profile left on "device voice" follows the child's gender.
-  const female = settings.voiceKind === 'f' || (settings.voiceKind !== 'm' && settings.gender === 'f');
-  const voice = settings.voiceAge === 'child' ? (female ? 'girl' : 'boy') : female ? 'woman' : 'man';
+  // The voice the family chose (Arabic has its own, beside the dialect); a profile left on "device
+  // voice" follows the child's gender.
+  const voice = voiceIn(settings, lang);
   // Only the very voice the family chose: never a woman's clips in a girl's sentence.
   const name = `${tongue}.${voice}`;
   return index[name] ? name : undefined;

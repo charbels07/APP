@@ -6,7 +6,7 @@
  * moving, so the child's motor memory is never broken.
  */
 import { shareChoice } from './product';
-import { plainKind } from './voices';
+import { plainKind, voiceIn } from './voices';
 import type { Intake } from '../backend/types';
 import type { ArabicDialect, Lang, Profile, SymbolRef } from '../model/types';
 
@@ -38,6 +38,8 @@ export interface Answers {
   arabic?: ArabicDialect;
   voiceKind: 'device' | 'f' | 'm';
   voiceAge: 'adult' | 'child';
+  /** The voice of the Arabic words (girl and boy: Lebanese only); not chosen: the voice above. */
+  arabicVoice?: 'woman' | 'man' | 'girl' | 'boy';
   speech?: Speech;
   otherWays: OtherWay[];
   aacBefore?: AacBefore;
@@ -140,6 +142,8 @@ export function applyAnswers(base: Profile, a: Answers, custom: CustomWord[] = [
   // Woman, man, girl or boy: an answer left on "device" becomes the voice of the child's own gender.
   st.voiceKind = plainKind(a);
   st.voiceAge = a.voiceAge;
+  // Arabic's own voice, as shown at the set-up (a child's voice exists in Lebanese only).
+  if (st.arabic !== 'none') st.arabicVoice = voiceIn({ ...a, arabic: st.arabic }, 'ar');
   st.revealLevel = a.level ?? recommendedLevel(a);
   st.visual = a.visual === 'unsure' ? 'standard' : a.visual;
   if (a.feedback === 'standard') {

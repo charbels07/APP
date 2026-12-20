@@ -6,6 +6,7 @@ const FAKE: Record<string, VoicePackInfo> = {
   'eg.man': { service: 'Test', voice: 'Shakir', clips: { عايز: [0, 11], عايزة: [11, 12], موزة: [23, 9] } },
   'eg.girl': { service: 'Test', voice: 'Jessica', clips: { عايزة: [0, 12] } },
   'sa.man': { service: 'Test', voice: 'Hamed', clips: { أبغى: [0, 8] } },
+  'lb.girl': { service: 'Test', voice: 'Jessica', clips: { بدّي: [0, 8] } },
   'fr.girl': { service: 'Test', voice: 'Jessica', clips: { je: [0, 5], veux: [5, 5], "j'aime": [10, 9], "n'aime": [19, 9], pas: [28, 4], banane: [32, 8] } },
 };
 jest.mock('../data/voicePackIndex', () => ({ VOICE_INDEX: FAKE, VOICE_BUILT: '2026-11-13', VOICE_PROVIDERS: ['Test'] }));
@@ -29,9 +30,17 @@ describe('dialect voices', () => {
     expect(ar({ voiceKind: 'm' })).toBe('eg.man');
     expect(ar({ voiceKind: 'device', gender: 'f' })).toBe('eg.woman');
     expect(ar({ voiceKind: 'device', gender: 'm' })).toBe('eg.man');
-    expect(ar({ voiceKind: 'f', voiceAge: 'child' })).toBe('eg.girl');
-    // Never another voice's clips in the child's sentence: the device's voice then.
-    expect(ar({ voiceKind: 'm', voiceAge: 'child' })).toBeUndefined();
+    // A girl's or a boy's voice exists in Lebanese only: elsewhere Arabic is said by the woman or the man.
+    expect(ar({ voiceKind: 'f', voiceAge: 'child' })).toBe('eg.woman');
+    expect(ar({ voiceKind: 'm', voiceAge: 'child' })).toBe('eg.man');
+    expect(ar({ arabic: 'lb', voiceKind: 'f', voiceAge: 'child' })).toBe('lb.girl');
+    // Never another voice's clips in the child's sentence: the device's voice then (no boy's pack here).
+    expect(ar({ arabic: 'lb', voiceKind: 'm', voiceAge: 'child' })).toBeUndefined();
+    // Arabic's own voice, chosen beside the dialect, wins over the family's voice for Arabic only.
+    expect(ar({ voiceKind: 'f', arabicVoice: 'man' })).toBe('eg.man');
+    expect(ar({ arabic: 'lb', voiceKind: 'm', arabicVoice: 'girl' })).toBe('lb.girl');
+    expect(ar({ voiceKind: 'm', arabicVoice: 'girl' })).toBe('eg.woman');
+    expect(voicePack(child({ voiceKind: 'f', voiceAge: 'child', arabicVoice: 'man' }).settings, 'fr')).toBe('fr.girl');
     expect(ar({ arabic: 'sa', voiceKind: 'f' })).toBeUndefined();
     expect(ar({ arabic: 'sa', voiceKind: 'm' })).toBe('sa.man');
     // No pack for that dialect, or no Arabic: the device's voice.

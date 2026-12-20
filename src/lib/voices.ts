@@ -169,7 +169,7 @@ function boyPitch(v: Pick<VoiceInfo, 'id' | 'name'>): number {
  * (no "device voice", no height, no precise voice).
  */
 export type VoiceOption = 'woman' | 'man' | 'girl' | 'boy';
-type VoiceSettings = { voiceKind?: VoiceKind; voiceAge?: VoiceAge; gender?: string };
+type VoiceSettings = { voiceKind?: VoiceKind; voiceAge?: VoiceAge; gender?: string; arabic?: string; arabicVoice?: VoiceOption };
 
 /** Female or male. A profile left on "device voice" (older versions, the default) follows the child's gender. */
 export function plainKind(settings: VoiceSettings): VoiceGender {
@@ -181,6 +181,24 @@ export function voiceOption(settings: VoiceSettings): VoiceOption {
 }
 export function optionParts(o: VoiceOption): { voiceKind: VoiceGender; voiceAge: VoiceAge } {
   return { voiceKind: o === 'woman' || o === 'girl' ? 'f' : 'm', voiceAge: o === 'girl' || o === 'boy' ? 'child' : 'adult' };
+}
+/**
+ * The voices offered for Arabic (owner's decision, 20 December 2026): a woman or a man in every
+ * dialect; the girl and the boy in Lebanese only, the one dialect that has children's voices.
+ */
+export function arabicVoices(arabic?: string): VoiceOption[] {
+  return arabic === 'lb' ? ['woman', 'man', 'girl', 'boy'] : ['woman', 'man'];
+}
+/**
+ * The voice that says this language. Arabic has its own choice (`arabicVoice`, made beside the
+ * dialect); left unchosen it follows the family's voice. A child's voice in a dialect that has
+ * none becomes the adult's of the same kind.
+ */
+export function voiceIn(settings: VoiceSettings, lang: string): VoiceOption {
+  if (lang !== 'ar') return voiceOption(settings);
+  const o = settings.arabicVoice ?? voiceOption(settings);
+  if (arabicVoices(settings.arabic).includes(o)) return o;
+  return o === 'girl' ? 'woman' : 'man';
 }
 const clamp = (p: number) => Math.min(2, Math.max(0.5, +p.toFixed(2)));
 

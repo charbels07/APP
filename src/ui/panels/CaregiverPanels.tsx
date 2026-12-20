@@ -30,7 +30,7 @@ import { backupStrings } from '../../i18n/backup';
 import { pictoCredit, pictoRef } from '../../lib/pictoLibrary';
 import { countFeature, reportProblem } from '../../lib/product';
 import { prepareVoices, speakText } from '../../lib/speech';
-import { optionParts, voiceOption, type VoiceOption } from '../../lib/voices';
+import { arabicVoices, optionParts, voiceIn, voiceOption, type VoiceOption } from '../../lib/voices';
 import type { VoiceChoice } from '../../lib/voices';
 import { UI_LANG_NAMES } from '../../i18n/ui';
 import type { AppLink, ArabicDialect, CellDisplay, Lang, Profile, SymbolRef, UiLang, WordClass } from '../../model/types';
@@ -642,7 +642,7 @@ function ConceptEditorBody({ conceptId, only }: { conceptId: string; only?: 'ima
 function VoicesUsed({ st }: { st: Profile['settings'] }) {
   const { t } = useApp();
   const [plan, setPlan] = useState<Record<Lang, VoiceChoice> | null>(null);
-  const key = JSON.stringify([st.voiceKind, st.voiceAge, st.gender, st.arabic]);
+  const key = JSON.stringify([st.voiceKind, st.voiceAge, st.gender, st.arabic, st.arabicVoice]);
   useEffect(() => {
     let alive = true;
     prepareVoices(st).then((p) => alive && setPlan(p));
@@ -1290,6 +1290,7 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
       if (l === 'ar') x.arabic = on ? 'none' : lastDialect.current;
     });
   const setArabic = (v: ArabicDialect) => set((x) => void (x.arabic = v));
+  const voiceLabel: Record<VoiceOption, string> = { woman: t.voiceWoman, man: t.voiceMan, girl: t.voiceGirl, boy: t.voiceBoy };
   const [confirmReset, setConfirmReset] = useState(false);
   const resetProof = useProof('resetBoard');
   const bx = backupStrings(profile.settings.uiLang);
@@ -1340,6 +1341,13 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
                 );
               })}
             </View>
+            {/* The voice of the Arabic words: a woman or a man; the girl and the boy in Lebanese only. */}
+            <Text style={s.label}>{t.sArabicVoice}</Text>
+            <Segmented
+              value={voiceIn(st, 'ar')}
+              onChange={(v: VoiceOption) => set((x) => void (x.arabicVoice = v))}
+              options={arabicVoices(st.arabic).map((v) => ({ value: v, label: voiceLabel[v] }))}
+            />
           </>
         )}
         <Text style={s.label}>{t.sInterface}</Text>
@@ -1553,8 +1561,9 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
           <Btn small icon="minus" accessibilityLabel={t.slower} onPress={() => set((x) => void (x.speechRate = Math.max(0.5, +(x.speechRate - 0.1).toFixed(1))))} />
           <Btn small icon="plus" accessibilityLabel={t.faster} onPress={() => set((x) => void (x.speechRate = Math.min(1.6, +(x.speechRate + 0.1).toFixed(1))))} />
         </View>
+        {/* The voice of French and English (Arabic's is chosen beside the dialect, in Languages). */}
+        {childLangs.some((l) => l !== 'ar') && (<>
         <Text style={s.label}>{t.sVoiceKind}</Text>
-        {/* Four voices, all made from the device's own: nothing else to choose. */}
         <Segmented
           value={voiceOption(st)}
           onChange={(v: VoiceOption) =>
@@ -1572,7 +1581,8 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
             { value: 'boy', label: t.voiceBoy },
           ]}
         />
-        {st.voiceAge === 'child' && <Text style={s.note}>{t.voiceKidsNote}</Text>}
+        </>)}
+        {((childLangs.some((l) => l !== 'ar') && st.voiceAge === 'child') || (childLangs.includes('ar') && ['girl', 'boy'].includes(voiceIn(st, 'ar')))) && <Text style={s.note}>{t.voiceKidsNote}</Text>}
         <VoicesUsed st={st} />
         <NoVoiceWarning langs={childLangs} uiLang={st.uiLang} />
       </Group>

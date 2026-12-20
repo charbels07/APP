@@ -120,6 +120,7 @@ const SETTING_NAMES: Record<string, Record<UiLang, string>> = {
   wordPlaces: { fr: 'place des mots affichés', en: 'place of the words shown', ar: 'مكان الكلمات الظاهرة' },
   speechRate: { fr: 'vitesse de la voix', en: 'speech rate', ar: 'سرعة الصوت' },
   voiceKind: { fr: 'voix', en: 'voice', ar: 'الصوت' },
+  arabicVoice: { fr: 'voix de l’arabe', en: 'Arabic voice', ar: 'صوت العربية' },
   voiceAge: { fr: 'âge de la voix', en: 'voice age', ar: 'عمر الصوت' },
   voices: { fr: 'voix de l’appareil', en: 'device voice', ar: 'صوت الجهاز' },
   gender: { fr: 'accord (garçon / fille)', en: 'agreement (boy / girl)', ar: 'التوافق (صبي / بنت)' },

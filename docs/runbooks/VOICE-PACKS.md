@@ -9,8 +9,12 @@ ready for the day the paid accounts are open.
 - French and English: Microsoft Azure for the four voices (it costs less). The Girl is a real child's
   voice (Eloise, Ana); no boy's voice exists, so the Boy is the Girl's voice lowered 15 % (20 December 2026;
   before: a man's voice raised 30 %, Rémy and Kai).
-- Arabic, every dialect: ElevenLabs for the four voices (Sarah, Brian, Jessica raised 10 % for
-  the Girl, Jessica lowered 10 % for the Boy; before 20 December 2026: Liam raised 30 %). These are voices of its standard set, the ones the owner listened to. Native
+- Arabic (final choice, 20 December 2026), with ElevenLabs: a Woman and a Man in every dialect (Sarah,
+  Brian); a Girl and a Boy in Lebanese only (the Girl is Jessica raised 10 %). The Lebanese Boy will be a
+  clone of a real boy's voice, the owner's brother ("The Lebanese boy" below); until his line is in the
+  plan the device says him. In the app, Arabic has its own voice choice beside the dialect (Settings →
+  Languages, and the set-up's voice step): Woman or Man, plus Girl and Boy when the dialect is Lebanese.
+  Sarah and Brian are voices of the standard set, the ones the owner listened to. Native
   voices of each country exist in its library (paid plan): they are kept under "alternatives" in
   `voices/plan.json`, never heard yet.
 - The choice of every voice is one line in `voices/plan.json`. **Each one must be listened to by a
@@ -22,12 +26,24 @@ ready for the day the paid accounts are open.
 
 Only the app's own word list (about 270 words per language, more in French because of the verb
 forms). Nothing about any child. `npm run build:voices -- --dry` gives the figures without sending
-anything; in December 2026: 40 packs, about 24,000 characters for Azure (under $1) and about 43,000
-for ElevenLabs (about 22,000 credits: within one month of its smallest paid plan). About 45 MB
-added to the app.
+anything; in December 2026: 25 packs (26 with the Lebanese boy), about 24,000 characters for Azure
+(under $1) and about 23,000 for ElevenLabs (about 11,500 credits: within one month of its smallest
+paid plan). About 30 MB added to the app.
 
 Both services ask for a paid account before the audio may be shipped in a product. Check their terms
 (keeping the audio, a children's app) before the first publication.
+
+## The Lebanese boy (a cloned voice)
+
+1. A signed note: the boy's parents (or he, if adult) agree that his voice is used to make a synthetic
+   voice for the app, which is sold. Check ElevenLabs' rules on cloning a child's voice first.
+2. Record him 2 to 3 minutes: quiet room, the phone's recorder (not WhatsApp), calm full sentences in
+   Lebanese Arabic.
+3. With a paid ElevenLabs plan: Voices → Add a new voice → Instant Voice Clone, upload, save, copy the
+   voice's id (an id is not a secret).
+4. In `voices/plan.json`, under `"lb"`, add
+   `"boy": { "service": "elevenlabs", "voice": "<the id>", "name": "<a name>" }`
+   then `npm run build:voices -- --sample 15 --only lb --voices boy` and have it listened to.
 
 ## The day the accounts are paid
 

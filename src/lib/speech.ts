@@ -8,7 +8,7 @@ import { Platform } from 'react-native';
 import type { Lang, Settings } from '../model/types';
 import type { Segment } from './grammar';
 import { speechTag } from './lexicon';
-import { chooseVoice, forVoice, langsWithoutVoice, needsInternet, plainKind, voiceGender, type VoiceChoice, type VoiceGender, type VoiceInfo } from './voices';
+import { chooseVoice, forVoice, langsWithoutVoice, needsInternet, optionParts, voiceGender, voiceIn, type VoiceChoice, type VoiceGender, type VoiceInfo } from './voices';
 import { mediaUri } from './media';
 import { countSpeed } from './product';
 import { spanOfName, type Span } from './trimSilence';
@@ -45,10 +45,15 @@ let spareUntil = 0;
 /** The browser says there is no connection (tablet apps cannot tell: `undefined`). */
 const knownOffline = () => (globalThis as { navigator?: { onLine?: boolean } }).navigator?.onLine === false;
 
+/** Woman or man, adult or child, for this language (Arabic has its own choice: `voiceIn`). */
+function kindAge(settings: Settings, lang: Lang) {
+  const p = optionParts(voiceIn(settings, lang));
+  return [p.voiceKind, p.voiceAge] as const;
+}
 /** The voice to use now: the chosen one, or the device's own while the chosen one cannot answer. */
 function voiceNow(lang: Lang, settings: Settings): VoiceChoice {
   // Until the device's voices are known, the pitch already follows the chosen voice.
-  const choice = plan[lang] ?? chooseVoice([], lang, speechTag(lang), plainKind(settings), settings.voiceAge ?? 'adult');
+  const choice = plan[lang] ?? chooseVoice([], lang, speechTag(lang), ...kindAge(settings, lang));
   return choice.online && (knownOffline() || Date.now() < spareUntil) ? spareFor(lang, choice) : choice;
 }
 /** What says the word when `choice` cannot: a voice that is on the device, else the device's default voice. */
@@ -316,8 +321,8 @@ export async function prepareVoices(settings: Settings): Promise<Record<Lang, Vo
   const onDevice = voices.filter((v) => !needsInternet(v));
   const kept: Partial<Record<Lang, VoiceChoice>> = {};
   for (const l of ['fr', 'en', 'ar'] as Lang[]) {
-    next[l] = chooseVoice(voices, l, speechTag(l), plainKind(settings), settings.voiceAge ?? 'adult');
-    if (next[l].online) kept[l] = chooseVoice(onDevice, l, speechTag(l), plainKind(settings), settings.voiceAge ?? 'adult');
+    next[l] = chooseVoice(voices, l, speechTag(l), ...kindAge(settings, l));
+    if (next[l].online) kept[l] = chooseVoice(onDevice, l, speechTag(l), ...kindAge(settings, l));
   }
   plan = next;
   spare = kept;

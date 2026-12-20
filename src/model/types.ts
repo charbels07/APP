@@ -222,6 +222,8 @@ export interface Settings {
   langs: Lang[];
   /** Which Arabic the words use; 'none' removes Arabic from the languages offered. */
   arabic: ArabicDialect;
+  /** The voice of the Arabic words, chosen beside the dialect (girl and boy: Lebanese only); unset: the family's voice. */
+  arabicVoice?: 'woman' | 'man' | 'girl' | 'boy';
   /** Old switch, no longer read (kept so that older profiles stay valid): the packs have no switch. */
   dialectVoice?: boolean;
   /** Standard, larger text and buttons, or high contrast (dark cards, bright borders). */

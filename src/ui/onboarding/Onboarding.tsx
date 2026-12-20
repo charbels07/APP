@@ -37,7 +37,7 @@ import { eraseLater } from '../../lib/mediaKeep';
 import { exactPicto, searchPictos } from '../../lib/pictoSearch';
 import { loadPictoLibrary, pictoCredit, pictoRef } from '../../lib/pictoLibrary';
 import { prepareVoices, speakText } from '../../lib/speech';
-import { optionParts, voiceOption, type VoiceOption } from '../../lib/voices';
+import { arabicVoices, optionParts, voiceIn, voiceOption, type VoiceOption } from '../../lib/voices';
 import { forgetLegacyProfile, loadLegacyProfile, migrate } from '../../lib/storage';
 import type { Lang, Profile, SymbolRef } from '../../model/types';
 import { AppProvider } from '../../state/AppState';
@@ -452,24 +452,27 @@ function VoiceStep({ o, a, set }: StepProps) {
   const { uiLang } = useSession();
   const listen = async () => {
     const lang = a.langs[0] ?? 'fr';
-    const settings = { ...DEFAULT_SETTINGS, lang, ...optionParts(voiceOption(a)) };
+    const settings = { ...DEFAULT_SETTINGS, lang, ...optionParts(voiceOption(a)), arabic: a.arabic ?? 'lb', arabicVoice: a.arabicVoice };
     await prepareVoices(settings);
     await speakText(o.voiceSample[lang], lang, settings);
   };
+  const names: Record<VoiceOption, string> = { woman: o.voiceWoman, man: o.voiceMan, girl: o.girl, boy: o.boy };
   return (
     <>
       <Title text={o.voiceTitle} intro={o.voiceIntro} help="voice" />
-      <T style={s.label}>{o.voiceKind}</T>
-      <Segmented<VoiceOption>
-        value={voiceOption(a)}
-        onChange={(v) => set(optionParts(v))}
-        options={[
-          { value: 'woman', label: o.voiceWoman },
-          { value: 'man', label: o.voiceMan },
-          { value: 'girl', label: o.girl },
-          { value: 'boy', label: o.boy },
-        ]}
-      />
+      {/* French and English: four voices. Arabic: a woman or a man; the girl and the boy in Lebanese only. */}
+      {a.langs.some((l) => l !== 'ar') && (
+        <>
+          <T style={s.label}>{o.voiceKind}</T>
+          <Segmented<VoiceOption> value={voiceOption(a)} onChange={(v) => set(optionParts(v))} options={(['woman', 'man', 'girl', 'boy'] as VoiceOption[]).map((v) => ({ value: v, label: names[v] }))} />
+        </>
+      )}
+      {a.langs.includes('ar') && (
+        <>
+          <T style={s.label}>{o.voiceArabic}</T>
+          <Segmented<VoiceOption> value={voiceIn(a, 'ar')} onChange={(v) => set({ arabicVoice: v })} options={arabicVoices(a.arabic).map((v) => ({ value: v, label: names[v] }))} />
+        </>
+      )}
       <Btn icon="volume" label={o.listen} onPress={listen} />
       {/* A language the device cannot say (no voice installed): where to add one. */}
       <NoVoiceWarning langs={a.langs} uiLang={uiLang} />
@@ -633,7 +636,8 @@ function ReviewStep({ o, a, goto }: { o: OnboardingStrings; a: Answers; goto: (s
     ...(a.langs.includes('ar') ? [{ label: o.rArabic, value: dialectName(a.arabic, uiLang), step: 'arabic' as StepId }] : []),
     {
       label: o.rVoice,
-      value: { woman: o.voiceWoman, man: o.voiceMan, girl: o.girl, boy: o.boy }[voiceOption(a)],
+      // The voice of French and English, then Arabic's when it is another one.
+      value: [...new Set([...(a.langs.some((l) => l !== 'ar') ? [voiceOption(a)] : []), ...(a.langs.includes('ar') ? [voiceIn(a, 'ar')] : [])])].map((v) => ({ woman: o.voiceWoman, man: o.voiceMan, girl: o.girl, boy: o.boy })[v]).join(' · '),
       step: 'voice',
     },
     {

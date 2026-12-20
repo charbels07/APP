@@ -224,6 +224,7 @@ const fr = {
   sCommunication: 'Communication',
   sCommLang: 'Langue de communication',
   sArabic: 'Arabe',
+  sArabicVoice: 'Voix de l’arabe',
   sDialectVoice: 'Voix du dialecte pour les mots arabes du tableau',
   sDialectVoiceNote: 'Voix de synthèse du pays choisi. Les mots nouveaux et le texte écrit au clavier gardent la voix de la tablette ; un mot enregistré par vous passe toujours avant.',
   recordOwn: 'Votre voix pour ce mot (facultatif)',
@@ -674,6 +675,7 @@ const en: Dict = {
   sCommunication: 'Communication',
   sCommLang: 'Communication language',
   sArabic: 'Arabic',
+  sArabicVoice: 'Arabic voice',
   sDialectVoice: 'Dialect voice for the Arabic words of the board',
   sDialectVoiceNote: 'A synthetic voice of the chosen country. New words and typed text keep the tablet’s voice; a word you recorded yourself always comes first.',
   recordOwn: 'Your voice for this word (optional)',
@@ -1351,6 +1353,7 @@ const ar: Dict = {
   // languages
   sCommLang: 'لغة التواصل',
   sArabic: 'العربية',
+  sArabicVoice: 'صوت العربية',
   sDialectVoice: 'صوت اللهجة لكلمات اللوحة العربية',
   sDialectVoiceNote: 'صوت اصطناعي من البلد المختار. الكلمات الجديدة والنص المكتوب بلوحة المفاتيح تبقى بصوت الجهاز؛ والكلمة التي سجّلتها بنفسك لها الأولوية دائماً.',
   recordOwn: 'صوتك لهذه الكلمة (اختياري)',

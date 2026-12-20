@@ -5,6 +5,7 @@ import { spokenVerbForms } from '../data/verbForms';
 import { VOICE_ASSETS } from '../data/voicePackAssets';
 import { VOICE_INDEX } from '../data/voicePackIndex';
 import { inflectedForms } from '../lib/grammar';
+import { arabicVoices } from '../lib/voices';
 
 const plan = JSON.parse(readFileSync(join(__dirname, '../../voices/plan.json'), 'utf8')) as {
   elevenlabs: { model: string };
@@ -12,11 +13,17 @@ const plan = JSON.parse(readFileSync(join(__dirname, '../../voices/plan.json'), 
 };
 
 describe('voice plan (voices/plan.json)', () => {
-  it('names a service and a voice for every language and each of the four voices', () => {
+  it('names a service and a voice for every language and each voice offered there', () => {
     const tongues = ['fr', 'en', ...Object.keys(DIALECT_WORDS)];
     expect(Object.keys(plan.voices).sort()).toEqual([...tongues].sort());
     for (const t of tongues) {
-      expect(Object.keys(plan.voices[t]).sort()).toEqual(['boy', 'girl', 'man', 'woman']);
+      // French and English: the four. Arabic: a woman and a man; the girl and the boy in Lebanese only
+      // (the Lebanese boy is a clone still to be made: his line may be missing).
+      const named = Object.keys(plan.voices[t]).sort();
+      if (t === 'fr' || t === 'en') expect(named).toEqual(['boy', 'girl', 'man', 'woman']);
+      else if (t === 'lb') expect(named.filter((v) => v !== 'boy')).toEqual(['girl', 'man', 'woman']);
+      else expect(named).toEqual(['man', 'woman']);
+      for (const v of named) expect(arabicVoices(t).concat(t === 'fr' || t === 'en' ? ['girl', 'boy'] : [])).toContain(v);
       for (const v of Object.values(plan.voices[t])) {
         expect(['azure', 'elevenlabs']).toContain(v.service);
         expect(v.voice.trim()).toBeTruthy();

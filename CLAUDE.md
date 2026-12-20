@@ -74,8 +74,12 @@
   language name through `langName` — never `BUILTIN_CONCEPTS[id].labels.ar` or `LANGS` directly in screens.
 - Voice packs (owner's decision, December 2026, replacing "no voice packs" of November): the app's own words
   said once by synthetic voices and shipped in the app. French and English with Azure (cheaper), every Arabic dialect with
-  ElevenLabs, the boy made from the girl's voice lowered (owner's choices, 18 and 20 December 2026); one line per language and voice in `voices/plan.json`
-  (10 languages: fr, en, each dialect × woman, man, girl, boy). READY BUT EMPTY: nothing is generated until the
+  ElevenLabs (owner's final choice, 20 December 2026): French and English have the four voices (the boy is the girl's voice
+  lowered); Arabic has a woman and a man in every dialect, a girl and a boy in Lebanese only (the Lebanese boy: a clone of
+  the owner's brother's voice, his line still to add). One line per language and voice in `voices/plan.json` (`neededVoices`).
+  Arabic has its own voice choice (`settings.arabicVoice`, shown beside the dialect once Arabic is ticked: Settings →
+  Languages, and the set-up's voice step; `arabicVoices` / `voiceIn` in `src/lib/voices.ts`): never offer Girl or Boy for
+  another dialect, and read the voice of a language through `voiceIn`, not `voiceOption`, when speaking. READY BUT EMPTY: nothing is generated until the
   owner pays the two services and a native listener approves each voice (`docs/runbooks/VOICE-PACKS.md`,
   `npm run build:voices -- --dry | --check | --sample 12`); never commit packs nobody listened to. Packs are
   `<language>.<voice>` (`src/lib/dialectVoice.ts`: only the very voice the family chose, never another's
@@ -83,12 +87,12 @@
   wins. Every form the strip can say needs its clip (`src/data/verbForms.ts`, `spokenVerbForms`: a new
   conjugation table goes there); « j' » is said with its verb as one clip. No switch between "the device's
   voice" and the packs, in Settings or the set-up (owner's decision, 18 December 2026): the family chooses the
-  language and Woman / Man / Girl / Boy, nothing else; `settings.dialectVoice` is an old field, no longer read. No live speech service and no server
+  language and Woman / Man / Girl / Boy (Arabic: its own, see above), nothing else; `settings.dialectVoice` is an old field, no longer read. No live speech service and no server
   function for speech: families' own words through a service is a later step, not built (consent text first).
 - Voice (owner's decisions, November 2026): every voice is the device's own, or a family's recording of a
   word (`overrides[id].audio[lang]`, which always wins), until voice packs are generated (above). No live speech service: Microsoft Azure children's
   voices were built and removed the same day; do not add a speech service, a server function for speech or a
-  key for one unless asked. The family chooses one of FOUR voices, in every language: Woman, Man, Girl, Boy
+  key for one unless asked. The family chooses one of FOUR voices, in French and English (Arabic: Woman or Man, Girl and Boy in Lebanese only, owner's decision of 20 December 2026): Woman, Man, Girl, Boy
   (`voiceOption` / `optionParts` in `src/lib/voices.ts`; Settings → Voice and the set-up), plus the speed.
   "Device voice", the voice height and "a specific voice" were removed from the screens on purpose: do not
   bring them back, and never remove the Girl and Boy voices (the owner was upset when they went).

@@ -66,15 +66,24 @@ export interface PlannedVoice {
 }
 export interface Plan {
   elevenlabs: { model: string };
-  voices: Record<Tongue, Record<VoiceName, PlannedVoice>>;
+  voices: Record<Tongue, Partial<Record<VoiceName, PlannedVoice>>>;
 }
+/**
+ * The voices each language must have in the plan (owner's decision, 20 December 2026): the four
+ * in French and English; in Arabic a woman and a man, plus the girl in Lebanese. Lebanese also has
+ * a boy (a clone of a real boy's voice) once its line is written: until then the device says him.
+ */
+export const neededVoices = (t: Tongue): VoiceName[] => (t === 'fr' || t === 'en' ? VOICE_NAMES : t === 'lb' ? ['woman', 'man', 'girl'] : ['woman', 'man']);
+export const allowedVoices = (t: Tongue): VoiceName[] => (t === 'lb' ? VOICE_NAMES : neededVoices(t));
 
 /** The plan as written in voices/plan.json; stops with a clear sentence when a line is missing or wrong. */
 export function readPlan(file = join(root, 'voices/plan.json')): Plan {
   const plan = JSON.parse(readFileSync(file, 'utf8')) as Plan;
   for (const t of TONGUES) {
-    for (const v of VOICE_NAMES) {
+    for (const v of Object.keys(plan.voices?.[t] ?? {})) if (!(allowedVoices(t) as string[]).includes(v)) throw new Error(`voices/plan.json: "${t}" has no "${v}" voice in the app.`);
+    for (const v of allowedVoices(t)) {
       const p = plan.voices?.[t]?.[v];
+      if (!p && !neededVoices(t).includes(v)) continue;
       if (!p || (p.service !== 'azure' && p.service !== 'elevenlabs') || typeof p.voice !== 'string' || !p.voice.trim())
         throw new Error(`voices/plan.json: "${t}" → "${v}" needs a service ("azure" or "elevenlabs") and a voice.`);
       if (p.pitch !== undefined && !/^[+-]\d{1,2}%$/.test(p.pitch)) throw new Error(`voices/plan.json: "${t}" → "${v}": pitch is written like "+20%".`);
@@ -347,12 +356,14 @@ function dry(plan: Plan, tongues: Tongue[], voices: VoiceName[]): void {
     const n = words.join('').length;
     console.log(`- ${t}: ${words.length} words, ${n} characters per voice`);
     for (const v of voices) {
-      chars[plan.voices[t][v].service] += n;
+      const p = plan.voices[t][v];
+      if (!p) continue;
+      chars[p.service] += n;
       clips += words.length;
     }
   }
   const usd = (s: 'azure' | 'elevenlabs') => ((chars[s] / 1e6) * USD_PER_MILLION[s]).toFixed(2);
-  console.log(`Packs: ${tongues.length * voices.length}, clips: ${clips}.`);
+  console.log(`Packs: ${tongues.reduce((n, t) => n + voices.filter((v) => plan.voices[t][v]).length, 0)}, clips: ${clips}.`);
   console.log(`Sent to Azure: about ${chars.azure} characters, once (about $${usd('azure')}).`);
   console.log(`Sent to ElevenLabs: about ${chars.elevenlabs} characters, once (about ${Math.ceil(chars.elevenlabs / 2)} credits with a Flash model; about $${usd('elevenlabs')} beyond a plan's credits).`);
   console.log(`In the app: about ${Math.round((clips * 0.55 * BITRATE) / 8 / 1e6 * 1.34)} MB of packs.`);
@@ -365,6 +376,7 @@ async function check(plan: Plan, tongues: Tongue[], voices: VoiceName[]): Promis
   for (const t of tongues) {
     for (const v of voices) {
       const p = plan.voices[t][v];
+      if (!p) continue;
       const k = `${p.service}|${p.voice}|${p.pitch ?? ''}|${langOf(t)}`;
       if (!seen.has(k)) {
         const word = langOf(t) === 'fr' ? 'bonjour' : langOf(t) === 'en' ? 'hello' : 'مرحبا';
@@ -423,6 +435,7 @@ async function samples(plan: Plan, tongues: Tongue[], voices: VoiceName[], count
     page.push(`<h2>${TONGUE_NAMES[t]}</h2>`);
     for (const v of voices) {
       const p = plan.voices[t][v];
+      if (!p) continue;
       try {
         const { clips } = await sayAll(words, p, t, plan);
         mkdirSync(join(dir, `${t}-${v}`), { recursive: true });
@@ -472,6 +485,7 @@ async function build(plan: Plan, tongues: Tongue[], voices: VoiceName[]): Promis
     for (const v of voices) {
       const name = `${t}.${v}`;
       const p = plan.voices[t][v];
+      if (!p) continue;
       try {
         const said = await sayAll(words, p, t, plan);
         sent[p.service] += said.sent;
@@ -490,7 +504,7 @@ async function build(plan: Plan, tongues: Tongue[], voices: VoiceName[]): Promis
   if (existsSync(outDir)) for (const f of readdirSync(outDir)) if (f.endsWith('.pack') && !index[f.slice(0, -5)]) unlinkSync(join(outDir, f));
   for (const k of Object.keys(index)) if (!existsSync(join(outDir, `${k}.pack`))) delete index[k];
   writeIndex(index);
-  console.log(`Voice packs: ${Object.keys(index).length} of ${TONGUES.length * VOICE_NAMES.length}. Characters paid this time: Azure ${sent.azure}, ElevenLabs ${sent.elevenlabs}.`);
+  console.log(`Voice packs: ${Object.keys(index).length} of ${TONGUES.reduce((n, t) => n + Object.keys(plan.voices[t]).length, 0)} planned. Characters paid this time: Azure ${sent.azure}, ElevenLabs ${sent.elevenlabs}.`);
   console.log('Have each language listened to by a native speaker before it is published.');
 }
 
@@ -505,7 +519,7 @@ async function main(): Promise<void> {
 
   if (flag('dry')) return dry(plan, tongues, voices);
 
-  needKeys(tongues.flatMap((t) => voices.map((v) => plan.voices[t][v])));
+  needKeys(tongues.flatMap((t) => voices.flatMap((v) => plan.voices[t][v] ?? [])));
   needFfmpeg();
   try {
     if (flag('check')) await check(plan, tongues, voices);

@@ -91,6 +91,8 @@ describe('a damaged profile still gives a board', () => {
   it('the folders of boards and the place of the bar: what cannot be read is left out', () => {
     expect(damaged((p) => (p.settings.barPlace = 'middle')).settings.barPlace).toBeUndefined();
     expect(damaged((p) => (p.settings.barPlace = 'right')).settings.barPlace).toBe('right');
+    expect(damaged((p) => (p.settings.arabicVoice = 'robot')).settings.arabicVoice).toBeUndefined();
+    expect(damaged((p) => (p.settings.arabicVoice = 'girl')).settings.arabicVoice).toBe('girl');
     expect(damaged((p) => (p.settings.boardFolders = 'x')).settings.boardFolders).toBeUndefined();
     const m = damaged((p) => (p.settings.boardFolders = [null, { id: 'a', kind: 'tla', name: ' Skills ', items: ['tla_park', 5, 'tla_park'] }, { id: 'a', kind: 'tla', name: 'twice' }, { id: 'b', kind: 'other', name: 'x' }, { id: 'c', kind: 'schedule', name: '' }]));
     expect(m.settings.boardFolders).toEqual([{ id: 'a', kind: 'tla', name: 'Skills', items: ['tla_park'] }]);

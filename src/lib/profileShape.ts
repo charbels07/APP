@@ -232,6 +232,7 @@ const CHOICES: Partial<Record<keyof Settings, readonly unknown[]>> = {
   wordPlaces: ['compact', 'final', undefined],
   voiceKind: ['device', 'f', 'm'],
   voiceAge: ['adult', 'child'],
+  arabicVoice: ['woman', 'man', 'girl', 'boy', undefined],
   visual: ['standard', 'large', 'contrast'],
   pictoSize: ['normal', 'large'],
   access: ['release', 'press', 'hold'],

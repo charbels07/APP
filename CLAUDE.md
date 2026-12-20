@@ -75,7 +75,7 @@
 - Voice packs (owner's decision, December 2026, replacing "no voice packs" of November): the app's own words
   said once by synthetic voices and shipped in the app. French and English with Azure (cheaper), every Arabic dialect with
   ElevenLabs (owner's final choice, 20 December 2026): French and English have the four voices (the boy is the girl's voice
-  lowered); Arabic has a woman and a man in every dialect, a girl and a boy in Lebanese only (the Lebanese boy: a clone of
+  lowered); Arabic has a woman and a man in every dialect (none for Standard Arabic: the device's voice says it), a girl and a boy in Lebanese only (the Lebanese boy: a clone of
   the owner's brother's voice, his line still to add). One line per language and voice in `voices/plan.json` (`neededVoices`).
   Arabic has its own voice choice (`settings.arabicVoice`, shown beside the dialect once Arabic is ticked: Settings →
   Languages, and the set-up's voice step; `arabicVoices` / `voiceIn` in `src/lib/voices.ts`): never offer Girl or Boy for

@@ -57,6 +57,7 @@
     "build:web": "node scripts/check-web-env.js && EXPO_OFFLINE=1 expo export -p web",
     "fetch:picto": "bash scripts/fetch-pictogram-sources.sh",
     "build:picto": "node --experimental-strip-types scripts/build-pictograms.ts",
+    "build:logo": "node scripts/build-logo.js",
     "build:symbols": "node --experimental-strip-types scripts/build-default-symbols.ts",
     "build:voices": "NODE_USE_ENV_PROXY=1 node --experimental-strip-types scripts/build-voice-packs.ts",
     "test:db": "bash scripts/test-db.sh",

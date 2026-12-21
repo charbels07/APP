@@ -281,6 +281,11 @@
   store identifiers, the labels inside files (`daleth-board`, `daleth-aac/export-1`), the app's `scheme` `empowercommunication` and `slug` (Supabase redirect URLs), the backup
   names `empower-db-*` / `empower-backups`. New files are labelled `daleth-board` / `daleth-aac/export-1`; a board file
   labelled `empower-board` (made before the rename) must still import (`OLD_BOARD_FORMATS` in `backupFile.ts`).
+- The logo (owner's choice, 21 December 2026): the "Dālt AAC" page of the owner's logo file, a cream bird with an orange wing
+  on dark blue `#32344B`, kept as shapes in `assets/brand/dalt-aac-logo.svg`. `npm run build:logo`
+  (`scripts/build-logo.js`) draws every icon from it (store icon, Android's three layers, the web icons, the
+  favicon: the bird alone); never edit those PNG files by hand. In the app, `Logo` (`StartLayout.tsx`) draws the
+  bird on its tile. The name under the icon stays "Dālt".
 - Activity boards (TLA) order their topic words like the child's main board (`src/lib/boardOrder.ts`:
   `mainBoardOrder`, `tlaLayout`, `arrangeTla`). Automatic when a board is created; on a board already made
   it is only done on request ("Arrange like the main board" in the board's menu): never re-order a board

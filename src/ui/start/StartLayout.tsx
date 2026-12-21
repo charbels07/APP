@@ -2,7 +2,7 @@
 import React from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Path, Rect } from 'react-native-svg';
+import Svg, { G, Path, Rect } from 'react-native-svg';
 import type { UiLang } from '../../model/types';
 import { useSession } from '../../state/Session';
 import { Icon } from '../Icon';
@@ -54,15 +54,21 @@ export function LangSwitch() {
   );
 }
 
-/** The app's mark: a speech bubble holding four word cards (colours of the word classes). */
+// The bird of the "Dālt AAC" logo (assets/brand/dalt-aac-logo.svg; the icons: npm run build:logo).
+const LOGO_BIRD =
+  'M 925.324219 156.964844 C 749.339844 91.210938 436.054688 135.691406 242.664062 315.542969 C 196.25 292.335938 149.839844 243.988281 105.359375 243.988281 C 72.484375 243.988281 33.804688 261.394531 3.832031 278.796875 C 1.898438 280.085938 2.542969 280.988281 5.765625 281.503906 C 72.484375 283.246094 115.027344 331.011719 163.375 379.359375 C 211.722656 427.707031 256.203125 447.046875 345.160156 476.054688 C 554.019531 545.671875 681.65625 605.625 824.761719 711.988281 C 768.679688 652.035156 683.589844 595.953125 662.316406 526.335938 C 619.769531 392.898438 747.40625 261.394531 927.257812 168.566406 C 933.703125 164.699219 933.058594 160.832031 925.324219 156.964844 Z M 738.898438 213.046875 C 749.339844 213.046875 749.339844 216.914062 744.121094 222.714844 C 637.078125 331.011719 603.140625 412.234375 627.941406 508.929688 C 629.246094 518.597656 621.414062 520.53125 610.972656 514.730469 C 522.207031 476.054688 412.554688 412.234375 323.792969 360.019531 C 295.074219 342.617188 300.292969 329.078125 323.792969 317.476562 C 441.273438 261.394531 587.476562 224.648438 738.898438 213.046875 Z M 738.898438 213.046875';
+const LOGO_WING =
+  'M 536.613281 0.320312 C 366.433594 40.929688 227.195312 166.632812 220.425781 290.402344 C 219.78125 300.714844 222.035156 303.9375 227.195312 300.070312 C 283.277344 253.65625 345.160156 216.914062 407.042969 191.773438 C 436.054688 114.417969 490.203125 42.863281 536.613281 0.320312 Z M 536.613281 0.320312';
+
+/** The app's mark: the logo's bird on its dark blue tile. */
 export function Logo({ size = 72 }: { size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 64 64">
-      <Path d="M10 6h44a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H28l-12 10v-10h-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Z" fill={C.accent} />
-      <Rect x={14} y={14} width={16} height={12} rx={3} fill="#FFF3BF" />
-      <Rect x={34} y={14} width={16} height={12} rx={3} fill="#DDF4DA" />
-      <Rect x={14} y={30} width={16} height={12} rx={3} fill="#DCEAFF" />
-      <Rect x={34} y={30} width={16} height={12} rx={3} fill="#FFE6CF" />
+    <Svg width={size} height={size} viewBox="150 30 1200 1200">
+      <Rect x={150} y={30} width={1200} height={1200} rx={240} fill="#32344B" />
+      <G transform="translate(283 273)">
+        <Path d={LOGO_BIRD} fill="#F6ECD2" fillRule="evenodd" />
+        <Path d={LOGO_WING} fill="#E59412" />
+      </G>
     </Svg>
   );
 }

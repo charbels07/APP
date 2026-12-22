@@ -54,12 +54,15 @@ const results = [];
       await p.goto(`http://localhost:${port}/`); await p.getByRole('button').first().waitFor();
     });
     await step('02-role', async () => { await btn('Sign up').click(); await p.getByText('Who are you').first().waitFor().catch(() => {}); await scan('02-role'); });
-    await step('03-signup', async () => { await p.getByText(L.parent).first().click(); await p.getByLabel(L.email).waitFor(); await scan('03-signup'); });
+    await step('03-signup', async () => { await p.getByRole('radio', { name: L.parent }).click(); await btn(L.cont).click(); await p.getByLabel(L.email).waitFor(); await scan('03-signup'); });
     await step('04-code', async () => {
-      await p.getByLabel(L.name).fill('Rita'); await p.getByLabel(L.email).fill('rita@example.com'); await p.getByLabel(L.pw, { exact: true }).fill('secret123');
-      await p.getByRole('button', { name: L.create }).last().click(); await p.getByText(/Your code is/).first().waitFor(); await scan('04-code');
+      await p.getByLabel(L.email).fill('rita@example.com'); await btn(L.cont).click(); await p.getByText(/Your code is/).first().waitFor(); await scan('04-code');
       const code = (await p.getByText(/Your code is/).first().textContent()).match(/\d{6}/)[0];
-      await p.getByLabel('Code', { exact: true }).fill(code); await btn(L.verify).click(); await p.waitForTimeout(1500); await scan('05-setup-child');
+      await p.getByLabel('Code', { exact: true }).fill(code); await btn(L.verify).click();
+      // The name and the password come after the code.
+      await p.getByLabel(L.name).waitFor(); await scan('04b-finish');
+      await p.getByLabel(L.name).fill('Rita'); await p.getByLabel(L.pw, { exact: true }).fill('secret123'); await btn(L.create).click();
+      await p.getByLabel('Child’s first name').waitFor(); await scan('05-setup-child');
     });
     // The languages, then which Arabic (asked only once Arabic is ticked).
     await step('05b-languages', async () => {

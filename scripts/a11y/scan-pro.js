@@ -29,14 +29,21 @@ let bad = 0;
   const step = async (name, fn) => { try { await fn(); } catch (e) { console.log(`pro-${W} · ${name}: SKIPPED (${e.message.split('\n')[0].slice(0, 120)})`); } };
   await p.goto(`http://localhost:${port}/`);
   await btn('Sign up').click();
-  await p.getByText(/Professional/).first().click();
-  await p.getByLabel('Your name').fill('Sarah Khoury');
+  await p.getByRole('radio', { name: /Professional/ }).click();
+  await btn('Continue').click();
+  // A second press just after a page change is ignored (double touch): wait for the slide, as a person does.
+  await p.waitForTimeout(500);
   await p.getByLabel('Email address').fill('sarah@clinic.example');
-  await p.getByLabel('Password', { exact: true }).fill('secret123');
-  await p.getByRole('button', { name: 'Create my account' }).last().click();
+  await btn('Continue').click();
   const code = (await p.getByText(/Your code is/).first().textContent()).match(/\d{6}/)[0];
+  await p.waitForTimeout(500);
   await p.getByLabel('Code', { exact: true }).fill(code);
   await btn('Verify').click();
+  // The name and the password come after the code.
+  await p.getByLabel('Your name').fill('Sarah Khoury');
+  await p.waitForTimeout(500);
+  await p.getByLabel('Password', { exact: true }).fill('secret123');
+  await btn('Create my account').click();
   await p.getByText('Tell us about your professional practice').waitFor();
   await scan('01-verification-practice');
   await step('02-documents', async () => {

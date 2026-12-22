@@ -16,7 +16,7 @@ import { codeFrom } from '../lib/codeInput';
 import { waitsElsewhere } from '../lib/outside';
 import { useSession } from '../state/Session';
 import { Btn, useNavRtl } from './common';
-import { ErrorText, LinkBtn, StartLayout, T } from './start/StartLayout';
+import { ErrorText, Form, LinkBtn, StartLayout, T } from './start/StartLayout';
 import { C } from './theme';
 
 const groups = (secret: string) => secret.replace(/(.{4})/g, '$1 ').trim();
@@ -193,13 +193,15 @@ export function TwoStepScreen({ then }: { then?: { profileId?: string; app?: boo
   };
   return (
     <StartLayout title={t.codeTitle}>
-      <T style={styles.text}>{t.codeIntro}</T>
-      <CodeInput value={code} onChange={setCode} onSubmit={() => void submit()} label={t.code} />
-      {demo ? <T style={styles.muted}>{`${t.demoNow} ${demo}`}</T> : null}
-      <ErrorText text={error} />
-      <Btn kind="primary" label={t.codeGo} onPress={() => void submit()} disabled={busy || codeFrom(code).length !== 6} />
-      <LinkBtn label={t.signOut} onPress={() => void signOut()} />
-      <T style={styles.muted}>{t.lostPhone}</T>
+      <Form>
+        <T style={styles.text}>{t.codeIntro}</T>
+        <CodeInput value={code} onChange={setCode} onSubmit={() => void submit()} label={t.code} />
+        {demo ? <T style={styles.muted}>{`${t.demoNow} ${demo}`}</T> : null}
+        <ErrorText text={error} />
+        <Btn kind="primary" label={t.codeGo} onPress={() => void submit()} disabled={busy || codeFrom(code).length !== 6} />
+        <LinkBtn label={t.signOut} onPress={() => void signOut()} />
+        <T style={styles.muted}>{t.lostPhone}</T>
+      </Form>
     </StartLayout>
   );
 }

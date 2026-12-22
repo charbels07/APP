@@ -13,6 +13,7 @@ import { DwellFill, ScanRing } from './AccessMarks';
 import { Icon, type IconName } from './Icon';
 import { useSeen } from './Seen';
 import { C } from './theme';
+import { tourSpot } from './tourSpots';
 
 export const formatTime = (ms: number) => {
   const s = Math.ceil(ms / 1000);
@@ -135,7 +136,7 @@ export function UniversalBar({ vertical }: { vertical: boolean }) {
 
   if (vertical) {
     return (
-      <View style={[styles.bar, styles.vertical]} role="navigation">
+      <View ref={tourSpot('bar')} style={[styles.bar, styles.vertical]} role="navigation">
         <View style={styles.colGroup}>
           {visible(main).map(({ key, ...m }) => (
             <BarButton key={key} id={key} {...m} spoken={m.dot ? dotLabel(m.label) : undefined} size="main" />
@@ -153,7 +154,7 @@ export function UniversalBar({ vertical }: { vertical: boolean }) {
     );
   }
   return (
-    <View style={[styles.bar, styles.horizontal]} role="navigation">
+    <View ref={tourSpot('bar')} style={[styles.bar, styles.horizontal]} role="navigation">
       {[...visible(main), ...visible(priority), ...visible(tools)].map(({ key, ...m }) => (
         <BarButton key={key} id={key} {...m} spoken={m.dot ? dotLabel(m.label) : undefined} size={m.tone ? 'priorityRow' : 'row'} iconsOnly={iconsOnly} />
       ))}
@@ -188,6 +189,7 @@ function BarButton({
   const iconSize = size === 'priority' ? 38 : size === 'priorityRow' ? 30 : size === 'main' ? 28 : 22;
   return (
     <Pressable
+      ref={tourSpot(`bar:${id}`)}
       onPress={onPress}
       onHoverIn={rest.onHoverIn}
       onHoverOut={rest.onHoverOut}

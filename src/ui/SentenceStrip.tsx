@@ -11,6 +11,7 @@ import { DwellFill, ScanRing } from './AccessMarks';
 import { Icon } from './Icon';
 import { SymbolView } from './SymbolView';
 import { C, radius } from './theme';
+import { tourSpot } from './tourSpots';
 import { useWiggle } from './wiggle';
 
 /** Persistent sentence strip (spec §10, COM-02). */
@@ -32,7 +33,7 @@ export function SentenceStrip({ compact }: { compact: boolean }) {
   const speakRest = useDwellTarget('a:speak', restMs, () => void speakStrip());
 
   return (
-    <View style={[styles.wrap, compact && { minHeight: 70 }]}>
+    <View ref={tourSpot('strip')} style={[styles.wrap, compact && { minHeight: 70 }]}>
       {/* Touching the strip says the sentence: a shortcut for the finger. For a keyboard or a screen
           reader it is not a button (it holds the word buttons): they use Speak, on the right. */}
       <Pressable style={styles.stripArea} onPress={speakStrip} accessible={false} tabIndex={-1}>
@@ -80,10 +81,13 @@ export function SentenceStrip({ compact }: { compact: boolean }) {
         )}
       </Pressable>
       <View style={styles.actions}>
-        <StripButton id="a:undo" restMs={restMs} icon="undo" label={t.undo} caption={t.undo} onPress={undo} disabled={!canUndo} compact={compact} />
-        <StripButton id="a:delete" restMs={restMs} icon="backspace" label={t.deleteLast} caption={t.deleteShort} onPress={deleteLast} disabled={!strip.length} compact={compact} />
-        <StripButton id="a:clear" restMs={restMs} icon="trash" label={t.clear} caption={t.clear} onPress={clearStrip} disabled={!strip.length} compact={compact} danger />
+        <View ref={tourSpot('strip:edit')} style={styles.edits}>
+          <StripButton id="a:undo" restMs={restMs} icon="undo" label={t.undo} caption={t.undo} onPress={undo} disabled={!canUndo} compact={compact} />
+          <StripButton id="a:delete" restMs={restMs} icon="backspace" label={t.deleteLast} caption={t.deleteShort} onPress={deleteLast} disabled={!strip.length} compact={compact} />
+          <StripButton id="a:clear" restMs={restMs} icon="trash" label={t.clear} caption={t.clear} onPress={clearStrip} disabled={!strip.length} compact={compact} danger />
+        </View>
         <Pressable
+          ref={tourSpot('strip:speak')}
           onPress={speakStrip}
           onHoverIn={speakRest.onHoverIn}
           onHoverOut={speakRest.onHoverOut}
@@ -196,6 +200,7 @@ const styles = StyleSheet.create({
   },
   chipText: { fontSize: 18, fontWeight: '700', color: C.text },
   actions: { flexDirection: 'row', alignItems: 'stretch', gap: 4 },
+  edits: { flexDirection: 'row', alignItems: 'stretch', gap: 4 },
   stripBtn: { width: 66, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, gap: 2 },
   danger: { backgroundColor: C.helpSoft },
   caption: { fontSize: 11, fontWeight: '700', color: C.textMuted, textAlign: 'center' },

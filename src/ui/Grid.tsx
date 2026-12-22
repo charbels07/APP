@@ -14,6 +14,7 @@ import { DwellFill, ScanRing } from './AccessMarks';
 import { Icon } from './Icon';
 import { SymbolView } from './SymbolView';
 import { C, CLASS_COLORS, isDarkColor, tint } from './theme';
+import { tourSpot } from './tourSpots';
 import { useWiggle } from './wiggle';
 import { pressed, spoken } from './a11y';
 
@@ -445,6 +446,7 @@ export function Grid({ board }: { board: Board }) {
           return (
             <Animated.View
               key={index}
+              ref={board.id === 'core' ? tourSpot(cell.folder ? `folder:${cell.folder}` : `word:${cell.concept}`) : undefined}
               style={[touch, styles.slot, dragging && styles.dragging, dragging && { transform: [...dragXY.getTranslateTransform(), { scale: 1.08 }] }]}
             >
               <CellView

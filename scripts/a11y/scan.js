@@ -124,6 +124,8 @@ const results = [];
     // The magnifying glass opens one window (say or write a sentence, then show it on the board).
     for (const [label, n, tab] of [[L.search, '08-search'], [L.help, '10-help'], [L.boards, '11-boards'], [L.schedule, '12-schedule'], [L.timer, '13-timer'], [L.guide, '15-guide']])
       await step(n, async () => { await btn(label).click(); await p.waitForTimeout(700); if (tab) { await p.getByRole('tab', { name: tab, exact: true }).click(); await p.waitForTimeout(500); } await scan(n); await p.keyboard.press('Escape').catch(() => {}); const x = p.getByRole('button', { name: /^(close|Close)$/ }).first(); if (await x.count()) await x.click().catch(() => {}); await btn('AAC').click().catch(() => {}); });
+    // The guide's tour, then its list of chapters.
+    await step('15b-guide-list', async () => { await btn(L.guide).click(); await p.waitForTimeout(700); const c = p.getByRole('button', { name: 'Chapters', exact: true }); if (await c.count()) await c.click(); await p.getByText('First steps').first().waitFor(); await scan('15b-guide-list'); await p.keyboard.press('Escape'); await p.waitForTimeout(400); });
     // The bar's Lock: "Lock the screen" (the device's own lock; a browser has no button to its settings).
     await step('15h-lock', async () => { await btn('Lock').click(); await p.getByText('Only the device can keep the child', { exact: false }).first().waitFor(); await scan('15h-lock-screen'); await p.keyboard.press('Escape'); await p.waitForTimeout(400); });
     await step('17-caregiver', async () => { await btn(L.caregiver).click(); await p.waitForTimeout(600); await scan('17-caregiver-mode'); });

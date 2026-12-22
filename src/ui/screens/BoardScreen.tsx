@@ -13,6 +13,7 @@ import { Grid } from '../Grid';
 import { Icon } from '../Icon';
 import { SymbolView } from '../SymbolView';
 import { C, radius } from '../theme';
+import { tourSpot } from '../tourSpots';
 
 /** Main AAC board (core) and its folders (fringe). */
 export function BoardScreen() {
@@ -39,7 +40,7 @@ export function BoardScreen() {
   const blockW = stacked ? area.w : cardW * across + GAP * (across - 1);
   const blockH = stacked ? cardH * lines + GAP * (lines - 1) : area.h;
   return (
-    <View style={{ flex: 1, gap: 6 }}>
+    <View ref={tourSpot('grid')} style={{ flex: 1, gap: 6 }}>
       {inFolder && (
         <View style={styles.header}>
           <Pressable

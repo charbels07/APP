@@ -379,7 +379,7 @@ describe('the screens keep these rules', () => {
   });
 
   it('the guide’s "Try it" keeps the way back and leads to the panel that was asked', () => {
-    const guide = src('ui/panels/GuidePanel.tsx');
+    const guide = src('ui/GuideTour.tsx');
     expect(guide).toContain("return app.setOverlay(editMode ? target : { kind: 'pin', then: target, back: here });");
     expect(guide).toContain("return app.setOverlay({ kind: action, back: here });");
     expect(guide).not.toContain("app.setOverlay({ kind: 'pin' })");

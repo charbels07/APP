@@ -5,7 +5,8 @@
  */
 import { langName } from '../lib/lexicon';
 import type { Profile, UiLang } from '../model/types';
-import type { GuideChapter } from './guide';
+import type { TourPlace } from '../lib/guideTour';
+import { GUIDE, type GuideChapter, type GuideTrack } from './guide';
 
 type L3 = Record<UiLang, string>;
 const pick = (x: L3, l: UiLang) => x[l];
@@ -78,4 +79,18 @@ export function tailoredChapter(p: Profile): GuideChapter | null {
     {} as Record<UiLang, string[]>,
   );
   return { id: 'your_board', track: 'start', icon: 'star', title, steps, action: t.newToAac ? 'demo' : undefined };
+}
+
+/** The chapters of a track, in reading order: "Your board" comes first. */
+export function chaptersOf(p: Profile, track: GuideTrack): GuideChapter[] {
+  const mine = track === 'start' ? tailoredChapter(p) : null;
+  return [...(mine ? [mine] : []), ...GUIDE.filter((c) => c.track === track)];
+}
+
+/** Where the guide starts by itself when it opens (null: on the list of chapters). */
+export function firstPlace(p: Profile, editMode: boolean): TourPlace | null {
+  const read = p.guide?.read ?? [];
+  const mine = tailoredChapter(p);
+  if (mine && !read.includes(mine.id)) return { id: mine.id, step: 0 };
+  return !read.length && !editMode ? { id: GUIDE[0].id, step: 0 } : null;
 }

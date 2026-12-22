@@ -1,95 +1,51 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { GUIDE, GUIDE_TRACK_INTRO, type GuideAction, type GuideChapter, type GuideTrack } from '../../data/guide';
-import { tailoredChapter } from '../../data/guideTailored';
-import { locate } from '../../lib/search';
-import type { DemoStep } from '../../model/types';
-import { useApp, useBack, type Overlay } from '../../state/AppState';
+import { GUIDE, GUIDE_TRACK_INTRO, type GuideTrack } from '../../data/guide';
+import { chaptersOf, firstPlace } from '../../data/guideTailored';
+import { useApp, useBack } from '../../state/AppState';
 import { Btn, Panel, Segmented, useNavRtl } from '../common';
 import { PictoCredit } from '../PictoCredits';
 import { Icon } from '../Icon';
 import { C, radius } from '../theme';
-import { expanded } from '../a11y';
 
-/** Chapters that happen in caregiver mode (the code is asked first). */
-const NEEDS_CAREGIVER: GuideAction[] = ['settings', 'newTla', 'print'];
-
-/** The example sentence of the "Building a sentence" chapter. */
-const EXAMPLE: DemoStep[] = ['i', 'want', 'play'].map((concept) => ({ kind: 'word', concept }));
-
-/** In-app guide, from A to Z, in two tracks (first steps / caregivers & professionals). */
+/**
+ * The guide's list of chapters, in two tracks (first steps / caregivers & professionals). A chapter is read
+ * as a tour of the real screen (`GuideTour`): the overlay's `at` says which step is shown.
+ */
 export function GuidePanel() {
   const app = useApp();
   const back = useBack();
-  const { t, profile, editMode } = app;
+  const { t, profile, editMode, overlay } = app;
   const ui = profile.settings.uiLang;
+  const rtl = useNavRtl();
   const [track, setTrack] = useState<GuideTrack>(editMode ? 'pro' : 'start');
-  // After the set-up journey: "Your board" first (written from this child's settings), open.
-  const mine = tailoredChapter(profile);
-  const [open, setOpen] = useState<string | null>(mine && !profile.guide?.read?.includes(mine.id) ? mine.id : null);
   const read = profile.guide?.read ?? [];
-  const chapters = [...(mine && track === 'start' ? [mine] : []), ...GUIDE.filter((c) => c.track === track)];
+  const chapters = chaptersOf(profile, track);
   const readHere = chapters.filter((c) => read.includes(c.id)).length;
+  const guide = overlay?.kind === 'guide' ? overlay : null;
+  const opening = guide?.at === undefined;
 
-  // Opening the guide counts as having seen the welcome card.
-  useEffect(() => {
+  // Just opened: the tour starts by itself where nothing was read yet ("Your board" after the set-up,
+  // else the very first chapter); otherwise the list. Opening the guide counts as having seen the welcome card.
+  useLayoutEffect(() => {
+    if (!guide || !opening) return;
     if (!profile.guide?.seen) app.update((d) => void (d.guide = { ...d.guide, seen: true }));
+    app.setOverlay({ ...guide, at: firstPlace(profile, editMode) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [opening]);
 
-  const openChapter = (id: string | null) => {
-    setOpen(id);
-    if (id && !read.includes(id)) app.update((d) => void (d.guide = { ...d.guide, read: [...(d.guide?.read ?? []), id] }));
-  };
+  // Coming back from the tour: the list shows the track that was being read.
+  const last = guide?.at?.id;
+  useEffect(() => {
+    if (last) setTrack(GUIDE.find((c) => c.id === last)?.track ?? 'start');
+  }, [last]);
 
-  const run = (action: GuideAction) => {
-    // Every panel opened from here keeps the way back to the guide ("Back" in its header).
-    const here: Overlay = app.overlay?.kind === 'guide' ? app.overlay : { kind: 'guide' };
-    if (action === 'settings' || action === 'newTla' || action === 'print') {
-      if (action === 'newTla') app.openTla();
-      const target = { kind: action, back: here };
-      // Outside caregiver mode the code comes first, then the panel that was asked.
-      return app.setOverlay(editMode ? target : { kind: 'pin', then: target, back: here });
-    }
-    switch (action) {
-      case 'demo':
-        app.goHome();
-        app.playSteps(EXAMPLE, { speakAtEnd: true });
-        return;
-      case 'folder': {
-        const loc = (locate(profile).get('ball') ?? []).find((l) => l.visible);
-        return loc ? app.showMeWhere(loc) : app.setOverlay({ kind: 'search', back: here });
-      }
-      case 'apps':
-        app.goHome();
-        app.openFolder('apps');
-        return;
-      case 'timer':
-        app.setOverlay(null);
-        app.setTimerOpen(true);
-        return;
-      case 'tla':
-        return app.openTla();
-      case 'whiteboard':
-        return app.openWhiteboard();
-      case 'schedule':
-        return app.openSchedule();
-      case 'caregiver':
-        return app.setOverlay(editMode ? null : { kind: 'pin', back: here });
-      default:
-        // search, model, help
-        return app.setOverlay({ kind: action, back: here });
-    }
-  };
-
+  if (!guide || opening || guide.at) return null;
   return (
     <Panel title={t.guideTitle} onClose={() => app.setOverlay(null)} onBack={back}>
       <Segmented
         value={track}
-        onChange={(v: GuideTrack) => {
-          setTrack(v);
-          setOpen(null);
-        }}
+        onChange={setTrack}
         options={[
           { value: 'start', label: t.guideStart },
           { value: 'pro', label: t.guidePro },
@@ -100,88 +56,24 @@ export function GuidePanel() {
         {readHere} / {chapters.length} {t.guideRead}
       </Text>
       {chapters.map((c, i) => (
-        <Chapter
+        <Pressable
           key={c.id}
-          chapter={c}
-          number={i + 1}
-          read={read.includes(c.id)}
-          open={open === c.id}
-          onToggle={() => openChapter(open === c.id ? null : c.id)}
-          onTry={c.action ? () => run(c.action!) : undefined}
-          onNext={i < chapters.length - 1 ? () => openChapter(chapters[i + 1].id) : undefined}
-          lockedNote={c.action && NEEDS_CAREGIVER.includes(c.action) && !editMode ? t.guideUnlock : undefined}
-        />
+          onPress={() => app.setOverlay({ ...guide, at: { id: c.id, step: 0 } })}
+          accessibilityRole="button"
+          accessibilityLabel={c.title[ui]}
+          style={({ pressed }) => [s.chapter, rtl && s.rowRtl, pressed && { opacity: 0.7 }]}
+        >
+          <View style={[s.num, read.includes(c.id) && s.numRead]}>
+            {read.includes(c.id) ? <Icon name="check" size={16} color="#fff" strokeWidth={3} /> : <Text style={s.numText}>{i + 1}</Text>}
+          </View>
+          <Icon name={c.icon} size={22} color={C.accent} />
+          <Text style={[s.title, rtl && s.textRtl]}>{c.title[ui]}</Text>
+          <Icon name={rtl ? 'chevronLeft' : 'chevronRight'} size={20} color={C.textMuted} />
+        </Pressable>
       ))}
       {/* The guide is open to the child: on a tablet, a website of the credits asks the caregiver code first. */}
       <PictoCredit lang={ui} onLink={(url) => app.openLink(url, url.replace(/^https?:\/\//, '').split('/')[0])} />
     </Panel>
-  );
-}
-
-function Chapter({
-  chapter,
-  number,
-  read,
-  open,
-  onToggle,
-  onTry,
-  onNext,
-  lockedNote,
-}: {
-  chapter: GuideChapter;
-  number: number;
-  read: boolean;
-  open: boolean;
-  onToggle: () => void;
-  onTry?: () => void;
-  onNext?: () => void;
-  lockedNote?: string;
-}) {
-  const { t, profile } = useApp();
-  const ui = profile.settings.uiLang;
-  const rtl = useNavRtl();
-  const row = rtl ? s.rowRtl : null;
-  const right = rtl ? s.textRtl : null;
-  return (
-    <View style={[s.chapter, open && s.chapterOpen]}>
-      <Pressable
-        onPress={onToggle}
-        accessibilityRole="button"
-        {...expanded(open)}
-        accessibilityLabel={chapter.title[ui]}
-        style={({ pressed }) => [s.head, row, pressed && { opacity: 0.7 }]}
-      >
-        <View style={[s.num, read && s.numRead]}>
-          {read ? <Icon name="check" size={16} color="#fff" strokeWidth={3} /> : <Text style={s.numText}>{number}</Text>}
-        </View>
-        <Icon name={chapter.icon} size={22} color={C.accent} />
-        <Text style={[s.title, right]}>{chapter.title[ui]}</Text>
-        <Icon name={open ? 'chevronDown' : rtl ? 'chevronLeft' : 'chevronRight'} size={20} color={C.textMuted} />
-      </Pressable>
-      {open && (
-        <View style={s.body}>
-          {chapter.steps[ui].map((step, k) => (
-            <View key={k} style={[s.step, row]}>
-              <Text style={[s.bullet, right]}>{k + 1}.</Text>
-              <Text style={[s.stepText, right]}>{step}</Text>
-            </View>
-          ))}
-          {chapter.tip && <Text style={[s.tip, right]}>{chapter.tip[ui]}</Text>}
-          {lockedNote && <Text style={[s.tip, right]}>{lockedNote}</Text>}
-          <View style={[s.actions, row]}>
-            {onTry && (
-              <Btn
-                kind="primary"
-                icon={chapter.action === 'demo' ? 'play' : 'pointer'}
-                label={chapter.action === 'demo' ? t.showExample : t.tryIt}
-                onPress={onTry}
-              />
-            )}
-            {onNext && <Btn icon={rtl ? 'chevronLeft' : 'chevronRight'} label={t.nextChapter} onPress={onNext} />}
-          </View>
-        </View>
-      )}
-    </View>
   );
 }
 
@@ -212,9 +104,17 @@ const s = StyleSheet.create({
   rowRtl: { flexDirection: 'row-reverse' },
   textRtl: { textAlign: 'right', writingDirection: 'rtl' },
   progress: { fontSize: 13, color: C.textMuted, fontWeight: '700' },
-  chapter: { borderWidth: 1.5, borderColor: C.border, borderRadius: radius.md, backgroundColor: C.surface },
-  chapterOpen: { borderColor: C.accent },
-  head: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, minHeight: 52 },
+  chapter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 10,
+    minHeight: 52,
+    borderWidth: 1.5,
+    borderColor: C.border,
+    borderRadius: radius.md,
+    backgroundColor: C.surface,
+  },
   num: {
     width: 28,
     height: 28,
@@ -226,11 +126,6 @@ const s = StyleSheet.create({
   numRead: { backgroundColor: '#12B76A' },
   numText: { fontSize: 14, fontWeight: '800', color: C.text },
   title: { flex: 1, fontSize: 17, fontWeight: '800', color: C.text },
-  body: { paddingHorizontal: 14, paddingBottom: 12, gap: 8 },
-  step: { flexDirection: 'row', gap: 8 },
-  bullet: { width: 20, fontSize: 15, fontWeight: '800', color: C.accent, lineHeight: 22 },
-  stepText: { flex: 1, fontSize: 15, color: C.text, lineHeight: 22 },
-  tip: { fontSize: 14, color: C.accent, backgroundColor: C.accentSoft, padding: 10, borderRadius: radius.md, lineHeight: 20 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
   welcome: { flexDirection: 'row', gap: 14, alignItems: 'center' },
   welcomeIcon: {

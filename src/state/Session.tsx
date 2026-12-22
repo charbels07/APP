@@ -34,7 +34,7 @@ export type Stage =
   | { name: 'welcome' }
   | { name: 'preview' }
   | { name: 'role' }
-  | { name: 'auth'; mode: 'signUp' | 'signIn' | 'forgot'; role: Role }
+  | { name: 'auth'; mode: 'signUp' | 'signIn' | 'forgot' | 'finish'; role: Role }
   | { name: 'pair' }
   | { name: 'invitations' }
   /** `back`: the screen "Add a child" was opened from (a board, the invitations): where its first "Back" returns. */
@@ -207,6 +207,8 @@ export function SessionProvider({ children, api = backend() }: { children: React
   /** Where a signed-in person lands. */
   const route = useCallback(
     async (a: Account, opts: { profileId?: string; app?: boolean } = {}) => {
+      // Sign-up left after the code: the name and the password first, whatever the device.
+      if (a.unfinished) return setStage({ name: 'auth', mode: 'finish', role: a.role });
       // Two-step sign-in on and its code not typed yet: nothing else before it (the database would
       // show no child, which must never look like "no child yet").
       const sec = a.provider === 'device' ? null : await api.security().catch(() => null);
@@ -333,7 +335,8 @@ export function SessionProvider({ children, api = backend() }: { children: React
       // The server has not answered: straight to what this device keeps, without the questions
       // that would each wait for it.
       const id = a.role === 'pro' ? undefined : localBoard(d, a);
-      if (a.role === 'pro') setStage({ name: 'pro' });
+      if (a.unfinished) await route(a);
+      else if (a.role === 'pro') setStage({ name: 'pro' });
       else if (id) setStage({ name: 'board', profileId: id });
       else await route(a).catch(() => setStage({ name: 'welcome' }));
       // Its answer, when it comes: the account as it is now, or the end of a session that is no more.

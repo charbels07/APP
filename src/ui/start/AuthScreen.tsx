@@ -2,6 +2,9 @@
  * Create an account / sign in / forgotten password.
  * Ways in: Apple, Google, email + password, phone + password. A new email or phone is
  * confirmed with a 6-digit code (in the demo the code is shown on screen instead of sent).
+ * Creating an account (owner's request, 22 December 2026): the address first, then its code,
+ * and only then the name and the password (mode `finish`, where `route` also sends an account
+ * left after the code).
  * Apple, Google and phone are only offered when the server has them turned on.
  */
 import * as Clipboard from 'expo-clipboard';
@@ -19,7 +22,7 @@ import { C, radius } from '../theme';
 import { AppleButton, GoogleButton } from './BrandButtons';
 import { ErrorText, LinkBtn, StartLayout, T, st, useRtl } from './StartLayout';
 
-type Mode = 'signUp' | 'signIn' | 'forgot';
+type Mode = 'signUp' | 'signIn' | 'forgot' | 'finish';
 type Method = 'email' | 'phone';
 type Target = { email?: string; phone?: string };
 type Step =
@@ -34,7 +37,7 @@ const MIN_PASSWORD = 8;
 const RESEND_WAIT = 60;
 
 export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mode; role: Role }) {
-  const { s, go, api, enter, keep, setKeep } = useSession();
+  const { s, go, api, enter, keep, setKeep, signOut } = useSession();
   const rtl = useRtl();
   const [mode, setMode] = useState<Mode>(initialMode);
   const [role, setRole] = useState<Role>(initialRole);
@@ -80,6 +83,12 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
 
   const submit = () =>
     run(async () => {
+      if (mode === 'finish') {
+        if (!name.trim()) throw { code: 'missing_name' };
+        if (password.length < MIN_PASSWORD) throw { code: 'weak_password' };
+        await api.finishSignUp({ displayName: name, password });
+        return enter();
+      }
       if (!(method === 'email' ? email.trim() : phone.trim())) throw { code: 'missing_contact' };
       if (mode === 'forgot') {
         const sent = await api.requestPasswordReset(target);
@@ -87,9 +96,8 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
         return;
       }
       if (mode === 'signUp') {
-        if (!name.trim()) throw { code: 'missing_name' };
-        if (password.length < MIN_PASSWORD) throw { code: 'weak_password' };
-        const sent = await api.signUp({ role, displayName: name, password, ...target });
+        // The name and the password come after the code (`enter` then leads to them).
+        const sent = await api.startSignUp({ role, ...target });
         if (sent.signedIn) return enter();
         setStep({ kind: 'code', target, sent });
         return;
@@ -169,6 +177,27 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
     );
   }
 
+  // ── Last page of a new account: the address is confirmed, the person is signed in ──
+  if (mode === 'finish') {
+    return (
+      <StartLayout title={s.finishTitle}>
+        <T style={st.muted}>{s.finishIntro}</T>
+        <View style={{ gap: 4 }}>
+          <Field label={s.yourName} value={name} onChangeText={setName} autoComplete="name" textContentType="name" />
+          <T style={styles.hint}>{s.yourNameHint}</T>
+        </View>
+        <View style={{ gap: 4 }}>
+          <PasswordField label={s.password} value={password} onChange={setPassword} isNew onSubmit={submit} />
+          <T style={styles.hint}>{s.passwordRule}</T>
+        </View>
+        <ErrorText text={error} />
+        <Btn kind="primary" label={s.createAccount} onPress={submit} disabled={busy} />
+        <T style={[styles.hint, { textAlign: 'center' }]}>{s.privacyNote}</T>
+        <LinkBtn label={s.signOut} onPress={() => void signOut()} />
+      </StartLayout>
+    );
+  }
+
   const title = mode === 'signUp' ? s.signUpTitle : mode === 'signIn' ? s.signInTitle : s.resetTitle;
   return (
     <StartLayout
@@ -211,13 +240,6 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
         />
       )}
 
-      {mode === 'signUp' && (
-        <View style={{ gap: 4 }}>
-          <Field label={s.yourName} value={name} onChangeText={setName} autoComplete="name" textContentType="name" />
-          <T style={styles.hint}>{s.yourNameHint}</T>
-        </View>
-      )}
-
       {method === 'email' ? (
         <Field
           label={s.email}
@@ -228,6 +250,7 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
           autoCorrect={false}
           autoComplete="email"
           textContentType={mode === 'signUp' ? 'emailAddress' : 'username'}
+          onSubmitEditing={mode === 'signUp' ? submit : undefined}
           style={{ textAlign: 'left', writingDirection: 'ltr' }}
         />
       ) : (
@@ -245,11 +268,12 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
           <T style={styles.hint}>{s.phoneHint}</T>
         </View>
       )}
+      {mode === 'signUp' && <T style={styles.hint}>{s.signUpCodeHint}</T>}
 
-      {mode !== 'forgot' && (
+      {mode === 'signIn' && (
         <View style={{ gap: 4 }}>
-          <PasswordField label={s.password} value={password} onChange={setPassword} isNew={mode === 'signUp'} onSubmit={submit} />
-          {mode === 'signUp' ? <T style={styles.hint}>{s.passwordRule}</T> : <LinkBtn label={s.forgot} onPress={() => setMode('forgot')} />}
+          <PasswordField label={s.password} value={password} onChange={setPassword} onSubmit={submit} />
+          <LinkBtn label={s.forgot} onPress={() => setMode('forgot')} />
         </View>
       )}
 
@@ -269,7 +293,7 @@ export function AuthScreen({ mode: initialMode, role: initialRole }: { mode: Mod
 
       <Btn
         kind="primary"
-        label={mode === 'signUp' ? s.createAccount : mode === 'signIn' ? s.signIn : s.sendCode}
+        label={mode === 'signUp' ? s.continue : mode === 'signIn' ? s.signIn : s.sendCode}
         onPress={submit}
         disabled={busy}
       />

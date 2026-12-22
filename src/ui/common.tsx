@@ -47,7 +47,7 @@ if (Platform.OS === 'web' && typeof document !== 'undefined') {
  * with Tab while it is open, and the focus goes back where it was afterwards.
  * The universal bar is outside, so it stays reachable.
  */
-function useDialog(onClose: (() => void) | undefined) {
+export function useDialog(onClose: (() => void) | undefined, /** What lies behind, when it is not what comes before the panel (the guide's tour). */ covers?: () => unknown) {
   const ref = useRef<React.ComponentRef<typeof View>>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -56,12 +56,15 @@ function useDialog(onClose: (() => void) | undefined) {
     const node = ref.current as unknown as HTMLElement | null;
     const before = lastOutside;
     const behind: Element[] = [];
-    for (let s = node?.parentElement?.previousElementSibling; s; s = s.previousElementSibling) {
-      if (!s.hasAttribute('inert')) {
-        s.setAttribute('inert', '');
-        behind.push(s);
-      }
-    }
+    const cover = (s: Element) => {
+      if (s.hasAttribute('inert')) return;
+      s.setAttribute('inert', '');
+      behind.push(s);
+    };
+    if (covers) {
+      const s = covers() as Element | undefined;
+      if (s) cover(s);
+    } else for (let s = node?.parentElement?.previousElementSibling; s; s = s.previousElementSibling) cover(s);
     // A field that asks for the focus itself (search, keyboard) keeps it.
     const t = setTimeout(() => {
       if (node && !node.contains(document.activeElement)) node.focus();

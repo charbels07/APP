@@ -15,6 +15,7 @@ import { beep, prepareVoices, speakSegments, speakText, stopSpeech } from '../li
 import type { Cell, DemoStep, Lang, Profile, StripItem, UiLang } from '../model/types';
 import { typedChips, type TypedChip } from '../lib/typedWords';
 import type { UsageEvent } from './usageTracker';
+import type { TourPlace } from '../lib/guideTour';
 import { EMPTY_WHITEBOARD, type Whiteboard } from '../lib/whiteboard';
 
 export type View = 'board' | 'tla' | 'schedule' | 'whiteboard';
@@ -97,7 +98,8 @@ export type Overlay =
   /** `folder`: the folder of boards (or of sequences) the new one goes into. */
   | { kind: 'newTla'; back?: Overlay; folder?: string }
   | { kind: 'newSequence'; folder?: string }
-  | { kind: 'guide'; back?: Overlay }
+  /** `at`: the step the tour shows, null for the list of chapters; not set: just opened (GuidePanel decides). */
+  | { kind: 'guide'; back?: Overlay; at?: TourPlace | null }
   /** Words and activity boards deleted in the last 30 days (src/lib/wordBin.ts). */
   | { kind: 'wordBin'; back?: Overlay }
   /** Use mode, long press on a word: the word big over the board part of the screen (✕ returns). */
@@ -438,7 +440,8 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
    */
   const startRecordingRef = useRef<() => void>(() => {});
   const setOverlay = useCallback((o: Overlay) => {
-    if (o?.kind === 'guide') countFeature('guide');
+    // Opened once, however many steps are read then.
+    if (o?.kind === 'guide' && o.at === undefined) countFeature('guide');
     if (o?.kind === 'pin' && freeEditRef.current) {
       if (o.then?.kind === 'openLink') {
         void openAppUrl(o.then.url);

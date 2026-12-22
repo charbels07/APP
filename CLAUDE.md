@@ -374,6 +374,12 @@
 - Wrong caregiver codes (owner's request, 30 November 2026): three without waiting, then 10 s, 30 s, 1, 2, 5 minutes
   (`pinPause`), forgotten 10 minutes after the last one (`failsNow`). A check code that cannot be sent names the real
   reason (`sendProblem` in `forgotCode.ts`); "asked within the minute" goes on to the code field (the first code works).
+- The guide is a tour of the real screen (owner's request, 22 December 2026, after a TD Snap video; `src/ui/GuideTour.tsx`,
+  placement in `src/lib/guideTour.ts`): the screen darkens but what the step talks about, a curved arrow, Back / Next /
+  ✕. One step of `guide.ts` = one stop, its text unchanged; tip and "Try it" on a chapter's last step. What to light:
+  `src/data/guideSpots.ts` (a new chapter or step gets its spot there, `guideTour.test.ts`), named on screen with
+  `ref={tourSpot('…')}`. The bar stays usable and Help lit during the tour. It starts by itself while nothing was read;
+  otherwise the list of chapters (`GuidePanel`).
 - The in-app guide (`src/data/guide.ts`) is updated with every change a user can see, in the three
   languages, with the names written on screen (`guide.test.ts` checks many of them).
 - No lock inside the app (owner's decision, 26 November 2026: it could not keep a child in). The bar's Lock

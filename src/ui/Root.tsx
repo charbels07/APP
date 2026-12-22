@@ -17,6 +17,8 @@ import { HelpPanel, PinPanel } from './panels/CommPanels';
 import { PaymentPanel } from './Billing';
 import { ToolsPanel } from './panels/ToolsPanel';
 import { GuidePanel, WelcomeCard } from './panels/GuidePanel';
+import { GuideTour } from './GuideTour';
+import { tourSpot } from './tourSpots';
 import { NewFolderPanel } from './panels/NewFolderPanel';
 import { NewTlaPanel } from './panels/NewTlaPanel';
 import { NewSequencePanel } from './panels/NewSequencePanel';
@@ -102,7 +104,7 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
   );
 
   const main = (
-    <View style={styles.main}>
+    <View ref={tourSpot('main')} style={styles.main}>
       {app.recording && (
         <View style={[styles.banner, styles.recBanner]}>
           <View style={styles.recDot} />
@@ -147,7 +149,7 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
         </View>
       )}
       {editMode && (
-        <View style={styles.editBanner}>
+        <View ref={tourSpot('edit:banner')} style={styles.editBanner}>
           <Text style={styles.editText} numberOfLines={2}>
             {t.editBanner}
           </Text>
@@ -160,8 +162,12 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
               onPress={() => app.setSelection({ board: currentBoard, indexes: [] })}
             />
           )}
-          <Btn small icon="settings" label={compact ? undefined : t.settings} accessibilityLabel={t.settings} onPress={() => app.setOverlay({ kind: 'settings' })} />
-          <Btn small icon="printer" label={compact ? undefined : t.print} accessibilityLabel={t.print} onPress={() => app.setOverlay({ kind: 'print' })} />
+          <View ref={tourSpot('edit:settings')}>
+            <Btn small icon="settings" label={compact ? undefined : t.settings} accessibilityLabel={t.settings} onPress={() => app.setOverlay({ kind: 'settings' })} />
+          </View>
+          <View ref={tourSpot('edit:print')}>
+            <Btn small icon="printer" label={compact ? undefined : t.print} accessibilityLabel={t.print} onPress={() => app.setOverlay({ kind: 'print' })} />
+          </View>
           <Seen feature="print" />
           <Btn small kind="primary" icon="check" label={t.exit} onPress={() => app.setEditMode(false)} />
         </View>
@@ -205,6 +211,8 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
               <UniversalBar vertical={false} />
             </View>
           )}
+          {/* The guide's tour: over the whole screen, but the bar (Help above all) stays usable. */}
+          {overlay?.kind === 'guide' && overlay.at && <GuideTour at={overlay.at} />}
         </SafeAreaView>
       </CreditsHost.Provider>
     </AccessProvider>

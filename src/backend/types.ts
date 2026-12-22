@@ -48,6 +48,11 @@ export interface Account {
   verified: boolean;
   createdAt: number;
   prefs: AccountPrefs;
+  /**
+   * The address was confirmed, the name and the password are still to choose (sign-up was left
+   * between its two pages): the app asks them before anything else.
+   */
+  unfinished?: boolean;
 }
 
 export const DEFAULT_PREFS: AccountPrefs = {

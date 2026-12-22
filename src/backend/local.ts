@@ -491,6 +491,47 @@ export class LocalBackend implements Backend {
     });
   }
 
+  async startSignUp(input: { role: Role; email?: string; phone?: string }): Promise<CodeSent> {
+    const email = normEmail(input.email);
+    const phone = normPhone(input.phone);
+    if (!email && !phone) throw new BackendError('missing_contact');
+    return this.tx((db) => {
+      const existing = LocalBackend.findAccount(db, { email, phone });
+      if (existing?.verified) throw new BackendError('account_exists');
+      if (existing) delete db.accounts[existing.id];
+      // No password yet: nobody signs in to it before the last page (`signIn` needs one).
+      const acc: StoredAccount = {
+        id: uid('u'),
+        role: input.role,
+        displayName: '',
+        email,
+        phone,
+        provider: email ? 'email' : 'phone',
+        verified: false,
+        createdAt: Date.now(),
+        prefs: clone(DEFAULT_PREFS),
+        salt: uid(),
+        unfinished: true,
+      };
+      db.accounts[acc.id] = acc;
+      const target = (email ?? phone)!;
+      return { sentTo: target, demoCode: LocalBackend.newCode(db, target, 'verify') };
+    });
+  }
+
+  async finishSignUp(input: { displayName: string; password: string }): Promise<Account> {
+    if (input.password.length < 8) throw new BackendError('weak_password');
+    const me = await this.tx((_db, m) => LocalBackend.need(m));
+    const hash = await sha256(me.salt + input.password);
+    return this.tx((db, m) => {
+      const a = db.accounts[LocalBackend.need(m).id];
+      a.displayName = input.displayName.trim();
+      a.hash = hash;
+      delete a.unfinished;
+      return LocalBackend.public(a);
+    });
+  }
+
   async verifyCode(target: { email?: string; phone?: string }, code: string): Promise<Account> {
     const t = normEmail(target.email) ?? normPhone(target.phone);
     if (!t) throw new BackendError('missing_contact');

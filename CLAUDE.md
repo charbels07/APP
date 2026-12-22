@@ -298,6 +298,11 @@
   in" (`src/lib/keepSignedIn.ts`, ticked by default) decides where the session is written: on the device,
   or in the visit's store (`src/lib/visit(.web).ts`). The Supabase client must keep `storage: sessionStore`;
   a tablet linked with a code always keeps its session (`PairScreen` forces the choice to yes).
+- Creating an account (owner's request, 22 December 2026): the address first, then its code, and only then the
+  name and the password (`startSignUp` → `verifyCode` → `finishSignUp`; `AuthScreen` mode `finish`). An account
+  left after the code is `unfinished` (`setup: 'pending'` in the login server's user data): `route` sends it to
+  the last page before anything else. A code the server could not send is `send_failed`, never "No internet"
+  (`sendFailed` in `supabase.ts`): `offline` is only for a request that could not leave or reach the server.
 - E-mails: to users, the server only sends sign-in codes (Supabase Auth). Invitations are not e-mailed
   by the app: "Send by email" asks which mail service to use and opens a new message already written there
   (`src/ui/MailChoice.tsx`, `src/lib/inviteMail.ts`); never word a button as if the app had sent an e-mail.

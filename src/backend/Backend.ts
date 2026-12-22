@@ -140,6 +140,13 @@ export interface Backend {
   // ── Accounts ──
   currentAccount(): Promise<Account | null>;
   signUp(input: SignUpInput): Promise<CodeSent>;
+  /**
+   * Creating an account, first page: only the address (or number), which gets the code. Once
+   * `verifyCode` has confirmed it, the account is `unfinished` until `finishSignUp`.
+   */
+  startSignUp(input: { role: Role; email?: string; phone?: string }): Promise<CodeSent>;
+  /** Creating an account, last page: the name and the password of the confirmed account. */
+  finishSignUp(input: { displayName: string; password: string }): Promise<Account>;
   /** Confirms the email or phone with the code received. */
   verifyCode(target: { email?: string; phone?: string }, code: string): Promise<Account>;
   resendCode(target: { email?: string; phone?: string }): Promise<CodeSent>;

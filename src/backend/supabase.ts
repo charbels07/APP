@@ -157,6 +157,27 @@ function fail(error: { message?: string; name?: string; status?: number } | null
   throw new BackendError(m.split(/\s/)[0], m);
 }
 /**
+ * The login server answered, and failed: its e-mail could not leave, or it gave up waiting for
+ * the mail service ("Error sending confirmation email", 500; a time-out, 504). The request did
+ * arrive: that is never "no internet".
+ */
+export const sendFailed = (e: { message?: string; status?: number } | null | undefined): boolean =>
+  ((e?.status ?? 0) >= 500 && (e?.status ?? 0) < 600) || /error sending/i.test(e?.message ?? '');
+/** For the requests that make the server send a code. */
+function sendFail(error: { message?: string; name?: string; status?: number } | null | undefined): never {
+  if (sendFailed(error)) throw new BackendError('send_failed', error?.message ?? 'unknown');
+  fail(error);
+}
+/** A password nobody knows, for the time between the confirmed address and the chosen password. */
+function throwAway(): string {
+  const bytes = new Uint8Array(24);
+  const c = (globalThis as { crypto?: { getRandomValues?: (a: Uint8Array) => Uint8Array } }).crypto;
+  if (c?.getRandomValues) c.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return `Aa1-${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
  * File storage error → the app's short codes (a child's photos and recordings). The storage
  * server answers with a status and a message; the database's own refusals (`media_quota`,
  * `media_type`, `too_large`, `too_many`: migration 20261118000300) arrive inside the message.
@@ -457,6 +478,7 @@ export class SupabaseBackend implements Backend {
       verified: !!(u.email_confirmed_at || u.phone_confirmed_at),
       createdAt: ms(u.created_at) ?? 0,
       prefs: { ...DEFAULT_PREFS, ...(row?.prefs ?? {}) },
+      ...(u.user_metadata?.setup === 'pending' ? { unfinished: true } : {}),
     };
   }
 
@@ -467,14 +489,38 @@ export class SupabaseBackend implements Backend {
   }
 
   async signUp(input: SignUpInput): Promise<CodeSent> {
+    return this.create(input, input.password, { role: input.role, display_name: input.displayName.trim() });
+  }
+
+  async startSignUp(input: { role: Role; email?: string; phone?: string }): Promise<CodeSent> {
+    // The account exists from the first page, so that the code confirms it: until the last page
+    // its password is one nobody knows, and `setup` says the name and the password are to come.
+    return this.create(input, throwAway(), { role: input.role, display_name: '', setup: 'pending' });
+  }
+
+  async finishSignUp(input: { displayName: string; password: string }): Promise<Account> {
+    const id = await this.uid();
+    const name = input.displayName.trim();
+    await data(this.sb.from('accounts').update({ display_name: name }).eq('id', id));
+    const { error } = await this.sb.auth.updateUser({ password: input.password, data: { display_name: name, setup: 'done' } });
+    if (error) {
+      // The password was already chosen ("Forgot password" on an account left half-way): only the rest.
+      if (!/different from the old/i.test(error.message ?? '')) fail(error);
+      const { error: e2 } = await this.sb.auth.updateUser({ data: { display_name: name, setup: 'done' } });
+      if (e2) fail(e2);
+    }
+    return this.me();
+  }
+
+  private async create(input: { email?: string; phone?: string }, password: string, meta: Record<string, string>): Promise<CodeSent> {
     const email = normEmail(input.email);
     const phone = normPhone(input.phone);
-    const options = { data: { role: input.role, display_name: input.displayName.trim() } };
+    const options = { data: meta };
     if (!email && !phone) throw new BackendError('missing_contact');
     const { data: d, error } = email
-      ? await this.sb.auth.signUp({ email, password: input.password, options })
-      : await this.sb.auth.signUp({ phone: phone!, password: input.password, options });
-    if (error) fail(error);
+      ? await this.sb.auth.signUp({ email, password, options })
+      : await this.sb.auth.signUp({ phone: phone!, password, options });
+    if (error) sendFail(error);
     // An address already in use comes back without identities (Supabase hides it on purpose).
     if (d.user && !d.user.identities?.length) throw new BackendError('account_exists');
     // "Confirm email" turned off in Supabase: signed in at once, no code to type.
@@ -495,7 +541,7 @@ export class SupabaseBackend implements Backend {
     const { error } = email
       ? await this.sb.auth.resend({ type: 'signup', email })
       : await this.sb.auth.resend({ type: 'sms', phone: normPhone(target.phone)! });
-    if (error) fail(error);
+    if (error) sendFail(error);
     return { sentTo: (email ?? normPhone(target.phone))! };
   }
 
@@ -576,7 +622,7 @@ export class SupabaseBackend implements Backend {
     const { error } = email
       ? await this.sb.auth.resetPasswordForEmail(email)
       : await this.sb.auth.signInWithOtp({ phone: normPhone(target.phone)!, options: { shouldCreateUser: false } });
-    if (error) fail(error);
+    if (error) sendFail(error);
     return { sentTo: (email ?? normPhone(target.phone))! };
   }
 

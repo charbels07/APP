@@ -10,7 +10,7 @@ import { pushAsked, turnPushOn } from '../../lib/push';
 import { useSession } from '../../state/Session';
 import { Btn } from '../common';
 import { C } from '../theme';
-import { LinkBtn, StartLayout, T } from './StartLayout';
+import { Form, LinkBtn, StartLayout, T } from './StartLayout';
 
 export function NotifyScreen({ then }: { then?: { profileId?: string; app?: boolean } }) {
   const { api, account, enter, uiLang } = useSession();
@@ -36,25 +36,27 @@ export function NotifyScreen({ then }: { then?: { profileId?: string; app?: bool
     <StartLayout title={t.askTitle}>
       <T style={st.text}>{account?.role === 'pro' ? t.askPro : t.askParent}</T>
       <T style={st.muted}>{t.askNote}</T>
-      {problem ? (
-        <>
-          <T style={st.problem} accessibilityRole="alert">
-            {problem}
-          </T>
-          <Btn kind="primary" label={t.goOn} onPress={() => void leave()} disabled={busy} />
-        </>
-      ) : (
-        <>
-          <Btn kind="primary" icon="bell" label={t.yes} onPress={() => void turnOn()} disabled={busy} />
-          <LinkBtn label={t.later} onPress={() => void leave()} />
-        </>
-      )}
+      <Form>
+        {problem ? (
+          <>
+            <T style={st.problem} accessibilityRole="alert">
+              {problem}
+            </T>
+            <Btn kind="primary" label={t.goOn} onPress={() => void leave()} disabled={busy} />
+          </>
+        ) : (
+          <>
+            <Btn kind="primary" icon="bell" label={t.yes} onPress={() => void turnOn()} disabled={busy} />
+            <LinkBtn label={t.later} onPress={() => void leave()} />
+          </>
+        )}
+      </Form>
     </StartLayout>
   );
 }
 
 const st = StyleSheet.create({
-  text: { fontSize: 16, color: C.text, lineHeight: 23 },
-  muted: { fontSize: 14, color: C.textMuted, lineHeight: 20 },
-  problem: { fontSize: 15, color: C.text, lineHeight: 21, fontWeight: '600' },
+  text: { fontSize: 16, color: C.text, lineHeight: 23, textAlign: 'center' },
+  muted: { fontSize: 14, color: C.textMuted, lineHeight: 20, textAlign: 'center' },
+  problem: { fontSize: 15, color: C.text, lineHeight: 21, fontWeight: '600', textAlign: 'center' },
 });

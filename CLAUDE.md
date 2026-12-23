@@ -303,6 +303,13 @@
   left after the code is `unfinished` (`setup: 'pending'` in the login server's user data): `route` sends it to
   the last page before anything else. A code the server could not send is `send_failed`, never "No internet"
   (`sendFailed` in `supabase.ts`): `offline` is only for a request that could not leave or reach the server.
+- The pages before the board (owner's request, 22 December 2026, after a TD Snap video; `src/ui/start/StartLayout.tsx`,
+  `PageSlide.tsx`): a calm page without a box, the question centred, white cards framed and ticked once chosen
+  (`Cards`, `ChoiceCard`, the set-up's `Option`: side by side from 700 wide, rows below), and a bar that stays still at the
+  bottom: Back, a progress line, the main action as an arrow with its word (`next`). A page's main action goes in
+  `next`, its message in `error` (just above the bar, always in view), never at the end of a long page. Pages slide
+  (`PageSlide`, a new `pageKey` per page; `slideWay(-1)` before a way back that is not the bar's), without movement when
+  the device asks for fewer animations. "Who are you?" is chosen, then confirmed with the arrow. Words unchanged.
 - E-mails: to users, the server only sends sign-in codes (Supabase Auth). Invitations are not e-mailed
   by the app: "Send by email" asks which mail service to use and opens a new message already written there
   (`src/ui/MailChoice.tsx`, `src/lib/inviteMail.ts`); never word a button as if the app had sent an e-mail.

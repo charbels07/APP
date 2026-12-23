@@ -33,7 +33,7 @@ export type Stage =
   | { name: 'loading' }
   | { name: 'welcome' }
   | { name: 'preview' }
-  | { name: 'role' }
+  | { name: 'role'; role?: Role }
   | { name: 'auth'; mode: 'signUp' | 'signIn' | 'forgot' | 'finish'; role: Role }
   | { name: 'pair' }
   | { name: 'invitations' }

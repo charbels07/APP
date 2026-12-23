@@ -13,7 +13,7 @@ import { Btn, Field } from '../common';
 import { ConsentBox } from '../ConsentBox';
 import { CHILD_DATA_CONSENT } from '../../lib/consent';
 import { BackendError } from '../../backend/Backend';
-import { ErrorText, LinkBtn, StartLayout, T, st } from './StartLayout';
+import { ErrorText, Form, LinkBtn, StartLayout, T, st } from './StartLayout';
 import { peopleStrings } from '../../i18n/people';
 
 /** An invitation is valid 30 days (the database refuses it afterwards). */
@@ -69,7 +69,7 @@ export function InvitationsScreen() {
       )}
       {loaded === true && list.length === 0 && <T style={st.muted}>{s.noInvites}</T>}
       {list.map((i) => (
-        <View key={i.id} style={{ gap: 8, padding: 14, borderRadius: 14, borderWidth: 1.5, borderColor: '#D5DBE3' }}>
+        <View key={i.id} style={{ gap: 8, padding: 14, borderRadius: 14, borderWidth: 1.5, borderColor: '#D5DBE3', backgroundColor: '#FFFFFF' }}>
           <T style={{ fontWeight: '700', fontSize: 17 }}>{s.inviteFrom(i.fromName, i.childName)}</T>
           <T style={st.muted}>{`${x.roles[i.role]} · ${x.levels[i.level]} — ${x.levelNotes[i.level]}`}</T>
           <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -102,19 +102,21 @@ export function InvitationsScreen() {
       {(askConsent || list.some((i) => i.role === 'parent')) && account?.role === 'parent' && (
         <ConsentBox value={consent} onChange={(v) => (setConsent(v), setError(null))} lang={uiLang} />
       )}
-      <Field label={s.inviteCode} value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} />
-      <ErrorText text={error} />
-      <Btn
-        kind="primary"
-        label={s.join}
-        disabled={busy || code.trim().length < 6}
-        onPress={() =>
-          run(async () => {
-            const inv = await api.acceptInvitationCode(code.trim());
-            await enter({ profileId: inv.profileId });
-          }, true)
-        }
-      />
+      <Form>
+        <Field label={s.inviteCode} style={st.field} value={code} onChangeText={(v) => setCode(v.toUpperCase())} autoCapitalize="characters" autoCorrect={false} />
+        <ErrorText text={error} />
+        <Btn
+          kind="primary"
+          label={s.join}
+          disabled={busy || code.trim().length < 6}
+          onPress={() =>
+            run(async () => {
+              const inv = await api.acceptInvitationCode(code.trim());
+              await enter({ profileId: inv.profileId });
+            }, true)
+          }
+        />
+      </Form>
       {account?.role === 'parent' && <LinkBtn label={s.createOwn} onPress={() => go({ name: 'onboarding', back: { name: 'invitations' } })} />}
     </StartLayout>
   );

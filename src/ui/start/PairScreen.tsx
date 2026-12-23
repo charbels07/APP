@@ -8,7 +8,7 @@ import { Platform } from 'react-native';
 import { errorText } from '../../i18n/account';
 import { useSession } from '../../state/Session';
 import { Btn, Field } from '../common';
-import { ErrorText, StartLayout, T, st } from './StartLayout';
+import { Form, StartLayout, T, st } from './StartLayout';
 
 /** "abcd2345" → "ABCD 2345": easier to read and to compare with the other screen. */
 export const groupCode = (v: string) => {
@@ -43,21 +43,26 @@ export function PairScreen() {
   };
 
   return (
-    <StartLayout title={s.pairTitle} onBack={() => go({ name: 'welcome' })}>
+    <StartLayout
+      error={error}
+      title={s.pairTitle}
+      onBack={() => go({ name: 'welcome' })}
+      next={{ label: s.pairButton, onPress: () => void submit(), disabled: busy || code.replace(/[^A-Za-z0-9]/g, '').length < 6 }}
+    >
       <T style={st.muted}>{s.pairIntro}</T>
-      <Field
-        label={s.pairCode}
-        value={code}
-        onChangeText={(v) => setCode(groupCode(v))}
-        autoCapitalize="characters"
-        autoCorrect={false}
-        autoComplete="off"
-        style={{ fontSize: 26, letterSpacing: 4, textAlign: 'center' }}
-        accessibilityLabel={s.pairCode}
-      />
-      <Field label={s.deviceName} value={name} onChangeText={setName} accessibilityLabel={s.deviceName} />
-      <ErrorText text={error} />
-      <Btn kind="primary" icon="link" label={s.pairButton} onPress={submit} disabled={busy || code.replace(/[^A-Za-z0-9]/g, '').length < 6} />
+      <Form>
+        <Field
+          label={s.pairCode}
+          value={code}
+          onChangeText={(v) => setCode(groupCode(v))}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          autoComplete="off"
+          style={[st.field, { fontSize: 26, letterSpacing: 4, textAlign: 'center' }]}
+          accessibilityLabel={s.pairCode}
+        />
+        <Field label={s.deviceName} value={name} onChangeText={setName} style={st.field} accessibilityLabel={s.deviceName} />
+      </Form>
     </StartLayout>
   );
 }

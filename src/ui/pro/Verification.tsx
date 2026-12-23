@@ -16,7 +16,8 @@ import { proStrings } from '../../i18n/pro';
 import { useSession } from '../../state/Session';
 import { Btn, Field } from '../common';
 import { Icon } from '../Icon';
-import { ErrorText, StartLayout, T, st, useRtl } from '../start/StartLayout';
+import { PageSlide } from '../start/PageSlide';
+import { Form, START_BG, StartLayout, T, st, useRtl } from '../start/StartLayout';
 import { C } from '../theme';
 
 type Draft = Omit<V, 'userId' | 'status' | 'submittedAt' | 'decidedAt'>;
@@ -69,7 +70,7 @@ export function Verification({ initial, onExplore }: { initial: V | null; onExpl
       {d.documents
         .filter((x) => kinds.includes(x.kind))
         .map((x) => (
-          <View key={x.ref} style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 12, backgroundColor: C.surfaceAlt }}>
+          <View key={x.ref} style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 12, backgroundColor: C.surface }}>
             <Icon name="check" size={18} color={C.success} />
             <T style={{ flex: 1 }}>{`${p.docKinds[x.kind]} · ${x.name}`}</T>
             {editable && <Btn small kind="ghost" label={p.remove} onPress={() => run(() => save({ ...d, documents: d.documents.filter((y) => y.ref !== x.ref) }))} />}
@@ -78,105 +79,108 @@ export function Verification({ initial, onExplore }: { initial: V | null; onExpl
     </View>
   );
 
-  const progress = (
-    <View style={{ gap: 6 }}>
-      <T style={{ fontSize: 13, fontWeight: '800', color: C.textMuted }}>{`${p.verifyTitle.toUpperCase()} · ${p.step} ${step} ${p.of} 4`}</T>
-      <View style={{ height: 6, borderRadius: 3, backgroundColor: C.surfaceAlt }}>
-        <View style={{ height: 6, borderRadius: 3, backgroundColor: C.accent, width: `${step * 25}%` }} />
-      </View>
-    </View>
-  );
-  const footer = (canGo: boolean, onNext: () => void) => (
-    <View style={{ flexDirection: rtl ? 'row-reverse' : 'row', gap: 10 }}>
-      <Btn label={p.back} style={{ flex: 1 }} onPress={() => (step === 1 ? signOut() : setStep(step - 1))} />
-      <Btn kind="primary" label={p.next} style={{ flex: 2 }} disabled={!canGo || busy} onPress={onNext} />
-    </View>
-  );
+  const progress = <T style={{ fontSize: 13, fontWeight: '800', color: C.textMuted, textAlign: 'center' }}>{`${p.verifyTitle.toUpperCase()} · ${p.step} ${step} ${p.of} 4`}</T>;
+  const page = () => {
+    if (step === 1) {
+      return (
+        <StartLayout
+          error={error}
+          onBack={signOut}
+          progress={step / 4}
+          next={{
+            label: p.next,
+            disabled: !d.fullName.trim() || !d.country.trim() || busy,
+            onPress: () =>
+              void run(async () => {
+                await save(d);
+                setStep(2);
+              }),
+          }}
+        >
+          {progress}
+          <T style={st.title}>{p.s1Title}</T>
+          <T style={st.muted}>{p.verifyIntro}</T>
+          <Form>
+            <Field style={st.field} label={p.fullName} value={d.fullName} onChangeText={(fullName) => setD({ ...d, fullName })} autoComplete="name" />
+            <Field style={st.field} label={p.country} value={d.country} onChangeText={(country) => setD({ ...d, country })} />
+            <T style={{ fontSize: 13, color: C.textMuted, fontWeight: '600' }}>{p.profession}</T>
+            <View style={{ flexDirection: rtl ? 'row-reverse' : 'row', flexWrap: 'wrap', gap: 6 }}>
+              {PROFESSIONS.map((k) => (
+                <Btn key={k} small kind={d.profession === k ? 'primary' : 'secondary'} label={p.professions[k]} onPress={() => setD({ ...d, profession: k })} />
+              ))}
+            </View>
+            <Field style={st.field} label={p.organization} value={d.organization ?? ''} onChangeText={(organization) => setD({ ...d, organization: organization || undefined })} />
+            <T style={{ fontSize: 13, color: C.textMuted }}>{p.orgNote}</T>
+          </Form>
+        </StartLayout>
+      );
+    }
+    if (step === 2 || step === 3) {
+      // One "Add a document" button per step. Step 2 takes a licence or a diploma, whichever the
+      // person has: it is stored as one kind ("licence"); a request made before may still hold a "diploma".
+      const kinds: VerificationDoc['kind'][] = step === 2 ? ['licence', 'diploma'] : ['id'];
+      const kind: VerificationDoc['kind'] = step === 2 ? 'licence' : 'id';
+      const has = d.documents.some((x) => kinds.includes(x.kind));
+      return (
+        <StartLayout error={error} onBack={() => setStep(step - 1)} progress={step / 4} next={{ label: p.next, disabled: !has || busy, onPress: () => setStep(step + 1) }}>
+          {progress}
+          <T style={st.title}>{step === 2 ? p.s2Title : p.s3Title}</T>
+          <T style={st.muted}>{step === 2 ? p.s2Intro : p.s3Intro}</T>
+          <Form>
+            {docs(kinds)}
+            <Btn icon="plus" label={p.addFile} onPress={() => addDoc(kind)} disabled={busy} />
+          </Form>
+        </StartLayout>
+      );
+    }
 
-  if (step === 1) {
+    // Step 4: status
+    const status: VerificationStatus = v?.status ?? 'draft';
+    const color = status === 'verified' ? C.success : status === 'rejected' ? C.help : status === 'draft' ? C.textMuted : C.edit;
     return (
-      <StartLayout onBack={signOut}>
+      <StartLayout error={error} onBack={editable ? () => setStep(3) : undefined} progress={1}>
         {progress}
-        <T style={st.title}>{p.s1Title}</T>
-        <T style={st.muted}>{p.verifyIntro}</T>
-        <Field label={p.fullName} value={d.fullName} onChangeText={(fullName) => setD({ ...d, fullName })} autoComplete="name" />
-        <Field label={p.country} value={d.country} onChangeText={(country) => setD({ ...d, country })} />
-        <T style={{ fontSize: 13, color: C.textMuted, fontWeight: '600' }}>{p.profession}</T>
-        <View style={{ flexDirection: rtl ? 'row-reverse' : 'row', flexWrap: 'wrap', gap: 6 }}>
-          {PROFESSIONS.map((k) => (
-            <Btn key={k} small kind={d.profession === k ? 'primary' : 'secondary'} label={p.professions[k]} onPress={() => setD({ ...d, profession: k })} />
-          ))}
+        <T style={st.title}>{p.s4Title}</T>
+        <View style={{ gap: 6, padding: 16, borderRadius: 14, borderWidth: 2, borderColor: color, backgroundColor: C.surface }}>
+          <T style={{ fontSize: 20, fontWeight: '800', color }}>{p.status[status]}</T>
+          <T>{p.statusNotes[status]}</T>
+          {v?.note ? <T style={{ color: C.textMuted }}>{v.note}</T> : null}
         </View>
-        <Field label={p.organization} value={d.organization ?? ''} onChangeText={(organization) => setD({ ...d, organization: organization || undefined })} />
-        <T style={{ fontSize: 13, color: C.textMuted }}>{p.orgNote}</T>
-        <ErrorText text={error} />
-        {footer(!!d.fullName.trim() && !!d.country.trim(), () => run(async () => {
-          await save(d);
-          setStep(2);
-        }))}
-      </StartLayout>
-    );
-  }
-  if (step === 2 || step === 3) {
-    // One "Add a document" button per step. Step 2 takes a licence or a diploma, whichever the
-    // person has: it is stored as one kind ("licence"); a request made before may still hold a "diploma".
-    const kinds: VerificationDoc['kind'][] = step === 2 ? ['licence', 'diploma'] : ['id'];
-    const kind: VerificationDoc['kind'] = step === 2 ? 'licence' : 'id';
-    const has = d.documents.some((x) => kinds.includes(x.kind));
-    return (
-      <StartLayout onBack={() => setStep(step - 1)}>
-        {progress}
-        <T style={st.title}>{step === 2 ? p.s2Title : p.s3Title}</T>
-        <T style={st.muted}>{step === 2 ? p.s2Intro : p.s3Intro}</T>
-        {docs(kinds)}
-        <Btn icon="plus" label={p.addFile} onPress={() => addDoc(kind)} disabled={busy} />
-        <ErrorText text={error} />
-        {footer(has, () => setStep(step + 1))}
-      </StartLayout>
-    );
-  }
-
-  // Step 4: status
-  const status: VerificationStatus = v?.status ?? 'draft';
-  const color = status === 'verified' ? C.success : status === 'rejected' ? C.help : status === 'draft' ? C.textMuted : C.edit;
-  return (
-    <StartLayout onBack={editable ? () => setStep(3) : undefined}>
-      {progress}
-      <T style={st.title}>{p.s4Title}</T>
-      <View style={{ gap: 6, padding: 16, borderRadius: 14, borderWidth: 2, borderColor: color }}>
-        <T style={{ fontSize: 20, fontWeight: '800', color }}>{p.status[status]}</T>
-        <T>{p.statusNotes[status]}</T>
-        {v?.note ? <T style={{ color: C.textMuted }}>{v.note}</T> : null}
-      </View>
-      <ErrorText text={error} />
-      {status === 'draft' && <Btn kind="primary" icon="shield" label={p.submit} disabled={busy} onPress={() => run(async () => setV(await api.submitVerification()))} />}
-      {status === 'more_info' && (
-        <>
-          <Btn icon="pencil" label={p.editRequest} onPress={() => setStep(1)} />
-          <Btn kind="primary" icon="shield" label={p.submit} disabled={busy} onPress={() => run(async () => setV(await api.submitVerification()))} />
-        </>
-      )}
-      {status !== 'draft' && <Btn kind="primary" label={p.explore} onPress={onExplore} />}
-      {api.demoSetVerificationStatus && status !== 'draft' && (
-        <View style={{ gap: 6, padding: 12, borderRadius: 12, backgroundColor: C.editSoft }}>
-          <Text style={{ color: C.edit, fontWeight: '700' }}>{p.demoDecision}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-            {(['verified', 'more_info', 'rejected', 'pending'] as VerificationStatus[]).map((k) => (
-              <Btn
-                key={k}
-                small
-                label={p.status[k]}
-                onPress={() =>
-                  run(async () => {
-                    await api.demoSetVerificationStatus!(k);
-                    setV(await api.getVerification());
-                  })
-                }
-              />
-            ))}
+        {status === 'draft' && <Btn kind="primary" icon="shield" label={p.submit} disabled={busy} onPress={() => run(async () => setV(await api.submitVerification()))} />}
+        {status === 'more_info' && (
+          <>
+            <Btn icon="pencil" label={p.editRequest} onPress={() => setStep(1)} />
+            <Btn kind="primary" icon="shield" label={p.submit} disabled={busy} onPress={() => run(async () => setV(await api.submitVerification()))} />
+          </>
+        )}
+        {status !== 'draft' && <Btn kind="primary" label={p.explore} onPress={onExplore} />}
+        {api.demoSetVerificationStatus && status !== 'draft' && (
+          <View style={{ gap: 6, padding: 12, borderRadius: 12, backgroundColor: C.editSoft }}>
+            <Text style={{ color: C.edit, fontWeight: '700' }}>{p.demoDecision}</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+              {(['verified', 'more_info', 'rejected', 'pending'] as VerificationStatus[]).map((k) => (
+                <Btn
+                  key={k}
+                  small
+                  label={p.status[k]}
+                  onPress={() =>
+                    run(async () => {
+                      await api.demoSetVerificationStatus!(k);
+                      setV(await api.getVerification());
+                    })
+                  }
+                />
+              ))}
+            </View>
           </View>
-        </View>
-      )}
-    </StartLayout>
+        )}
+      </StartLayout>
+    );
+  };
+
+  return (
+    <PageSlide pageKey={String(step)} rtl={rtl} background={START_BG}>
+      {page()}
+    </PageSlide>
   );
 }

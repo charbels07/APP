@@ -18,7 +18,7 @@ import { ProfileSync } from '../state/profileSync';
 import { ProductCounter } from '../state/productCounters';
 import { UsageTracker } from '../state/usageTracker';
 import { deviceForm, firstBoardShown, holdProduct, setProductSink, sharesProduct, startupWaited } from '../lib/product';
-import { useSession } from '../state/Session';
+import { useSession, type Stage } from '../state/Session';
 import { Btn } from './common';
 import { Icon } from './Icon';
 import { BackOffice } from './admin/BackOffice';
@@ -32,14 +32,18 @@ import { InvitationsScreen } from './start/InvitationsScreen';
 import { NotifyScreen } from './start/NotifyScreen';
 import { PairScreen } from './start/PairScreen';
 import { RoleChoice } from './start/RoleChoice';
-import { StartLayout, T } from './start/StartLayout';
+import { PageSlide } from './start/PageSlide';
+import { START_BG, StartLayout, T } from './start/StartLayout';
 import { Welcome } from './start/Welcome';
 import { C, radius } from './theme';
 import { pendingSaves } from '../lib/deviceData';
 import { familyCodeUnset, mustChooseFirst } from '../lib/caregiverCode';
 
+/** The pages that slide from one to the next (the others appear at once). */
+const SLIDING = new Set<Stage['name']>(['welcome', 'role', 'auth', 'pair', 'invitations', 'onboarding', 'twoStep', 'notify']);
+
 export function Stages() {
-  const { stage } = useSession();
+  const { stage, uiLang } = useSession();
   // The board has a dark side bar; the other screens are light.
   const dark = stage.name === 'board' || stage.name === 'preview';
   // The opening time is only measured when the app goes straight to a board: a screen that
@@ -50,13 +54,18 @@ export function Stages() {
   return (
     <>
       <StatusBar style={dark ? 'light' : 'dark'} />
-      <Current />
+      {SLIDING.has(stage.name) ? (
+        <PageSlide pageKey={stage.name === 'auth' ? `auth-${stage.mode}-${stage.role}` : stage.name} rtl={uiLang === 'ar'} background={START_BG}>
+          <Current stage={stage} />
+        </PageSlide>
+      ) : (
+        <Current stage={stage} />
+      )}
     </>
   );
 }
 
-function Current() {
-  const { stage } = useSession();
+function Current({ stage }: { stage: Stage }) {
   switch (stage.name) {
     case 'loading':
       return <Splash />;
@@ -65,7 +74,7 @@ function Current() {
     case 'preview':
       return <PreviewStage />;
     case 'role':
-      return <RoleChoice />;
+      return <RoleChoice role={stage.role} />;
     case 'auth':
       return <AuthScreen key={`${stage.mode}-${stage.role}`} mode={stage.mode} role={stage.role} />;
     case 'pair':

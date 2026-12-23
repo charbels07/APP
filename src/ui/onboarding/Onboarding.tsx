@@ -47,7 +47,8 @@ import { Btn, Field, Panel, Segmented, Toggle } from '../common';
 import { setupHelp, type SetupHelpId } from '../../data/setupHelp';
 import { Icon } from '../Icon';
 import { Root } from '../Root';
-import { ErrorText, LinkBtn, StartLayout, T, st, useRtl } from '../start/StartLayout';
+import { PageSlide, slideWay } from '../start/PageSlide';
+import { CardMark, Cards, Form, LinkBtn, START_BG, StartLayout, T, progressNow, st, useCardsBeside, useRtl } from '../start/StartLayout';
 import { ProfileBin } from '../settings/Backups';
 import { ConsentBox } from '../ConsentBox';
 import { CHILD_DATA_CONSENT, consentText } from '../../lib/consent';
@@ -86,6 +87,8 @@ export function Onboarding() {
   );
   const setupFrom = steps.indexOf('vocab');
   const [resumed, setResumed] = useState(false);
+  // Right after creating the account, the line at the bottom goes on from where it was.
+  const [start] = useState(() => (progressNow() < 0.3 ? progressNow() : 0));
   const [legacy, setLegacy] = useState<Profile | null>(null);
   const [siblings, setSiblings] = useState<{ id: string; name: string }[]>([]);
   const [imported, setImported] = useState<{ name: string; profile: Profile } | null>(null);
@@ -124,6 +127,7 @@ export function Onboarding() {
   const goto = (i: number) => {
     setError(null);
     setResumed(false);
+    slideWay(i < draft.step ? -1 : 1);
     save({ ...draft, step: Math.max(0, Math.min(steps.length - 1, i)) });
   };
   const next = () => {
@@ -174,17 +178,18 @@ export function Onboarding() {
   const partIndex = inSetup ? draft.step - setupFrom : draft.step;
   // The page of the step; the explanation opened by a "?" is drawn over it.
   const page = (
-    <StartLayout onBack={back} maxWidth={640}>
-      <View style={{ gap: 8 }}>
-        <T style={s.part}>
-          {inSetup ? o.partSetup : o.partChild} · {o.stepOf} {partIndex + 1} {o.of} {partSteps}
-        </T>
-        <View style={s.bar}>
-          <View style={[s.barFill, { width: `${((draft.step + 1) / steps.length) * 100}%` }]} />
-        </View>
-      </View>
-      {resumed && <T style={{ color: C.textMuted, fontSize: 14 }}>{o.resumeNote}</T>}
-      {stepId === 'child' && pro && <T style={{ color: C.textMuted, fontSize: 14 }}>{proStrings(uiLang).setupFor}</T>}
+    <StartLayout
+      error={error}
+      onBack={back}
+      maxWidth={820}
+      progress={start + (1 - start) * ((draft.step + 1) / steps.length)}
+      next={{ label: o.next, onPress: next, disabled: stepId === 'vocab' && a.vocab === 'file' && !imported }}
+    >
+      <T style={s.part}>
+        {inSetup ? o.partSetup : o.partChild} · {o.stepOf} {partIndex + 1} {o.of} {partSteps}
+      </T>
+      {resumed && <T style={s.note}>{o.resumeNote}</T>}
+      {stepId === 'child' && pro && <T style={s.note}>{proStrings(uiLang).setupFor}</T>}
       {stepId === 'child' && <ChildStep o={o} a={a} set={set} />}
       {stepId === 'child' && !pro && <LinkBtn label={sess.s.haveCode} onPress={() => sess.go({ name: 'invitations' })} />}
       {/* A child's profile deleted by mistake can be put back from here too (the bin keeps it 30 days). */}
@@ -246,31 +251,18 @@ export function Onboarding() {
       {stepId === 'plans' && <PlansStep o={o} a={a} set={set} />}
       {stepId === 'data' && <DataStep o={o} a={a} set={set} />}
       {stepId === 'data' && !pro && <ConsentBox value={!!a.consent} onChange={(v) => set({ consent: v })} lang={uiLang} />}
-      <ErrorText text={error} />
-      <View style={[s.footer, useRtlRow()]}>
-        <Btn label={o.back} onPress={back} style={{ flex: 1 }} />
-        <Btn
-          kind="primary"
-          label={o.next}
-          onPress={next}
-          style={{ flex: 2 }}
-          disabled={stepId === 'vocab' && a.vocab === 'file' && !imported}
-        />
-      </View>
     </StartLayout>
   );
   return (
     <HelpContext.Provider value={helpCtx}>
       <View style={{ flex: 1 }}>
-        {page}
+        <PageSlide pageKey={stepId} rtl={uiLang === 'ar'} background={START_BG}>
+          {page}
+        </PageSlide>
         {helpFor && <HelpPanel id={helpFor.id} title={helpFor.title} o={o} onClose={() => setHelpFor(null)} />}
       </View>
     </HelpContext.Provider>
   );
-}
-
-function useRtlRow() {
-  return useRtl() ? { flexDirection: 'row-reverse' as const } : null;
 }
 
 function baseProfile(a: Answers, legacy: Profile | null, imported: { profile: Profile } | null): Profile {
@@ -289,7 +281,7 @@ function Title({ text, intro, help }: { text: string; intro?: string; help?: Set
   const rtl = useRtl();
   return (
     <View style={{ gap: 6 }}>
-      <View style={[s.titleRow, rtl && { flexDirection: 'row-reverse' }]}>
+      <View style={[s.titleRow, rtl && st.rev]}>
         <T style={[st.title, { flexShrink: 1 }]} accessibilityRole="header">
           {text}
         </T>
@@ -346,7 +338,8 @@ function HelpPanel({ id, title, o, onClose }: { id: SetupHelpId; title: string; 
   );
 }
 
-/** One choice among several, as large rows with a round marker (or square for several). */
+/** One choice among several: a white card, framed and ticked once chosen (cards side by side on a
+ *  tablet, rows on a phone; `row`: always a row). `multi`: several can be chosen, each has its square. */
 function Option({
   label: text,
   note,
@@ -354,6 +347,7 @@ function Option({
   onPress,
   multi,
   badge,
+  row,
 }: {
   label: string;
   note?: string;
@@ -361,26 +355,30 @@ function Option({
   onPress: () => void;
   multi?: boolean;
   badge?: string;
+  row?: boolean;
 }) {
   const rtl = useRtl();
+  const card = useCardsBeside() && !row;
+  const mid = card ? s.over : null;
+  const mark = <CardMark on={selected} multi={multi} />;
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [s.option, rtl && st.rev, selected && s.optionOn, pressed && { opacity: 0.85 }]}
+      style={({ pressed }) => [st.choice, card ? [s.card, !!note && s.cardWide] : [s.option, rtl && st.rev], selected && st.choiceOn, pressed && { opacity: 0.85 }]}
       accessibilityRole={multi ? 'checkbox' : 'radio'}
       {...checked(selected)}
       accessibilityLabel={note ? `${text}. ${note}` : text}
     >
-      <View style={[multi ? s.box : s.radio, selected && s.markOn]}>{selected && <Icon name="check" size={14} color="#fff" strokeWidth={3} />}</View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <T style={{ fontWeight: '600' }}>{text}</T>
-        {note ? <T style={{ fontSize: 14, color: C.textMuted, lineHeight: 19 }}>{note}</T> : null}
+      <View style={card ? { gap: 6, alignItems: 'center' } : { flex: 1, gap: 2 }}>
+        <T style={[{ fontWeight: '600' }, mid]}>{text}</T>
+        {note ? <T style={[{ fontSize: 14, color: C.textMuted, lineHeight: 19 }, mid]}>{note}</T> : null}
       </View>
       {badge ? (
         <View style={s.badge}>
           <Text style={s.badgeText}>{badge}</Text>
         </View>
       ) : null}
+      {card ? <View style={[st.corner, rtl ? { left: 8 } : { right: 8 }]}>{mark}</View> : <View style={s.rowMark}>{mark}</View>}
     </Pressable>
   );
 }
@@ -389,25 +387,28 @@ function ChildStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.childTitle} help="child" />
-      <Field label={o.childName} value={a.name} onChangeText={(name) => set({ name })} autoComplete="off" autoCapitalize="words" />
-      <Field
-        label={o.childAge}
-        value={a.age ? String(a.age) : ''}
-        onChangeText={(v) => {
-          const n = parseInt(v.replace(/\D/g, ''), 10);
-          set({ age: Number.isFinite(n) && n > 0 && n < 120 ? n : undefined });
-        }}
-        keyboardType="number-pad"
-      />
-      <T style={s.label}>{o.childGender}</T>
-      <Segmented<'m' | 'f'>
-        value={a.gender}
-        onChange={(gender) => set({ gender })}
-        options={[
-          { value: 'm', label: o.boy },
-          { value: 'f', label: o.girl },
-        ]}
-      />
+      <Form>
+        <Field style={st.field} label={o.childName} value={a.name} onChangeText={(name) => set({ name })} autoComplete="off" autoCapitalize="words" />
+        <Field
+          label={o.childAge}
+          style={st.field}
+          value={a.age ? String(a.age) : ''}
+          onChangeText={(v) => {
+            const n = parseInt(v.replace(/\D/g, ''), 10);
+            set({ age: Number.isFinite(n) && n > 0 && n < 120 ? n : undefined });
+          }}
+          keyboardType="number-pad"
+        />
+        <T style={s.label}>{o.childGender}</T>
+        <Segmented<'m' | 'f'>
+          value={a.gender}
+          onChange={(gender) => set({ gender })}
+          options={[
+            { value: 'm', label: o.boy },
+            { value: 'f', label: o.girl },
+          ]}
+        />
+      </Form>
     </>
   );
 }
@@ -418,9 +419,11 @@ function ArabicStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.arabicTitle} intro={o.arabicIntro} help="arabic" />
-      {DIALECT_ORDER.map((d) => (
-        <Option key={d} label={dialectName(d, uiLang)} note={DIALECTS[d].langName} selected={a.arabic === d} onPress={() => set({ arabic: d })} />
-      ))}
+      <Cards>
+        {DIALECT_ORDER.map((d) => (
+          <Option key={d} label={dialectName(d, uiLang)} note={DIALECTS[d].langName} selected={a.arabic === d} onPress={() => set({ arabic: d })} />
+        ))}
+      </Cards>
     </>
   );
 }
@@ -433,17 +436,19 @@ function LangStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.langTitle} intro={o.langIntro} help="langs" />
-      {availableLangs({ arabic: 'lb' }).map((l) => (
-        <Option
-          key={l}
-          multi
-          label={l === 'ar' ? o.langArabic : langLabel(a, l)}
-          selected={a.langs.includes(l)}
-          onPress={() => toggle(l)}
-          badge={a.langs[0] === l ? o.langMain : undefined}
-        />
-      ))}
-      <T style={{ color: C.textMuted, fontSize: 14 }}>{o.langNavNote}</T>
+      <Cards>
+        {availableLangs({ arabic: 'lb' }).map((l) => (
+          <Option
+            key={l}
+            multi
+            label={l === 'ar' ? o.langArabic : langLabel(a, l)}
+            selected={a.langs.includes(l)}
+            onPress={() => toggle(l)}
+            badge={a.langs[0] === l ? o.langMain : undefined}
+          />
+        ))}
+      </Cards>
+      <T style={s.note}>{o.langNavNote}</T>
     </>
   );
 }
@@ -460,22 +465,24 @@ function VoiceStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.voiceTitle} intro={o.voiceIntro} help="voice" />
-      {/* French and English: four voices. Arabic: a woman or a man; the girl and the boy in Lebanese only. */}
-      {a.langs.some((l) => l !== 'ar') && (
-        <>
-          <T style={s.label}>{o.voiceKind}</T>
-          <Segmented<VoiceOption> value={voiceOption(a)} onChange={(v) => set(optionParts(v))} options={(['woman', 'man', 'girl', 'boy'] as VoiceOption[]).map((v) => ({ value: v, label: names[v] }))} />
-        </>
-      )}
-      {a.langs.includes('ar') && (
-        <>
-          <T style={s.label}>{o.voiceArabic}</T>
-          <Segmented<VoiceOption> value={voiceIn(a, 'ar')} onChange={(v) => set({ arabicVoice: v })} options={arabicVoices(a.arabic).map((v) => ({ value: v, label: names[v] }))} />
-        </>
-      )}
-      <Btn icon="volume" label={o.listen} onPress={listen} />
-      {/* A language the device cannot say (no voice installed): where to add one. */}
-      <NoVoiceWarning langs={a.langs} uiLang={uiLang} />
+      <Form>
+        {/* French and English: four voices. Arabic: a woman or a man; the girl and the boy in Lebanese only. */}
+        {a.langs.some((l) => l !== 'ar') && (
+          <>
+            <T style={s.label}>{o.voiceKind}</T>
+            <Segmented<VoiceOption> value={voiceOption(a)} onChange={(v) => set(optionParts(v))} options={(['woman', 'man', 'girl', 'boy'] as VoiceOption[]).map((v) => ({ value: v, label: names[v] }))} />
+          </>
+        )}
+        {a.langs.includes('ar') && (
+          <>
+            <T style={s.label}>{o.voiceArabic}</T>
+            <Segmented<VoiceOption> value={voiceIn(a, 'ar')} onChange={(v) => set({ arabicVoice: v })} options={arabicVoices(a.arabic).map((v) => ({ value: v, label: names[v] }))} />
+          </>
+        )}
+        <Btn icon="volume" label={o.listen} onPress={listen} />
+        {/* A language the device cannot say (no voice installed): where to add one. */}
+        <NoVoiceWarning langs={a.langs} uiLang={uiLang} />
+      </Form>
     </>
   );
 }
@@ -485,23 +492,29 @@ function CommStep({ o, a, set }: StepProps) {
     <>
       <Title text={o.commTitle} intro={o.commIntro} help="comm" />
       <T style={s.question}>{o.qSpeech}</T>
-      {SPEECH.map((v) => (
-        <Option key={v} label={o.speech[v]} selected={a.speech === v} onPress={() => set({ speech: v })} />
-      ))}
+      <Cards>
+        {SPEECH.map((v) => (
+          <Option key={v} label={o.speech[v]} selected={a.speech === v} onPress={() => set({ speech: v })} />
+        ))}
+      </Cards>
       <T style={s.question}>{o.qOther}</T>
-      {OTHER_WAYS.map((v) => (
-        <Option
-          key={v}
-          multi
-          label={o.other[v]}
-          selected={a.otherWays.includes(v)}
-          onPress={() => set({ otherWays: a.otherWays.includes(v) ? a.otherWays.filter((x) => x !== v) : [...a.otherWays, v] })}
-        />
-      ))}
+      <Cards>
+        {OTHER_WAYS.map((v) => (
+          <Option
+            key={v}
+            multi
+            label={o.other[v]}
+            selected={a.otherWays.includes(v)}
+            onPress={() => set({ otherWays: a.otherWays.includes(v) ? a.otherWays.filter((x) => x !== v) : [...a.otherWays, v] })}
+          />
+        ))}
+      </Cards>
       <T style={s.question}>{o.qBefore}</T>
-      {AAC_BEFORE.map((v) => (
-        <Option key={v} label={o.before[v]} selected={a.aacBefore === v} onPress={() => set({ aacBefore: v })} />
-      ))}
+      <Cards>
+        {AAC_BEFORE.map((v) => (
+          <Option key={v} label={o.before[v]} selected={a.aacBefore === v} onPress={() => set({ aacBefore: v })} />
+        ))}
+      </Cards>
     </>
   );
 }
@@ -526,7 +539,7 @@ function ActivitiesStep({ o, a, set }: StepProps) {
             <Pressable
               key={id}
               onPress={() => set({ activities: on ? a.activities.filter((x) => x !== id) : [...a.activities, id] })}
-              style={[s.chip, on && s.chipOn]}
+              style={[st.choice, s.chip, on && s.chipOn]}
               accessibilityRole="checkbox"
               {...checked(on)}
               accessibilityLabel={label(profile, id, lang)}
@@ -539,11 +552,13 @@ function ActivitiesStep({ o, a, set }: StepProps) {
           );
         })}
       </View>
-      <T style={s.label}>{o.actAdd}</T>
-      <View style={[{ flexDirection: 'row', gap: 8 }, rtl && { flexDirection: 'row-reverse' }]}>
-        <TextInput value={text} onChangeText={setText} onSubmitEditing={add} placeholder={o.actPlaceholder} placeholderTextColor={C.placeholder} style={[s.input, { flex: 1 }]} />
-        <Btn icon="plus" onPress={add} accessibilityLabel={o.actAdd} disabled={!text.trim()} />
-      </View>
+      <Form>
+        <T style={s.label}>{o.actAdd}</T>
+        <View style={[{ flexDirection: 'row', gap: 8 }, rtl && { flexDirection: 'row-reverse' }]}>
+          <TextInput value={text} onChangeText={setText} onSubmitEditing={add} placeholder={o.actPlaceholder} placeholderTextColor={C.placeholder} style={[s.input, { flex: 1 }]} />
+          <Btn icon="plus" onPress={add} accessibilityLabel={o.actAdd} disabled={!text.trim()} />
+        </View>
+      </Form>
       {a.customActivities.length > 0 && (
         <View style={[s.chips, rtl && { flexDirection: 'row-reverse' }]}>
           {a.customActivities.map((c) => (
@@ -582,9 +597,11 @@ function ChoiceStep<V extends string>({
   return (
     <>
       <Title text={title} help={help} />
-      {options.map((op) => (
-        <Option key={op.value} label={op.label} note={op.note} selected={value === op.value} onPress={() => onChange(op.value)} />
-      ))}
+      <Cards>
+        {options.map((op) => (
+          <Option key={op.value} label={op.label} note={op.note} selected={value === op.value} onPress={() => onChange(op.value)} />
+        ))}
+      </Cards>
       {preview}
     </>
   );
@@ -652,15 +669,17 @@ function ReviewStep({ o, a, goto }: { o: OnboardingStrings; a: Answers; goto: (s
   return (
     <>
       <Title text={o.reviewTitle} intro={o.reviewIntro} help="review" />
-      {rows.map((r) => (
-        <View key={r.step} style={[s.reviewRow, rtl && st.rev]}>
-          <View style={{ flex: 1, gap: 2 }}>
-            <T style={s.label}>{r.label}</T>
-            <T>{r.value}</T>
+      <View style={[st.sheet, s.review]}>
+        {rows.map((r) => (
+          <View key={r.step} style={[s.reviewRow, rtl && st.rev]}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <T style={s.label}>{r.label}</T>
+              <T>{r.value}</T>
+            </View>
+            <Btn small kind="ghost" icon="pencil" label={o.edit} onPress={() => goto(r.step)} />
           </View>
-          <Btn small kind="ghost" icon="pencil" label={o.edit} onPress={() => goto(r.step)} />
-        </View>
-      ))}
+        ))}
+      </View>
     </>
   );
 }
@@ -683,28 +702,31 @@ function VocabStep({
   return (
     <>
       <Title text={o.vocabTitle} intro={o.vocabIntro} help="vocab" />
-      {choices.map((v) => (
-        <View key={v} style={{ gap: 8 }}>
+      <Cards>
+        {choices.map((v) => (
           <Option
+            key={v}
             label={o.vocab[v]}
             note={o.vocabNotes[v]}
             selected={a.vocab === v}
             badge={v === 'core' ? o.recommended : undefined}
             onPress={() => (v === 'file' ? onImport() : set({ vocab: v, copyFrom: v === 'copy' ? a.copyFrom ?? siblings[0]?.id : a.copyFrom }))}
           />
-          {v === 'copy' && a.vocab === 'copy' && siblings.length > 1 && (
-            <Segmented value={a.copyFrom ?? siblings[0].id} onChange={(copyFrom: string) => set({ copyFrom })} options={siblings.map((c) => ({ value: c.id, label: c.name }))} />
-          )}
-          {/* The same family on another device signs in (or links the tablet): no file. */}
-          {v === 'file' && <T style={{ color: C.textMuted, fontSize: 14 }}>{o.fileSameFamily}</T>}
-          {v === 'file' && a.vocab === 'file' && (
-            <View style={{ gap: 6 }}>
-              {imported ? <T style={{ color: C.success, fontWeight: '600' }}>{`${o.fileOk} ${imported.name}`}</T> : null}
-              <Btn small icon="download" label={o.chooseFile} onPress={onImport} />
-            </View>
-          )}
-        </View>
-      ))}
+        ))}
+      </Cards>
+      <Form>
+        {a.vocab === 'copy' && siblings.length > 1 && (
+          <Segmented value={a.copyFrom ?? siblings[0].id} onChange={(copyFrom: string) => set({ copyFrom })} options={siblings.map((c) => ({ value: c.id, label: c.name }))} />
+        )}
+        {/* The same family on another device signs in (or links the tablet): no file. */}
+        <T style={s.note}>{o.fileSameFamily}</T>
+        {a.vocab === 'file' && (
+          <View style={{ gap: 6 }}>
+            {imported ? <T style={{ color: C.success, fontWeight: '600', textAlign: 'center' }}>{`${o.fileOk} ${imported.name}`}</T> : null}
+            <Btn small icon="download" label={o.chooseFile} onPress={onImport} />
+          </View>
+        )}
+      </Form>
     </>
   );
 }
@@ -716,28 +738,32 @@ function LayoutStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.layoutTitle} intro={o.layoutIntro} help="layout" />
-      <T style={s.label}>{o.wordsShown}</T>
-      {([1, 2, 3] as const).map((l) => (
-        <Option
-          key={l}
-          label={`${[o.level1, o.level2, o.level3][l - 1]} — ${wordsAtLevel(profile, l)} ${o.wordsCount}`}
-          selected={level === l}
-          badge={l === rec ? o.recommended : undefined}
-          onPress={() => set({ level: l })}
-        />
-      ))}
+      <T style={[s.label, s.over]}>{o.wordsShown}</T>
+      <Cards>
+        {([1, 2, 3] as const).map((l) => (
+          <Option
+            key={l}
+            label={`${[o.level1, o.level2, o.level3][l - 1]} — ${wordsAtLevel(profile, l)} ${o.wordsCount}`}
+            selected={level === l}
+            badge={l === rec ? o.recommended : undefined}
+            onPress={() => set({ level: l })}
+          />
+        ))}
+      </Cards>
       <MiniBoard profile={profile} level={level} />
-      <T style={{ color: C.textMuted, fontSize: 14 }}>{o.levelNote}</T>
-      <T style={s.label}>{o.pictoSize}</T>
-      <Segmented<Answers['pictoSize']>
-        value={a.pictoSize}
-        onChange={(pictoSize) => set({ pictoSize })}
-        options={[
-          { value: 'normal', label: o.pictoNormal },
-          { value: 'large', label: o.pictoLarge },
-        ]}
-      />
-      <Option multi label={o.showLabels} selected={a.showLabels} onPress={() => set({ showLabels: !a.showLabels })} />
+      <T style={s.note}>{o.levelNote}</T>
+      <Form>
+        <T style={s.label}>{o.pictoSize}</T>
+        <Segmented<Answers['pictoSize']>
+          value={a.pictoSize}
+          onChange={(pictoSize) => set({ pictoSize })}
+          options={[
+            { value: 'normal', label: o.pictoNormal },
+            { value: 'large', label: o.pictoLarge },
+          ]}
+        />
+        <Option multi label={o.showLabels} selected={a.showLabels} onPress={() => set({ showLabels: !a.showLabels })} row />
+      </Form>
     </>
   );
 }
@@ -777,18 +803,22 @@ function AccessStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.accessTitle} intro={o.accessIntro} help="access" />
-      {(['release', 'press', 'hold'] as const).map((v) => (
-        <Option key={v} label={o.access[v]} note={o.accessNotes[v]} selected={a.access === v} badge={v === 'release' ? o.recommended : undefined} onPress={() => set({ access: v })} />
-      ))}
-      {a.access === 'hold' && (
-        <>
-          <T style={s.label}>{o.holdTime}</T>
-          <Segmented<number> value={a.holdTime} onChange={(holdTime) => set({ holdTime })} options={[0.5, 1, 1.5, 2].map((v) => ({ value: v, label: `${v} ${o.sec}` }))} />
-        </>
-      )}
-      <T style={s.label}>{o.repeatDelay}</T>
-      <Segmented<number> value={a.repeatDelay} onChange={(repeatDelay) => set({ repeatDelay })} options={[0, 1, 2, 3, 5].map((v) => ({ value: v, label: `${v} ${o.sec}` }))} />
-      <T style={{ color: C.textMuted, fontSize: 14 }}>{o.accessLater}</T>
+      <Cards>
+        {(['release', 'press', 'hold'] as const).map((v) => (
+          <Option key={v} label={o.access[v]} note={o.accessNotes[v]} selected={a.access === v} badge={v === 'release' ? o.recommended : undefined} onPress={() => set({ access: v })} />
+        ))}
+      </Cards>
+      <Form>
+        {a.access === 'hold' && (
+          <>
+            <T style={s.label}>{o.holdTime}</T>
+            <Segmented<number> value={a.holdTime} onChange={(holdTime) => set({ holdTime })} options={[0.5, 1, 1.5, 2].map((v) => ({ value: v, label: `${v} ${o.sec}` }))} />
+          </>
+        )}
+        <T style={s.label}>{o.repeatDelay}</T>
+        <Segmented<number> value={a.repeatDelay} onChange={(repeatDelay) => set({ repeatDelay })} options={[0, 1, 2, 3, 5].map((v) => ({ value: v, label: `${v} ${o.sec}` }))} />
+      </Form>
+      <T style={s.note}>{o.accessLater}</T>
     </>
   );
 }
@@ -797,10 +827,12 @@ function PlansStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.plansTitle} intro={o.plansIntro} help="plans" />
-      <Option multi label={o.planDay} note={o.planDayNote} selected onPress={() => {}} />
-      <Option multi label={o.planWeek} note={o.planWeekNote} selected={!!a.planWeek} onPress={() => set({ planWeek: !a.planWeek })} />
-      <Option multi label={o.planMonth} note={o.planMonthNote} selected={!!a.planMonth} onPress={() => set({ planMonth: !a.planMonth })} />
-      <T style={{ color: C.textMuted, fontSize: 14 }}>{o.plansLater}</T>
+      <Cards>
+        <Option multi label={o.planDay} note={o.planDayNote} selected onPress={() => {}} />
+        <Option multi label={o.planWeek} note={o.planWeekNote} selected={!!a.planWeek} onPress={() => set({ planWeek: !a.planWeek })} />
+        <Option multi label={o.planMonth} note={o.planMonthNote} selected={!!a.planMonth} onPress={() => set({ planMonth: !a.planMonth })} />
+      </Cards>
+      <T style={s.note}>{o.plansLater}</T>
     </>
   );
 }
@@ -811,12 +843,16 @@ function DataStep({ o, a, set }: StepProps) {
   return (
     <>
       <Title text={o.dataTitle} intro={o.dataIntro} help="data" />
-      {(['off', 'usage', 'vocabulary', 'language'] as const).map((l) => (
-        <Option key={l} label={d.levels[l]} note={d.levelNotes[l]} selected={a.dataCollection === l} onPress={() => set({ dataCollection: l })} />
-      ))}
-      <T style={{ color: C.textMuted, fontSize: 14 }}>{o.dataLater}</T>
+      <Cards>
+        {(['off', 'usage', 'vocabulary', 'language'] as const).map((l) => (
+          <Option key={l} label={d.levels[l]} note={d.levelNotes[l]} selected={a.dataCollection === l} onPress={() => set({ dataCollection: l })} />
+        ))}
+      </Cards>
+      <T style={s.note}>{o.dataLater}</T>
       {/* A separate choice, off unless the family turns it on: anonymous figures for the app's team. */}
-      <Toggle label={d.shareTitle} note={d.shareNote} value={!!a.shareStats} onChange={(v) => set({ shareStats: v })} />
+      <View style={st.sheet}>
+        <Toggle label={d.shareTitle} note={d.shareNote} value={!!a.shareStats} onChange={(v) => set({ shareStats: v })} />
+      </View>
     </>
   );
 }
@@ -926,7 +962,7 @@ async function customWords(texts: string[], lang: Lang): Promise<CustomWord[]> {
 }
 
 const s = StyleSheet.create({
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   // The "?" beside a question: round, big enough for a finger.
   helpBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 2, borderColor: C.accent, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center' },
   helpMark: { fontSize: 20, fontWeight: '800', color: C.accent, lineHeight: 24 },
@@ -934,42 +970,29 @@ const s = StyleSheet.create({
   helpLine: { fontSize: 16, lineHeight: 23, color: C.text },
   helpGuide: { gap: 8, backgroundColor: C.surfaceAlt, borderRadius: radius.md, padding: 12 },
   helpGuideTitle: { flexShrink: 1, fontSize: 15, fontWeight: '800', color: C.text },
-  part: { fontSize: 13, fontWeight: '800', color: C.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  bar: { height: 6, borderRadius: 3, backgroundColor: C.surfaceAlt, overflow: 'hidden' },
-  barFill: { height: 6, backgroundColor: C.accent, borderRadius: 3 },
-  footer: { flexDirection: 'row', gap: 10, marginTop: 4 },
+  part: { textAlign: 'center', fontSize: 13, fontWeight: '800', color: C.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
   label: { fontSize: 13, color: C.textMuted, fontWeight: '700' },
-  question: { fontSize: 17, fontWeight: '700', marginTop: 6 },
-  option: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    borderWidth: 1.5,
-    borderColor: C.border,
-    borderRadius: radius.md,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    minHeight: 52,
-    backgroundColor: C.surface,
-  },
-  optionOn: { borderColor: C.accent, backgroundColor: '#F3F7FF' },
-  radio: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: C.inputBorder, alignItems: 'center', justifyContent: 'center' },
-  box: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: C.inputBorder, alignItems: 'center', justifyContent: 'center' },
-  markOn: { backgroundColor: C.accent, borderColor: C.accent },
+  question: { fontSize: 18, fontWeight: '600', marginTop: 6, textAlign: 'center' },
+  note: { color: C.textMuted, fontSize: 14, textAlign: 'center' },
+  over: { textAlign: 'center' },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 11, minHeight: 56 },
+  rowMark: { width: 24 },
+  card: { width: 186, minHeight: 112, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 34, paddingBottom: 22 },
+  cardWide: { width: 250 },
   badge: { backgroundColor: C.successSoft, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
   badgeText: { color: C.success, fontSize: 12, fontWeight: '800' },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },
   chip: {
     width: 92,
     alignItems: 'center',
     gap: 4,
     padding: 6,
     borderRadius: radius.md,
-    borderWidth: 2,
-    borderColor: C.border,
+    borderWidth: 2.5,
+    borderColor: C.surface,
     backgroundColor: C.surface,
   },
-  chipOn: { borderColor: C.accent, backgroundColor: '#F3F7FF' },
+  chipOn: { borderColor: C.accent },
   chipText: { fontSize: 13, fontWeight: '600', color: C.text },
   tag: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.accentSoft, borderRadius: 16, paddingHorizontal: 12, minHeight: 34 },
   input: {
@@ -982,10 +1005,11 @@ const s = StyleSheet.create({
     color: C.text,
     backgroundColor: C.surface,
   },
-  lookRow: { flexDirection: 'row', gap: 10, justifyContent: 'center', padding: 12, borderRadius: radius.md, backgroundColor: C.bg },
+  lookRow: { flexDirection: 'row', gap: 10, justifyContent: 'center', padding: 12, borderRadius: radius.md, backgroundColor: C.surface, alignSelf: 'center' },
   lookCard: { width: 96, height: 104, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  review: { width: '100%', maxWidth: 600, alignSelf: 'center' },
   reviewRow: { flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: 1, borderBottomColor: C.border, paddingVertical: 8 },
-  mini: { gap: 3, alignSelf: 'center', padding: 8, backgroundColor: C.bg, borderRadius: radius.md, direction: 'ltr' },
+  mini: { gap: 3, alignSelf: 'center', padding: 10, backgroundColor: C.surface, borderRadius: radius.md, direction: 'ltr' },
   miniCell: { width: 18, height: 14, borderRadius: 3, borderWidth: 1 },
   tryBanner: {
     flexDirection: 'row',

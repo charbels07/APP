@@ -215,6 +215,8 @@ function libraryLicense(lib: PictoLibraryInfo): ObfLicense {
  */
 function pictureLicense(picture: ObzPicture, credit: string | undefined): ObfLicense {
   if (picture.kind === 'picto') {
+    // The app's own drawings: not an open library, all rights kept.
+    if (picture.key.startsWith('dalt/')) return { type: 'private', author_name: 'Dālt (DALETH)' };
     const lib = PICTO_LIBRARIES.find((l) => l.id === picture.key.split('/')[0]);
     return lib ? libraryLicense(lib) : { type: 'private' };
   }

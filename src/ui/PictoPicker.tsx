@@ -90,7 +90,7 @@ export const PictoThumb = React.memo(function PictoThumb({
         <Image source={{ uri }} style={{ width: size, height: size }} resizeMode="contain" />
       ) : (
         <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-          <ActivityIndicator color={C.textMuted} />
+          <ActivityIndicator accessibilityLabel={caption?.split('\n')[0] || '…'} color={C.textMuted} />
         </View>
       )}
       {caption ? (

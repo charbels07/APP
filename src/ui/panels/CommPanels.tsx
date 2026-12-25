@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { isRtl, label, symbolOf } from '../../lib/lexicon';
 import { placeWord } from '../../lib/wordPlace';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -227,6 +227,9 @@ export function PinPanel({ first = false }: { first?: boolean }) {
     setProved(true);
     setStep('choose');
   };
+  // Little room (a phone, a low window): smaller keys, so that none is hidden under the edge.
+  const { width, height } = useWindowDimensions();
+  const tight = height < 700 || (width < 700 && height < 900);
   const rtlText = rtl ? ({ textAlign: 'right', writingDirection: 'rtl' } as const) : null;
   const sec = securityStrings(profile.settings.uiLang);
   const hint = waiting
@@ -286,10 +289,10 @@ export function PinPanel({ first = false }: { first?: boolean }) {
         </>
       )}
       {(step === 'choose' || step === 'repeat') && (
-        // Choosing a code: what it is and what it protects, before the digits.
-        <View style={styles.pinWhy}>
-          {(own ? t.pinWhyPro : t.pinWhy).map((line, i) => (
-            <Text key={i} style={[styles.pinWhyText, rtl && { textAlign: 'right', writingDirection: 'rtl' }]}>
+        // Choosing a code: what it is and what it protects, before the digits (its first line when it is typed again).
+        <View style={[styles.pinWhy, tight && { padding: 10, gap: 4 }]}>
+          {(own ? t.pinWhyPro : t.pinWhy).slice(0, step === 'repeat' ? 1 : undefined).map((line, i) => (
+            <Text key={i} style={[styles.pinWhyText, tight && { fontSize: 14, lineHeight: 18 }, rtl && { textAlign: 'right', writingDirection: 'rtl' }]}>
               {line}
             </Text>
           ))}
@@ -317,15 +320,15 @@ export function PinPanel({ first = false }: { first?: boolean }) {
               <View key={i} style={[styles.dot, i < code.length && styles.dotOn, error && { borderColor: C.help }]} />
             ))}
           </View>
-          <View style={styles.pad}>
+          <View style={[styles.pad, tight && { gap: 6 }]}>
             {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k, i) =>
               k === '' ? (
-                <View key={i} style={styles.key} />
+                <View key={i} style={[styles.key, tight && styles.keyTight]} />
               ) : (
                 <Pressable
                   key={i}
                   onPress={() => (k === '⌫' ? setCode((c) => c.slice(0, -1)) : press(k))}
-                  style={({ pressed }) => [styles.key, styles.keyBtn, pressed && { backgroundColor: C.accentSoft }]}
+                  style={({ pressed }) => [styles.key, tight && styles.keyTight, styles.keyBtn, pressed && { backgroundColor: C.accentSoft }]}
                   accessibilityRole="button"
                   accessibilityLabel={k}
                 >
@@ -388,6 +391,8 @@ const styles = StyleSheet.create({
   dotOn: { backgroundColor: C.edit },
   pad: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },
   key: { width: 84, height: 64 },
+  /** A phone: the twelve keys in view without scrolling. */
+  keyTight: { height: 48 },
   keyBtn: { borderRadius: radius.md, borderWidth: 1.5, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
   keyText: { fontSize: 26, fontWeight: '700', color: C.text },
 });

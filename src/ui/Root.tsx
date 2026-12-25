@@ -10,7 +10,7 @@ import { isRtl, label, symbolOf } from '../lib/lexicon';
 import { useApp } from '../state/AppState';
 import { useBoard } from '../state/BoardContext';
 import { useSessionMaybe } from '../state/Session';
-import { mustChooseFirst } from '../lib/caregiverCode';
+import { mustChooseFirst, isAdultPanel } from '../lib/caregiverCode';
 import { Btn } from './common';
 import { Icon } from './Icon';
 import { CaregiverOverlay } from './panels/CaregiverPanels';
@@ -55,6 +55,8 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
   const barSide = landscape && (place === 'left' || place === 'right');
   const currentBoard = useCurrentBoard();
   const compact = width < 700 || height < 600;
+  // A phone: the adults' panels get the room of the banners, which say nothing useful behind them.
+  const roomy = compact && !!overlay && overlay.kind !== 'guide' && (overlay.kind === 'pin' || isAdultPanel(overlay));
   // The pictogram credits, opened from a panel (Settings → About, the guide): drawn here, over
   // that panel and beside the bar. Any other panel that opens (Help above all) takes its place.
   const [credits, setCredits] = useState<CreditsPage | null>(null);
@@ -152,15 +154,15 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
           <Btn small label={t.cancel} onPress={() => app.setMoveSource(null)} />
         </View>
       )}
-      {editMode && (
+      {editMode && !roomy && (
         <View ref={tourSpot('edit:banner')} style={styles.editBanner}>
           <Text style={styles.editText} numberOfLines={2}>
-            {t.editBanner}
+            {compact ? t.editBannerShort : t.editBanner}
           </Text>
           {!app.selection && currentBoard && (
             <Btn
               small
-              icon="check"
+              icon={compact ? 'list' : 'check'}
               label={compact ? undefined : editStrings(profile.settings.uiLang).select}
               accessibilityLabel={editStrings(profile.settings.uiLang).selectSeveral}
               onPress={() => app.setSelection({ board: currentBoard, indexes: [] })}
@@ -177,7 +179,7 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
         </View>
       )}
       {editMode && app.selection && <SelectionBar />}
-      {banner}
+      {!roomy && banner}
       {/* A board that cannot speak says why (no voice on this device for the board's language). */}
       <NoVoiceNotice lang={profile.settings.lang} uiLang={profile.settings.uiLang} closeLabel={t.close} />
       <DeviceFullNotice uiLang={profile.settings.uiLang} />

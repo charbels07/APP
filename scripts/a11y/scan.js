@@ -155,6 +155,8 @@ const results = [];
       await btn('Character appearance').click(); await p.waitForTimeout(500); await scan('18f-characters');
       await btn('New character').click(); await p.waitForTimeout(500); await scan('18g-new-character');
       await btn('Save').click(); await p.waitForTimeout(400); await scan('18h-character-scope');
+      // From the question to the list of characters, then to the settings.
+      await p.getByRole('button', { name: 'Back', exact: true }).first().click(); await p.waitForTimeout(400);
       await p.getByRole('button', { name: 'Back', exact: true }).first().click(); await p.waitForTimeout(400);
       const group = p.getByRole('button', { name: /^Words and pictures/ }).first(); if (!(await p.getByRole('button', { name: /Dālt/ }).count())) { await group.click(); await p.waitForTimeout(300); }
       await p.getByRole('button', { name: /Dālt/ }).first().click(); await p.waitForTimeout(500); await scan('18i-starting-pictures');

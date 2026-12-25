@@ -1336,10 +1336,11 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
             );
           })}
         </View>
-        {langs.length > 1 && (
+        {/* Among the child's languages only: one language ticked, nothing to choose. */}
+        {childLangs.length > 1 && (
           <>
             <Text style={s.label}>{t.sCommLang}</Text>
-            <Segmented value={st.lang} onChange={(v: Lang) => set((x) => void (x.lang = v))} options={langs.map((l) => ({ value: l, label: langName(st, l) }))} />
+            <Segmented value={st.lang} onChange={(v: Lang) => set((x) => void (x.lang = v))} options={langs.filter((l) => childLangs.includes(l)).map((l) => ({ value: l, label: langName(st, l) }))} />
           </>
         )}
         {childLangs.includes('ar') && (

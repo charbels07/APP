@@ -106,6 +106,8 @@ export const canChangeLook = (id: string): boolean => daltArt(withPerson(id))?.s
 export const LOOK_FIELDS = ['age', 'gender', 'hairStyle', 'headwear', 'glasses', 'beard', 'outfit'] as const;
 export const LOOK_COLORS = ['skin', 'hair', 'eyes', 'clothes', 'pants', 'cover', 'checks'] as const;
 export type LookField = (typeof LOOK_FIELDS)[number];
+/** What a family chooses one by one. `gender` stays in the kit's characters (their eyebrows and lashes) but is never asked (owner's decision, 25 December 2026). */
+export type LookChoice = Exclude<LookField, 'gender'>;
 export type LookColor = (typeof LOOK_COLORS)[number];
 
 export function encodeLook(a: Avatar): string {
@@ -134,6 +136,27 @@ export const HAIR_LENGTH_IDS = Object.keys(HAIR_LENGTHS) as HairLength[];
 export const hairLengthOf = (style: Avatar['hairStyle']): HairLength => HAIR_LENGTH_IDS.find((k) => (HAIR_LENGTHS[k] as readonly string[]).includes(style))!;
 /** The same character with hair of this length (a style that already has it stays). */
 export const withHairLength = (a: Avatar, length: HairLength): Avatar => (hairLengthOf(a.hairStyle) === length ? a : { ...a, hairStyle: HAIR_LENGTHS[length][0] });
+
+/** The grey the kit gives to older people. */
+const GREY = '#bec0cd';
+const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+/** Grey or white hair. */
+export const isGreyHair = (c: string): boolean => { const v = rgb(c); return Math.min(...v) >= 150 && Math.max(...v) - Math.min(...v) <= 24; };
+/** The same character at another age: older means grey hair, and back again the colour it had (`before`). */
+export function withAge(a: Avatar, age: Avatar['age'], before: string): Avatar {
+  if (age === a.age) return a;
+  const hair = age === 'senior' ? (isGreyHair(a.colors.hair) ? a.colors.hair : GREY)
+    : a.age === 'senior' && isGreyHair(a.colors.hair) ? (isGreyHair(before) ? defaultColors.hair : before) : a.colors.hair;
+  return { ...a, age, colors: { ...a.colors, hair } };
+}
+/** A row of colours with this one in it: it takes the place of the nearest. */
+export function shadesWith(row: readonly string[], color: string): string[] {
+  if (row.includes(color)) return [...row];
+  const c = rgb(color);
+  const far = row.map((x) => rgb(x).reduce((n, v, i) => n + (v - c[i]) ** 2, 0));
+  const at = far.indexOf(Math.min(...far));
+  return row.map((x, i) => (i === at ? color : x));
+}
 /** Under these, the hair is not seen. */
 export const coversHair = (a: Avatar): boolean => a.headwear === 'hijab' || a.headwear === 'ghutra' || a.headwear === 'shemagh';
 

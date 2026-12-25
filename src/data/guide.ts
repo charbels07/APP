@@ -346,12 +346,12 @@ const BASE: BaseChapter[] = [
       fr: [
         'Réglages → Vocabulaire révélé : niveau 1 (premiers mots), 2, ou 3 (tout).',
         'Place des mots affichés → « Sans trous » : les mots se rangent en haut de leur colonne (certains descendront quand vous en afficherez plus). « Places définitives » : chaque mot est déjà à sa place du tableau complet, rien ne bougera.',
-        'Le niveau de chaque mot se règle sur sa case (mode accompagnant, tableau principal : badge N1, N2, N3).',
+        'Le niveau de chaque mot se règle sur sa case (mode accompagnant, tableau principal : badge N1, N2, N3 ; le chiffre seul sur un téléphone).',
       ],
       en: [
         'Settings → Revealed vocabulary: level 1 (first words), 2, or 3 (everything).',
         'Place of the words shown → “No gaps”: the words line up at the top of their column (some move down when you show more). “Final places”: each word is already where it is on the complete board, nothing will move.',
-        'Each word’s level is set on its card (caregiver mode, main board: badge N1, N2, N3).',
+        'Each word’s level is set on its card (caregiver mode, main board: badge N1, N2, N3; the number alone on a phone).',
       ],
     },
     action: 'settings',
@@ -508,7 +508,7 @@ const BASE: BaseChapter[] = [
     steps: {
       fr: [
         'Les Réglages s’ouvrent depuis le mode accompagnant : Accompagnant, votre code, puis Réglages dans le bandeau jaune (ils ne sont plus dans la barre). Ils ont plusieurs pages : Tableau (les réglages de l’enfant, décrits ici), Équipe, Suivi (si la famille l’a choisi) et Compte. Sans compte, Équipe, Suivi et Compte expliquent seulement ce qu’ils contiendront. En haut, le champ « Rechercher un réglage (voix, code, langue…) » trouve un réglage par son nom. La page Tableau est rangée en groupes : touchez un nom pour l’ouvrir.',
-        'Langues : Langues de l’enfant, Langue de communication (ce que dit l’appareil, ce qui est écrit sur les cases), Arabe (le dialecte, quand l’arabe est coché), Voix de l’arabe (Femme ou Homme ; Fille et Garçon en libanais seulement) et Langue de navigation (menus, boutons, guide).',
+        'Langues : Langues de l’enfant, Langue de communication (ce que dit l’appareil, ce qui est écrit sur les cases ; dès que plusieurs langues sont cochées), Arabe (le dialecte, quand l’arabe est coché), Voix de l’arabe (Femme ou Homme ; Fille et Garçon en libanais seulement) et Langue de navigation (menus, boutons, guide).',
         'Phrase : prononcer chaque mot, ajouter à la phrase, grammaire automatique (à couper pour travailler une forme), accords au féminin (seulement avec le français ou l’arabe parmi les langues de l’enfant : l’anglais n’a pas d’accords), zone rapide (oui, non, stop, attends…), ouvrir l’application citée dans la phrase. Toucher : la façon de sélectionner (toucher puis lever le doigt, dès que le doigt touche, ou garder le doigt appuyé avec une durée d’appui), la pause avant de retoucher la même image (2 s : fini les « pas pas pas »).',
         'Mots et images : les mots affichés (niveau), Bibliothèque de symboles (Pictogrammes ou Emoji), Afficher le texte sous les images, taille des images, et Mots et tableaux supprimés (un mot ou un tableau d’activité supprimé est gardé 30 jours : Remettre le replace à sa place). Personnalisation : l’apparence des personnages. Affichage : boutons et texte plus grands ou contraste élevé, moins d’animations (ce choix arrête le mouvement des images), les images qui bougent quand on les touche (le bouton Essayer montre le mouvement).',
         'Barre universelle : masquer TLA, Planning, Minuteur ou Tableau blanc si l’enfant n’en a pas besoin (CAA et Aide restent toujours). Place de la barre : À gauche (d’origine), À droite, En haut ou En bas. Sous Planning : le planning de la semaine et celui du mois. Rien ne change tant que vous n’avez pas touché Enregistrer, en bas de la page ; Annuler les modifications revient en arrière.',
@@ -517,7 +517,7 @@ const BASE: BaseChapter[] = [
       ],
       en: [
         'Settings open from caregiver mode: Caregiver, your code, then Settings in the yellow banner (they are no longer on the bar). They have several pages: Board (the child’s settings, described here), Team, Progress (if the family chose it) and Account. Without an account, Team, Progress and Account only explain what they will hold. At the top, the field “Search a setting (voice, code, language…)” finds a setting by its name. The Board page is sorted into groups: touch a name to open it.',
-        'Languages: Child’s languages, Communication language (what the device says, what is written on the cards), Arabic (the dialect, when Arabic is ticked), Arabic voice (Woman or Man; Girl and Boy in Lebanese only) and Navigation language (menus, buttons, guide).',
+        'Languages: Child’s languages, Communication language (what the device says, what is written on the cards; as soon as several languages are ticked), Arabic (the dialect, when Arabic is ticked), Arabic voice (Woman or Man; Girl and Boy in Lebanese only) and Navigation language (menus, buttons, guide).',
         'Sentence: say each word, add to sentence, automatic grammar (turn off to practise a form), feminine agreement (only with French or Arabic among the child’s languages: English has no agreement), quick zone (yes, no, stop, wait…), open the app named in the sentence. Touch: the access method (touch then lift the finger, as soon as the finger touches, or keep the finger pressed with a hold time), the pause before touching the same picture again (2 s: no more “no no no”).',
         'Words and pictures: the words shown (level), Symbol library (Pictograms or Emoji), Show text under images, picture size, and Deleted words and boards (a deleted word or activity board is kept 30 days: Put back returns it to its place). Personalisation: the character appearance. Display: larger buttons and text or high contrast, fewer animations (this choice stops the wiggling), pictures that wiggle when touched (the Try it button shows the movement).',
         'Universal bar: hide Boards, Schedule, Timer or Whiteboard if the child doesn’t need them (AAC and Help always stay). Bar position: Left (as it comes), Right, Top or Bottom. Under Schedule: the week schedule and the month schedule. Nothing changes until you touch Save, at the bottom of the page; Cancel changes goes back.',
@@ -880,7 +880,7 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
     steps: [
       'الإعدادات ← «المفردات الظاهرة»: المستوى 1 (الكلمات الأولى)، 2، أو 3 (الكل).',
       '«مكان الكلمات الظاهرة» ← «بلا فراغات»: تصطفّ الكلمات في أعلى عمودها (ينزل بعضها عند إظهار المزيد). «الأماكن النهائية»: كل كلمة في مكانها على اللوحة الكاملة، ولن يتحرك شيء.',
-      'يُضبط مستوى كل كلمة على بطاقتها (وضع المرافق، اللوحة الرئيسية: الشارة N1، N2، N3).',
+      'يُضبط مستوى كل كلمة على بطاقتها (وضع المرافق، اللوحة الرئيسية: الشارة N1، N2، N3؛ الرقم وحده على الهاتف).',
     ],
   },
   editWord: {

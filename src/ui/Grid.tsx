@@ -703,6 +703,8 @@ export const CellView = React.memo(function CellView(p: CellProps) {
       opacity: p.dimmed ? 0.35 : 1,
     },
     p.isFolder && styles.folder,
+    // A phone's small cards: the word takes the whole width rather than being cut in two.
+    p.width < 70 && { paddingHorizontal: 0 },
     (down || p.tapping) && styles.pressed,
   ];
 
@@ -742,8 +744,8 @@ export const CellView = React.memo(function CellView(p: CellProps) {
         </Text>
       )}
       {p.levelBadge !== undefined && (
-        <View style={[styles.badge, p.levelBadge > 1 && { backgroundColor: C.edit }]}>
-          <Text style={styles.badgeText}>N{p.levelBadge}</Text>
+        <View style={[styles.badge, p.width < 70 && styles.badgeSmall, p.levelBadge > 1 && { backgroundColor: C.edit }]}>
+          <Text style={styles.badgeText}>{p.width < 70 ? '' : 'N'}{p.levelBadge}</Text>
         </View>
       )}
       {rest.active && <DwellFill ms={rest.ms} />}
@@ -886,6 +888,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 1,
   },
+  /** On a small card: the number alone, in the corner, so that the picture stays in view. */
+  badgeSmall: { top: 0, right: 0, paddingVertical: 0, borderRadius: 5 },
   badgeText: { color: '#fff', fontSize: 10, fontWeight: '800' },
   hand: {
     position: 'absolute',

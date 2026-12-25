@@ -1,5 +1,5 @@
 /** Texts of the Dālt pictograms: the child's character, the gallery, the look of one card, the search. */
-import type { HairLength, LookColor, LookField } from '../lib/dalt';
+import type { HairLength, LookChoice, LookColor } from '../lib/dalt';
 import type { UiLang } from '../model/types';
 
 const fr = {
@@ -83,19 +83,18 @@ const fr = {
   before: 'avant',
   after: 'après',
   // Options
-  fields: { age: 'Enfant ou adulte', gender: 'Apparence', hairStyle: 'Coiffure et texture', headwear: 'Voile et couvre-chef', glasses: 'Lunettes', beard: 'Barbe et moustache', outfit: 'Vêtement', agal: 'Agal (cordon du ghutra ou du shemagh)' },
+  fields: { age: 'Enfant ou adulte', hairStyle: 'Coiffure et texture', headwear: 'Voile et couvre-chef', glasses: 'Lunettes', beard: 'Barbe et moustache', outfit: 'Vêtement', agal: 'Agal (cordon du ghutra ou du shemagh)' },
   withAgal: 'Avec agal',
   noAgal: 'Sans agal',
   colors: { skin: 'Couleur de peau', hair: 'Couleur des cheveux', eyes: 'Couleur des yeux', clothes: 'Couleur du haut', pants: 'Couleur du bas', cover: 'Couleur du voile ou du couvre-chef', checks: 'Carreaux du shemagh' } as Record<LookColor, string>,
   options: {
     age: { child: 'Enfant', teen: 'Adolescent', adult: 'Adulte', senior: 'Âgé' },
-    gender: { neutral: 'Neutre', woman: 'Féminine', man: 'Masculine' },
     hairStyle: { short: 'Courts, en épis', side: 'Courts, lisses', coils: 'Bouclés ou crépus', bob: 'Mi-longs, ondulés', long: 'Longs, ondulés', pony: 'Attachés', crop: 'Très courts', bald: 'Chauve' },
     headwear: { none: 'Aucun', hijab: 'Hijab', ghutra: 'Ghutra', shemagh: 'Shemagh', kufi: 'Kufi' },
     glasses: { none: 'Aucune', round: 'Rondes', square: 'Carrées' },
     beard: { none: 'Aucune', short: 'Barbe courte', full: 'Barbe pleine', moustache: 'Moustache' },
     outfit: { tee: 'T-shirt', polo: 'Polo', long: 'Manches longues', tunic: 'Tunique longue' },
-  } as Record<LookField, Record<string, string>>,
+  } as Record<LookChoice, Record<string, string>>,
   presets: {
     child: 'Enfant, cheveux bouclés', pony: 'Enfant, queue-de-cheval', school: 'Enfant, lunettes', teen: 'Adolescent, cheveux courts',
     woman: 'Adulte, cheveux longs', man: 'Adulte, raie sur le côté', hijab: 'Adulte, hijab', ghutra: 'Adulte, ghutra', shemagh: 'Adulte, shemagh', kufi: 'Adulte, kufi',
@@ -180,13 +179,12 @@ const en: DaltStrings = {
   checkNone: 'Untick all',
   before: 'before',
   after: 'after',
-  fields: { age: 'Child or adult', gender: 'Appearance', hairStyle: 'Hair style and texture', headwear: 'Scarf and headwear', glasses: 'Glasses', beard: 'Beard and moustache', outfit: 'Clothes', agal: 'Agal (cord of the ghutra or shemagh)' },
+  fields: { age: 'Child or adult', hairStyle: 'Hair style and texture', headwear: 'Scarf and headwear', glasses: 'Glasses', beard: 'Beard and moustache', outfit: 'Clothes', agal: 'Agal (cord of the ghutra or shemagh)' },
   withAgal: 'With agal',
   noAgal: 'Without agal',
   colors: { skin: 'Skin colour', hair: 'Hair colour', eyes: 'Eye colour', clothes: 'Top colour', pants: 'Trouser colour', cover: 'Scarf or headwear colour', checks: 'Shemagh checks' },
   options: {
     age: { child: 'Child', teen: 'Teenager', adult: 'Adult', senior: 'Older' },
-    gender: { neutral: 'Neutral', woman: 'Feminine', man: 'Masculine' },
     hairStyle: { short: 'Short, spiky', side: 'Short, straight', coils: 'Curly or coily', bob: 'Medium, wavy', long: 'Long, wavy', pony: 'Tied back', crop: 'Very short', bald: 'Bald' },
     headwear: { none: 'None', hijab: 'Hijab', ghutra: 'Ghutra', shemagh: 'Shemagh', kufi: 'Kufi' },
     glasses: { none: 'None', round: 'Round', square: 'Square' },
@@ -276,13 +274,12 @@ const ar: DaltStrings = {
   checkNone: 'إلغاء تحديد الكل',
   before: 'قبل',
   after: 'بعد',
-  fields: { age: 'طفل أو بالغ', gender: 'المظهر', hairStyle: 'التسريحة ونوع الشعر', headwear: 'الحجاب وغطاء الرأس', glasses: 'النظارات', beard: 'اللحية والشارب', outfit: 'الملابس', agal: 'العقال (مع الغترة أو الشماغ)' },
+  fields: { age: 'طفل أو بالغ', hairStyle: 'التسريحة ونوع الشعر', headwear: 'الحجاب وغطاء الرأس', glasses: 'النظارات', beard: 'اللحية والشارب', outfit: 'الملابس', agal: 'العقال (مع الغترة أو الشماغ)' },
   withAgal: 'مع عقال',
   noAgal: 'بدون عقال',
   colors: { skin: 'لون البشرة', hair: 'لون الشعر', eyes: 'لون العينين', clothes: 'لون القميص', pants: 'لون السروال', cover: 'لون الحجاب أو غطاء الرأس', checks: 'مربعات الشماغ' },
   options: {
     age: { child: 'طفل', teen: 'مراهق', adult: 'بالغ', senior: 'كبير السن' },
-    gender: { neutral: 'محايد', woman: 'أنثوي', man: 'ذكوري' },
     hairStyle: { short: 'قصير منتصب', side: 'قصير أملس', coils: 'مجعّد', bob: 'متوسط مموّج', long: 'طويل مموّج', pony: 'مربوط', crop: 'قصير جداً', bald: 'أصلع' },
     headwear: { none: 'بلا', hijab: 'حجاب', ghutra: 'غترة', shemagh: 'شماغ', kufi: 'طاقية' },
     glasses: { none: 'بلا', round: 'مستديرة', square: 'مربعة' },

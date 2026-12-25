@@ -41,7 +41,7 @@ export function SentenceStrip({ compact }: { compact: boolean }) {
         {tokens.length === 0 ? (
           // Outside the scrolling row, so the sentence wraps on a narrow screen instead of being cut.
           <View style={[styles.chips, { flex: 1, flexDirection: rtl ? 'row-reverse' : 'row' }]}>
-            <Text style={[styles.hint, { flexShrink: 1 }]} numberOfLines={2}>
+            <Text style={[styles.hint, { flexShrink: 1 }, compact && { fontSize: 14 }]} numberOfLines={2}>
               {t.stripHint}
             </Text>
           </View>

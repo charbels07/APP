@@ -1,7 +1,7 @@
 /** Shows the screen of the current step of the journey (see src/state/Session.tsx). */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, AppState as RNAppState, Dimensions, Platform, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, AppState as RNAppState, Dimensions, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { BackendError, type BoardBilling } from '../backend/Backend';
 import { createDefaultProfile } from '../data/defaults';
 import { errorText } from '../i18n/account';
@@ -107,12 +107,13 @@ function Splash() {
 /** The full board, before any account: try everything, nothing is saved. */
 function PreviewStage() {
   const { s, go, uiLang, setUiLang } = useSession();
+  const { width } = useWindowDimensions();
   const initial = useMemo(() => createDefaultProfile(), []);
   const banner = (
     <View style={[styles.banner, uiLang === 'ar' && { flexDirection: 'row-reverse' }]}>
       <Icon name="eye" size={22} color={C.accent} />
       <Text style={[styles.bannerText, uiLang === 'ar' && { textAlign: 'right' }]} numberOfLines={2}>
-        {s.previewBanner}
+        {width < 700 ? s.previewShort : s.previewBanner}
       </Text>
       <Btn small label={s.back} onPress={() => go({ name: 'welcome' })} />
       <Btn small kind="primary" label={s.previewNext} onPress={() => go({ name: 'role' })} />

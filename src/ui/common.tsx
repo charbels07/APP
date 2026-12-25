@@ -100,6 +100,7 @@ export function Panel({
   scroll = true,
   scrollLocked,
   footer,
+  pinned,
   onBack,
   hideTitle,
 }: {
@@ -125,6 +126,8 @@ export function Panel({
   scrollLocked?: boolean;
   /** Stays visible under the scrolling part (the Save bar of the settings). */
   footer?: React.ReactNode;
+  /** Stays visible above the scrolling part (the preview of a character being made). */
+  pinned?: React.ReactNode;
 }) {
   const headerBg = tone === 'help' ? C.helpSoft : tone === 'edit' ? C.editSoft : C.surface;
   const rtl = useNavRtl();
@@ -154,6 +157,7 @@ export function Panel({
             <View style={{ width: 12 }} />
           )}
         </View>
+        {pinned ? <View style={styles.panelPinned}>{pinned}</View> : null}
         {scroll ? (
           <ScrollView contentContainerStyle={styles.panelBody} keyboardShouldPersistTaps="handled" scrollEnabled={!scrollLocked && !heldByChild}>
             <PanelScrollLock.Provider value={setHeldByChild}>{children}</PanelScrollLock.Provider>
@@ -338,6 +342,7 @@ export const styles = StyleSheet.create({
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8, marginRight: 4, borderRadius: radius.md },
   backText: { fontSize: 16, fontWeight: '700', color: C.text },
   panelBody: { padding: 18, gap: 14 },
+  panelPinned: { borderBottomWidth: 1, borderBottomColor: C.border, backgroundColor: C.surface, paddingHorizontal: 12, paddingVertical: 8 },
   panelFooter: { borderTopWidth: 1, borderTopColor: C.border, backgroundColor: C.surface, paddingHorizontal: 16, paddingVertical: 10 },
   btn: {
     flexDirection: 'row',

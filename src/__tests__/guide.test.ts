@@ -35,7 +35,7 @@ describe('in-app guide', () => {
     for (const lang of ['fr', 'en', 'ar'] as const) {
       const d = daltStrings(lang);
       const text = GUIDE.find((c) => c.id === 'pictos')!.steps[lang].join(' ');
-      for (const label of [...Object.values(d.filters), d.others, d.characters, d.use, d.thisCard, d.followProfile, d.switchOpen, d.switchUndo, editStrings(lang).replaceImage, strings(lang).gWords, ...d.names.slice(0, 3), d.variants(2).replace(/ \(2\)/, '')])
+      for (const label of [...Object.values(d.filters), d.others, d.characters, d.group, d.restore, d.scopeLinked, d.scopeFuture, d.use, d.thisCard, d.followProfile, d.switchOpen, d.switchUndo, editStrings(lang).replaceImage, strings(lang).gWords, ...d.names.slice(0, 3), d.variants(2).replace(/ \(2\)/, '')])
         expect(text).toContain(label);
     }
   });

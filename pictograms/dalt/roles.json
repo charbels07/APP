@@ -251,6 +251,11 @@
   "n41.bride",
   "n41.fatherchristmas"
  ],
+ "_hair": "Drawings about the hair itself: under a scarf or a headdress (or without hair) they no longer say their word. A character like that leaves them as Dālt drew them, unless chosen by hand on the card.",
+ "hair": [
+  "n23.shampoo.person",
+  "n41.haircut.person"
+ ],
  "presets": {
   "n07.grandma.person": "senior",
   "n07.grandpa.person": "elder",

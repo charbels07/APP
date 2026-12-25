@@ -69,6 +69,13 @@
   by hand, never changed by the default; without `fixed` = the look kept when a change was for new cards only). A word that names someone
   (`role`) never takes the character by itself. Never guess a look from a name, a language or a country. A board given to
   someone else carries no character (`withoutCharacters`). Always draw a card with `symbolOf(profile, concept, cell.pic)`.
+- Personalising the characters (owner's request, 25 December 2026): the set-up step « Personnalise tes pictogrammes » (optional, "Skip
+  this step") and Settings → Personalisation → Character appearance use the same form (`CharacterForm.tsx`), its preview pinned above the
+  scrolling part (`pinned` of `Panel` / `StartLayout`). A change of the default asks where it applies (`Scope`); "Restore the default
+  settings" keeps the characters. Two people in a drawing: one only is the character (`COMPANIONS` in `src/lib/daltDraw.ts` for those the kit
+  draws twice; `dalt.test.ts` names a new one). Drawings about the hair (`hair` in `pictograms/dalt/roles.json`) keep the original drawing for
+  a covered or bald character. Two devices: characters merge one by one (`mergeDalt`). After a new lot: `npm run report:dalt`
+  (`docs/dalt/PERSONNAGES.md`, `pictograms/dalt/to-adapt.json`).
 - French/Arabic words for the icon libraries come from `pictograms/translations/*.tsv` and are
   flagged "to review" (`*` in the picker); never present them as validated vocabulary.
 - Speech recognition uses `expo-speech-recognition` (native module): test on a dev/EAS build, not Expo Go.
@@ -123,8 +130,8 @@
   dragging) and no switch for it. Do not add `expo-haptics` or `navigator.vibrate` back unless asked.
 - "Create a new word" offers a recording in the board's language ("Your voice for this word (optional)",
   `t.recordOwn` in `PickerPanel`), never requires one, whatever the voice (gap review Q48).
-- Settings → Board page (owner's request, November 2026: "tidy, simple words, nothing twice"): ten groups
-  closed at first (`Group` in `CaregiverPanels.tsx`): Languages, Words and pictures, Display, Touch, Sentence,
+- Settings → Board page (owner's request, November 2026: "tidy, simple words, nothing twice"): eleven groups
+  closed at first (`Group` in `CaregiverPanels.tsx`): Languages, Words and pictures, Personalisation, Display, Touch, Sentence,
   Voice, Universal bar, Help button, Code and data, About. A new control goes into the group it belongs to,
   with a short label and no explaining sentence unless the choice cannot be understood without one. Nothing
   appears twice: "Lock the screen" and the guide are on the bar (not in the settings), the profile's backup is

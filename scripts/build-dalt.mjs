@@ -150,6 +150,9 @@ for (const id of roles.concepts) {
   if (!c) throw new Error(`roles.json names a word that is not in the kit: ${id}`);
   for (const v of c.variants) roleArts.add(v);
 }
+/** Drawings that need the hair to be seen. */
+const hairArts = new Set(roles.hair ?? []);
+for (const id of hairArts) if (!db.assets.some((a) => a.id === id)) throw new Error(`roles.json names a drawing that is not in the kit: ${id}`);
 const wordMap = readJson(join(store, 'word-map.json'), { words: {}, situations: {} });
 const presetIds = Object.keys(presets);
 const STYLE = { neutral: 'n', person: 'p', object: 'o', symbol: 's' };
@@ -214,8 +217,8 @@ for (const a of db.assets) {
     if (a.character.pose !== a.id) name = `${a.character.pose}.person`;
     drawSVG(name, presets[preset], '', 'x');
   } else how = place(a, 'items');
-  // id | style (+ « r »: a role, « x »: an example in a situation) | character or image | original image | its name for the kit's code, when another | its version with / without a person, when the names do not say it
-  lines.push([a.id, STYLE[a.style] + (roleArts.has(a.id) ? 'r' : '') + (a.scope === 'context' ? 'x' : ''), preset || how, a.original ? place(a, 'originals') : '', name === a.id ? '' : name, twins.get(a.id) ?? ''].join('|').replace(/\|+$/, ''));
+  // id | style (+ « r »: a role, « x »: an example in a situation, « h »: needs the hair to be seen) | character or image | original image | its name for the kit's code, when another | its version with / without a person, when the names do not say it
+  lines.push([a.id, STYLE[a.style] + (roleArts.has(a.id) ? 'r' : '') + (a.scope === 'context' ? 'x' : '') + (hairArts.has(a.id) ? 'h' : ''), preset || how, a.original ? place(a, 'originals') : '', name === a.id ? '' : name, twins.get(a.id) ?? ''].join('|').replace(/\|+$/, ''));
 }
 writeFileSync(join(out, 'starter.pack'), Buffer.concat(starter).toString('base64'));
 

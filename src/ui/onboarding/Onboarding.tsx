@@ -141,6 +141,13 @@ export function Onboarding() {
     if (stepId === 'data' && !pro && !a.consent) return setError(consentText[uiLang].needed);
     goto(draft.step + 1);
   };
+  /** « Skip this step »: the original drawings, whatever was being tried. */
+  const skipCharacter = () => {
+    slideWay(1);
+    setError(null);
+    setResumed(false);
+    save({ answers: { ...a, character: 'later' }, step: draft.step + 1 });
+  };
   // Leaving at the first step: back to the workspace (professional) or to the screen "Add a child"
   // was opened from (the board that was open: with or without internet, and never by signing
   // out, which would erase that board from the device). Only an account that has no child at
@@ -186,6 +193,7 @@ export function Onboarding() {
       onBack={back}
       maxWidth={820}
       progress={start + (1 - start) * ((draft.step + 1) / steps.length)}
+      pinned={stepId === 'character' ? <CharacterPreview look={lookOfAnswers(a)} ui={uiLang} size={72} /> : undefined}
       next={{ label: o.next, onPress: next, disabled: stepId === 'vocab' && a.vocab === 'file' && !imported }}
     >
       <T style={s.part}>
@@ -202,7 +210,7 @@ export function Onboarding() {
       {stepId === 'voice' && <VoiceStep o={o} a={a} set={set} />}
       {stepId === 'comm' && <CommStep o={o} a={a} set={set} />}
       {stepId === 'activities' && <ActivitiesStep o={o} a={a} set={set} />}
-      {stepId === 'character' && <CharacterStep o={o} a={a} set={set} />}
+      {stepId === 'character' && <CharacterStep o={o} a={a} set={set} onSkip={skipCharacter} />}
       {stepId === 'visual' && (
         <ChoiceStep<VisualChoice>
           help="visual"
@@ -611,17 +619,21 @@ function ChoiceStep<V extends string>({
   );
 }
 
-/** The people of the pictograms: optional; not answered or « later » keeps the original drawings. */
-function CharacterStep({ a, set }: StepProps) {
+/** The look of the « character » step's answers, as its preview shows it. */
+const lookOfAnswers = (a: Answers): string => (a.character === 'mine' ? a.characterLook ?? encodeLook(presetAvatar('child')) : a.character === 'neutral' ? NEUTRAL : ORIGINAL);
+
+/** The people of the pictograms: optional; not answered or skipped keeps the original drawings. */
+function CharacterStep({ a, set, onSkip }: StepProps & { onSkip: () => void }) {
   const { uiLang } = useSession();
   const d = daltStrings(uiLang);
-  const notes = { mine: d.mineNote, neutral: d.neutralNote, original: d.originalNote, later: d.laterNote };
+  const notes = { mine: d.mineNote, neutral: d.neutralNote, original: d.originalNote };
   const look = a.characterLook ?? encodeLook(presetAvatar('child'));
   return (
     <>
       <Title text={d.stepTitle} intro={d.stepIntro} help="character" />
+      <LinkBtn label={d.later} onPress={onSkip} />
       <Cards>
-        {(['mine', 'neutral', 'original', 'later'] as const).map((v) => (
+        {(['mine', 'neutral', 'original'] as const).map((v) => (
           <Option
             key={v}
             label={d[v]}
@@ -631,9 +643,8 @@ function CharacterStep({ a, set }: StepProps) {
           />
         ))}
       </Cards>
-      <CharacterPreview look={a.character === 'mine' ? look : a.character === 'neutral' ? NEUTRAL : ORIGINAL} ui={uiLang} />
       {a.character === 'mine' && (
-        <View style={st.sheet}>
+        <View style={[st.sheet, { gap: 14, paddingVertical: 14 }]}>
           <Field style={st.field} label={d.name} value={a.characterName ?? ''} onChangeText={(characterName) => set({ characterName })} maxLength={40} />
           <CharacterForm preview={false} value={decodeLook(look) ?? presetAvatar('child')} onChange={(x) => set({ characterLook: encodeLook(x) })} ui={uiLang} />
         </View>
@@ -698,7 +709,7 @@ function ReviewStep({ o, a, goto }: { o: OnboardingStrings; a: Answers; goto: (s
       step: 'comm',
     },
     { label: o.rActivities, value: String(a.activities.length + a.customActivities.length || o.none), step: 'activities' },
-    { label: daltStrings(uiLang).characters, value: a.character === 'mine' ? a.characterName?.trim() || daltStrings(uiLang).mine : daltStrings(uiLang)[a.character ?? 'original'], step: 'character' },
+    { label: daltStrings(uiLang).characters, value: a.character === 'mine' ? a.characterName?.trim() || daltStrings(uiLang).mine : daltStrings(uiLang)[a.character === 'neutral' ? 'neutral' : 'original'], step: 'character' },
     { label: o.rVisual, value: o.visual[a.visual], step: 'visual' },
     { label: o.rFeedback, value: o.feedback[a.feedback], step: 'feedback' },
   ];

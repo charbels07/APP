@@ -151,8 +151,8 @@ const results = [];
       const x = p.getByRole('button', { name: /^(close|Close)$/ }).first(); if (await x.count()) await x.click();
     });
     await step('18f-characters', async () => {
-      await btn(L.settings).click(); await p.waitForTimeout(500); await p.getByRole('button', { name: /^Words and pictures/ }).first().click(); await p.waitForTimeout(300);
-      await btn('Characters').click(); await p.waitForTimeout(500); await scan('18f-characters');
+      await btn(L.settings).click(); await p.waitForTimeout(500); await btn('Personalisation').click(); await p.waitForTimeout(300);
+      await btn('Character appearance').click(); await p.waitForTimeout(500); await scan('18f-characters');
       await btn('New character').click(); await p.waitForTimeout(500); await scan('18g-new-character');
       await btn('Save').click(); await p.waitForTimeout(400); await scan('18h-character-scope');
       await p.getByRole('button', { name: 'Back', exact: true }).first().click(); await p.waitForTimeout(400);

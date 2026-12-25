@@ -9,12 +9,14 @@
  *   language. Only the part both changed keeps the other person's version.
  * - The list of activity boards is merged as a list: two people each adding a board both find it.
  * - Demonstrations and the bin are merged entry by entry.
+ * - The characters of the pictograms are merged one by one (`mergeDalt`): two parents each adding one find both.
  * - Everything else as before: a place that someone else changed keeps their version.
  *
  * What was not kept is returned (`dropped`): the board names it to the person.
  * Core cells never move here: a core change either applies exactly as made or is dropped.
  */
-import type { Profile } from '../model/types';
+import type { DaltSettings, Profile } from '../model/types';
+import { mergeDalt } from './dalt';
 import { getAt, same, setAt, stable, type Op } from './profileDiff';
 
 export interface Merged {
@@ -203,6 +205,12 @@ export function mergeOps(theirs: Profile, ours: Op[]): Merged {
   // 4. Everything else, one place at a time.
   for (const op of rest) {
     const state = fits(p, op);
+    if (state === 'taken' && op.path[0] === 'setting' && op.path[1] === 'dalt') {
+      const { value, lost } = mergeDalt(op.before as DaltSettings, op.after as DaltSettings, getAt(p, op.path) as DaltSettings);
+      setAt(p, op.path, value);
+      (lost ? dropped : applied).push(op);
+      continue;
+    }
     if (state === 'taken') {
       dropped.push(op);
       continue;

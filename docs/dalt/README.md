@@ -17,12 +17,18 @@
 - `inventaire-avant.json` : le vocabulaire, les tableaux et les images d’avant l’intégration.
 - `../../pictograms/dalt/word-map.json` : les correspondances (confirmé / à vérifier / absent), source des images par défaut.
 
+- `PERSONNAGES.md` : la personnalisation des personnages, ce qu’elle change, ce qui manque encore à la pictothèque.
+- `compatibilite-personnages.csv` : l’état de chacun des dessins (compatible, rôle, à adapter…), refait par `npm run report:dalt`.
+
 ## Ajouter un lot
 
 1. `npm run build:dalt -- --kit "<dossier>"` (un niveau du kit) ou `-- --add "<dossier>"` (un ajout : `ajout-78.json`). Le refaire ne change rien.
 2. Dans `word-map.json`, passer les mots concernés à `confirmed` avec leur dessin, après relecture.
 3. `npm run build:dalt`, puis `npm run typecheck` et `npm test`. Un identifiant déjà présent est refusé : pas de doublon.
    Les cases gardent leur identifiant de mot et de dessin : rien ne bouge.
+
+4. `npm run report:dalt` : les nouveaux dessins qui montrent une personne suivent le personnage sans rien faire d’autre. Une image d’un
+   seul calque qui montre une partie d’une personne s’ajoute à `pictograms/dalt/to-adapt.json`.
 
 ## Revenir en arrière
 

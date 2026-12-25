@@ -1,9 +1,69 @@
 /** Draws a Dālt picture: a person as SVG (made on the device), an object from the offline packs. */
 import { DALT_PACKS } from '../data/daltLibrary';
-import { drawSVG } from '../dalt/kit/characters';
+import { avatar, drawSVG } from '../dalt/kit/characters';
 import { daltArt, daltPicture, encodeLook, LOOK_CHOICES, LOOK_FIELDS, type Avatar, type DaltPicture, type LookColor, type LookField } from './dalt';
 import { base64ToBytes, bytesToBase64 } from './base64';
 import { bytesToImageUri, readAssetText } from './platform';
+
+/**
+ * Drawings with two people where the kit draws both with the same character: which part of the
+ * drawing is the other person. (Elsewhere the kit already gives them hair and clothes of their own.)
+ * Checked by dalt.test.ts, for the lots to come too.
+ */
+export const COMPANIONS: Record<string, number> = {
+  'n09.follow.person': 0,
+  'n11.help.wheelchair.person': 0,
+  'n15.approach.person.person': 1,
+  'n15.distance.person.person': 1,
+  'n17.train.person': 4,
+  'n21.together.person': 1,
+  'n24.take.child.person': 1,
+  'n27.carer.person': 0,
+  'n27.ignore.person': 0,
+  'n33.auxiliaire.person': 3,
+};
+const COMPANION_CLOTHES = '#ff9826';
+/** The other person beside a character: nothing of what makes the character recognisable (scarf, glasses, beard, haircut). */
+function companionOf(a: Avatar): Avatar {
+  return avatar({
+    age: a.age === 'senior' ? 'adult' : a.age,
+    hairStyle: a.hairStyle === 'short' && a.headwear === 'none' ? 'side' : 'short',
+    colors: { skin: a.colors.skin, hair: a.age === 'senior' ? '#583637' : a.colors.hair, pants: a.colors.pants, clothes: a.colors.clothes === COMPANION_CLOTHES ? '#1487e7' : COMPANION_CLOTHES },
+  });
+}
+
+/** The parts of a drawing, one after the other: what is around them, and each part's text. */
+function layers(svg: string): { before: string; parts: string[]; after: string } {
+  // <g data-part="action"><g data-part="position" …> … the parts … </g></g></svg>
+  const from = svg.indexOf('>', svg.indexOf('<g', svg.indexOf('data-part="action"'))) + 1;
+  const parts: string[] = [];
+  let depth = 0;
+  let start = from;
+  const tag = /<(\/?)[a-zA-Z]+[^>]*?(\/?)>/g;
+  tag.lastIndex = from;
+  for (let m = tag.exec(svg); m; m = tag.exec(svg)) {
+    if (m[1]) depth--;
+    else if (!m[2]) depth++;
+    if (depth < 0) break;
+    if (depth === 0) {
+      parts.push(svg.slice(start, tag.lastIndex));
+      start = tag.lastIndex;
+    }
+  }
+  return { before: svg.slice(0, from), parts, after: svg.slice(start) };
+}
+
+/** A drawing with a chosen character: the other person of the scene keeps a look of their own. */
+export function drawWith(artId: string, a: Avatar, instance: string): string {
+  const name = daltArt(artId)?.name ?? artId;
+  const svg = drawSVG(name, a, '', instance);
+  const at = COMPANIONS[artId];
+  if (at === undefined) return svg;
+  const mine = layers(svg);
+  const theirs = layers(drawSVG(name, companionOf(a), '', instance));
+  mine.parts[at] = theirs.parts[at];
+  return mine.before + mine.parts.join('') + mine.after;
+}
 
 const svgs = new Map<string, string>();
 const MAX_SVG = 600;
@@ -15,7 +75,8 @@ export function daltSvg(pic: Extract<DaltPicture, { kind: 'svg' }>, look = ''): 
   let svg = svgs.get(key);
   if (!svg) {
     // The name of the drawing is not said twice: the card has its own label.
-    svg = drawSVG(daltArt(pic.id)?.name ?? pic.id, pic.avatar, '', `d${++seq}`).replace(/<title>[^<]*<\/title>/, '').replace(' role="img"', '');
+    const instance = `d${++seq}`;
+    svg = (pic.avatar && look.startsWith('c') ? drawWith(pic.id, pic.avatar, instance) : drawSVG(daltArt(pic.id)?.name ?? pic.id, pic.avatar, '', instance)).replace(/<title>[^<]*<\/title>/, '').replace(' role="img"', '');
     if (svgs.size >= MAX_SVG) svgs.delete(svgs.keys().next().value!);
     svgs.set(key, svg);
   }

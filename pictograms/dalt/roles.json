@@ -246,7 +246,10 @@
   "n40.apiculteur",
   "n40.bucheron",
   "she",
-  "you.plural"
+  "you.plural",
+  "n41.attendant",
+  "n41.bride",
+  "n41.fatherchristmas"
  ],
  "presets": {
   "n07.grandma.person": "senior",

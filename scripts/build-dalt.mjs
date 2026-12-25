@@ -3,10 +3,13 @@
  * `assets/` and `src/`), and writes what the app ships.
  *
  *   npm run build:dalt -- --kit "/path/to/the/unzipped/kit"     (a folder of lots, or one lot)
+ *   npm run build:dalt -- --add "/path/to/Dalt-CAA-Ajout-78"    (an addition: `ajout-78.json`, `complements-svg.json`, `moteur/`)
  *   npm run build:dalt                                          (only rebuilds the tables)
  *
  * Lots are kept one by one (`pictograms/dalt/lots/<packId>.json`): a later lot is added to those
- * already here, by its `packId`. A lot already here is left alone; one that comes back changed is
+ * already here, by its `packId`. An addition becomes a lot of its own, with only what is missing: the SVG copies of
+ * drawings already here are left out (same drawings, 79 MB instead of the 30 MB of images).
+ * A lot already here is left alone; one that comes back changed is
  * refused unless `--replace` is given. A word or a drawing that two lots share stops the build.
  *
  * Output:
@@ -42,19 +45,55 @@ const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, 'u
 const packsFile = join(store, 'packs.json');
 /** packId → where each image is in its pack: { files, items: { artId: [file, offset, length] }, originals: {…} } */
 const packs = readJson(packsFile, {});
-const kit = arg('--kit');
+/** An addition of the owner's → a lot in the same format, without what the lots here already have. */
+function additionToLot(dir) {
+  const add = readJson(join(dir, 'ajout-78.json'));
+  const more = readJson(join(dir, 'complements-svg.json'), { assets: [], liens: [] });
+  if (!add) throw new Error(`No ajout-78.json in ${dir}`);
+  const id = `dalt.add.${parseInt(add.assets.reduce((n, a) => Math.max(n, /^n(\d+)\./.exec(a.id)?.[1] ?? 0), 0), 10)}`;
+  const others = readdirSync(lotsDir).filter((f) => f.endsWith('.json') && f !== `${id}.json`).map((f) => readJson(join(lotsDir, f)));
+  const arts = new Set(others.flatMap((l) => (l.assets ?? []).map((a) => a.id)));
+  const known = new Map(others.flatMap((l) => (l.concepts ?? []).map((c) => [c.id, c])));
+  const langs = ['fr', 'en', 'ar', 'ar-LB'];
+  const none = () => Object.fromEntries(langs.map((l) => [l, []]));
+  const uniq = (list) => [...new Set(list)];
+  const concepts = [];
+  const extend = [];
+  const had = new Set();
+  const take = (c, label) => {
+    had.add(c.id);
+    const old = known.get(c.id);
+    const words = Object.fromEntries(langs.map((l) => [l, uniq([label[l], c.label[l], ...(c.terms?.[l] ?? [])]).filter((w) => w !== (old ?? { label }).label[l])]));
+    if (!old) return concepts.push({ id: c.id, label, speech: c.appLabel || !c.speech ? label : c.speech, terms: words, related: c.related ?? none(), category: c.category ?? 'core', ...(c.usage ? { usage: c.usage } : {}), variants: c.variants, status: c.status ?? 'draft' });
+    const variants = c.variants.filter((v) => !old.variants.includes(v));
+    const terms = Object.fromEntries(langs.map((l) => [l, words[l].filter((w) => !old.terms[l].includes(w))]).filter(([, list]) => list.length));
+    if (variants.length || Object.keys(terms).length) extend.push({ id: c.id, ...(variants.length ? { variants } : {}), terms });
+  };
+  // The word as the app says it (« encore », not « plus »): the other one stays findable.
+  for (const c of add.concepts) take(c, c.appLabel ?? c.label);
+  // The words of the pilot lot, never delivered alone: their drawings and four languages are here. The first drawing is a general one.
+  const byId = new Map([...add.assets, ...more.assets].map((a) => [a.id, a]));
+  for (const c of more.liens) if (!had.has(c.conceptId) && !known.has(c.conceptId)) take({ id: c.conceptId, label: c.label, variants: c.variants, ...(byId.get(c.variants[0])?.scope === 'general' ? {} : {}) }, c.label);
+  for (const c of concepts) if (byId.get(c.variants[0])?.scope !== 'general') c.specific = true;
+  const used = new Set([...concepts, ...extend].flatMap((c) => c.variants ?? []));
+  const assets = [...byId.values()].filter((a) => used.has(a.id) && !arts.has(a.id));
+  return { schemaVersion: 1, version: `${id.split('.').pop()}.0.0`, packId: id, languages: langs, concepts, ...(extend.length ? { extend } : {}), assets };
+}
+const kit = arg('--kit') ?? arg('--add');
 if (kit) {
   const base = resolve(kit);
-  const folders = existsSync(join(base, 'catalog.json'))
+  const adding = process.argv.includes('--add');
+  const folders = adding || existsSync(join(base, 'catalog.json'))
     ? [base]
     : readdirSync(base).sort().map((d) => join(base, d)).filter((d) => existsSync(join(d, 'catalog.json')));
   if (!folders.length) throw new Error(`No lot (catalog.json) in ${base}`);
   let newest;
   for (const dir of folders) {
-    const lot = JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'));
+    const lot = adding ? additionToLot(dir) : JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'));
+    const src = adding ? 'moteur' : 'src';
     const id = lot.packId ?? `dalt.${lot.version ?? 'base'}`;
     if (!/^[a-z0-9.-]+$/.test(id)) throw new Error(`Unexpected lot name: ${id}`);
-    if (existsSync(join(dir, 'src/characters.js')) && (!newest || parseFloat(lot.version) > parseFloat(newest.version))) newest = { dir, version: lot.version };
+    if (existsSync(join(dir, src, 'characters.js')) && (!newest || parseFloat(lot.version) > parseFloat(newest.version))) newest = { dir: join(dir, src), version: lot.version };
     const text = JSON.stringify(lot);
     const file = join(lotsDir, `${id}.json`);
     if (existsSync(file)) {
@@ -89,7 +128,7 @@ if (kit) {
   // The newest lot's code draws every earlier character too (checked below).
   const mark = readJson(join(store, 'kit-version.json'), { version: '0' });
   if (newest && (parseFloat(newest.version) > parseFloat(mark.version) || replace)) {
-    for (const f of ['search.js', 'search.d.ts', 'characters.js', 'characters.d.ts']) writeFileSync(join(vendored, f), readFileSync(join(newest.dir, 'src', f)));
+    for (const f of ['search.js', 'search.d.ts', 'characters.js', 'characters.d.ts']) writeFileSync(join(vendored, f), readFileSync(join(newest.dir, f)));
     writeFileSync(join(store, 'kit-version.json'), JSON.stringify({ version: newest.version }) + '\n');
   }
   writeFileSync(packsFile, JSON.stringify(packs) + '\n');
@@ -145,23 +184,38 @@ const place = (a, where) => {
   starterAt += length;
   return [0, starterAt - length, length].join(',');
 };
+// « want.girl » and « want.neutral », « eat.coils » and « n41.eat.neutral »: the same drawing with and without a person.
+const twins = new Map();
+const drawnAs = (a) => (a.vector ?? a.id).replace(/\.neutral$/, '');
+for (const c of db.concepts) {
+  const of = c.variants.map((v) => byArt.get(v));
+  const bare = of.filter((a) => a.style === 'neutral');
+  for (const a of of) {
+    if (a.style !== 'person' || !a.character || twins.has(a.id) || (/\.person$/.test(a.id) && byArt.has(a.id.replace(/person$/, 'neutral')))) continue;
+    const n = bare.find((b) => b.id === a.twin) ?? bare.find((b) => drawnAs(b) === a.character.pose) ?? (a.scope === 'general' ? bare.find((b) => b.scope === 'general') : undefined);
+    if (!n) continue;
+    twins.set(a.id, n.id);
+    if (!twins.has(n.id)) twins.set(n.id, a.id);
+  }
+}
 const lines = [];
 for (const a of db.assets) {
   let how = '';
   let preset = '';
+  let name = a.id;
   if (a.vector) {
-    if (a.vector !== a.id) throw new Error(`${a.id}: unexpected vector name`);
-    drawSVG(a.vector, undefined, '', 'x');
+    name = a.vector;
+    drawSVG(name, undefined, '', 'x');
   } else if (a.character) {
     preset = roles.presets[a.id] ?? a.character.preset ?? presetForArt(a.id);
     if (!presetIds.includes(preset)) throw new Error(`${a.id}: unknown character ${preset}`);
     // `.person` is always said: a pose whose own name ends in « person » (n15.approach.person) is
     // read wrongly without it.
-    drawSVG(a.id.endsWith('.person') ? `${a.character.pose}.person` : a.character.pose, presets[preset], '', 'x');
-    if (`${a.character.pose}.person` !== a.id && a.character.pose !== a.id) throw new Error(`${a.id}: unexpected pose ${a.character.pose}`);
+    if (a.character.pose !== a.id) name = `${a.character.pose}.person`;
+    drawSVG(name, presets[preset], '', 'x');
   } else how = place(a, 'items');
-  // id | style (+ « r »: a role, « x »: an example in a situation) | character or image | original image
-  lines.push([a.id, STYLE[a.style] + (roleArts.has(a.id) ? 'r' : '') + (a.scope === 'context' ? 'x' : ''), preset || how, a.original ? place(a, 'originals') : ''].join('|').replace(/\|+$/, ''));
+  // id | style (+ « r »: a role, « x »: an example in a situation) | character or image | original image | its name for the kit's code, when another | its version with / without a person, when the names do not say it
+  lines.push([a.id, STYLE[a.style] + (roleArts.has(a.id) ? 'r' : '') + (a.scope === 'context' ? 'x' : ''), preset || how, a.original ? place(a, 'originals') : '', name === a.id ? '' : name, twins.get(a.id) ?? ''].join('|').replace(/\|+$/, ''));
 }
 writeFileSync(join(out, 'starter.pack'), Buffer.concat(starter).toString('base64'));
 

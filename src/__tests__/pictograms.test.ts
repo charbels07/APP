@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { BUILTIN_CONCEPTS } from '../data/concepts';
+import { DALT_WORDS } from '../data/daltWords';
 import { createDefaultProfile } from '../data/defaults';
 import { PICTO_LIBRARIES, PICTO_LICENSE_TEXTS, PICTO_TOTAL } from '../data/pictoLibraries';
 import { SYMBOL_DEFAULTS } from '../data/symbolMap';
@@ -132,7 +133,7 @@ describe('profiles saved with the former pictograms', () => {
     expect(p.settings.symbolSet).toBe('pictos');
     expect(p.overrides.apple).toEqual({ labels: { fr: 'pomme verte' } });
     expect(p.overrides.dog.symbol).toEqual({ kind: 'media', name: 'rex.jpg' });
-    expect(symbolOf(p, 'apple')).toEqual({ kind: 'picto', key: SYMBOL_DEFAULTS.apple });
+    expect(symbolOf(p, 'apple')).toEqual({ kind: 'picto', key: `dalt/${DALT_WORDS.apple}` });
   });
 
   it('leave the emoji choice alone', () => {

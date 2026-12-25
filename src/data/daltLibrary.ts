@@ -89,4 +89,6 @@ export const DALT_PACKS: number[] = [
   require('../../assets/dalt/dalt.words.40_0.pack'),
   require('../../assets/dalt/dalt.words.40_1.pack'),
   require('../../assets/dalt/dalt.words.40_2.pack'),
+  require('../../assets/dalt/dalt.add.42_0.pack'),
+  require('../../assets/dalt/dalt.add.42_1.pack'),
 ];

@@ -1,7 +1,7 @@
 /** Draws a Dālt picture: a person as SVG (made on the device), an object from the offline packs. */
 import { DALT_PACKS } from '../data/daltLibrary';
 import { drawSVG } from '../dalt/kit/characters';
-import { daltPicture, encodeLook, LOOK_CHOICES, LOOK_FIELDS, type Avatar, type DaltPicture, type LookColor, type LookField } from './dalt';
+import { daltArt, daltPicture, encodeLook, LOOK_CHOICES, LOOK_FIELDS, type Avatar, type DaltPicture, type LookColor, type LookField } from './dalt';
 import { base64ToBytes, bytesToBase64 } from './base64';
 import { bytesToImageUri, readAssetText } from './platform';
 
@@ -15,7 +15,7 @@ export function daltSvg(pic: Extract<DaltPicture, { kind: 'svg' }>, look = ''): 
   let svg = svgs.get(key);
   if (!svg) {
     // The name of the drawing is not said twice: the card has its own label.
-    svg = drawSVG(pic.id, pic.avatar, '', `d${++seq}`).replace(/<title>[^<]*<\/title>/, '').replace(' role="img"', '');
+    svg = drawSVG(daltArt(pic.id)?.name ?? pic.id, pic.avatar, '', `d${++seq}`).replace(/<title>[^<]*<\/title>/, '').replace(' role="img"', '');
     if (svgs.size >= MAX_SVG) svgs.delete(svgs.keys().next().value!);
     svgs.set(key, svg);
   }
@@ -70,7 +70,7 @@ export function hiddenParts(artId: string, a: Avatar): (LookField | LookColor)[]
   const key = `${artId} ${encodeLook(a)}`;
   const had = shown.get(key);
   if (had) return had;
-  const draw = (x: Avatar) => drawSVG(artId, x, '', 'q');
+  const draw = (x: Avatar) => drawSVG(daltArt(artId)?.name ?? artId, x, '', 'q');
   const now = draw(a);
   // The other values of a setting are tried until one changes the drawing.
   const fields = LOOK_FIELDS.filter((k) => (LOOK_CHOICES[k] as readonly string[]).every((v) => draw({ ...a, [k]: v } as Avatar) === now));

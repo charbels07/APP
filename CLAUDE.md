@@ -60,7 +60,7 @@
   (`assets/symbols/`, `src/data/symbolMap.ts`; choices by hand in `pictograms/default-overrides.json`).
 - Dālt pictograms (owner's request, December 2026; `docs/dalt/README.md`): the owner's own drawings, first everywhere, before the
   libraries. `npm run build:dalt` rebuilds `assets/dalt/`, `src/data/dalt*.ts` from `pictograms/dalt/` (lots as delivered,
-  `src/dalt/kit/` unmodified, statuses kept). `word-map.json` says which word has which drawing: only `confirmed` ones are used by
+  `src/dalt/kit/` unmodified, statuses kept; `-- --kit <folder>` for a level, `-- --add <folder>` for an addition like `Dalt-CAA-Ajout-78`). `word-map.json` says which word has which drawing: only `confirmed` ones are used by
   default; never put a neighbouring meaning on a card by itself (`daltSure`, `ownForm`), a word without a drawing keeps its former
   picture. An earlier profile takes them by itself (`migrate`, owner's decision, 25 December 2026: testers only); photos and
   pictures chosen by hand stay, and a family that put the former pictures back (`undoDalt`, `std: false`) keeps them (`SwitchPanel` offers them again).

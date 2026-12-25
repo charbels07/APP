@@ -185,6 +185,7 @@ export function createIndex(db, {approvedOnly=false}={}) {
     }
   }
   const lexicon=Array.from(posting.keys()).sort();
+  const nativeLabels=new Map(languages.map(lang=>[lang,new Set(entries.map(entry=>normalize(entry.c.label[lang])))]));
 
   function candidates(q) {
     const lists=[];
@@ -230,6 +231,8 @@ export function createIndex(db, {approvedOnly=false}={}) {
     const results=[];
     for(const i of (raw ? indices : entries.keys())) {
       const {c,choices,main}=entries[i];
+      if(options.messages===false && (c.usage==='message'||c.legacyMessage))continue;
+      if(options.shortcuts===false && ['folder','navigation','app'].includes(c.usage))continue;
       if(options.category && options.category!=='all' && c.category!==options.category)continue;
       const variants=choices.filter(a=>(chosenStyle==='all'||chosenStyle===a.style) &&
         (options.contexts!==false || a.scope==='general'));
@@ -245,7 +248,8 @@ export function createIndex(db, {approvedOnly=false}={}) {
             // Conserver la recherche sans accent tout en distinguant « ou » de « où ».
             const exactOu=raw==='ou' && f.accent===ouForm;
             const exactDrawing=c.wordOnly&&variant?.scope==='context'&&f.raw===q.raw;
-            const value=weight+((q.lang===locale||chosenLang==='fr')&&q.lang==='fr'&&raw!=='ou'&&f.original.toLowerCase()===spelling.toLowerCase()?3:0)+(variant?.localWord?.[q.lang]&&f.raw===q.raw?(f.localized?23:25):0)+(exactDrawing?6:0)+(q.lang===locale?2:0)+objectMatch+(exactOu?5:0)+(q.lang.startsWith('ar')&&f.original===spelling?4:0);
+            const appExact=!variant && c.appLabel && raw===normalize(c.appLabel[q.lang]) && f.raw===raw && ((chosenLang||locale)===q.lang || (!chosenLang&&!nativeLabels.get(locale).has(raw)));
+            const value=weight+(appExact?25:0)+((q.lang===locale||chosenLang==='fr')&&q.lang==='fr'&&raw!=='ou'&&f.original.toLowerCase()===spelling.toLowerCase()?3:0)+(variant?.localWord?.[q.lang]&&f.raw===q.raw?(f.localized?23:25):0)+(exactDrawing?6:0)+(q.lang===locale?2:0)+objectMatch+(exactOu?5:0)+(q.lang.startsWith('ar')&&f.original===spelling?4:0);
             if(value>score) {score=value;matchedBy=f.type;matchLocale=q.lang;selected=variant}
           }
         };
@@ -256,7 +260,8 @@ export function createIndex(db, {approvedOnly=false}={}) {
       }
       if(raw&&!score)continue;
       const pick=selected || variants.find(a=>a.scope==='general') || variants[0];
-      results.push({id:c.id,category:c.category,label:pick.localWord?.[locale]??c.label[locale],speech:pick.localWord?.[locale]??c.speech[locale],
+      const forme=c.appLabel && matchLocale && raw===normalize(c.appLabel[matchLocale]) ? c.appLabel[locale]:null;
+      results.push({id:c.id,category:c.category,label:pick.localWord?.[locale]??forme??c.label[locale],speech:pick.localWord?.[locale]??forme??c.speech[locale],
         locale,matchLocale,matchedBy,score,variants,choice:pick,priority:i});
       if(!raw && results.length>=limit+start)break;
     }

@@ -39,6 +39,10 @@ export interface DaltArt {
   preset?: string;
   /** An image: pack, offset, length. */
   image?: [number, number, number];
+  /** Its name for the kit's drawing code, when it is not its id. */
+  name?: string;
+  /** The same drawing without (or with) a person, when the names do not say it. */
+  twin?: string;
   /** The first drawing of this action, an image. */
   original?: [number, number, number];
 }
@@ -67,6 +71,8 @@ export function daltArt(id: string): DaltArt | undefined {
     context: f[1].includes('x'),
     ...(style === 'person' ? { preset: f[2] } : f[2] ? { image: placeOf(f[2]) } : {}),
     ...(f[3] ? { original: placeOf(f[3]) } : {}),
+    ...(f[4] ? { name: f[4] } : {}),
+    ...(f[5] ? { twin: f[5] } : {}),
   };
   arts.set(id, out);
   return out;
@@ -81,14 +87,14 @@ export const daltArtOfKey = (key: string): DaltArt | undefined => (isDaltKey(key
 
 const swap = (id: string, to: 'person' | 'neutral') => (/\.(person|neutral)$/.test(id) ? id.replace(/(person|neutral)$/, to) : undefined);
 /** The same drawing with a person (what a word keeps, so that it can follow the character). */
-export function withPerson(id: string): string {
-  const p = swap(id, 'person');
-  return p && daltArt(p) ? p : id;
-}
-export function withoutPerson(id: string): string {
-  const n = swap(id, 'neutral');
-  return n && daltArt(n) ? n : id;
-}
+export const withPerson = (id: string): string => other(id, 'person');
+const other = (id: string, to: 'person' | 'neutral'): string => {
+  const named = swap(id, to);
+  if (named && daltArt(named)?.style === to) return named;
+  const twin = daltArt(id)?.twin;
+  return twin && daltArt(twin)?.style === to ? twin : id;
+};
+export const withoutPerson = (id: string): string => other(id, 'neutral');
 /** A person whose look can change (the drawing itself, or its version with a person). */
 export const canChangeLook = (id: string): boolean => daltArt(withPerson(id))?.style === 'person';
 
@@ -316,6 +322,18 @@ export function withoutCharacters(p: Profile): void {
   if (d) p.settings.dalt = { ...(d.std !== undefined ? { std: d.std } : {}), ...(d.keep ? { keep: d.keep } : {}) };
   eachPlace(p, (place) => stripPic(place));
   for (const o of Object.values(p.overrides)) if (o?.symbol) o.symbol = plainPicture(o.symbol);
+}
+
+/** Of these drawings, one of each as the profile shows them: « boire » with seven people is one drawing once they are all the child. */
+export function distinctFor(settings: Pick<Settings, 'dalt'>, ids: string[]): string[] {
+  const seen = new Set<string>();
+  return ids.filter((id) => {
+    const art = daltArt(id);
+    const pic = art && daltPicture(daltKey(id), followed(art, profileLook(settings)));
+    if (!pic) return false;
+    const as = pic.kind === 'image' ? `${pic.id}${pic.original ? '-o' : ''}` : `${daltArt(pic.id)?.name ?? pic.id} ${pic.avatar ? encodeLook(pic.avatar) : ''}`;
+    return !seen.has(as) && !!seen.add(as);
+  });
 }
 
 /** A word's picture without a person's own look (the neutral version may stay). */

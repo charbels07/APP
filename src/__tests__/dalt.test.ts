@@ -4,10 +4,10 @@ import { DALT_WORDS } from '../data/daltWords';
 import { drawSVG } from '../dalt/kit/characters';
 import { asReceived } from '../lib/backupFile';
 import {
-  applyLook, countFollowing, countWith, daltArt, daltArtIds, daltKey, daltPicture, daltSymbol, decodeLook, encodeLook, NEUTRAL, ORIGINAL, PRESET_IDS, presetAvatar,
+  applyLook, countFollowing, countWith, daltArt, daltArtIds, daltKey, daltPicture, daltSymbol, decodeLook, distinctFor, encodeLook, NEUTRAL, ORIGINAL, PRESET_IDS, presetAvatar, withPerson,
   profileLook, removeCharacter, replaceable, saveCharacter, undoDalt, useDaltFor,
 } from '../lib/dalt';
-import { hiddenParts } from '../lib/daltDraw';
+import { daltSvg, hiddenParts } from '../lib/daltDraw';
 import { label, symbolOf, wordPicture } from '../lib/lexicon';
 import { applyAnswers, emptyAnswers } from '../lib/onboarding';
 import { migrate } from '../lib/storage';
@@ -37,8 +37,8 @@ describe('looks', () => {
   it('every word of the app names a drawing of the library, and every person can be drawn with every model', () => {
     for (const art of Object.values(DALT_WORDS)) expect(daltPicture(daltKey(art))).toBeDefined();
     const people = [...new Set(Object.values(DALT_WORDS).map((x) => x.split('@')[0]))].filter((x) => daltArt(x)?.style === 'person');
-    for (const id of PRESET_IDS) for (const art of people) expect(drawSVG(art, presetAvatar(id))).toMatch(/^<svg/);
-    expect(daltArtIds()).toHaveLength(6580);
+    for (const id of PRESET_IDS) for (const art of people) expect(drawSVG(daltArt(art)!.name ?? art, presetAvatar(id))).toMatch(/^<svg/);
+    expect(daltArtIds()).toHaveLength(6820);
   });
 
   it('says what a drawing cannot show', () => {
@@ -52,9 +52,28 @@ describe('a new board', () => {
   const p = createDefaultProfile();
   it('uses the Dālt drawings for the words checked, and keeps the former picture of the others', () => {
     expect(keyOf(symbolOf(p, 'play'))).toBe('dalt/play.person');
-    // The pilot part of the kit (« eau », « boire »…) was not delivered: never a neighbour instead.
-    expect(DALT_WORDS.drink).toBeUndefined();
-    expect(keyOf(symbolOf(p, 'drink'))).not.toMatch(/^dalt/);
+    // A word the family asked to keep has its former picture.
+    const q = clone(p);
+    q.settings.dalt = { std: true, keep: ['drink'] };
+    expect(keyOf(symbolOf(q, 'drink'))).not.toMatch(/^dalt/);
+  });
+  it('« eat » and « drink »: seven people and the neutral version, all following the character', () => {
+    for (const w of ['eat', 'drink']) {
+      expect(daltPicture(daltKey(`${w}.coils`), NEUTRAL)).toEqual({ kind: 'svg', id: `n41.${w}.neutral` });
+      expect(withPerson(`n41.${w}.neutral`)).toMatch(new RegExp(`^${w}\\.`));
+      const svgs = ['original', 'coils', 'ponytail', 'hijab', 'glasses', 'ghutra', 'waves'].map((k) => daltSvg(daltPicture(daltKey(`${w}.${k}`)) as never, k));
+      expect(new Set(svgs.map((x) => x.replace(/\bd\d+/g, 'd'))).size).toBe(7);
+      const seven = ['original', 'coils', 'ponytail', 'hijab', 'glasses', 'ghutra', 'waves'].map((k) => `${w}.${k}`);
+      const q = clone(p);
+      expect(distinctFor(q.settings, seven)).toEqual(seven);
+      applyLook(q, MUM, undefined, 'linked', wordPicture);
+      expect(distinctFor(q.settings, [...seven, `n41.${w}.neutral`])).toEqual([seven[0], `n41.${w}.neutral`]);
+      expect(lookOf(symbolOf(q, w))).toBe(MUM);
+    }
+    for (const id of daltArtIds()) {
+      const a = daltArt(id)!;
+      if (a.twin) expect([daltArt(a.twin)!.style, a.style].sort()).toEqual(['neutral', 'person']);
+    }
   });
   it('a word that names someone never takes the character by itself', () => {
     const q = clone(p);

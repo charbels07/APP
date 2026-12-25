@@ -45,6 +45,11 @@ export function CardPicture({ board, index }: { board: string; index: number }) 
   // A drawing that is another word in one of the languages (خال / عمّ) belongs to the word, not to one card.
   // The neutral twin of a drawing with a person is already offered above, as « Neutral version ».
   const variants = dalt ? daltVariants(dalt, base.id).filter((a) => a.id === base.id || (!a.localWord && !(a.style === 'neutral' && withPerson(a.id) !== a.id))) : [];
+  // The same gesture drawn with several people (« manger »: scarf, ghutra, glasses…): each is shown, and kept, as that person.
+  const model = (id: string) => {
+    const pose = daltArt(id)?.name;
+    return !!pose && daltArt(id)!.style === 'person' && variants.some((v) => v.id !== id && daltArt(v.id)?.name === pose);
+  };
   const set = (pic: CellPic | undefined) =>
     app.update((p) => {
       const c = p.boards[board]?.cells[index];
@@ -101,18 +106,19 @@ export function CardPicture({ board, index }: { board: string; index: number }) 
           <Text style={[s.label, side]}>{t.drawings}</Text>
           <View style={wrap} accessibilityRole="radiogroup" accessibilityLabel={t.drawings}>
             {variants.map((a) => {
-              const on = shown.id === a.id;
+              const one = model(a.id);
+              const on = shown.id === a.id && (!one || look === ORIGINAL);
               const name = a.caption[ui];
               return (
                 <Pressable
                   key={a.id}
-                  onPress={() => set(a.id === base.id ? undefined : { art: a.id, fixed: true, ...(cell.pic?.fixed && cell.pic.look && daltArt(a.id)?.style === 'person' ? { look: cell.pic.look, ...(cell.pic.who ? { who: cell.pic.who } : {}) } : {}) })}
+                  onPress={() => set(one ? { art: a.id, look: ORIGINAL, fixed: true } : a.id === base.id ? undefined : { art: a.id, fixed: true, ...(cell.pic?.fixed && cell.pic.look && daltArt(a.id)?.style === 'person' ? { look: cell.pic.look, ...(cell.pic.who ? { who: cell.pic.who } : {}) } : {}) })}
                   accessibilityRole="radio"
                   accessibilityLabel={name}
                   {...checked(on)}
                   style={({ pressed }) => [s.item, on && s.itemOn, pressed && { opacity: 0.7 }]}
                 >
-                  <SymbolView symbol={symbolOf(profile, cell.concept, { art: a.id, fixed: true })} size={68} />
+                  <SymbolView symbol={symbolOf(profile, cell.concept, { art: a.id, fixed: true, ...(one ? { look: ORIGINAL } : {}) })} size={68} />
                   <Text style={s.name} numberOfLines={2}>{name}</Text>
                 </Pressable>
               );

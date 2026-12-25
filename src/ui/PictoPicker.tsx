@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { PICTO_LIBRARIES } from '../data/pictoLibraries';
-import { daltKey, daltSymbol, isDaltKey } from '../lib/dalt';
+import { daltArt, daltKey, daltSymbol, distinctFor, isDaltKey } from '../lib/dalt';
 import { daltExact, daltSure, daltIndexNow, daltItem, searchDalt, shownArt, type DaltFilter, type DaltHit } from '../lib/daltSearch';
 import { loadPictoLibrary, pictoImageUri, pictoKeyNow } from '../lib/pictoLibrary';
 import { daltStrings } from '../i18n/dalt';
@@ -203,6 +203,10 @@ export function PictoSearch({
   const anyAuto = !!lib && ids.some((id) => (lib.byId.get(id)?.[8] ?? 0) & ((l === 'fr' ? PICTO_FR_AUTO : l === 'ar' ? PICTO_AR_AUTO : 0) | PICTO_AMBIGUOUS));
 
   const ui = app.profile.settings.uiLang;
+  const variantsOf = (h: DaltHit) => {
+    const kept = new Set(distinctFor(app.profile.settings, h.variants.map((a) => a.id)));
+    return h.variants.filter((a) => kept.has(a.id));
+  };
   const x = daltStrings(ui);
   const exact = daltExact(hits).length;
   const fits = exact > 0;
@@ -251,15 +255,15 @@ export function PictoSearch({
               return (
                 <View key={h.id} style={{ gap: 4, alignItems: 'center' }}>
                   <PictoThumb id={id} selected={id === selectedId} onPress={() => onPick(id)} caption={h.label} wide />
-                  {h.variants.length > 1 && (
+                  {variantsOf(h).length > 1 && (
                     <Pressable
                       onPress={() => setOpen(open === h.id ? null : h.id)}
                       accessibilityRole="button"
-                      accessibilityLabel={`${open === h.id ? x.hideVariants : x.variants(h.variants.length)}, ${h.label}`}
+                      accessibilityLabel={`${open === h.id ? x.hideVariants : x.variants(variantsOf(h).length)}, ${h.label}`}
                       {...expanded(open === h.id)}
                       style={styles.more}
                     >
-                      <Text style={styles.moreText}>{open === h.id ? x.hideVariants : x.variants(h.variants.length)}</Text>
+                      <Text style={styles.moreText}>{open === h.id ? x.hideVariants : x.variants(variantsOf(h).length)}</Text>
                     </Pressable>
                   )}
                 </View>
@@ -268,9 +272,9 @@ export function PictoSearch({
           </View>
           {opened && (
             <View style={[styles.grid, styles.variants]}>
-              {opened.variants.map((a) => {
+              {variantsOf(opened).map((a) => {
                 const id = lib.byKey.get(daltKey(a.id));
-                return id === undefined ? null : <PictoThumb key={a.id} id={id} selected={id === selectedId} onPress={() => onPick(id)} caption={a.caption[ui]} wide />;
+                return id === undefined ? null : <PictoThumb key={a.id} id={id} selected={id === selectedId} onPress={() => onPick(id)} caption={daltArt(a.id)?.name && opened.variants.length > variantsOf(opened).length ? opened.label : a.caption[ui]} wide />;
               })}
             </View>
           )}

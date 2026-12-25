@@ -45,6 +45,8 @@ describe('ZIP writer (stored files)', () => {
 /** A profile in English and French, with a photo, a recording, a word above the level and an app link. */
 function familyProfile(): Profile {
   const p = createDefaultProfile();
+  // One word keeps a library's picture: its licence is checked below.
+  p.settings.dalt = { std: true, keep: ['want'] };
   p.settings.lang = 'en';
   p.settings.langs = ['en', 'fr'];
   p.settings.arabic = 'none';

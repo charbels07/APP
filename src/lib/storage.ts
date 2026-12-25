@@ -2,6 +2,7 @@
  * Profile format upgrades, and the board saved by older versions of the app.
  * Each child's profile is now kept per child (src/state/profileSync.ts).
  */
+import { TAKEN, takeDaltOnBoards } from './daltFormer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { APPS_FOLDER_SLOT, createDefaultProfile, DEFAULT_SETTINGS } from '../data/defaults';
 import { LANGS, type Board, type Lang, type Profile, type Settings } from '../model/types';
@@ -130,6 +131,11 @@ export function migrate(input: Partial<Profile> | null | undefined): Profile {
   // app's own pictures change: a photo or a picture chosen by hand is an override. A family that put the
   // former pictures back (`std: false`) keeps them.
   if (out.settings.dalt?.std === undefined) out.settings.dalt = { ...out.settings.dalt, std: true };
+  // So do their activities, sequences and folders, once (the owner's decision of the same day).
+  if (out.settings.dalt?.std && !migrations.includes(TAKEN)) {
+    migrations.push(TAKEN);
+    takeDaltOnBoards(out);
+  }
   if (!idOk(out.lastTla)) delete out.lastTla;
   const guide = guideOf(p.guide);
   if (guide) out.guide = guide;

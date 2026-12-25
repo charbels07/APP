@@ -67,6 +67,8 @@ export interface DaltSettings {
   std?: boolean;
   /** The app's own words that keep their former picture all the same. */
   keep?: string[];
+  /** Words of earlier activities and folders that took a Dālt picture: the former one (src/lib/daltFormer.ts). */
+  former?: Record<string, string>;
   /** The look the pictures follow: 'o' (also when undefined) original, 'n' neutral, or a character's. */
   look?: string;
   /** The character it comes from. */

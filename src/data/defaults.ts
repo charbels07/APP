@@ -285,7 +285,7 @@ export function createDefaultProfile(): Profile {
     demos: [],
     weekPlan: {},
     monthPlan: {},
-    migrations: ['apps'],
+    migrations: ['apps', 'daltBoards'],
   };
   // The starter activity boards follow the main board: each kind of word in its own column.
   for (const t of TLAS) Object.assign(profile.boards[t.id], tlaLayout(profile, t.cells.map((c) => c!.concept)));

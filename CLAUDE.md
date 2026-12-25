@@ -62,7 +62,8 @@
   libraries. `npm run build:dalt` rebuilds `assets/dalt/`, `src/data/dalt*.ts` from `pictograms/dalt/` (lots as delivered,
   `src/dalt/kit/` unmodified, statuses kept; `-- --kit <folder>` for a level, `-- --add <folder>` for an addition like `Dalt-CAA-Ajout-78`). `word-map.json` says which word has which drawing: only `confirmed` ones are used by
   default; never put a neighbouring meaning on a card by itself (`daltSure`, `ownForm`), a word without a drawing keeps its former
-  picture. An earlier profile takes them by itself (`migrate`, owner's decision, 25 December 2026: testers only); photos and
+  picture. An earlier profile takes them by itself (`migrate`, owner's decision, 25 December 2026: testers only);
+  so do the words of its activities, sequences and folders, once (`src/lib/daltFormer.ts`: only pictures the app had placed by itself, from a fixed checked list); photos and
   pictures chosen by hand stay, and a family that put the former pictures back (`undoDalt`, `std: false`) keeps them (`SwitchPanel` offers them again).
 - The child's character (`src/lib/dalt.ts`, `src/ui/dalt/`): `settings.dalt` (default look, gallery), `cell.pic` (one card: `fixed` = chosen
   by hand, never changed by the default; without `fixed` = the look kept when a change was for new cards only). A word that names someone

@@ -98,6 +98,7 @@ export function SettingsScreen() {
             <Text style={[ss.saveText, (draft.dirty || leaving) && { color: C.edit }]} accessibilityLiveRegion="polite">
               {leaving ? t.sLeaveAsk : draft.dirty ? t.sUnsaved : t.sSaved}
             </Text>
+            <View style={ss.saveBtns}>
             {leaving ? (
               <Btn
                 small
@@ -109,10 +110,11 @@ export function SettingsScreen() {
                   next();
                 }}
               />
-            ) : (
-              <Btn small label={t.sDiscard} disabled={!draft.dirty} onPress={draft.cancel} />
-            )}
-            <Btn
+            ) : draft.dirty ? (
+              <Btn small label={t.sDiscard} onPress={draft.cancel} />
+            ) : null}
+            {/* Nothing changed: one line, no buttons that do nothing. */}
+            {(draft.dirty || leaving) && <Btn
               small
               kind="primary"
               icon="check"
@@ -124,7 +126,8 @@ export function SettingsScreen() {
                 setLeaving(null);
                 next?.();
               }}
-            />
+            />}
+            </View>
           </View>
         ) : undefined
       }
@@ -222,6 +225,7 @@ export function Note({ text }: { text: string }) {
 }
 
 export const ss = StyleSheet.create({
+  saveBtns: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   saveBar: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   saveText: { flex: 1, minWidth: 140, fontSize: 14, fontWeight: '700', color: C.textMuted },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1.5, borderColor: C.inputBorder, borderRadius: 12, paddingHorizontal: 12, minHeight: 48, backgroundColor: C.surface },

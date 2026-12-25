@@ -76,6 +76,10 @@
   draws twice; `dalt.test.ts` names a new one). Drawings about the hair (`hair` in `pictograms/dalt/roles.json`) keep the original drawing for
   a covered or bald character. Two devices: characters merge one by one (`mergeDalt`). After a new lot: `npm run report:dalt`
   (`docs/dalt/PERSONNAGES.md`, `pictograms/dalt/to-adapt.json`).
+  « Appearance » (neutral / feminine / masculine) was removed from the form (owner's request, 25 December 2026): `gender` stays in the kit's
+  models only, never ask it. The hair style row shows the styles of the chosen length only; « Older » turns the hair grey (`withAge`); Save is the panel's `footer`.
+- Phones (owner's video, 25 December 2026): while an adults' panel or the keypad is open, `Root` hides the banners (`roomy`) to give it the room;
+  nothing is cut (long titles, tabs, keypad): check a change of a panel at 390 × 750.
 - French/Arabic words for the icon libraries come from `pictograms/translations/*.tsv` and are
   flagged "to review" (`*` in the picker); never present them as validated vocabulary.
 - Speech recognition uses `expo-speech-recognition` (native module): test on a dev/EAS build, not Expo Go.

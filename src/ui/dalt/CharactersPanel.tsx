@@ -39,7 +39,7 @@ function Scope({ look, onApply, onCancel, preview = true }: { look: string; prev
       {preview && <LookPreview look={look} ui={profile.settings.uiLang} size={64} />}
       {([['linked', t.scopeLinked, t.scopeLinkedNote(n)], ['future', t.scopeFuture, t.scopeFutureNote]] as const).map(([v, label, note]) => (
         <View key={v} style={{ gap: 2 }}>
-          <Btn kind={scope === v ? 'primary' : 'secondary'} selected={scope === v} icon={scope === v ? 'check' : undefined} label={label} onPress={() => setScope(v)} />
+          <Btn kind={scope === v ? 'primary' : 'secondary'} selected={scope === v} icon={scope === v ? 'check' : undefined} label={label} style={s.scopeBtn} onPress={() => setScope(v)} />
           <Text style={[s.note, side]}>{note}</Text>
         </View>
       ))}
@@ -70,7 +70,7 @@ export function CharactersPanel() {
   const chars = d.chars ?? [];
   const look = profileLook(profile.settings);
   const [editing, setEditing] = useState<Editing | null>(null);
-  const [pending, setPending] = useState<{ look: string; main?: string; restore?: boolean } | null>(null);
+  const [pending, setPending] = useState<{ look: string; main?: string } | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
   const [cards, setCards] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -112,35 +112,57 @@ export function CharactersPanel() {
       else setMsg({ ok: true, text: t.done });
     };
     return (
-      <Panel title={editing.isNew ? t.newOne : editing.name || t.edit} onClose={() => app.setOverlay(null)} onBack={() => setEditing(null)} tone="edit" pinned={<LookPreview look={c.look} ui={ui} size={72} />}>
-        <Field label={t.name} value={editing.name} onChangeText={(name) => setEditing({ ...editing, name })} maxLength={40} />
-        <View style={[s.row, flip]}>
+      <Panel key={asking ? 'ask' : 'edit'} title={editing.isNew ? t.newOne : editing.name || t.edit} onClose={() => app.setOverlay(null)} onBack={() => (asking ? setAsking(false) : setEditing(null))} tone="edit" pinned={<LookPreview look={c.look} ui={ui} size={72} />}
+        // The page is long: Save stays in view.
+        footer={asking ? undefined : (
+          <View style={{ gap: 6 }}>
+            {msg && !msg.ok && <Text style={[s.error, side]} accessibilityLiveRegion="polite">{msg.text}</Text>}
+            <View style={[s.row, flip]}>
+              <Btn
+                kind="primary"
+                icon="check"
+                label={t.save}
+                onPress={() => {
+                  if (!c.name) return setMsg({ ok: false, text: t.needName });
+                  setMsg(null);
+                  // The character the profile follows: where the change applies is asked first.
+                  if (main && changed) setAsking(true);
+                  else keep();
+                }}
+              />
+              <Btn kind="ghost" label={t.cancel} onPress={() => setEditing(null)} />
+            </View>
+          </View>
+        )}
+      >
+        {!asking && <Field label={t.name} value={editing.name} onChangeText={(name) => setEditing({ ...editing, name })} maxLength={40} />}
+        {!asking && <View style={[s.row, flip]}>
           {t.names.map((n) => (
             <Btn key={n} small label={n} onPress={() => setEditing({ ...editing, name: n })} />
           ))}
-        </View>
+        </View>}
         {!asking && <CharacterForm preview={false} value={editing.avatar} onChange={(avatar) => setEditing({ ...editing, avatar })} ui={ui} />}
         {changed && made > 0 && <Toggle label={t.alsoCards(made)} value={cards} onChange={setCards} />}
-        {msg && !msg.ok && <Text style={[s.error, side]} accessibilityLiveRegion="polite">{msg.text}</Text>}
-        {asking ? (
-          <Scope preview={false} look={c.look} onApply={keep} onCancel={() => setAsking(false)} />
-        ) : (
-          <View style={[s.row, flip]}>
-            <Btn
-              kind="primary"
-              icon="check"
-              label={t.save}
-              onPress={() => {
-                if (!c.name) return setMsg({ ok: false, text: t.needName });
-                setMsg(null);
-                // The character the profile follows: where the change applies is asked first.
-                if (main && changed) setAsking(true);
-                else keep();
-              }}
-            />
-            <Btn kind="ghost" label={t.cancel} onPress={() => setEditing(null)} />
-          </View>
-        )}
+        {asking && <Scope preview={false} look={c.look} onApply={keep} onCancel={() => setAsking(false)} />}
+      </Panel>
+    );
+  }
+
+  // Where a new default applies: a page of its own, with what it looks like above.
+  if (pending) {
+    const { look: next, main } = pending;
+    return (
+      <Panel key="scope" title={t.characters} onClose={() => app.setOverlay(null)} onBack={() => setPending(null)} tone="edit" pinned={<LookPreview look={next} ui={ui} size={72} />}>
+        <Scope
+          preview={false}
+          look={next}
+          onCancel={() => setPending(null)}
+          onApply={(scope) => {
+            app.update((p) => applyLook(p, next, main, scope, wordPicture));
+            setPending(null);
+            setMsg({ ok: true, text: t.done });
+          }}
+        />
       </Panel>
     );
   }
@@ -171,24 +193,13 @@ export function CharactersPanel() {
               </View>
             </View>
           )}
-          {pending && !pending.restore && pending.look === value && pending.main === id && (
-            <Scope
-              look={value}
-              onCancel={() => setPending(null)}
-              onApply={(scope) => {
-                app.update((p) => applyLook(p, value, id, scope, wordPicture));
-                setPending(null);
-                setMsg({ ok: true, text: t.done });
-              }}
-            />
-          )}
         </View>
       </View>
     );
   };
 
   return (
-    <Panel title={t.characters} onClose={() => app.setOverlay(null)} onBack={back} tone="edit">
+    <Panel key="list" title={t.characters} onClose={() => app.setOverlay(null)} onBack={back} tone="edit">
       <Text style={[s.note, side]}>{t.charactersNote}</Text>
       {!may ? (
         <Text style={[s.note, side]}>{t.onlyFamily}</Text>
@@ -208,19 +219,8 @@ export function CharactersPanel() {
           )}
           {/* Back to the drawings as Dālt made them; the characters themselves are kept. */}
           <View style={{ gap: 6 }}>
-            <Btn icon="undo" label={t.restore} disabled={!canRestore(profile, wordPicture)} onPress={() => { setMsg(null); setPending({ look: ORIGINAL, restore: true }); }} />
+            <Btn icon="undo" label={t.restore} disabled={!canRestore(profile, wordPicture)} onPress={() => { setMsg(null); setPending({ look: ORIGINAL }); }} />
             <Text style={[s.note, side]}>{t.restoreNote}</Text>
-            {pending?.restore && (
-              <Scope
-                look={ORIGINAL}
-                onCancel={() => setPending(null)}
-                onApply={(scope) => {
-                  app.update((p) => applyLook(p, ORIGINAL, undefined, scope, wordPicture));
-                  setPending(null);
-                  setMsg({ ok: true, text: t.done });
-                }}
-              />
-            )}
           </View>
         </>
       )}
@@ -235,6 +235,8 @@ const s = StyleSheet.create({
   line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', gap: 12, padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: C.border, backgroundColor: C.surface },
   lineOn: { borderColor: C.accent, borderWidth: 2 },
   box: { gap: 10, padding: 12, borderRadius: radius.md, backgroundColor: C.surfaceAlt, borderWidth: 1, borderColor: C.border },
+  // The sentence may take two lines on a phone.
+  scopeBtn: { paddingVertical: 10 },
   badge: { fontSize: 13, fontWeight: '700', color: C.accent, backgroundColor: C.accentSoft, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5, overflow: 'hidden' },
   ok: { fontSize: 14, fontWeight: '700', color: C.success },
   error: { fontSize: 14, fontWeight: '700', color: C.help },

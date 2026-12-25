@@ -134,7 +134,7 @@ export function hiddenParts(artId: string, a: Avatar): (LookField | LookColor)[]
   const draw = (x: Avatar) => drawSVG(daltArt(artId)?.name ?? artId, x, '', 'q');
   const now = draw(a);
   // The other values of a setting are tried until one changes the drawing.
-  const fields = LOOK_FIELDS.filter((k) => (LOOK_CHOICES[k] as readonly string[]).every((v) => draw({ ...a, [k]: v } as Avatar) === now));
+  const fields = LOOK_FIELDS.filter((k) => k !== 'gender' && (LOOK_CHOICES[k] as readonly string[]).every((v) => draw({ ...a, [k]: v } as Avatar) === now));
   const colors = (['skin', 'hair', 'eyes', 'clothes', 'pants'] as const).filter((k) => draw({ ...a, colors: { ...a.colors, [k]: a.colors[k] === '#123456' ? '#654321' : '#123456' } }) === now);
   const out = [...fields, ...colors];
   if (shown.size > 200) shown.clear();

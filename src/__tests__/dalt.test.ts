@@ -14,6 +14,7 @@ import { label, symbolOf, wordPicture } from '../lib/lexicon';
 import { applyAnswers, emptyAnswers } from '../lib/onboarding';
 import { migrate } from '../lib/storage';
 import type { Profile } from '../model/types';
+import { daltStrings } from '../i18n/dalt';
 import oldProfile from './fixtures/oldProfile.json';
 
 const ME = encodeLook(presetAvatar('pony'));
@@ -322,4 +323,28 @@ it('a Lebanese word apart from the Standard Arabic one follows the language chos
   p.settings.arabic = 'msa' as never;
   expect(label(p, 'x', 'ar')).toBe('أمشي');
   expect(daltSymbol(p.settings, 'dalt/unknown.later')).toEqual({ kind: 'picto', key: 'dalt/unknown.later' });
+});
+
+describe('making a character', () => {
+  const { withAge, shadesWith, isGreyHair, HAIR_LENGTHS: lengths } = jest.requireActual('../lib/dalt');
+  it('older people get grey hair, and the colour comes back', () => {
+    const a = presetAvatar('pony');
+    const old = withAge(a, 'senior', a.colors.hair);
+    expect(isGreyHair(old.colors.hair)).toBe(true);
+    expect(withAge(old, 'child', a.colors.hair)).toEqual(a);
+    // Never left grey by going back from a model that was already old; a chosen white stays.
+    expect(isGreyHair(withAge(presetAvatar('senior'), 'adult', '#bec0cd').colors.hair)).toBe(false);
+    const white = { ...a, colors: { ...a.colors, hair: '#f4f4f6' } };
+    expect(withAge(white, 'senior', a.colors.hair).colors.hair).toBe('#f4f4f6');
+  });
+  it('a row of colours keeps its length and shows the character’s own colour', () => {
+    const row = ['#ffe0c7', '#ffc79e', '#f3ab72'];
+    expect(shadesWith(row, '#ffbc81')).toEqual(['#ffe0c7', '#ffc79e', '#ffbc81']);
+    expect(shadesWith(row, '#ffc79e')).toEqual(row);
+  });
+  it('« masculine / feminine » is never asked nor named, and every hair style belongs to one length', () => {
+    for (const ui of ['fr', 'en', 'ar'] as const) expect(daltStrings(ui).fields).not.toHaveProperty('gender');
+    for (const id of PRESET_IDS) expect(hiddenParts('wave.person', presetAvatar(id))).not.toContain('gender');
+    expect(Object.values(lengths).flat().sort()).toEqual([...LOOK_CHOICES.hairStyle].sort());
+  });
 });

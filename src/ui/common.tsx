@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
   type StyleProp,
   type TextInputProps,
@@ -133,6 +134,7 @@ export function Panel({
   const rtl = useNavRtl();
   const navLang = useContext(NavLangContext);
   const dialog = useDialog(onBack ?? onClose);
+  const narrow = useWindowDimensions().width < 480;
   const [heldByChild, setHeldByChild] = useState(false);
   return (
     <View style={styles.backdrop}>
@@ -145,7 +147,7 @@ export function Panel({
               <Text style={styles.backText}>{BACK[navLang]}</Text>
             </Pressable>
           ) : null}
-          <Text style={[styles.panelTitle, rtl && RIGHT]} numberOfLines={1}>
+          <Text style={[styles.panelTitle, narrow && title.length > 14 && styles.panelTitleLong, rtl && RIGHT]} numberOfLines={2}>
             {hideTitle ? '' : title}
           </Text>
           {headerRight}
@@ -217,8 +219,8 @@ export function Btn({
         style,
       ]}
     >
-      {icon && <Icon name={icon} size={small ? 18 : 20} color={p.fg} />}
-      {label ? <Text style={[styles.btnText, small && { fontSize: 14 }, { color: p.fg }]}>{label}</Text> : null}
+      {icon && <View style={{ flexShrink: 0 }}><Icon name={icon} size={small ? 18 : 20} color={p.fg} /></View>}
+      {label ? <Text style={[styles.btnText, { flexShrink: 1 }, small && { fontSize: 14 }, { color: p.fg }]}>{label}</Text> : null}
     </Pressable>
   );
 }
@@ -253,6 +255,7 @@ export function Segmented<T extends string | number>({
   onChange: (v: T) => void;
 }) {
   const rtl = useNavRtl();
+  const narrow = useWindowDimensions().width < 480;
   return (
     <View style={[styles.segmented, rtl && { flexDirection: 'row-reverse' }]} accessibilityRole="radiogroup">
       {options.map((o) => {
@@ -261,11 +264,11 @@ export function Segmented<T extends string | number>({
           <Pressable
             key={String(o.value)}
             onPress={() => onChange(o.value)}
-            style={[styles.segment, active && styles.segmentActive]}
+            style={[styles.segment, narrow && { paddingHorizontal: 7 }, active && styles.segmentActive]}
             accessibilityRole="radio"
             {...checked(active)}
           >
-            <Text style={[styles.segmentText, active && styles.segmentTextActive]}>{o.label}</Text>
+            <Text style={[styles.segmentText, narrow && { fontSize: 14 }, active && styles.segmentTextActive]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -338,6 +341,8 @@ export const styles = StyleSheet.create({
   },
   headerRtl: { flexDirection: 'row-reverse', paddingLeft: 6, paddingRight: 18 },
   panelTitle: { flex: 1, fontSize: 20, fontWeight: '700', color: C.text },
+  /** A phone: a long title is written smaller, on two lines at most, never cut. */
+  panelTitleLong: { fontSize: 17, lineHeight: 21 },
   closeBtn: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8, marginRight: 4, borderRadius: radius.md },
   backText: { fontSize: 16, fontWeight: '700', color: C.text },

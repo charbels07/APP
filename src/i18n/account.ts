@@ -24,6 +24,7 @@ const fr = {
   navLanguage: 'Langue',
 
   previewBanner: 'Aperçu : essayez le tableau librement. Rien n’est enregistré.',
+  previewShort: 'Aperçu',
   previewNext: 'Créer mon compte',
 
   roleTitle: 'Qui êtes-vous ?',
@@ -168,6 +169,7 @@ const en: Dict = {
   navLanguage: 'Language',
 
   previewBanner: 'Preview: try the board freely. Nothing is saved.',
+  previewShort: 'Preview',
   previewNext: 'Create my account',
 
   roleTitle: 'Who are you?',
@@ -306,6 +308,7 @@ const ar: Dict = {
   navLanguage: 'اللغة',
 
   previewBanner: 'معاينة: جرّب اللوحة بحرّية. لا يُحفظ أي شيء.',
+  previewShort: 'معاينة',
   previewNext: 'إنشاء حسابي',
 
   roleTitle: 'من أنت؟',

@@ -193,6 +193,10 @@ export function daltSettingsOf(v: unknown): DaltSettings | undefined {
   const out: DaltSettings = {};
   if (typeof g.std === 'boolean') out.std = g.std;
   if (Array.isArray(g.keep)) out.keep = g.keep.filter((x): x is string => typeof x === 'string');
+  if (g.former && typeof g.former === 'object' && !Array.isArray(g.former)) {
+    const kept = Object.entries(g.former as Record<string, unknown>).filter((x): x is [string, string] => typeof x[1] === 'string' && x[0] !== '__proto__');
+    if (kept.length) out.former = Object.fromEntries(kept);
+  }
   if (lookOk(g.look)) out.look = g.look;
   if (Array.isArray(g.chars)) {
     const seen = new Set<string>();
@@ -310,9 +314,16 @@ export function useDaltFor(p: Profile, ids: string[]): void {
   p.settings.dalt = out;
 }
 
-/** Back to the former pictures for the app's own words. */
+/** Back to the former pictures: the app's own words, and those of earlier activities and folders. */
 export function undoDalt(p: Profile): void {
-  const { keep: _keep, ...d } = daltOf(p.settings);
+  const { keep: _keep, former, ...d } = daltOf(p.settings);
+  for (const [id, key] of Object.entries(former ?? {})) {
+    const o = p.overrides[id];
+    // Another picture chosen since then stays.
+    if (o?.symbol?.kind === 'picto' && isDaltKey(o.symbol.key)) p.overrides[id] = { ...o, symbol: { kind: 'picto', key } };
+  }
+  // The day the family takes the Dālt pictures again, these words take them too.
+  if (former) p.migrations = p.migrations?.filter((m) => m !== 'daltBoards');
   p.settings.dalt = { ...d, std: false };
 }
 

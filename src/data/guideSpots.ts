@@ -35,7 +35,7 @@ export const GUIDE_SPOTS: Record<string, string | string[]> = {
   principles: ['grid|bar:caa', 'bar:search', '', 'grid|bar:caa'],
   reveal: [SETTINGS, SETTINGS, EDITING],
   editWord: EDITING,
-  pictos: [EDITING, EDITING, EDITING, SETTINGS, ''],
+  pictos: [EDITING, SETTINGS, SETTINGS, EDITING, EDITING, EDITING, SETTINGS, ''],
   addWord: [EDITING, EDITING, EDITING, 'folder:mine|bar:lock', EDITING, EDITING],
   newTla: 'bar:tla',
   editSchedule: 'bar:schedule',

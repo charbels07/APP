@@ -1,0 +1,3554 @@
+{
+ "_": "Reviewed by hand. status: confirmed (used), review (the family or a speech therapist must say; `maybe` is the closest drawing), absent. Only « confirmed » is used by the app.",
+ "words": {
+  "i": {
+   "art": "n11.i.person",
+   "status": "confirmed"
+  },
+  "you": {
+   "art": "n11.you.person",
+   "status": "confirmed",
+   "note": "toi (le geste désigne l’autre)"
+  },
+  "he": {
+   "art": "he.person",
+   "status": "confirmed"
+  },
+  "she": {
+   "art": "she.person",
+   "status": "confirmed"
+  },
+  "we": {
+   "art": "we.person",
+   "status": "confirmed"
+  },
+  "you_pl": {
+   "art": "you.plural.person",
+   "status": "confirmed"
+  },
+  "they": {
+   "art": "n07.they.person",
+   "status": "confirmed"
+  },
+  "do": {
+   "art": "n07.make.person",
+   "status": "confirmed"
+  },
+  "have": {
+   "art": "n07.have.person",
+   "status": "confirmed"
+  },
+  "be": {
+   "art": "n07.be.person",
+   "status": "confirmed"
+  },
+  "like": {
+   "art": "n12.like.person",
+   "status": "confirmed"
+  },
+  "can": {
+   "art": "n06.can.person",
+   "status": "confirmed"
+  },
+  "help": {
+   "art": "n11.help.person",
+   "status": "confirmed"
+  },
+  "look": {
+   "art": "look.person",
+   "status": "confirmed"
+  },
+  "come": {
+   "art": "come.person",
+   "status": "confirmed"
+  },
+  "say": {
+   "art": "n11.say.person",
+   "status": "confirmed"
+  },
+  "know": {
+   "art": "n08.know.person",
+   "status": "confirmed"
+  },
+  "take": {
+   "art": "take.person",
+   "status": "confirmed"
+  },
+  "play": {
+   "art": "play.person",
+   "status": "confirmed"
+  },
+  "put": {
+   "art": "n14.put.person",
+   "status": "confirmed"
+  },
+  "open": {
+   "art": "open.person",
+   "status": "confirmed"
+  },
+  "stop_v": {
+   "art": "n09.stop.person",
+   "status": "confirmed",
+   "note": "sens « arrêter »"
+  },
+  "finish": {
+   "art": "n08.finish.person",
+   "status": "confirmed"
+  },
+  "read": {
+   "art": "read.person",
+   "status": "confirmed"
+  },
+  "write": {
+   "art": "write.person",
+   "status": "confirmed"
+  },
+  "wake_up": {
+   "art": "wake.person",
+   "status": "confirmed"
+  },
+  "brush_teeth": {
+   "art": "brush.teeth.person",
+   "status": "confirmed"
+  },
+  "wait": {
+   "art": "n11.wait.person",
+   "status": "confirmed"
+  },
+  "draw": {
+   "art": "draw.person",
+   "status": "confirmed"
+  },
+  "spit": {
+   "art": "n06.spit.person",
+   "status": "confirmed"
+  },
+  "not": {
+   "art": "not.symbol",
+   "status": "confirmed"
+  },
+  "with": {
+   "art": "with.symbol",
+   "status": "confirmed"
+  },
+  "in": {
+   "art": "inside.symbol",
+   "status": "confirmed"
+  },
+  "on": {
+   "art": "on.top.symbol",
+   "status": "confirmed"
+  },
+  "for": {
+   "art": "n17.for.symbol",
+   "status": "confirmed"
+  },
+  "and": {
+   "art": "and.symbol",
+   "status": "confirmed"
+  },
+  "here": {
+   "art": "here.symbol",
+   "status": "confirmed"
+  },
+  "there": {
+   "art": "n09.there.symbol",
+   "status": "confirmed"
+  },
+  "before": {
+   "art": "before.symbol",
+   "status": "confirmed"
+  },
+  "after": {
+   "art": "after.symbol",
+   "status": "confirmed"
+  },
+  "but": {
+   "art": "n07.but.symbol",
+   "status": "confirmed"
+  },
+  "now": {
+   "art": "now.symbol",
+   "status": "confirmed"
+  },
+  "up": {
+   "art": "high.symbol",
+   "status": "confirmed"
+  },
+  "down": {
+   "art": "low.symbol",
+   "status": "confirmed"
+  },
+  "big": {
+   "art": "big.symbol",
+   "status": "confirmed"
+  },
+  "small": {
+   "art": "small.symbol",
+   "status": "confirmed"
+  },
+  "hot": {
+   "art": "hot.symbol",
+   "status": "confirmed"
+  },
+  "cold": {
+   "art": "cold.symbol",
+   "status": "confirmed"
+  },
+  "a_lot": {
+   "art": "many.symbol",
+   "status": "confirmed"
+  },
+  "fast": {
+   "art": "fast.symbol",
+   "status": "confirmed"
+  },
+  "slow": {
+   "art": "n15.slow.symbol",
+   "status": "confirmed"
+  },
+  "same": {
+   "art": "same.symbol",
+   "status": "confirmed"
+  },
+  "different": {
+   "art": "different.symbol",
+   "status": "confirmed"
+  },
+  "a_little": {
+   "art": "little.symbol",
+   "status": "confirmed"
+  },
+  "loud": {
+   "art": "n15.loud.symbol",
+   "status": "confirmed"
+  },
+  "broken": {
+   "art": "n10.broken.person",
+   "status": "confirmed"
+  },
+  "yummy": {
+   "art": "n18.delicious.person",
+   "status": "confirmed"
+  },
+  "who": {
+   "art": "who.symbol",
+   "status": "confirmed"
+  },
+  "what": {
+   "art": "what.symbol",
+   "status": "confirmed"
+  },
+  "where": {
+   "art": "where.symbol",
+   "status": "confirmed"
+  },
+  "when": {
+   "art": "when.symbol",
+   "status": "confirmed"
+  },
+  "why": {
+   "art": "why.symbol",
+   "status": "confirmed"
+  },
+  "how": {
+   "art": "how.symbol",
+   "status": "confirmed"
+  },
+  "how_much": {
+   "art": "how.many.symbol",
+   "status": "confirmed"
+  },
+  "wait_s": {
+   "art": "n11.wait.person",
+   "status": "confirmed",
+   "note": "même dessin que « attendre »"
+  },
+  "thanks": {
+   "art": "thanks.person",
+   "status": "confirmed"
+  },
+  "please": {
+   "art": "please.person",
+   "status": "confirmed"
+  },
+  "mom": {
+   "art": "mum.person",
+   "status": "confirmed"
+  },
+  "dad": {
+   "art": "dad.person",
+   "status": "confirmed"
+  },
+  "brother": {
+   "art": "n07.brother.person",
+   "status": "confirmed"
+  },
+  "sister": {
+   "art": "n07.sister.person",
+   "status": "confirmed"
+  },
+  "baby": {
+   "art": "n07.baby.person",
+   "status": "confirmed"
+  },
+  "grandma": {
+   "art": "n07.grandma.person",
+   "status": "confirmed",
+   "note": "personnage du kit corrigé (homme barbu dans le kit)"
+  },
+  "grandpa": {
+   "art": "n07.grandpa.person",
+   "status": "confirmed",
+   "note": "personnage du kit corrigé (femme dans le kit)"
+  },
+  "friend": {
+   "art": "n07.friend.person",
+   "status": "confirmed"
+  },
+  "teacher": {
+   "art": "n07.teacher.person@woman",
+   "status": "confirmed",
+   "note": "femme : le mot de l’application est « maîtresse »"
+  },
+  "doctor": {
+   "art": "n07.doctor.person",
+   "status": "confirmed"
+  },
+  "dentist": {
+   "art": "n07.dentist.person",
+   "status": "confirmed"
+  },
+  "therapist": {
+   "art": "n17.therapist.person",
+   "status": "confirmed"
+  },
+  "banana": {
+   "art": "banana",
+   "status": "confirmed"
+  },
+  "strawberry": {
+   "art": "strawberry",
+   "status": "confirmed"
+  },
+  "grapes": {
+   "art": "grapes",
+   "status": "confirmed"
+  },
+  "rice": {
+   "art": "rice",
+   "status": "confirmed"
+  },
+  "pasta": {
+   "art": "pasta",
+   "status": "confirmed"
+  },
+  "chicken": {
+   "art": "chicken",
+   "status": "confirmed"
+  },
+  "meat": {
+   "art": "n18.meat",
+   "status": "confirmed"
+  },
+  "cheese": {
+   "art": "cheese",
+   "status": "confirmed"
+  },
+  "egg": {
+   "art": "egg",
+   "status": "confirmed"
+  },
+  "yogurt": {
+   "art": "yogurt",
+   "status": "confirmed"
+  },
+  "labneh": {
+   "art": "labneh",
+   "status": "confirmed"
+  },
+  "manakish": {
+   "art": "manoushe",
+   "status": "confirmed"
+  },
+  "hummus": {
+   "art": "hummus",
+   "status": "confirmed"
+  },
+  "falafel": {
+   "art": "falafel",
+   "status": "confirmed"
+  },
+  "soup": {
+   "art": "soup",
+   "status": "confirmed"
+  },
+  "sandwich": {
+   "art": "n12.sandwich",
+   "status": "confirmed"
+  },
+  "pizza": {
+   "art": "n12.pizza",
+   "status": "confirmed"
+  },
+  "fries": {
+   "art": "n12.fries",
+   "status": "confirmed"
+  },
+  "chips": {
+   "art": "n25.chips",
+   "status": "confirmed"
+  },
+  "cake": {
+   "art": "n13.cake",
+   "status": "confirmed"
+  },
+  "chocolate": {
+   "art": "n18.choco",
+   "status": "confirmed"
+  },
+  "biscuit": {
+   "art": "n18.cookie",
+   "status": "confirmed"
+  },
+  "ice_cream": {
+   "art": "n12.ice",
+   "status": "confirmed"
+  },
+  "juice": {
+   "art": "juice",
+   "status": "confirmed"
+  },
+  "tea": {
+   "art": "n12.tea",
+   "status": "confirmed"
+  },
+  "park": {
+   "art": "park",
+   "status": "confirmed"
+  },
+  "bedroom": {
+   "art": "bedroom",
+   "status": "confirmed"
+  },
+  "kitchen": {
+   "art": "kitchen",
+   "status": "confirmed"
+  },
+  "car": {
+   "art": "toy.car",
+   "status": "confirmed"
+  },
+  "shop": {
+   "art": "n15.store",
+   "status": "confirmed"
+  },
+  "hospital": {
+   "art": "n09.hospital",
+   "status": "confirmed"
+  },
+  "beach": {
+   "art": "n08.beach",
+   "status": "confirmed"
+  },
+  "pool": {
+   "art": "pool",
+   "status": "confirmed"
+  },
+  "restaurant": {
+   "art": "n09.restaurant",
+   "status": "confirmed"
+  },
+  "outside": {
+   "art": "outside.symbol",
+   "status": "confirmed"
+  },
+  "happy": {
+   "art": "happy.person",
+   "status": "confirmed"
+  },
+  "sad": {
+   "art": "sad.person",
+   "status": "confirmed"
+  },
+  "angry": {
+   "art": "angry.person",
+   "status": "confirmed"
+  },
+  "scared": {
+   "art": "n15.scared.person",
+   "status": "confirmed"
+  },
+  "tired": {
+   "art": "tired.person",
+   "status": "confirmed"
+  },
+  "sick": {
+   "art": "sick.person",
+   "status": "confirmed"
+  },
+  "calm": {
+   "art": "calm.person",
+   "status": "confirmed"
+  },
+  "surprised": {
+   "art": "n07.surprised.person",
+   "status": "confirmed"
+  },
+  "bored": {
+   "art": "n08.bored.person",
+   "status": "confirmed"
+  },
+  "shy": {
+   "art": "n07.shy.person",
+   "status": "confirmed"
+  },
+  "hungry": {
+   "art": "hungry.person",
+   "status": "confirmed"
+  },
+  "thirsty": {
+   "art": "thirsty.person",
+   "status": "confirmed"
+  },
+  "head": {
+   "art": "n06.head.person",
+   "status": "confirmed"
+  },
+  "eyes": {
+   "art": "n06.eye.person",
+   "status": "confirmed",
+   "note": "un œil montré"
+  },
+  "ear": {
+   "art": "n06.ear.person",
+   "status": "confirmed"
+  },
+  "nose": {
+   "art": "n06.nose.person",
+   "status": "confirmed"
+  },
+  "mouth": {
+   "art": "n06.mouth.person",
+   "status": "confirmed"
+  },
+  "teeth": {
+   "art": "n06.tooth.person",
+   "status": "confirmed",
+   "note": "une dent montrée"
+  },
+  "throat": {
+   "art": "n16.throat.person",
+   "status": "confirmed"
+  },
+  "tummy": {
+   "art": "n06.belly.person",
+   "status": "confirmed"
+  },
+  "back": {
+   "art": "n06.back.person",
+   "status": "confirmed"
+  },
+  "arm": {
+   "art": "n06.arm.person",
+   "status": "confirmed"
+  },
+  "hand": {
+   "art": "n06.hand.person",
+   "status": "confirmed"
+  },
+  "foot": {
+   "art": "n06.foot.person",
+   "status": "confirmed"
+  },
+  "puzzle": {
+   "art": "puzzle",
+   "status": "confirmed"
+  },
+  "book": {
+   "art": "book",
+   "status": "confirmed"
+  },
+  "music": {
+   "art": "n19.music.symbol",
+   "status": "confirmed"
+  },
+  "tv": {
+   "art": "tv",
+   "status": "confirmed"
+  },
+  "tablet": {
+   "art": "tablet",
+   "status": "confirmed"
+  },
+  "bike": {
+   "art": "bike",
+   "status": "confirmed"
+  },
+  "swing": {
+   "art": "n15.swing",
+   "status": "confirmed"
+  },
+  "slide": {
+   "art": "n15.slide",
+   "status": "confirmed"
+  },
+  "sand": {
+   "art": "n15.sand",
+   "status": "confirmed"
+  },
+  "walk": {
+   "art": "n20.walk.person",
+   "status": "confirmed"
+  },
+  "shoes": {
+   "art": "n07.shoes",
+   "status": "confirmed"
+  },
+  "plate": {
+   "art": "plate",
+   "status": "confirmed"
+  },
+  "spoon": {
+   "art": "spoon",
+   "status": "confirmed"
+  },
+  "fork": {
+   "art": "fork",
+   "status": "confirmed"
+  },
+  "cup": {
+   "art": "glass",
+   "status": "confirmed"
+  },
+  "napkin": {
+   "art": "napkin",
+   "status": "confirmed"
+  },
+  "toothbrush": {
+   "art": "toothbrush",
+   "status": "confirmed"
+  },
+  "light": {
+   "art": "n15.light.symbol",
+   "status": "confirmed"
+  },
+  "pencil": {
+   "art": "pencil",
+   "status": "confirmed"
+  },
+  "scissors": {
+   "art": "scissors",
+   "status": "confirmed"
+  },
+  "glue": {
+   "art": "glue.stick",
+   "status": "confirmed"
+  },
+  "notebook": {
+   "art": "notebook",
+   "status": "confirmed"
+  },
+  "bag": {
+   "art": null,
+   "maybe": "n07.bag",
+   "status": "review",
+   "note": "le dessin est un sac à main ; pour l’école, voir « cartable »"
+  },
+  "canteen": {
+   "art": "cafeteria",
+   "status": "confirmed"
+  },
+  "breakfast": {
+   "art": "n12.breakfast",
+   "status": "confirmed"
+  },
+  "today": {
+   "art": "today.symbol",
+   "status": "confirmed"
+  },
+  "yesterday": {
+   "art": "yesterday.symbol",
+   "status": "confirmed"
+  },
+  "tomorrow": {
+   "art": "tomorrow.symbol",
+   "status": "confirmed"
+  },
+  "morning": {
+   "art": "n08.morning.symbol",
+   "status": "confirmed"
+  },
+  "evening": {
+   "art": "n08.evening.symbol",
+   "status": "confirmed"
+  },
+  "night": {
+   "art": "n08.night.symbol",
+   "status": "confirmed"
+  },
+  "then": {
+   "art": "n17.next.symbol",
+   "status": "confirmed"
+  },
+  "first": {
+   "art": "first.symbol",
+   "status": "confirmed"
+  },
+  "hello": {
+   "art": "hello.person",
+   "status": "confirmed"
+  },
+  "bye": {
+   "art": "n36.bye.person",
+   "status": "confirmed"
+  },
+  "repeat": {
+   "art": "repeat.person",
+   "status": "confirmed"
+  },
+  "dont_know": {
+   "art": "dont.know.person",
+   "status": "confirmed"
+  },
+  "maybe": {
+   "art": "n07.maybe.symbol",
+   "status": "confirmed"
+  },
+  "joking": {
+   "art": "n26.joke.person",
+   "status": "confirmed",
+   "note": "dessin de « blague »"
+  },
+  "agree": {
+   "art": "n11.ok.person",
+   "status": "confirmed"
+  },
+  "funny": {
+   "art": "n10.funny.person",
+   "status": "confirmed"
+  },
+  "bravo": {
+   "art": "n11.well.person",
+   "status": "confirmed"
+  },
+  "my_turn": {
+   "art": "my.turn.person",
+   "status": "confirmed"
+  },
+  "your_turn": {
+   "art": "your.turn.person",
+   "status": "confirmed"
+  },
+  "i_like_it": {
+   "art": "like.person",
+   "status": "confirmed"
+  },
+  "dont_like": {
+   "art": "dislike.person",
+   "status": "confirmed"
+  },
+  "it_hurts": {
+   "art": "n06.pain.person",
+   "status": "confirmed",
+   "note": "dessin de « douleur »"
+  },
+  "im_scared": {
+   "art": "n06.fear.person",
+   "status": "confirmed",
+   "note": "dessin de « peur »"
+  },
+  "f_people": {
+   "art": "n23.people.person",
+   "status": "confirmed"
+  },
+  "f_food": {
+   "art": "n18.meal.symbol",
+   "status": "confirmed"
+  },
+  "f_drinks": {
+   "art": "n12.drink.symbol",
+   "status": "confirmed"
+  },
+  "f_places": {
+   "art": "n09.place.symbol",
+   "status": "confirmed"
+  },
+  "f_feelings": {
+   "art": "n22.feelings.person",
+   "status": "confirmed"
+  },
+  "f_body": {
+   "art": "n06.body.person",
+   "status": "confirmed"
+  },
+  "f_activities": {
+   "art": "n33.activites.symbol",
+   "status": "confirmed"
+  },
+  "f_chat": {
+   "art": "n11.chat.person",
+   "status": "confirmed"
+  },
+  "t_meal": {
+   "art": "n12.meal.symbol",
+   "status": "confirmed"
+  },
+  "t_park": {
+   "art": "park",
+   "status": "confirmed"
+  },
+  "t_dentist": {
+   "art": "n07.dentist.person",
+   "status": "confirmed"
+  },
+  "good": {
+   "art": null,
+   "maybe": "n06.good.person",
+   "status": "review",
+   "note": "« bien » ou « bon » (goût) : à choisir"
+  },
+  "bad": {
+   "art": null,
+   "maybe": "n06.bad.person",
+   "status": "review",
+   "note": "« mal » ou « mauvais » : à choisir"
+  },
+  "gently": {
+   "art": null,
+   "maybe": "slow.symbol",
+   "status": "review",
+   "note": "« lentement » n’est pas « doucement »"
+  },
+  "get_dressed": {
+   "art": null,
+   "maybe": "n07.wear.person",
+   "status": "review",
+   "note": "« enfiler » un vêtement, pas s’habiller en entier"
+  },
+  "dance": {
+   "art": null,
+   "maybe": "n19.dance.person",
+   "status": "review",
+   "note": "« danse » (le nom) ; « danser » est annoncé dans le lot pilote absent"
+  },
+  "eat": {
+   "art": null,
+   "maybe": "n12.meal.symbol",
+   "status": "review",
+   "note": "« repas » n’est pas « manger » ; « manger » n’est pas dans les lots reçus"
+  },
+  "salad": {
+   "art": null,
+   "maybe": "n12.lettuce",
+   "status": "review",
+   "note": "une laitue, pas forcément une salade préparée"
+  },
+  "ball": {
+   "art": null,
+   "maybe": "n15.ball",
+   "status": "review",
+   "note": "balle sensorielle, pas un ballon de jeu"
+  },
+  "bath": {
+   "art": null,
+   "maybe": "n06.bath",
+   "status": "review",
+   "note": "la baignoire, pas le bain"
+  },
+  "chair": {
+   "art": null,
+   "maybe": "chair",
+   "status": "review",
+   "note": "traduction à vérifier entre chaise et fauteuil"
+  },
+  "toys": {
+   "art": null,
+   "maybe": "n06.duck",
+   "status": "review",
+   "note": "un canard de bain, un seul jouet"
+  },
+  "recess": {
+   "art": null,
+   "maybe": "schoolyard",
+   "status": "review",
+   "note": "la cour d’école, pas la récréation"
+  },
+  "reward": {
+   "art": null,
+   "maybe": "n13.cup",
+   "status": "review",
+   "note": "un trophée ; « récompenser » existe aussi (n22.reward)"
+  },
+  "later": {
+   "art": null,
+   "maybe": "n31.ulterieurement.symbol",
+   "status": "review",
+   "note": "« ultérieurement » : à valider pour un enfant"
+  },
+  "look_at": {
+   "art": null,
+   "maybe": "look.person",
+   "status": "review",
+   "note": "« regarder » : l’appel « regarde » est à valider"
+  },
+  "help_me": {
+   "art": null,
+   "maybe": "n11.help.person",
+   "status": "review",
+   "note": "quelqu’un qui aide, pas l’enfant qui demande de l’aide"
+  },
+  "disagree": {
+   "art": null,
+   "maybe": "n11.refusal.person",
+   "status": "review",
+   "note": "« refus » n’est pas tout à fait « pas d’accord »"
+  },
+  "want_leave": {
+   "art": null,
+   "maybe": "n09.leave.person",
+   "status": "review",
+   "note": "« partir » sans l’idée de « je veux »"
+  },
+  "need_break": {
+   "art": null,
+   "maybe": "n15.rest.symbol",
+   "status": "review",
+   "note": "« se reposer » sans l’idée de « besoin d’une pause »"
+  },
+  "s_morning": {
+   "art": null,
+   "maybe": "n08.morning.symbol",
+   "status": "review",
+   "note": "la routine du matin : dessin du matin seul"
+  },
+  "f_time": {
+   "art": null,
+   "maybe": "n08.morning.symbol",
+   "status": "review",
+   "note": "le dossier « temps » : à choisir"
+  },
+  "want": {
+   "art": null,
+   "status": "absent"
+  },
+  "go": {
+   "art": null,
+   "status": "absent"
+  },
+  "give": {
+   "art": null,
+   "status": "absent"
+  },
+  "drink": {
+   "art": null,
+   "status": "absent"
+  },
+  "sing": {
+   "art": null,
+   "status": "absent"
+  },
+  "more": {
+   "art": null,
+   "status": "absent"
+  },
+  "because": {
+   "art": null,
+   "status": "absent"
+  },
+  "yes": {
+   "art": null,
+   "status": "absent"
+  },
+  "no": {
+   "art": null,
+   "status": "absent"
+  },
+  "stop": {
+   "art": null,
+   "status": "absent",
+   "note": "« arrêter » (n09.stop) existe, pas l’ordre « stop ! »"
+  },
+  "done": {
+   "art": null,
+   "status": "absent"
+  },
+  "bread": {
+   "art": null,
+   "status": "absent"
+  },
+  "apple": {
+   "art": null,
+   "status": "absent"
+  },
+  "water": {
+   "art": null,
+   "status": "absent"
+  },
+  "milk": {
+   "art": null,
+   "status": "absent"
+  },
+  "hot_chocolate": {
+   "art": null,
+   "status": "absent"
+  },
+  "home": {
+   "art": null,
+   "status": "absent"
+  },
+  "school": {
+   "art": null,
+   "status": "absent"
+  },
+  "toilet": {
+   "art": null,
+   "status": "absent",
+   "note": "seules la chasse d’eau et la cuvette liée à d’autres mots existent"
+  },
+  "waiting_room": {
+   "art": null,
+   "status": "absent"
+  },
+  "dont_understand": {
+   "art": null,
+   "status": "absent",
+   "note": "seul le contraire « comprendre » existe"
+  },
+  "not_that": {
+   "art": null,
+   "status": "absent"
+  },
+  "i_meant": {
+   "art": null,
+   "status": "absent"
+  },
+  "me_too": {
+   "art": null,
+   "status": "absent"
+  },
+  "and_you": {
+   "art": null,
+   "status": "absent"
+  },
+  "leave_me": {
+   "art": null,
+   "status": "absent"
+  },
+  "is_it_done": {
+   "art": null,
+   "status": "absent"
+  },
+  "how_long": {
+   "art": null,
+   "status": "absent"
+  },
+  "f_mine": {
+   "art": null,
+   "status": "absent"
+  },
+  "f_apps": {
+   "art": null,
+   "status": "absent"
+  },
+  "app_youtube": {
+   "art": null,
+   "status": "absent"
+  },
+  "app_whatsapp": {
+   "art": null,
+   "status": "absent"
+  },
+  "app_spotify": {
+   "art": null,
+   "status": "absent"
+  },
+  "app_anghami": {
+   "art": null,
+   "status": "absent"
+  },
+  "b_core": {
+   "art": null,
+   "status": "absent"
+  },
+  "t_school": {
+   "art": null,
+   "status": "absent"
+  }
+ },
+ "situations": {
+  "farine": {
+   "art": "n18.flour",
+   "status": "confirmed"
+  },
+  "œuf": {
+   "art": "egg",
+   "status": "confirmed"
+  },
+  "sucre": {
+   "art": "n18.sugar",
+   "status": "confirmed"
+  },
+  "beurre": {
+   "art": "n18.butter",
+   "status": "confirmed"
+  },
+  "lait": {
+   "art": null,
+   "status": "absent"
+  },
+  "chocolat": {
+   "art": "n18.choco",
+   "status": "confirmed"
+  },
+  "levure": {
+   "art": "n38.levure",
+   "status": "confirmed"
+  },
+  "saladier": {
+   "art": null,
+   "status": "absent"
+  },
+  "fouet": {
+   "art": "n14.whisk",
+   "status": "confirmed"
+  },
+  "cuillère en bois": {
+   "art": null,
+   "status": "absent"
+  },
+  "moule#mulberry/cake_tin": {
+   "art": "n32.moule",
+   "status": "confirmed"
+  },
+  "balance": {
+   "art": "n18.scale",
+   "status": "confirmed"
+  },
+  "four": {
+   "art": "n14.oven",
+   "status": "confirmed"
+  },
+  "mélanger": {
+   "art": "mix.person",
+   "status": "confirmed"
+  },
+  "verser": {
+   "art": "pour.person",
+   "status": "confirmed"
+  },
+  "casser#mulberry/break_egg_,_to": {
+   "art": "crack.egg.person",
+   "status": "confirmed"
+  },
+  "peser": {
+   "art": "n06.weigh.person",
+   "status": "confirmed"
+  },
+  "goûter#mulberry/taste_,_to": {
+   "art": "taste.person",
+   "status": "confirmed"
+  },
+  "se laver les mains": {
+   "art": null,
+   "status": "absent"
+  },
+  "tablier": {
+   "art": "n17.apron",
+   "status": "confirmed"
+  },
+  "attendre": {
+   "art": "n11.wait.person",
+   "status": "confirmed"
+  },
+  "louche": {
+   "art": "n14.ladle",
+   "status": "confirmed"
+  },
+  "poêle": {
+   "art": "pan",
+   "status": "confirmed"
+  },
+  "retourner": {
+   "art": null,
+   "maybe": "n09.return.person",
+   "status": "review"
+  },
+  "chaud": {
+   "art": "hot.symbol",
+   "status": "confirmed"
+  },
+  "confiture": {
+   "art": "n18.jam",
+   "status": "confirmed"
+  },
+  "manger": {
+   "art": null,
+   "maybe": "n12.meal.symbol",
+   "status": "review"
+  },
+  "délicieux": {
+   "art": "n18.delicious.person",
+   "status": "confirmed"
+  },
+  "assiette": {
+   "art": "plate",
+   "status": "confirmed"
+  },
+  "pâte": {
+   "art": null,
+   "maybe": "clay",
+   "status": "review",
+   "note": "pâte à modeler ; ici une pâte de cuisine"
+  },
+  "tomate": {
+   "art": "tomato",
+   "status": "confirmed"
+  },
+  "fromage": {
+   "art": "cheese",
+   "status": "confirmed"
+  },
+  "jambon": {
+   "art": "n18.ham",
+   "status": "confirmed"
+  },
+  "champignon": {
+   "art": "n08.mushroom",
+   "status": "confirmed"
+  },
+  "olive": {
+   "art": "olives",
+   "status": "confirmed"
+  },
+  "rouleau à pâtisserie": {
+   "art": null,
+   "status": "absent"
+  },
+  "étaler": {
+   "art": null,
+   "maybe": "n12.spread.person",
+   "status": "review",
+   "note": "étaler au rouleau ; ici aussi tartiner"
+  },
+  "couper#mulberry/cut_,_to": {
+   "art": "slice.person",
+   "status": "confirmed"
+  },
+  "mettre": {
+   "art": "n14.put.person",
+   "status": "confirmed"
+  },
+  "pizza": {
+   "art": "n12.pizza",
+   "status": "confirmed"
+  },
+  "cuillère": {
+   "art": "spoon",
+   "status": "confirmed"
+  },
+  "couteau": {
+   "art": "knife",
+   "status": "confirmed"
+  },
+  "planche à découper": {
+   "art": "n14.chop",
+   "status": "confirmed"
+  },
+  "casserole": {
+   "art": "n14.pan",
+   "status": "confirmed"
+  },
+  "éplucher": {
+   "art": "peel.person",
+   "status": "confirmed"
+  },
+  "froid": {
+   "art": "cold.symbol",
+   "status": "confirmed"
+  },
+  "laver": {
+   "art": "n12.wash.person",
+   "status": "confirmed"
+  },
+  "aider": {
+   "art": "n11.help.person",
+   "status": "confirmed"
+  },
+  "cuire": {
+   "art": "cook.person",
+   "status": "confirmed"
+  },
+  "pain": {
+   "art": null,
+   "status": "absent"
+  },
+  "salade": {
+   "art": null,
+   "maybe": "n12.lettuce",
+   "status": "review",
+   "note": "une laitue, pas forcément une salade préparée"
+  },
+  "boire": {
+   "art": null,
+   "status": "absent"
+  },
+  "verre": {
+   "art": "glass",
+   "status": "confirmed"
+  },
+  "fourchette": {
+   "art": "fork",
+   "status": "confirmed"
+  },
+  "serviette": {
+   "art": null,
+   "maybe": "n16.pad",
+   "status": "review",
+   "note": "n16.pad est une protection hygiénique"
+  },
+  "eau": {
+   "art": null,
+   "status": "absent"
+  },
+  "faim": {
+   "art": "n06.hunger.person",
+   "status": "confirmed"
+  },
+  "soif": {
+   "art": "n06.thirst.person",
+   "status": "confirmed"
+  },
+  "dessert": {
+   "art": "n25.dessert.symbol",
+   "status": "confirmed"
+  },
+  "encore": {
+   "art": null,
+   "status": "absent"
+  },
+  "fini": {
+   "art": null,
+   "status": "absent"
+  },
+  "robinet": {
+   "art": "n06.tap",
+   "status": "confirmed"
+  },
+  "savon": {
+   "art": "soap",
+   "status": "confirmed"
+  },
+  "mousse#mulberry/bubble_bath": {
+   "art": "n16.foam.symbol",
+   "status": "confirmed"
+  },
+  "frotter": {
+   "art": "n06.rub.person",
+   "status": "confirmed"
+  },
+  "rincer": {
+   "art": "rinse.person",
+   "status": "confirmed"
+  },
+  "sécher": {
+   "art": "n06.dryoff.person",
+   "status": "confirmed"
+  },
+  "propre": {
+   "art": "clean.state.symbol",
+   "status": "confirmed"
+  },
+  "sale": {
+   "art": "dirty.symbol",
+   "status": "confirmed"
+  },
+  "ouvrir le robinet": {
+   "art": null,
+   "status": "absent"
+  },
+  "fermer le robinet": {
+   "art": null,
+   "status": "absent"
+  },
+  "brosse à dents": {
+   "art": "toothbrush",
+   "status": "confirmed"
+  },
+  "dentifrice": {
+   "art": "n06.paste",
+   "status": "confirmed"
+  },
+  "dents": {
+   "art": null,
+   "maybe": "n06.tooth.person",
+   "status": "review"
+  },
+  "bouche": {
+   "art": "n06.mouth.person",
+   "status": "confirmed"
+  },
+  "cracher": {
+   "art": "n06.spit.person",
+   "status": "confirmed"
+  },
+  "brosser": {
+   "art": "n16.brushact.person",
+   "status": "confirmed"
+  },
+  "lavabo": {
+   "art": "n06.sink",
+   "status": "confirmed"
+  },
+  "miroir": {
+   "art": "mirror",
+   "status": "confirmed"
+  },
+  "se brosser les dents": {
+   "art": "brush.teeth.person",
+   "status": "confirmed"
+  },
+  "ranger": {
+   "art": "tidy.person",
+   "status": "confirmed"
+  },
+  "baignoire": {
+   "art": "n06.bath",
+   "status": "confirmed"
+  },
+  "douche": {
+   "art": "n06.shower",
+   "status": "confirmed"
+  },
+  "shampoing": {
+   "art": "n06.shampoo",
+   "status": "confirmed"
+  },
+  "éponge": {
+   "art": "sponge",
+   "status": "confirmed"
+  },
+  "jouet": {
+   "art": null,
+   "maybe": "n06.duck",
+   "status": "review",
+   "note": "un canard de bain"
+  },
+  "yeux": {
+   "art": null,
+   "maybe": "n06.eye.person",
+   "status": "review"
+  },
+  "sortir": {
+   "art": null,
+   "maybe": "leave.person",
+   "status": "review",
+   "note": "sortir par une porte ; ici sortir du bain"
+  },
+  "se déshabiller": {
+   "art": null,
+   "status": "absent"
+  },
+  "pyjama": {
+   "art": "n07.pjs",
+   "status": "confirmed"
+  },
+  "toilettes": {
+   "art": null,
+   "maybe": "n16.flush",
+   "status": "review"
+  },
+  "faire pipi": {
+   "art": "n16.peeact.person",
+   "status": "confirmed"
+  },
+  "caca": {
+   "art": "n16.poop.symbol",
+   "status": "confirmed"
+  },
+  "papier toilette": {
+   "art": "n06.tpaper",
+   "status": "confirmed"
+  },
+  "tirer la chasse d'eau": {
+   "art": null,
+   "status": "absent"
+  },
+  "baisser": {
+   "art": null,
+   "maybe": "n14.lower.person",
+   "status": "review",
+   "note": "baisser un store ; ici un pantalon"
+  },
+  "remonter": {
+   "art": null,
+   "maybe": "n21.up.person",
+   "status": "review",
+   "note": "monter ; ici remonter un pantalon"
+  },
+  "aide": {
+   "art": null,
+   "maybe": "n11.help.person",
+   "status": "review"
+  },
+  "slip": {
+   "art": "n07.briefs",
+   "status": "confirmed"
+  },
+  "chaussettes": {
+   "art": "n07.socks",
+   "status": "confirmed"
+  },
+  "pantalon": {
+   "art": "n07.trousers",
+   "status": "confirmed"
+  },
+  "tee-shirt": {
+   "art": "n07.tee",
+   "status": "confirmed"
+  },
+  "pull": {
+   "art": "n07.sweater",
+   "status": "confirmed"
+  },
+  "robe": {
+   "art": "n07.dress",
+   "status": "confirmed"
+  },
+  "jupe": {
+   "art": "n07.skirt",
+   "status": "confirmed"
+  },
+  "veste": {
+   "art": "n07.jacket",
+   "status": "confirmed"
+  },
+  "chaussures": {
+   "art": "n07.shoes",
+   "status": "confirmed"
+  },
+  "bonnet": {
+   "art": "n07.beanie",
+   "status": "confirmed"
+  },
+  "enlever": {
+   "art": "n07.remove.person",
+   "status": "confirmed"
+  },
+  "boutonner": {
+   "art": "n07.buttoning.person",
+   "status": "confirmed"
+  },
+  "fermeture éclair": {
+   "art": "n07.zipper",
+   "status": "confirmed"
+  },
+  "lit": {
+   "art": "bed",
+   "status": "confirmed"
+  },
+  "dormir": {
+   "art": null,
+   "status": "absent"
+  },
+  "histoire#mulberry/read_book_,_to": {
+   "art": null,
+   "maybe": "n22.tale",
+   "status": "review"
+  },
+  "livre": {
+   "art": "book",
+   "status": "confirmed"
+  },
+  "peluche": {
+   "art": "teddy",
+   "status": "confirmed"
+  },
+  "oreiller": {
+   "art": "pillow",
+   "status": "confirmed"
+  },
+  "couverture": {
+   "art": "blanket",
+   "status": "confirmed"
+  },
+  "lumière": {
+   "art": "n15.light.symbol",
+   "status": "confirmed"
+  },
+  "éteindre#mulberry/turn_off_,_to": {
+   "art": "turn.off.person",
+   "status": "confirmed"
+  },
+  "noir#mulberry/black": {
+   "art": "n10.black.symbol",
+   "status": "confirmed"
+  },
+  "peur": {
+   "art": "n06.fear.person",
+   "status": "confirmed"
+  },
+  "câlin": {
+   "art": "n07.hug.person",
+   "status": "confirmed"
+  },
+  "bisou": {
+   "art": "n07.kiss.person",
+   "status": "confirmed"
+  },
+  "bonne nuit": {
+   "art": null,
+   "status": "absent"
+  },
+  "fatigué": {
+   "art": "tired.person",
+   "status": "confirmed"
+  },
+  "se réveiller": {
+   "art": "wake.person",
+   "status": "confirmed"
+  },
+  "se lever#mulberry/get_up_,_to": {
+   "art": null,
+   "maybe": "stand.person",
+   "status": "review",
+   "note": "se mettre debout ; ici sortir du lit"
+  },
+  "s'habiller": {
+   "art": null,
+   "maybe": "n07.wear.person",
+   "status": "review"
+  },
+  "petit-déjeuner": {
+   "art": "n12.breakfast",
+   "status": "confirmed"
+  },
+  "jus": {
+   "art": "juice",
+   "status": "confirmed"
+  },
+  "se coiffer": {
+   "art": null,
+   "maybe": "comb.person",
+   "status": "review"
+  },
+  "sac à dos": {
+   "art": "backpack",
+   "status": "confirmed"
+  },
+  "gâteau d'anniversaire": {
+   "art": null,
+   "maybe": "n13.cake",
+   "status": "review"
+  },
+  "bougie": {
+   "art": "n10.candle",
+   "status": "confirmed"
+  },
+  "souffler": {
+   "art": "blow.person",
+   "status": "confirmed"
+  },
+  "cadeau": {
+   "art": "n10.gift",
+   "status": "confirmed"
+  },
+  "ouvrir": {
+   "art": "open.person",
+   "status": "confirmed"
+  },
+  "ballon": {
+   "art": null,
+   "status": "absent"
+  },
+  "chapeau de fête": {
+   "art": null,
+   "status": "absent"
+  },
+  "chanter": {
+   "art": null,
+   "status": "absent"
+  },
+  "fête": {
+   "art": "n13.party",
+   "status": "confirmed"
+  },
+  "ami": {
+   "art": "n07.friend.person",
+   "status": "confirmed"
+  },
+  "jouer": {
+   "art": "play.person",
+   "status": "confirmed"
+  },
+  "danser": {
+   "art": null,
+   "maybe": "n19.dance.person",
+   "status": "review"
+  },
+  "bonbon": {
+   "art": "n25.candy",
+   "status": "confirmed"
+  },
+  "applaudir": {
+   "art": "clap.person",
+   "status": "confirmed"
+  },
+  "Joyeux Anniversaire !": {
+   "art": null,
+   "status": "absent"
+  },
+  "photo": {
+   "art": "n11.photo",
+   "status": "confirmed"
+  },
+  "arriver": {
+   "art": "n09.arrive.person",
+   "status": "confirmed"
+  },
+  "au revoir": {
+   "art": null,
+   "maybe": "n36.bye.person",
+   "status": "review"
+  },
+  "sapin de Noël": {
+   "art": "n13.xmas",
+   "status": "confirmed"
+  },
+  "Père Noël": {
+   "art": null,
+   "status": "absent"
+  },
+  "boule de Noël": {
+   "art": null,
+   "status": "absent"
+  },
+  "étoile": {
+   "art": "n08.star.symbol",
+   "status": "confirmed"
+  },
+  "guirlande": {
+   "art": "n13.garland",
+   "status": "confirmed"
+  },
+  "neige": {
+   "art": "n08.snow.symbol",
+   "status": "confirmed"
+  },
+  "décorer": {
+   "art": "n13.decorate.person",
+   "status": "confirmed"
+  },
+  "famille": {
+   "art": "n07.family.person",
+   "status": "confirmed"
+  },
+  "content": {
+   "art": "happy.person",
+   "status": "confirmed"
+  },
+  "merci": {
+   "art": "thanks.person",
+   "status": "confirmed"
+  },
+  "ramadan": {
+   "art": "n13.ramadan",
+   "status": "confirmed"
+  },
+  "lune": {
+   "art": "n08.moon.symbol",
+   "status": "confirmed"
+  },
+  "dattes": {
+   "art": "dates",
+   "status": "confirmed"
+  },
+  "soupe": {
+   "art": "soup",
+   "status": "confirmed"
+  },
+  "nuit": {
+   "art": "n08.night.symbol",
+   "status": "confirmed"
+  },
+  "mosquée": {
+   "art": "n15.mosque",
+   "status": "confirmed"
+  },
+  "prier": {
+   "art": "n24.pray.person",
+   "status": "confirmed"
+  },
+  "vêtements": {
+   "art": "n23.clothing.symbol",
+   "status": "confirmed"
+  },
+  "gâteau": {
+   "art": "n13.cake",
+   "status": "confirmed"
+  },
+  "argent": {
+   "art": "n18.money.symbol",
+   "status": "confirmed"
+  },
+  "visiter": {
+   "art": "n07.visit.person",
+   "status": "confirmed"
+  },
+  "embrasser": {
+   "art": "n07.kiss.person",
+   "status": "confirmed"
+  },
+  "mariée": {
+   "art": null,
+   "status": "absent"
+  },
+  "mariés#openmoji/1F492": {
+   "art": null,
+   "maybe": "n13.wedding",
+   "status": "review"
+  },
+  "costume": {
+   "art": null,
+   "status": "absent"
+  },
+  "fleurs": {
+   "art": null,
+   "maybe": "n08.flower",
+   "status": "review"
+  },
+  "gâteau de mariage": {
+   "art": null,
+   "status": "absent"
+  },
+  "musique": {
+   "art": "n19.music.symbol",
+   "status": "confirmed"
+  },
+  "bruyant": {
+   "art": "n15.loud.symbol",
+   "status": "confirmed"
+  },
+  "beau": {
+   "art": "n10.beautiful.person",
+   "status": "confirmed"
+  },
+  "maillot de bain": {
+   "art": "n07.swimsuit",
+   "status": "confirmed"
+  },
+  "bonnet de bain": {
+   "art": null,
+   "status": "absent"
+  },
+  "lunettes de natation": {
+   "art": null,
+   "status": "absent"
+  },
+  "brassards": {
+   "art": "n10.armbands",
+   "status": "confirmed"
+  },
+  "bouée": {
+   "art": "n15.ring",
+   "status": "confirmed"
+  },
+  "frite": {
+   "art": null,
+   "status": "absent"
+  },
+  "nager": {
+   "art": "n08.swim.person",
+   "status": "confirmed"
+  },
+  "sauter": {
+   "art": "jump.person",
+   "status": "confirmed"
+  },
+  "plonger": {
+   "art": "n15.dive.person",
+   "status": "confirmed"
+  },
+  "vestiaire": {
+   "art": null,
+   "status": "absent"
+  },
+  "sortir de l'eau": {
+   "art": null,
+   "status": "absent"
+  },
+  "mer": {
+   "art": "n08.sea",
+   "status": "confirmed"
+  },
+  "sable": {
+   "art": "n15.sand",
+   "status": "confirmed"
+  },
+  "vague": {
+   "art": "n20.wave.symbol",
+   "status": "confirmed"
+  },
+  "seau#mulberry/bucket": {
+   "art": "n14.bucket",
+   "status": "confirmed"
+  },
+  "pelle": {
+   "art": "n15.shovel",
+   "status": "confirmed"
+  },
+  "château de sable": {
+   "art": null,
+   "status": "absent"
+  },
+  "parasol": {
+   "art": "n39.parasol",
+   "status": "confirmed"
+  },
+  "crème solaire": {
+   "art": null,
+   "maybe": "n15.sunshield.symbol",
+   "status": "review"
+  },
+  "se baigner": {
+   "art": null,
+   "maybe": "n06.bathing.person",
+   "status": "review"
+  },
+  "coquillages": {
+   "art": "n08.shell",
+   "status": "confirmed"
+  },
+  "soleil": {
+   "art": "n08.sun.symbol",
+   "status": "confirmed"
+  },
+  "glace": {
+   "art": "n12.ice",
+   "status": "confirmed"
+  },
+  "lunettes de soleil": {
+   "art": null,
+   "maybe": "n15.sunshield.symbol",
+   "status": "review"
+  },
+  "balançoire": {
+   "art": "n15.swing",
+   "status": "confirmed"
+  },
+  "toboggan": {
+   "art": "n15.slide",
+   "status": "confirmed"
+  },
+  "bac à sable": {
+   "art": null,
+   "maybe": "n15.sand",
+   "status": "review"
+  },
+  "vélo": {
+   "art": "bike",
+   "status": "confirmed"
+  },
+  "trottinette": {
+   "art": "scooter",
+   "status": "confirmed"
+  },
+  "courir": {
+   "art": "run.person",
+   "status": "confirmed"
+  },
+  "grimper": {
+   "art": "n15.climb.person",
+   "status": "confirmed"
+  },
+  "glisser": {
+   "art": "slide.person",
+   "status": "confirmed"
+  },
+  "pousser": {
+   "art": "push.person",
+   "status": "confirmed"
+  },
+  "mon tour": {
+   "art": "my.turn.person",
+   "status": "confirmed"
+  },
+  "en haut#mulberry/up": {
+   "art": "high.symbol",
+   "status": "confirmed"
+  },
+  "en bas": {
+   "art": "low.symbol",
+   "status": "confirmed"
+  },
+  "lion": {
+   "art": "n08.lion",
+   "status": "confirmed"
+  },
+  "éléphant": {
+   "art": "n08.elephant",
+   "status": "confirmed"
+  },
+  "girafe": {
+   "art": "n08.giraffe",
+   "status": "confirmed"
+  },
+  "singe": {
+   "art": "n08.monkey",
+   "status": "confirmed"
+  },
+  "tigre": {
+   "art": "n08.tiger",
+   "status": "confirmed"
+  },
+  "ours": {
+   "art": "n08.bear",
+   "status": "confirmed"
+  },
+  "zèbre": {
+   "art": "n08.zebra",
+   "status": "confirmed"
+  },
+  "crocodile": {
+   "art": "n20.croc",
+   "status": "confirmed"
+  },
+  "serpent": {
+   "art": "n20.snake",
+   "status": "confirmed"
+  },
+  "pingouin": {
+   "art": "n20.penguin",
+   "status": "confirmed"
+  },
+  "animal": {
+   "art": "n29.animal.symbol",
+   "status": "confirmed"
+  },
+  "regarder": {
+   "art": "look.person",
+   "status": "confirmed"
+  },
+  "nourrir": {
+   "art": "n08.feed.person",
+   "status": "confirmed"
+  },
+  "grand": {
+   "art": "big.symbol",
+   "status": "confirmed"
+  },
+  "petit": {
+   "art": "small.symbol",
+   "status": "confirmed"
+  },
+  "vache": {
+   "art": "n08.cow",
+   "status": "confirmed"
+  },
+  "cochon": {
+   "art": "n20.pig",
+   "status": "confirmed"
+  },
+  "poule": {
+   "art": "n08.hen",
+   "status": "confirmed"
+  },
+  "mouton": {
+   "art": "n08.sheep",
+   "status": "confirmed"
+  },
+  "cheval": {
+   "art": "n08.horse",
+   "status": "confirmed"
+  },
+  "chèvre": {
+   "art": "n08.goat",
+   "status": "confirmed"
+  },
+  "lapin": {
+   "art": "n08.rabbit",
+   "status": "confirmed"
+  },
+  "canard": {
+   "art": "n08.duck",
+   "status": "confirmed"
+  },
+  "tracteur": {
+   "art": "n09.tractor",
+   "status": "confirmed"
+  },
+  "fermier": {
+   "art": "n17.farmer.person",
+   "status": "confirmed"
+  },
+  "grange": {
+   "art": "n24.barn",
+   "status": "confirmed"
+  },
+  "caresser": {
+   "art": "n08.stroke.person",
+   "status": "confirmed"
+  },
+  "ferme": {
+   "art": "n15.farm",
+   "status": "confirmed"
+  },
+  "chapiteau": {
+   "art": "n17.tent",
+   "status": "confirmed"
+  },
+  "clown": {
+   "art": "n39.clown.person",
+   "status": "confirmed"
+  },
+  "jongleur": {
+   "art": "n39.jongleur.person",
+   "status": "confirmed"
+  },
+  "acrobate": {
+   "art": "n39.acrobate.person",
+   "status": "confirmed"
+  },
+  "trapéziste": {
+   "art": null,
+   "status": "absent"
+  },
+  "magicien": {
+   "art": "n39.magicien.person",
+   "status": "confirmed"
+  },
+  "rire": {
+   "art": "laugh.person",
+   "status": "confirmed"
+  },
+  "drôle": {
+   "art": "n10.funny.person",
+   "status": "confirmed"
+  },
+  "film": {
+   "art": "n19.film",
+   "status": "confirmed"
+  },
+  "écran": {
+   "art": "n10.screen",
+   "status": "confirmed"
+  },
+  "fauteuil": {
+   "art": null,
+   "maybe": "armchair",
+   "status": "review",
+   "note": "fauteuil de salon ; ici cinéma ou coiffeur"
+  },
+  "billet": {
+   "art": null,
+   "maybe": "n09.ticket",
+   "status": "review",
+   "note": "billet de train ; ici cinéma ou avion"
+  },
+  "pop-corn": {
+   "art": "n25.popcorn",
+   "status": "confirmed"
+  },
+  "boisson": {
+   "art": "n12.drink.symbol",
+   "status": "confirmed"
+  },
+  "silence": {
+   "art": "n06.silence.person",
+   "status": "confirmed"
+  },
+  "acheter": {
+   "art": "n10.buy.person",
+   "status": "confirmed"
+  },
+  "assis": {
+   "art": "n09.seated.person",
+   "status": "confirmed"
+  },
+  "menu": {
+   "art": "n25.menu.symbol",
+   "status": "confirmed"
+  },
+  "serveur": {
+   "art": "n17.server.person",
+   "status": "confirmed"
+  },
+  "table": {
+   "art": "table",
+   "status": "confirmed"
+  },
+  "chaise": {
+   "art": "chair",
+   "status": "confirmed"
+  },
+  "commander": {
+   "art": "n12.ask.person",
+   "status": "confirmed"
+  },
+  "addition": {
+   "art": "n30.bill.symbol",
+   "status": "confirmed"
+  },
+  "caddie": {
+   "art": "n10.cart",
+   "status": "confirmed"
+  },
+  "panier": {
+   "art": "basket",
+   "status": "confirmed"
+  },
+  "payer": {
+   "art": "n10.pay.person",
+   "status": "confirmed"
+  },
+  "caisse": {
+   "art": "n18.counter",
+   "status": "confirmed"
+  },
+  "fruits": {
+   "art": "n25.fruits.symbol",
+   "status": "confirmed"
+  },
+  "légumes": {
+   "art": "n25.veggies.symbol",
+   "status": "confirmed"
+  },
+  "viande": {
+   "art": "n18.meat",
+   "status": "confirmed"
+  },
+  "biscuit": {
+   "art": "n18.cookie",
+   "status": "confirmed"
+  },
+  "sac#mulberry/sack": {
+   "art": null,
+   "maybe": "n07.bag",
+   "status": "review",
+   "note": "un sac à main ; ici un sac de courses"
+  },
+  "liste": {
+   "art": "n18.list.symbol",
+   "status": "confirmed"
+  },
+  "coiffeur": {
+   "art": "n07.hairdresser.person",
+   "status": "confirmed"
+  },
+  "coiffer": {
+   "art": "n16.comb.person",
+   "status": "confirmed"
+  },
+  "couper les cheveux": {
+   "art": null,
+   "status": "absent"
+  },
+  "laver les cheveux": {
+   "art": null,
+   "status": "absent"
+  },
+  "ciseaux": {
+   "art": "scissors",
+   "status": "confirmed"
+  },
+  "peigne": {
+   "art": "n06.comb",
+   "status": "confirmed"
+  },
+  "sèche-cheveux": {
+   "art": "n23.dryer",
+   "status": "confirmed"
+  },
+  "tondeuse à cheveux": {
+   "art": null,
+   "status": "absent"
+  },
+  "court": {
+   "art": "n14.short.symbol",
+   "status": "confirmed"
+  },
+  "long": {
+   "art": "n14.long.symbol",
+   "status": "confirmed"
+  },
+  "médecin": {
+   "art": "n07.doctor.person",
+   "status": "confirmed"
+  },
+  "stéthoscope": {
+   "art": "n06.stetho",
+   "status": "confirmed"
+  },
+  "thermomètre": {
+   "art": "n06.thermo",
+   "status": "confirmed"
+  },
+  "fièvre": {
+   "art": "n06.fever.person",
+   "status": "confirmed"
+  },
+  "douleur": {
+   "art": "n06.pain.person",
+   "status": "confirmed"
+  },
+  "toux": {
+   "art": "n16.cough.person",
+   "status": "confirmed"
+  },
+  "ventre": {
+   "art": "n06.belly.person",
+   "status": "confirmed"
+  },
+  "tête": {
+   "art": "n06.head.person",
+   "status": "confirmed"
+  },
+  "gorge": {
+   "art": "n16.throat.person",
+   "status": "confirmed"
+  },
+  "oreille": {
+   "art": "n06.ear.person",
+   "status": "confirmed"
+  },
+  "piqûre#mulberry/syringe": {
+   "art": null,
+   "maybe": "n06.syringe",
+   "status": "review"
+  },
+  "médicament": {
+   "art": "n06.med",
+   "status": "confirmed"
+  },
+  "salle d'attente": {
+   "art": null,
+   "status": "absent"
+  },
+  "pansement": {
+   "art": "n06.plaster",
+   "status": "confirmed"
+  },
+  "fauteuil de dentiste": {
+   "art": null,
+   "status": "absent"
+  },
+  "gants": {
+   "art": "n07.gloves",
+   "status": "confirmed"
+  },
+  "masque": {
+   "art": "n06.mask",
+   "status": "confirmed"
+  },
+  "récompense": {
+   "art": null,
+   "maybe": "n13.cup",
+   "status": "review"
+  },
+  "dentiste": {
+   "art": "n07.dentist.person",
+   "status": "confirmed"
+  },
+  "hôpital": {
+   "art": "n09.hospital",
+   "status": "confirmed"
+  },
+  "infirmière": {
+   "art": "n07.nurse.person@woman",
+   "status": "confirmed"
+  },
+  "bras": {
+   "art": "n06.arm.person",
+   "status": "confirmed"
+  },
+  "courageux": {
+   "art": "n29.brave.person",
+   "status": "confirmed"
+  },
+  "maman": {
+   "art": "mum.person",
+   "status": "confirmed"
+  },
+  "papa": {
+   "art": "dad.person",
+   "status": "confirmed"
+  },
+  "maîtresse": {
+   "art": "n07.teacher.person@woman",
+   "status": "confirmed"
+  },
+  "classe": {
+   "art": "classroom",
+   "status": "confirmed"
+  },
+  "cahier": {
+   "art": "notebook",
+   "status": "confirmed"
+  },
+  "crayon": {
+   "art": "pencil",
+   "status": "confirmed"
+  },
+  "colle": {
+   "art": "glue.stick",
+   "status": "confirmed"
+  },
+  "lire": {
+   "art": "read.person",
+   "status": "confirmed"
+  },
+  "écrire": {
+   "art": "write.person",
+   "status": "confirmed"
+  },
+  "dessiner": {
+   "art": "draw.person",
+   "status": "confirmed"
+  },
+  "récréation": {
+   "art": null,
+   "maybe": "schoolyard",
+   "status": "review"
+  },
+  "lever la main": {
+   "art": null,
+   "status": "absent"
+  },
+  "choisir": {
+   "art": "choose.person",
+   "status": "confirmed"
+  },
+  "bibliothécaire": {
+   "art": "n30.librarian.person",
+   "status": "confirmed"
+  },
+  "rendre": {
+   "art": "give.back.person",
+   "status": "confirmed"
+  },
+  "voiture": {
+   "art": "toy.car",
+   "status": "confirmed"
+  },
+  "ceinture de sécurité": {
+   "art": "n09.buckle",
+   "status": "confirmed"
+  },
+  "siège auto": {
+   "art": null,
+   "status": "absent"
+  },
+  "conduire": {
+   "art": "n09.drive.person",
+   "status": "confirmed"
+  },
+  "route": {
+   "art": "n09.road",
+   "status": "confirmed"
+  },
+  "feu tricolore": {
+   "art": "n09.signal",
+   "status": "confirmed"
+  },
+  "arrêter": {
+   "art": "n09.stop.person",
+   "status": "confirmed"
+  },
+  "vite": {
+   "art": "fast.symbol",
+   "status": "confirmed"
+  },
+  "lentement": {
+   "art": "slow.symbol",
+   "status": "confirmed"
+  },
+  "fenêtre": {
+   "art": "window",
+   "status": "confirmed"
+  },
+  "loin": {
+   "art": "n15.far.symbol",
+   "status": "confirmed"
+  },
+  "station-service": {
+   "art": "n09.petrol",
+   "status": "confirmed"
+  },
+  "bus": {
+   "art": "n09.bus",
+   "status": "confirmed"
+  },
+  "arrêt de bus": {
+   "art": "n09.shelter",
+   "status": "confirmed"
+  },
+  "ticket": {
+   "art": null,
+   "maybe": "n18.receipt",
+   "status": "review",
+   "note": "n18.receipt est un ticket de caisse ; ici le bus"
+  },
+  "chauffeur": {
+   "art": "n07.driver.person",
+   "status": "confirmed"
+  },
+  "monter#mulberry/climb_up_,_to": {
+   "art": null,
+   "maybe": "up.person",
+   "status": "review",
+   "note": "monter un escalier ; ici monter dans le bus"
+  },
+  "descendre#mulberry/climb_down_,_to": {
+   "art": null,
+   "maybe": "down.person",
+   "status": "review",
+   "note": "descendre un escalier ; ici descendre du bus"
+  },
+  "s'asseoir#mulberry/sit_,_to": {
+   "art": "sit.person",
+   "status": "confirmed"
+  },
+  "être debout": {
+   "art": null,
+   "status": "absent"
+  },
+  "bouton": {
+   "art": null,
+   "maybe": "n07.button",
+   "status": "review",
+   "note": "bouton de vêtement ; ici le bouton du bus"
+  },
+  "avion": {
+   "art": "n09.plane",
+   "status": "confirmed"
+  },
+  "aéroport": {
+   "art": "n09.airport",
+   "status": "confirmed"
+  },
+  "valise": {
+   "art": "n09.suitcase",
+   "status": "confirmed"
+  },
+  "passeport": {
+   "art": "n24.passport",
+   "status": "confirmed"
+  },
+  "pilote": {
+   "art": "n24.pilot.person",
+   "status": "confirmed"
+  },
+  "hôtesse de l’air": {
+   "art": null,
+   "status": "absent"
+  },
+  "décoller": {
+   "art": "n09.takeoff.person",
+   "status": "confirmed"
+  },
+  "atterrir": {
+   "art": "n09.land.person",
+   "status": "confirmed"
+  },
+  "peinture": {
+   "art": "n10.paint",
+   "status": "confirmed"
+  },
+  "pinceau": {
+   "art": "paintbrush",
+   "status": "confirmed"
+  },
+  "papier": {
+   "art": "paper",
+   "status": "confirmed"
+  },
+  "rouge": {
+   "art": "n10.red.symbol",
+   "status": "confirmed"
+  },
+  "bleu": {
+   "art": "n10.blue.symbol",
+   "status": "confirmed"
+  },
+  "jaune": {
+   "art": "n10.yellow.symbol",
+   "status": "confirmed"
+  },
+  "vert": {
+   "art": "n10.green.symbol",
+   "status": "confirmed"
+  },
+  "peindre": {
+   "art": "paint.person",
+   "status": "confirmed"
+  },
+  "montrer": {
+   "art": "n06.show.person",
+   "status": "confirmed"
+  },
+  "pâte à modeler": {
+   "art": "clay",
+   "status": "confirmed"
+  },
+  "rouler": {
+   "art": "roll.person",
+   "status": "confirmed"
+  },
+  "aplatir": {
+   "art": "n21.flat.person",
+   "status": "confirmed"
+  },
+  "emporte-pièces": {
+   "art": "n38.emportepiece",
+   "status": "confirmed"
+  },
+  "boule": {
+   "art": null,
+   "status": "absent"
+  },
+  "mou": {
+   "art": "n12.soft.person",
+   "status": "confirmed"
+  },
+  "dur": {
+   "art": "n14.hard.person",
+   "status": "confirmed"
+  },
+  "jeu de construction": {
+   "art": null,
+   "status": "absent"
+  },
+  "blocs": {
+   "art": "blocks",
+   "status": "confirmed"
+  },
+  "cubes#mulberry/bricks": {
+   "art": "blocks",
+   "status": "confirmed"
+  },
+  "construire": {
+   "art": "build.person",
+   "status": "confirmed"
+  },
+  "tour": {
+   "art": null,
+   "maybe": "n11.turn.person",
+   "status": "review",
+   "note": "n11.turn est « à son tour » ; ici une tour à construire"
+  },
+  "maison": {
+   "art": null,
+   "status": "absent"
+  },
+  "tomber#mulberry/fall_over_,_to": {
+   "art": "n06.fall.person",
+   "status": "confirmed"
+  },
+  "bravo": {
+   "art": "n11.well.person",
+   "status": "confirmed"
+  },
+  "jeux de société": {
+   "art": null,
+   "status": "absent"
+  },
+  "dé#openmoji/1F3B2": {
+   "art": "die",
+   "status": "confirmed"
+  },
+  "lancer#openmoji/1F3B2": {
+   "art": null,
+   "maybe": "throw.person",
+   "status": "review",
+   "note": "lancer un objet ; ici un dé"
+  },
+  "pion": {
+   "art": "n19.pawn",
+   "status": "confirmed"
+  },
+  "cartes#mulberry/playing_cards": {
+   "art": "cards",
+   "status": "confirmed"
+  },
+  "gagner": {
+   "art": "win.person",
+   "status": "confirmed"
+  },
+  "perdre": {
+   "art": "lose.game.person",
+   "status": "confirmed"
+  },
+  "avancer": {
+   "art": "n09.advance.person",
+   "status": "confirmed"
+  },
+  "reculer": {
+   "art": "n09.back.person",
+   "status": "confirmed"
+  },
+  "tricher": {
+   "art": "n26.cheat.person",
+   "status": "confirmed"
+  },
+  "page": {
+   "art": "n11.page.symbol",
+   "status": "confirmed"
+  },
+  "tourner la page": {
+   "art": null,
+   "status": "absent"
+  },
+  "dessin": {
+   "art": null,
+   "maybe": "draw.person",
+   "status": "review"
+  },
+  "qui": {
+   "art": "who.symbol",
+   "status": "confirmed"
+  },
+  "quoi": {
+   "art": "what.symbol",
+   "status": "confirmed"
+  },
+  "où#mulberry/where": {
+   "art": "where.symbol",
+   "status": "confirmed"
+  },
+  "triste": {
+   "art": "sad.person",
+   "status": "confirmed"
+  },
+  "tambour": {
+   "art": "n10.drum",
+   "status": "confirmed"
+  },
+  "guitare": {
+   "art": "n10.guitar",
+   "status": "confirmed"
+  },
+  "piano": {
+   "art": "n10.piano",
+   "status": "confirmed"
+  },
+  "xylophone": {
+   "art": "n19.xylo",
+   "status": "confirmed"
+  },
+  "maracas": {
+   "art": "n22.maracas",
+   "status": "confirmed"
+  },
+  "fort#mulberry/loud": {
+   "art": null,
+   "maybe": "n06.intense.symbol",
+   "status": "review",
+   "note": "« intense » ; ici un son fort (voir « bruyant »)"
+  },
+  "doucement#mulberry/quiet": {
+   "art": null,
+   "maybe": "slow.symbol",
+   "status": "review"
+  },
+  "écouter": {
+   "art": "listen.person",
+   "status": "confirmed"
+  },
+  "stop": {
+   "art": null,
+   "status": "absent"
+  },
+  "jardin": {
+   "art": "garden",
+   "status": "confirmed"
+  },
+  "graine": {
+   "art": "n20.seeds",
+   "status": "confirmed"
+  },
+  "terre": {
+   "art": null,
+   "maybe": "n13.earth",
+   "status": "review",
+   "note": "n13.earth est la planète"
+  },
+  "pot#mulberry/plant": {
+   "art": null,
+   "maybe": "n16.potty",
+   "status": "review",
+   "note": "n16.potty est le pot de l’enfant"
+  },
+  "arrosoir": {
+   "art": "n15.can",
+   "status": "confirmed"
+  },
+  "fleur": {
+   "art": "n08.flower",
+   "status": "confirmed"
+  },
+  "plante": {
+   "art": null,
+   "maybe": "n08.plant.person",
+   "status": "review"
+  },
+  "planter": {
+   "art": "n08.plant.person",
+   "status": "confirmed"
+  },
+  "arroser": {
+   "art": "n08.water.person",
+   "status": "confirmed"
+  },
+  "pousser#mulberry/push_,_to": {
+   "art": "push.person",
+   "status": "confirmed"
+  },
+  "ver de terre": {
+   "art": "n20.worm",
+   "status": "confirmed"
+  },
+  "écharpe": {
+   "art": "n07.scarf",
+   "status": "confirmed"
+  },
+  "manteau": {
+   "art": "n07.coat",
+   "status": "confirmed"
+  },
+  "bottes": {
+   "art": "n07.boots",
+   "status": "confirmed"
+  },
+  "bonhomme de neige": {
+   "art": null,
+   "status": "absent"
+  },
+  "boule de neige": {
+   "art": null,
+   "status": "absent"
+  },
+  "luge": {
+   "art": "n24.sled",
+   "status": "confirmed"
+  },
+  "chocolat chaud": {
+   "art": null,
+   "status": "absent"
+  },
+  "pique-nique": {
+   "art": "n20.picnic.person",
+   "status": "confirmed"
+  },
+  "nappe": {
+   "art": "n32.nappe",
+   "status": "confirmed"
+  },
+  "sandwich": {
+   "art": "n12.sandwich",
+   "status": "confirmed"
+  },
+  "herbe": {
+   "art": "n08.grass",
+   "status": "confirmed"
+  },
+  "arbre": {
+   "art": "n08.tree",
+   "status": "confirmed"
+  },
+  "fourmi": {
+   "art": "n08.ant",
+   "status": "confirmed"
+  },
+  "chien": {
+   "art": "n08.dog",
+   "status": "confirmed"
+  },
+  "chat": {
+   "art": "n08.cat",
+   "status": "confirmed"
+  },
+  "oiseau": {
+   "art": "n08.bird",
+   "status": "confirmed"
+  },
+  "poisson": {
+   "art": "n08.fish",
+   "status": "confirmed"
+  },
+  "souris": {
+   "art": "n08.mouse",
+   "status": "confirmed"
+  },
+  "lion#mulberry/lion": {
+   "art": "n08.lion",
+   "status": "confirmed"
+  },
+  "tortue": {
+   "art": "n08.turtle",
+   "status": "confirmed"
+  },
+  "pomme": {
+   "art": null,
+   "status": "absent"
+  },
+  "banane": {
+   "art": "banana",
+   "status": "confirmed"
+  },
+  "orange": {
+   "art": "orange",
+   "status": "confirmed"
+  },
+  "fraise": {
+   "art": "strawberry",
+   "status": "confirmed"
+  },
+  "raisin": {
+   "art": "grapes",
+   "status": "confirmed"
+  },
+  "poire": {
+   "art": "n12.pear",
+   "status": "confirmed"
+  },
+  "pêche": {
+   "art": "n12.peach",
+   "status": "confirmed"
+  },
+  "pastèque": {
+   "art": "n12.watermelon",
+   "status": "confirmed"
+  },
+  "cerise": {
+   "art": "n12.cherry",
+   "status": "confirmed"
+  },
+  "citron": {
+   "art": "n12.lemon",
+   "status": "confirmed"
+  },
+  "ananas": {
+   "art": "n12.pineapple",
+   "status": "confirmed"
+  },
+  "melon": {
+   "art": "n12.melon",
+   "status": "confirmed"
+  },
+  "kiwi": {
+   "art": "n12.kiwi",
+   "status": "confirmed"
+  },
+  "abricot": {
+   "art": "n12.apricot",
+   "status": "confirmed"
+  },
+  "mangue": {
+   "art": "n12.mango",
+   "status": "confirmed"
+  },
+  "figue": {
+   "art": "n25.fig",
+   "status": "confirmed"
+  },
+  "carotte": {
+   "art": "carrot",
+   "status": "confirmed"
+  },
+  "concombre": {
+   "art": "cucumber",
+   "status": "confirmed"
+  },
+  "pomme de terre": {
+   "art": "potato",
+   "status": "confirmed"
+  },
+  "oignon": {
+   "art": "n12.onion",
+   "status": "confirmed"
+  },
+  "poivron": {
+   "art": "n12.pepper",
+   "status": "confirmed"
+  },
+  "maïs": {
+   "art": "n12.corn",
+   "status": "confirmed"
+  },
+  "petits pois": {
+   "art": "n12.peas",
+   "status": "confirmed"
+  },
+  "haricots verts": {
+   "art": null,
+   "status": "absent"
+  },
+  "courgette": {
+   "art": "n12.zucchini",
+   "status": "confirmed"
+  },
+  "aubergine": {
+   "art": "n12.eggplant",
+   "status": "confirmed"
+  },
+  "chou": {
+   "art": "n18.cabbage",
+   "status": "confirmed"
+  },
+  "ail": {
+   "art": "n12.garlic",
+   "status": "confirmed"
+  },
+  "brocoli": {
+   "art": "n12.broccoli",
+   "status": "confirmed"
+  },
+  "rose": {
+   "art": "n10.pink.symbol",
+   "status": "confirmed"
+  },
+  "violet": {
+   "art": "n10.purple.symbol",
+   "status": "confirmed"
+  },
+  "marron": {
+   "art": "n10.brown.symbol",
+   "status": "confirmed"
+  },
+  "noir": {
+   "art": "n10.black.symbol",
+   "status": "confirmed"
+  },
+  "blanc": {
+   "art": "n10.white.symbol",
+   "status": "confirmed"
+  },
+  "short": {
+   "art": "n07.shorts",
+   "status": "confirmed"
+  },
+  "casquette": {
+   "art": "n07.cap",
+   "status": "confirmed"
+  },
+  "poupée": {
+   "art": "n19.doll",
+   "status": "confirmed"
+  },
+  "cubes": {
+   "art": "blocks",
+   "status": "confirmed"
+  },
+  "puzzle": {
+   "art": "puzzle",
+   "status": "confirmed"
+  },
+  "bulles": {
+   "art": "bubbles",
+   "status": "confirmed"
+  },
+  "train": {
+   "art": "toy.train",
+   "status": "confirmed"
+  },
+  "dé": {
+   "art": "die",
+   "status": "confirmed"
+  },
+  "bateau": {
+   "art": "n09.boat",
+   "status": "confirmed"
+  },
+  "moto": {
+   "art": "n09.motorcycle",
+   "status": "confirmed"
+  },
+  "camion": {
+   "art": "n09.truck",
+   "status": "confirmed"
+  },
+  "taxi": {
+   "art": "n09.taxi",
+   "status": "confirmed"
+  },
+  "ambulance": {
+   "art": "n09.ambulance",
+   "status": "confirmed"
+  },
+  "hélicoptère": {
+   "art": "n09.helicopter",
+   "status": "confirmed"
+  },
+  "métro": {
+   "art": "n09.metro",
+   "status": "confirmed"
+  },
+  "camion de pompiers": {
+   "art": "n09.fire",
+   "status": "confirmed"
+  },
+  "fusée": {
+   "art": "n24.rocket",
+   "status": "confirmed"
+  },
+  "chambre": {
+   "art": "bedroom",
+   "status": "confirmed"
+  },
+  "cuisine": {
+   "art": "kitchen",
+   "status": "confirmed"
+  },
+  "salle de bain": {
+   "art": "bathroom",
+   "status": "confirmed"
+  },
+  "canapé": {
+   "art": "sofa",
+   "status": "confirmed"
+  },
+  "télévision": {
+   "art": "tv",
+   "status": "confirmed"
+  },
+  "porte": {
+   "art": "door",
+   "status": "confirmed"
+  },
+  "lampe": {
+   "art": "lamp",
+   "status": "confirmed"
+  },
+  "armoire": {
+   "art": "wardrobe",
+   "status": "confirmed"
+  },
+  "escalier": {
+   "art": "n09.stairs",
+   "status": "confirmed"
+  },
+  "stylo": {
+   "art": "pen",
+   "status": "confirmed"
+  },
+  "tableau noir": {
+   "art": "blackboard",
+   "status": "confirmed"
+  },
+  "ordinateur": {
+   "art": "n10.computer",
+   "status": "confirmed"
+  },
+  "règle": {
+   "art": "ruler",
+   "status": "confirmed"
+  },
+  "nez": {
+   "art": "n06.nose.person",
+   "status": "confirmed"
+  },
+  "cheveux": {
+   "art": "n06.hair.person",
+   "status": "confirmed"
+  },
+  "jambe": {
+   "art": "n06.leg.person",
+   "status": "confirmed"
+  },
+  "pied": {
+   "art": "n06.foot.person",
+   "status": "confirmed"
+  },
+  "dos": {
+   "art": "n06.back.person",
+   "status": "confirmed"
+  },
+  "doigt": {
+   "art": "n06.finger.person",
+   "status": "confirmed"
+  },
+  "genou": {
+   "art": "n06.knee.person",
+   "status": "confirmed"
+  },
+  "cou": {
+   "art": "n06.neck.person",
+   "status": "confirmed"
+  },
+  "un": {
+   "art": "n07.one.symbol",
+   "status": "confirmed"
+  },
+  "deux": {
+   "art": null,
+   "maybe": "n07.both.symbol",
+   "status": "review",
+   "note": "« les deux » (n07.both), pas le chiffre 2"
+  },
+  "trois": {
+   "art": "n13.three.symbol",
+   "status": "confirmed"
+  },
+  "quatre": {
+   "art": "n13.four.symbol",
+   "status": "confirmed"
+  },
+  "cinq": {
+   "art": "n13.five.symbol",
+   "status": "confirmed"
+  },
+  "six": {
+   "art": "n13.six.symbol",
+   "status": "confirmed"
+  },
+  "sept": {
+   "art": "n13.seven.symbol",
+   "status": "confirmed"
+  },
+  "huit": {
+   "art": "n13.eight.symbol",
+   "status": "confirmed"
+  },
+  "neuf": {
+   "art": "n13.nine.symbol",
+   "status": "confirmed"
+  },
+  "dix": {
+   "art": "n13.ten.symbol",
+   "status": "confirmed"
+  },
+  "rond": {
+   "art": "n10.round.symbol",
+   "status": "confirmed"
+  },
+  "carré": {
+   "art": "n10.square.symbol",
+   "status": "confirmed"
+  },
+  "triangle": {
+   "art": "n10.triangle.symbol",
+   "status": "confirmed"
+  },
+  "rectangle": {
+   "art": "n10.rectangle.symbol",
+   "status": "confirmed"
+  },
+  "cœur": {
+   "art": "n16.heart.person",
+   "status": "confirmed"
+  },
+  "losange": {
+   "art": "n22.rhombus.symbol",
+   "status": "confirmed"
+  },
+  "ovale": {
+   "art": "n40.ovale.symbol",
+   "status": "confirmed"
+  },
+  "maman#mulberry/mum_parent": {
+   "art": "mum.person",
+   "status": "confirmed"
+  },
+  "papa#mulberry/dad_parent": {
+   "art": "dad.person",
+   "status": "confirmed"
+  },
+  "frère": {
+   "art": "n07.brother.person",
+   "status": "confirmed"
+  },
+  "sœur": {
+   "art": "n07.sister.person",
+   "status": "confirmed"
+  },
+  "bébé": {
+   "art": "n07.baby.person",
+   "status": "confirmed"
+  },
+  "grand-mère": {
+   "art": "n07.grandma.person",
+   "status": "confirmed"
+  },
+  "grand-père": {
+   "art": "n07.grandpa.person",
+   "status": "confirmed"
+  },
+  "pluie": {
+   "art": "n08.rain.symbol",
+   "status": "confirmed"
+  },
+  "nuage": {
+   "art": "n08.cloud.symbol",
+   "status": "confirmed"
+  },
+  "vent": {
+   "art": "n08.wind.symbol",
+   "status": "confirmed"
+  },
+  "orage": {
+   "art": "n08.storm.symbol",
+   "status": "confirmed"
+  },
+  "arc-en-ciel": {
+   "art": "n08.rainbow.symbol",
+   "status": "confirmed"
+  },
+  "brouillard": {
+   "art": "n20.fog.symbol",
+   "status": "confirmed"
+  },
+  "docteur": {
+   "art": "n07.doctor.person",
+   "status": "confirmed"
+  },
+  "pompier": {
+   "art": "n07.fire.person",
+   "status": "confirmed"
+  },
+  "policier": {
+   "art": "n07.police.person",
+   "status": "confirmed"
+  },
+  "boulanger": {
+   "art": "n17.baker.person",
+   "status": "confirmed"
+  },
+  "cuisinier": {
+   "art": "n07.chef.person",
+   "status": "confirmed"
+  },
+  "facteur": {
+   "art": "n17.post.person",
+   "status": "confirmed"
+  },
+  "agriculteur": {
+   "art": "n17.farmer.person",
+   "status": "confirmed"
+  },
+  "football": {
+   "art": "n10.football",
+   "status": "confirmed"
+  },
+  "basket": {
+   "art": "n10.basketball",
+   "status": "confirmed"
+  },
+  "natation": {
+   "art": "n10.swimming",
+   "status": "confirmed"
+  },
+  "course": {
+   "art": null,
+   "maybe": "n19.flag",
+   "status": "review"
+  },
+  "tennis": {
+   "art": "n19.tennis",
+   "status": "confirmed"
+  },
+  "danse": {
+   "art": "n19.dance.person",
+   "status": "confirmed"
+  },
+  "gymnastique": {
+   "art": null,
+   "status": "absent"
+  },
+  "judo": {
+   "art": "n35.judo.person",
+   "status": "confirmed"
+  },
+  "lancer": {
+   "art": "throw.person",
+   "status": "confirmed"
+  },
+  "flûte": {
+   "art": "n10.flute",
+   "status": "confirmed"
+  },
+  "violon": {
+   "art": "n10.violin",
+   "status": "confirmed"
+  },
+  "trompette": {
+   "art": "n10.trumpet",
+   "status": "confirmed"
+  },
+  "micro": {
+   "art": "n10.mic",
+   "status": "confirmed"
+  },
+  "casque audio": {
+   "art": null,
+   "status": "absent"
+  },
+  "fort": {
+   "art": null,
+   "maybe": "n06.intense.symbol",
+   "status": "review",
+   "note": "« intense » ; ici un son fort (voir « bruyant »)"
+  },
+  "doucement": {
+   "art": null,
+   "maybe": "slow.symbol",
+   "status": "review"
+  },
+  "bol": {
+   "art": "bowl",
+   "status": "confirmed"
+  },
+  "tasse": {
+   "art": "cup",
+   "status": "confirmed"
+  },
+  "réfrigérateur": {
+   "art": "fridge",
+   "status": "confirmed"
+  },
+  "feuille": {
+   "art": null,
+   "maybe": "paper",
+   "status": "review",
+   "note": "feuille de papier ; ici une feuille d’arbre"
+  },
+  "montagnes": {
+   "art": "n08.mountain",
+   "status": "confirmed"
+  },
+  "pierre": {
+   "art": "n08.stone",
+   "status": "confirmed"
+  },
+  "papillon": {
+   "art": "n08.butterfly",
+   "status": "confirmed"
+  },
+  "abeille": {
+   "art": "n08.bee",
+   "status": "confirmed"
+  },
+  "riz": {
+   "art": "rice",
+   "status": "confirmed"
+  },
+  "pâtes": {
+   "art": "pasta",
+   "status": "confirmed"
+  },
+  "poulet": {
+   "art": "chicken",
+   "status": "confirmed"
+  },
+  "frites": {
+   "art": "n12.fries",
+   "status": "confirmed"
+  },
+  "yaourt": {
+   "art": "yogurt",
+   "status": "confirmed"
+  },
+  "jus d'orange": {
+   "art": null,
+   "maybe": "juice",
+   "status": "review"
+  },
+  "jus de pomme": {
+   "art": null,
+   "status": "absent"
+  },
+  "thé": {
+   "art": "n12.tea",
+   "status": "confirmed"
+  },
+  "limonade": {
+   "art": null,
+   "maybe": "n12.lemonade",
+   "status": "review"
+  },
+  "bouteille": {
+   "art": "bottle",
+   "status": "confirmed"
+  },
+  "paille": {
+   "art": "straw",
+   "status": "confirmed"
+  },
+  "en colère": {
+   "art": "n15.angry.person",
+   "status": "confirmed"
+  },
+  "malade": {
+   "art": "sick.person",
+   "status": "confirmed"
+  },
+  "surpris": {
+   "art": "n07.surprised.person",
+   "status": "confirmed"
+  },
+  "calme": {
+   "art": "calm.person",
+   "status": "confirmed"
+  },
+  "excité": {
+   "art": "n15.excited.person",
+   "status": "confirmed"
+  },
+  "timide": {
+   "art": "n07.shy.person",
+   "status": "confirmed"
+  },
+  "école": {
+   "art": null,
+   "status": "absent"
+  },
+  "magasin": {
+   "art": "n15.store",
+   "status": "confirmed"
+  },
+  "supermarché": {
+   "art": "n09.supermarket",
+   "status": "confirmed"
+  },
+  "restaurant": {
+   "art": "n09.restaurant",
+   "status": "confirmed"
+  },
+  "piscine": {
+   "art": "pool",
+   "status": "confirmed"
+  },
+  "plage": {
+   "art": "n08.beach",
+   "status": "confirmed"
+  },
+  "église": {
+   "art": "n15.church",
+   "status": "confirmed"
+  },
+  "bibliothèque": {
+   "art": "library",
+   "status": "confirmed"
+  },
+  "pharmacie": {
+   "art": "n09.pharmacy",
+   "status": "confirmed"
+  },
+  "cinéma": {
+   "art": "n09.cinema",
+   "status": "confirmed"
+  },
+  "boulangerie": {
+   "art": "n09.bakery",
+   "status": "confirmed"
+  },
+  "marcher": {
+   "art": "walk.person",
+   "status": "confirmed"
+  },
+  "orange#dalt/n10.orange.symbol": {
+   "art": "n10.orange.symbol",
+   "status": "confirmed",
+   "note": "la couleur"
+  }
+ }
+}

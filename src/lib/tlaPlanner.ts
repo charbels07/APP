@@ -5,9 +5,11 @@
  *   3. otherwise suggestions from the library's categories.
  * Everything stays a proposal: the family removes, adds and edits before creating.
  */
+import { DALT_SITUATION_WORDS } from '../data/daltWords';
 import { situationWordKind } from '../data/situationKinds';
 import { SITUATIONS, type Situation } from '../data/situations';
 import type { Lang, WordClass } from '../model/types';
+import { daltKey } from './dalt';
 import { exactPicto, fuzzyPictos, keywordPicto, keywordWords, relatedPictos, searchPictos, suggestForTopic, type PreparedIndex } from './pictoSearch';
 import { normalize } from './search';
 import { levenshtein, wordForms } from './spelling';
@@ -160,8 +162,11 @@ function dedupe(items: PlanItem[]): PlanItem[] {
 export function resolveSituationWord(index: PreparedIndex, entry: string): { label: string; id?: number } {
   const at = entry.indexOf('#');
   const label = at < 0 ? entry : entry.slice(0, at);
+  // The Dālt drawing first, when its meaning was checked for this very entry; else the other libraries.
+  const dalt = Object.hasOwn(DALT_SITUATION_WORDS, entry) ? index.byKey.get(daltKey(DALT_SITUATION_WORDS[entry])) : undefined;
+  if (dalt !== undefined) return { label, id: dalt };
   const pinned = at < 0 ? undefined : index.byKey.get(entry.slice(at + 1));
-  return { label, id: pinned ?? exactPicto(index, label) };
+  return { label, id: pinned ?? exactPicto(index, label, true) };
 }
 
 export function planFromLibrary(index: PreparedIndex, topic: string, lang: Lang): TlaPlan | undefined {

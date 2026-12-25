@@ -7,6 +7,14 @@ subscription) application with no fee and no individual authorisation. Anything 
 excluded. This is an engineering check of published licences, **not legal advice**: the points
 for a lawyer are listed at the end.
 
+## 0. Dālt pictograms (the app's own)
+
+The Dālt pictograms (`pictograms/dalt/`, `assets/dalt/`) are not an open library: they are the drawings
+supplied by the app's owner in the Dālt AAC kit (© DALETH). The kit delivered contains **no licence or
+author file**: the owner should keep, outside the repository, what proves the rights on the drawings
+(authors, tools used, contracts), and have it checked with the other legal points before the stores.
+They are never mixed with the libraries below, whose licences ask to be shared alike.
+
 ## 1. Eligible libraries (verified at the official source)
 
 | Library | Author / owner | Official source | Licence (as published) | Commercial use | What we must do |

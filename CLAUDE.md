@@ -58,6 +58,15 @@
   some hosts refuse binary files), `src/data/pictoLibrary.ts`, `src/data/pictoLibraries.ts` (credits
   page) and `pictograms/database/`; `npm run build:symbols` rebuilds the built-in words' pictures
   (`assets/symbols/`, `src/data/symbolMap.ts`; choices by hand in `pictograms/default-overrides.json`).
+- Dālt pictograms (owner's request, December 2026; `docs/dalt/README.md`): the owner's own drawings, first everywhere, before the
+  libraries. `npm run build:dalt` rebuilds `assets/dalt/`, `src/data/dalt*.ts` from `pictograms/dalt/` (lots as delivered,
+  `src/dalt/kit/` unmodified, statuses kept). `word-map.json` says which word has which drawing: only `confirmed` ones are used by
+  default; never put a neighbouring meaning on a card by itself (`daltSure`, `ownForm`), a word without a drawing keeps its former
+  picture. An earlier profile (no `settings.dalt`) changes only through the preview (`SwitchPanel`, `undoDalt`).
+- The child's character (`src/lib/dalt.ts`, `src/ui/dalt/`): `settings.dalt` (default look, gallery), `cell.pic` (one card: `fixed` = chosen
+  by hand, never changed by the default; without `fixed` = the look kept when a change was for new cards only). A word that names someone
+  (`role`) never takes the character by itself. Never guess a look from a name, a language or a country. A board given to
+  someone else carries no character (`withoutCharacters`). Always draw a card with `symbolOf(profile, concept, cell.pic)`.
 - French/Arabic words for the icon libraries come from `pictograms/translations/*.tsv` and are
   flagged "to review" (`*` in the picker); never present them as validated vocabulary.
 - Speech recognition uses `expo-speech-recognition` (native module): test on a dev/EAS build, not Expo Go.

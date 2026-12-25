@@ -273,7 +273,8 @@ export function createDefaultProfile(): Profile {
   for (const b of [CORE, ...FOLDERS, ...TLAS]) boards[b.id] = structuredClone(b);
   const profile: Profile = {
     version: 1,
-    settings: structuredClone(DEFAULT_SETTINGS),
+    // A new board shows the Dālt pictograms; a board made before them has no `dalt` (never put it in DEFAULT_SETTINGS).
+    settings: { ...structuredClone(DEFAULT_SETTINGS), dalt: { std: true } },
     boards,
     tlaOrder: TLAS.map((t) => t.id),
     schedules: structuredClone(DEFAULT_SCHEDULES),

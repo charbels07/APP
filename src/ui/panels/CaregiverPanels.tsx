@@ -54,6 +54,10 @@ import { useWiggle } from '../wiggle';
 import { scheduleTitle } from '../screens/ScheduleScreen';
 import { CellMenu, MoveToTlaPanel, ShareTlaPanel, TlaMenu } from './EditMenus';
 import { Recorder } from './Recorder';
+import { CardPicture } from '../dalt/CardPicture';
+import { daltStrings } from '../../i18n/dalt';
+import { daltArtOfKey, replaceable } from '../../lib/dalt';
+import { daltIndexNow, daltLabels, relabel } from '../../lib/daltSearch';
 import { pinTooEasy } from './CommPanels';
 import { applyPatch, isEmptyPatch, nextPatch, withPatch } from '../../lib/settingsPatch';
 import { codeOf, showsCodeField } from '../../lib/caregiverCode';
@@ -347,7 +351,10 @@ function CellEditor({ board, index }: { board: string; index: number }) {
       onPick: (conceptId) => {
         app.update((d) => {
           const c = d.boards[board].cells[index];
-          if (c) c.concept = conceptId;
+          if (!c) return;
+          c.concept = conceptId;
+          // The picture chosen for the former word does not go with the new one.
+          delete c.pic;
         });
         app.setOverlay({ kind: 'editor', board, index });
       },
@@ -379,6 +386,7 @@ function CellEditor({ board, index }: { board: string; index: number }) {
 
   return (
     <Panel title={t.editWord} onClose={() => app.setOverlay(null)} onBack={back} tone="edit">
+      <CardPicture board={board} index={index} />
       <ConceptEditorBody conceptId={cell.concept} />
 
       <Section title={t.card}>
@@ -455,6 +463,7 @@ function PartEditor({ board, index, only }: { board: string; index: number; only
   const e = editStrings(app.profile.settings.uiLang);
   return (
     <Panel title={only === 'image' ? e.replaceImage : e.recordVoice} onClose={() => app.setOverlay(null)} onBack={back} tone="edit">
+      {only === 'image' && <CardPicture board={board} index={index} />}
       <ConceptEditorBody conceptId={cell.concept} only={only} />
       <View style={[s.row, { flexWrap: 'wrap' }]}>
         <Btn icon="pencil" label={e.edit} onPress={() => app.setOverlay({ kind: 'editor', board, index })} style={{ flexGrow: 1 }} />
@@ -561,7 +570,12 @@ function ConceptEditorBody({ conceptId, only }: { conceptId: string; only?: 'ima
                   // Kept as the library's key (the same picture on every device), never copied.
                   const ref = await pictoRef(id).catch(() => undefined);
                   if (!ref) return;
+                  const before = symbolOf(profile, conceptId);
                   setSymbol(ref, await pictoCredit(id).catch(() => undefined));
+                  const dalt = daltIndexNow();
+                  const from = before.kind === 'picto' ? daltArtOfKey(before.key)?.id : undefined;
+                  const to = ref.kind === 'picto' ? daltArtOfKey(ref.key)?.id : undefined;
+                  if (dalt && from && to && profile.customConcepts[conceptId]) app.update((p) => relabel(dalt, p.customConcepts[conceptId], from, to));
                   // For the app's team (families who agreed): a picture was swapped (never which one).
                   countFeature('pictoSwap');
                 }}
@@ -836,12 +850,18 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
       : picto !== undefined
         ? await pictoRef(picto).catch(() => undefined)
         : undefined;
+    // A Dālt word brings its own words in the languages left empty (a word, never a sentence), the
+    // Lebanese one apart from the Standard Arabic one.
+    const dalt = daltIndexNow();
+    const art = symbol?.kind === 'picto' ? daltArtOfKey(symbol.key) : undefined;
+    const words = dalt && art ? daltLabels(dalt, art.id) : undefined;
     const credit = ownPicture?.name ? ownPicture.credit : picto !== undefined ? await pictoCredit(picto).catch(() => undefined) : undefined;
     app.update((d) => {
       d.customConcepts[id] = {
         id,
         cls: draft.cls,
-        labels: { fr: draft.fr || name, en: draft.en || name, ar: draft.ar || name },
+        labels: { fr: draft.fr || words?.labels.fr || name, en: draft.en || words?.labels.en || name, ar: draft.ar || words?.labels.ar || name },
+        ...(!draft.ar && words?.lb ? { lb: words.lb } : {}),
         emoji: draft.emoji || '⭐',
         custom: true,
       };
@@ -1038,7 +1058,7 @@ function ScheduleEditor({ id }: { id: string }) {
       {sched.steps.map((st, i) => (
         <View key={st.id} style={s.stepRow}>
           <Text style={s.stepNum}>{i + 1}</Text>
-          <SymbolView symbol={symbolOf(profile, st.concept)} size={40} />
+          <SymbolView symbol={symbolOf(profile, st.concept, st.pic)} size={40} />
           <Text style={s.stepText} numberOfLines={1}>
             {label(profile, st.concept, lang)}
           </Text>
@@ -1388,6 +1408,17 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
             { value: 'emoji', label: 'Emoji' },
           ]}
         />
+        {st.symbolSet !== 'emoji' && (
+          <View style={s.wrapRow}>
+            <Btn small icon="users" label={daltStrings(st.uiLang).characters} onPress={() => app.setOverlay({ kind: 'characters', back: { kind: 'settings' } })} />
+            <Btn
+              small
+              icon="image"
+              label={replaceable(profile).length ? daltStrings(st.uiLang).switchOpen : daltStrings(st.uiLang).switchOpenDone}
+              onPress={() => app.setOverlay({ kind: 'daltSwitch', back: { kind: 'settings' } })}
+            />
+          </View>
+        )}
         <Toggle label={t.sShowLabels} value={st.showLabels} onChange={(v) => set((x) => void (x.showLabels = v))} />
         <Text style={s.label}>{o.pictoSize}</Text>
         <Segmented
@@ -1728,7 +1759,7 @@ function PrintPanel({ cards }: { cards?: string[] }) {
       } else if (target.kind === 'schedule') {
         const sc = profile.schedules.find((x) => x.id === target.id);
         if (sc) {
-          const cells = await Promise.all(sc.steps.map((st, i) => conceptCell(profile, st.concept, lang, String(i + 1))));
+          const cells = await Promise.all(sc.steps.map((st, i) => conceptCell(profile, st.concept, lang, String(i + 1), false, st.pic)));
           const cols = Math.max(1, Math.min(cells.length, o.landscape ? 4 : 3));
           doc = buildPrintHtml(scheduleTitle(sc, profile, lang), Math.max(1, Math.ceil(cells.length / cols)), cols, cells, o, lang);
         }

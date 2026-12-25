@@ -45,6 +45,9 @@ import { useOwnCode } from '../../state/ownCode';
 import { useSession } from '../../state/Session';
 import { Btn, Field, Panel, Segmented, Toggle } from '../common';
 import { setupHelp, type SetupHelpId } from '../../data/setupHelp';
+import { CharacterForm, LookPreview as CharacterPreview } from '../dalt/CharacterForm';
+import { daltStrings } from '../../i18n/dalt';
+import { decodeLook, encodeLook, NEUTRAL, ORIGINAL, presetAvatar } from '../../lib/dalt';
 import { Icon } from '../Icon';
 import { Root } from '../Root';
 import { PageSlide, slideWay } from '../start/PageSlide';
@@ -57,7 +60,7 @@ import { NoVoiceWarning } from '../VoiceCheck';
 import { C, CLASS_COLORS, radius } from '../theme';
 import { checked } from '../a11y';
 
-const STEPS = ['child', 'langs', 'arabic', 'voice', 'comm', 'activities', 'visual', 'feedback', 'review', 'vocab', 'layout', 'access', 'plans', 'data', 'try'] as const;
+const STEPS = ['child', 'langs', 'arabic', 'voice', 'comm', 'activities', 'character', 'visual', 'feedback', 'review', 'vocab', 'layout', 'access', 'plans', 'data', 'try'] as const;
 type StepId = (typeof STEPS)[number];
 /** Name of a language of the child, with the Arabic the family chose. */
 const langLabel = (a: Answers, l: Lang) => langName({ arabic: a.arabic ?? 'lb' }, l);
@@ -199,6 +202,7 @@ export function Onboarding() {
       {stepId === 'voice' && <VoiceStep o={o} a={a} set={set} />}
       {stepId === 'comm' && <CommStep o={o} a={a} set={set} />}
       {stepId === 'activities' && <ActivitiesStep o={o} a={a} set={set} />}
+      {stepId === 'character' && <CharacterStep o={o} a={a} set={set} />}
       {stepId === 'visual' && (
         <ChoiceStep<VisualChoice>
           help="visual"
@@ -607,6 +611,37 @@ function ChoiceStep<V extends string>({
   );
 }
 
+/** The people of the pictograms: optional; not answered or « later » keeps the original drawings. */
+function CharacterStep({ a, set }: StepProps) {
+  const { uiLang } = useSession();
+  const d = daltStrings(uiLang);
+  const notes = { mine: d.mineNote, neutral: d.neutralNote, original: d.originalNote, later: d.laterNote };
+  const look = a.characterLook ?? encodeLook(presetAvatar('child'));
+  return (
+    <>
+      <Title text={d.stepTitle} intro={d.stepIntro} help="character" />
+      <Cards>
+        {(['mine', 'neutral', 'original', 'later'] as const).map((v) => (
+          <Option
+            key={v}
+            label={d[v]}
+            note={notes[v]}
+            selected={a.character === v}
+            onPress={() => set({ character: v, ...(v === 'mine' && !a.characterLook ? { characterLook: look, characterName: a.characterName ?? d.me } : {}) })}
+          />
+        ))}
+      </Cards>
+      <CharacterPreview look={a.character === 'mine' ? look : a.character === 'neutral' ? NEUTRAL : ORIGINAL} ui={uiLang} />
+      {a.character === 'mine' && (
+        <View style={st.sheet}>
+          <Field style={st.field} label={d.name} value={a.characterName ?? ''} onChangeText={(characterName) => set({ characterName })} maxLength={40} />
+          <CharacterForm preview={false} value={decodeLook(look) ?? presetAvatar('child')} onChange={(x) => set({ characterLook: encodeLook(x) })} ui={uiLang} />
+        </View>
+      )}
+    </>
+  );
+}
+
 /** Three sample cards drawn with the chosen presentation. */
 function LookPreview({ visual }: { visual: VisualChoice }) {
   const profile = useMemo(() => createDefaultProfile(), []);
@@ -663,6 +698,7 @@ function ReviewStep({ o, a, goto }: { o: OnboardingStrings; a: Answers; goto: (s
       step: 'comm',
     },
     { label: o.rActivities, value: String(a.activities.length + a.customActivities.length || o.none), step: 'activities' },
+    { label: daltStrings(uiLang).characters, value: a.character === 'mine' ? a.characterName?.trim() || daltStrings(uiLang).mine : daltStrings(uiLang)[a.character ?? 'original'], step: 'character' },
     { label: o.rVisual, value: o.visual[a.visual], step: 'visual' },
     { label: o.rFeedback, value: o.feedback[a.feedback], step: 'feedback' },
   ];

@@ -6,7 +6,7 @@
 import { pictoCreditLine } from '../data/pictoCredit';
 import { SYMBOL_IMAGES } from '../data/symbolMap';
 import { pictoDataUrlByKey } from './pictoLibrary';
-import { LANGS, type Board, type Lang, type Profile } from '../model/types';
+import { LANGS, type Board, type CellPic, type Lang, type Profile } from '../model/types';
 import { CLASS_COLORS } from '../ui/theme';
 import { compactPlaces } from './boardOps';
 import { isRtl, label, symbolOf, wordClass } from './lexicon';
@@ -34,12 +34,12 @@ export interface PrintCell {
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-async function imageFor(profile: Profile, conceptId: string): Promise<{ img?: string; emoji?: string }> {
-  const sym = symbolOf(profile, conceptId);
+async function imageFor(profile: Profile, conceptId: string, pic?: CellPic): Promise<{ img?: string; emoji?: string }> {
+  const sym = symbolOf(profile, conceptId, pic);
   try {
     if (sym.kind === 'picto') {
       const mod = SYMBOL_IMAGES[sym.key];
-      return { img: mod ? await bundledImageSrc(mod) : await pictoDataUrlByKey(sym.key) };
+      return { img: mod ? await bundledImageSrc(mod) : await pictoDataUrlByKey(sym.key, sym.look) };
     }
     if (sym.kind === 'media') return { img: await mediaDataUrl(sym.name) };
     return { emoji: sym.value };
@@ -48,9 +48,9 @@ async function imageFor(profile: Profile, conceptId: string): Promise<{ img?: st
   }
 }
 
-export async function conceptCell(profile: Profile, conceptId: string, lang: Lang, heading?: string, folder = false): Promise<PrintCell> {
+export async function conceptCell(profile: Profile, conceptId: string, lang: Lang, heading?: string, folder = false, pic?: CellPic): Promise<PrintCell> {
   const colors = CLASS_COLORS[folder ? 'folder' : wordClass(profile, conceptId)];
-  return { text: label(profile, conceptId, lang), ...(await imageFor(profile, conceptId)), ...colors, heading };
+  return { text: label(profile, conceptId, lang), ...(await imageFor(profile, conceptId, pic)), ...colors, heading };
 }
 
 export async function boardCells(profile: Profile, board: Board, lang: Lang): Promise<(PrintCell | null)[]> {
@@ -59,7 +59,7 @@ export async function boardCells(profile: Profile, board: Board, lang: Lang): Pr
     board.cells.map((cell) => {
       if (!cell) return null;
       if (board.kind === 'core' && (cell.level ?? 1) > level) return null;
-      return conceptCell(profile, cell.concept, lang, undefined, !!cell.folder);
+      return conceptCell(profile, cell.concept, lang, undefined, !!cell.folder, cell.pic);
     }),
   );
   // The paper board looks like the one on screen: without holes when only part of the words is shown.

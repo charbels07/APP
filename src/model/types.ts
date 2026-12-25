@@ -36,10 +36,43 @@ export type Gender = 'm' | 'f';
 /** How a symbol is drawn. */
 export type SymbolRef =
   /** A pictogram of the open libraries, by its key (`library/name`): see src/data/symbolMap.ts. */
-  | { kind: 'picto'; key: string }
+  /** `look`: a Dālt picture drawn with this character, whatever the profile's (src/lib/dalt.ts). */
+  | { kind: 'picto'; key: string; look?: string }
   | { kind: 'emoji'; value: string }
   /** A personal photo stored in the media store (see lib/media). */
   | { kind: 'media'; name: string };
+
+/** The picture of one card, when it is not simply the word's (Dālt pictograms, src/lib/dalt.ts). */
+export interface CellPic {
+  /** How the person is drawn: 'o' original, 'n' neutral, or a character's whole look. */
+  look?: string;
+  /** A precise drawing of the word (its id in the Dālt library), for this card only. */
+  art?: string;
+  /** Chosen by hand for this card: a change of the child's character leaves it alone. */
+  fixed?: boolean;
+  /** The character it was drawn with (`DaltCharacter.id`). */
+  who?: string;
+}
+
+/** A character made by the family ("Me", "Mum"…). `look` holds everything needed to draw it. */
+export interface DaltCharacter {
+  id: string;
+  name: string;
+  look: string;
+}
+
+/** The Dālt pictograms on this board, and the child's characters. Absent: a board made before them. */
+export interface DaltSettings {
+  /** The app's own words show their Dālt picture (when their meaning was checked). */
+  std?: boolean;
+  /** The app's own words that keep their former picture all the same. */
+  keep?: string[];
+  /** The look the pictures follow: 'o' (also when undefined) original, 'n' neutral, or a character's. */
+  look?: string;
+  /** The character it comes from. */
+  main?: string;
+  chars?: DaltCharacter[];
+}
 
 export type CellDisplay = 'both' | 'image' | 'text';
 
@@ -60,6 +93,8 @@ export interface Concept {
   emoji: string;
   /** Extra search words (synonyms, semantic tags), any language. */
   tags?: string[];
+  /** Lebanese word, when it differs from `labels.ar` (a word taken from the Dālt library). */
+  lb?: string;
   /** Set for concepts created by the family / professional. */
   custom?: boolean;
   /** This word opens an app. */
@@ -92,6 +127,7 @@ export interface Cell {
   span?: [number, number];
   /** Strength of the background colour (0 = white … 1 = full colour). Default: soft tint. */
   intensity?: number;
+  pic?: CellPic;
 }
 
 export type BoardKind = 'core' | 'folder' | 'tla';
@@ -129,6 +165,7 @@ export interface ScheduleStep {
   tla?: string;
   /** Suggested timer duration for this step, in minutes. */
   timerMin?: number;
+  pic?: CellPic;
 }
 
 export interface Schedule {
@@ -183,6 +220,8 @@ export interface Settings {
    */
   wordPlaces?: 'compact' | 'final';
   symbolSet: 'pictos' | 'emoji';
+  /** Dālt pictograms and characters (src/lib/dalt.ts). */
+  dalt?: DaltSettings;
   showLabels: boolean;
   /** Speak each word when it is touched. */
   speakOnTap: boolean;
@@ -279,6 +318,7 @@ export interface Settings {
 export interface PlanItem {
   id: string;
   concept: string;
+  pic?: CellPic;
 }
 
 /** An event of the month plan (birthday, holiday, doctor…). */
@@ -287,6 +327,7 @@ export interface MonthEvent {
   /** YYYY-MM-DD */
   date: string;
   concept: string;
+  pic?: CellPic;
 }
 
 export interface HelpConfig {
@@ -352,7 +393,7 @@ export interface Demo {
 
 /** An item in the sentence strip. */
 export type StripItem =
-  | { key: string; kind: 'concept'; concept: string; lang: Lang }
+  | { key: string; kind: 'concept'; concept: string; lang: Lang; pic?: CellPic }
   /** Typed on the keyboard: said as written. `word` (a word of the boards) or `picto` (a library
    *  pictogram, `library/file`) gives the picture shown with it. */
   | { key: string; kind: 'text'; text: string; lang: Lang; word?: string; picto?: string };

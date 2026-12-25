@@ -4,6 +4,9 @@ import { SYMBOL_IMAGES } from '../data/symbolMap';
 import { mediaUri } from '../lib/media';
 import { onMediaArrived } from '../lib/mediaArrivals';
 import { pictoImageUriByKey } from '../lib/pictoLibrary';
+import { daltPicture, isDaltKey } from '../lib/dalt';
+import { daltSvg } from '../lib/daltDraw';
+import { SvgPicture } from './SvgPicture';
 import type { SymbolRef } from '../model/types';
 
 export function useMediaUri(name: string | undefined): string | undefined {
@@ -27,26 +30,31 @@ export function useMediaUri(name: string | undefined): string | undefined {
 }
 
 /** A library pictogram that is not one of the built-in pictures: read from the offline library. */
-function useLibraryUri(key: string | undefined): string | undefined {
+export function useLibraryUri(key: string | undefined, look?: string): string | undefined {
   const [uri, setUri] = useState<string | undefined>();
   useEffect(() => {
     let alive = true;
     setUri(undefined);
     if (key)
-      pictoImageUriByKey(key)
+      pictoImageUriByKey(key, look)
         .then((u) => alive && setUri(u))
         .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [key]);
+  }, [key, look]);
   return uri;
 }
 
 export const SymbolView = React.memo(function SymbolView({ symbol, size }: { symbol: SymbolRef; size: number }) {
   const media = useMediaUri(symbol.kind === 'media' ? symbol.name : undefined);
   const bundled = symbol.kind === 'picto' ? SYMBOL_IMAGES[symbol.key] : undefined;
-  const fromLibrary = useLibraryUri(symbol.kind === 'picto' && !bundled ? symbol.key : undefined);
+  // A Dālt drawing with a person or drawn in lines: made here, at once (no file to read).
+  const dalt = symbol.kind === 'picto' && isDaltKey(symbol.key) ? daltPicture(symbol.key, symbol.look) : undefined;
+  const drawn = dalt?.kind === 'svg' ? dalt : undefined;
+  const look = symbol.kind === 'picto' ? symbol.look : undefined;
+  const fromLibrary = useLibraryUri(symbol.kind === 'picto' && !bundled && !drawn ? symbol.key : undefined, look);
+  if (drawn) return <SvgPicture svg={daltSvg(drawn, look)} size={size} />;
   if (symbol.kind === 'picto') {
     const source = bundled ?? (fromLibrary ? { uri: fromLibrary } : undefined);
     return source ? (

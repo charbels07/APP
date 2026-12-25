@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { CharactersPanel } from './dalt/CharactersPanel';
+import { SwitchPanel } from './dalt/SwitchPanel';
 import { WordBinPanel } from './panels/WordBinPanel';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { QUICK_ZONE } from '../data/defaults';
@@ -93,9 +95,11 @@ export function Root({ banner }: { banner?: React.ReactNode } = {}) {
       {overlay?.kind === 'newSequence' && <NewSequencePanel />}
       {overlay?.kind === 'guide' && <GuidePanel />}
       {overlay?.kind === 'wordBin' && <WordBinPanel />}
+      {overlay?.kind === 'characters' && <CharactersPanel />}
+      {overlay?.kind === 'daltSwitch' && <SwitchPanel />}
       {overlay?.kind === 'settings' && <SettingsScreen />}
       {overlay?.kind === 'peek' && <FolderPeek folder={overlay.folder} />}
-      {overlay?.kind === 'bigWord' && <BigWord concept={overlay.concept} />}
+      {overlay?.kind === 'bigWord' && <BigWord concept={overlay.concept} pic={overlay.pic} />}
       {!banner && !overlay && !chooseFirst && !profile.guide?.seen && !editMode && !app.playing && !app.recording && <WelcomeCard />}
       <CaregiverOverlay />
       {chooseFirst && <PinPanel first />}

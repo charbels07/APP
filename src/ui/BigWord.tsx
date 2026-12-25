@@ -1,3 +1,4 @@
+import type { CellPic } from '../model/types';
 import React, { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { isRtl, label, symbolOf, wordClass } from '../lib/lexicon';
@@ -12,7 +13,7 @@ import { C, CLASS_COLORS, radius } from './theme';
  * big"): the word fills the board part of the screen; the sentence and the bar stay. Touching the
  * picture says it again; the ✕ (or Escape on a computer) returns to the board.
  */
-export function BigWord({ concept }: { concept: string }) {
+export function BigWord({ concept, pic }: { concept: string; pic?: CellPic }) {
   const app = useApp();
   const { profile, lang, t } = app;
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -43,7 +44,7 @@ export function BigWord({ concept }: { concept: string }) {
           {...spoken(lang)}
           style={({ pressed }) => [styles.word, pressed && { opacity: 0.8 }]}
         >
-          <SymbolView symbol={symbolOf(profile, concept)} size={size} />
+          <SymbolView symbol={symbolOf(profile, concept, pic)} size={size} />
           <Text style={[styles.text, { fontSize, writingDirection: isRtl(lang) ? 'rtl' : 'ltr' }]} numberOfLines={2}>
             {word}
           </Text>

@@ -1,7 +1,8 @@
 import { SYMBOL_DEFAULTS } from '../data/symbolMap';
 import { BUILTIN_CONCEPTS } from '../data/concepts';
 import { conceptsFor, DIALECTS } from '../data/dialects';
-import { LANGS, type CellDisplay, type Concept, type Lang, type Profile, type Settings, type SymbolRef, type WordClass } from '../model/types';
+import { daltDefault, daltSymbol, isDaltKey } from './dalt';
+import { LANGS, type CellDisplay, type CellPic, type Concept, type Lang, type Profile, type Settings, type SymbolRef, type WordClass } from '../model/types';
 
 /**
  * Resolves concepts through the profile (custom words + family overrides). The Arabic words of
@@ -28,12 +29,15 @@ export function label(profile: Profile, id: string, lang: Lang): string {
   const c = getConcept(profile, id);
   if (!c) return id;
   if (profile.settings.gender === 'f' && c.labelsF?.[lang]) return c.labelsF[lang]!;
+  if (lang === 'ar' && c.lb && profile.settings.arabic === 'lb') return c.lb;
   return c.labels[lang] || c.labels.fr || c.labels.en || id;
 }
 
 /** Default (non-gendered, non-overridden) label, used by the grammar engine. */
 export function baseLabel(profile: Profile, id: string, lang: Lang): string {
-  return getConcept(profile, id)?.labels[lang] ?? id;
+  const c = getConcept(profile, id);
+  if (lang === 'ar' && c?.lb && profile.settings.arabic === 'lb') return c.lb;
+  return c?.labels[lang] ?? id;
 }
 
 export function hasOverrideLabel(profile: Profile, id: string, lang: Lang): boolean {
@@ -59,15 +63,26 @@ export function display(profile: Profile, id: string): CellDisplay {
 const symbolCache = new Map<string, SymbolRef>();
 /** Returns a shared object per distinct symbol so memoised cells don't re-render. */
 function intern(s: SymbolRef): SymbolRef {
-  const key = s.kind === 'picto' ? `p${s.key}` : s.kind === 'emoji' ? `e${s.value}` : `m${s.name}`;
+  const key = s.kind === 'picto' ? `p${s.key} ${s.look ?? ''}` : s.kind === 'emoji' ? `e${s.value}` : `m${s.name}`;
   let v = symbolCache.get(key);
   if (!v) symbolCache.set(key, (v = s));
   return v;
 }
 
-/** Symbol shown for a concept, honouring personal photos and the chosen symbol set. */
-export function symbolOf(profile: Profile, id: string): SymbolRef {
-  return intern(rawSymbolOf(profile, id));
+/**
+ * Symbol shown for a concept, honouring personal photos, the chosen symbol set and the child's
+ * character. `pic`: what one card says about its own picture (`cell.pic`, `step.pic`).
+ */
+export function symbolOf(profile: Profile, id: string, pic?: CellPic): SymbolRef {
+  const s = rawSymbolOf(profile, id);
+  if (s.kind !== 'picto' || !(isDaltKey(s.key) || pic?.art)) return intern(s);
+  return intern(daltSymbol(profile.settings, s.key, pic, s.look));
+}
+
+/** The word's own picture, before the character: its key and the look kept with it (src/lib/dalt.ts). */
+export function wordPicture(profile: Profile, id: string): { key?: string; look?: string } {
+  const s = rawSymbolOf(profile, id);
+  return s.kind === 'picto' ? { key: s.key, look: s.look } : {};
 }
 
 function rawSymbolOf(profile: Profile, id: string): SymbolRef {
@@ -79,6 +94,8 @@ function rawSymbolOf(profile: Profile, id: string): SymbolRef {
     return override;
   }
   const c = getConcept(profile, id);
+  const dalt = profile.settings.symbolSet !== 'emoji' ? daltDefault(profile.settings, id) : undefined;
+  if (dalt) return { kind: 'picto', key: dalt };
   if (profile.settings.symbolSet !== 'emoji' && SYMBOL_DEFAULTS[id]) {
     return { kind: 'picto', key: SYMBOL_DEFAULTS[id] };
   }

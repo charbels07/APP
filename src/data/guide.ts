@@ -386,14 +386,20 @@ const BASE: BaseChapter[] = [
     title: { fr: 'D’où viennent les pictogrammes', en: 'Where the pictograms come from' },
     steps: {
       fr: [
-        'Les pictogrammes viennent de dix banques libres, utilisables sans frais : Mulberry (symboles de CAA) et OpenMoji d’abord, puis Fluent Emoji, Noto Emoji, Twemoji, Health Icons, Material Symbols, Phosphor, Lucide et Tabler. Environ 24 000 images, toutes dans l’application : pas besoin d’Internet.',
+        'Les pictogrammes Dālt passent en premier : environ 6 500 dessins, dans l’application, sans Internet. La recherche comprend le français, l’anglais, l’arabe standard et le libanais en même temps, et montre une image par sens. Filtres : Tous, Neutres, Personnages, Objets, Symboles ; Voir les variantes montre les autres dessins du même mot. Autres banques d’images s’ouvre d’une touche, ou toute seule quand aucun dessin Dālt ne convient.',
+        'Personnages : Réglages → Mots et images → Personnages. Créez Moi, Maman, Papa…, puis Mettre par défaut. Vous choisissez où le changement s’applique : aux nouvelles cases seulement, ou aussi aux cases liées au profil (leur nombre est affiché). Pour une seule case : deux appuis rapides sur la case → Remplacer l’image → Personnage de cette case ; Reprendre le profil revient en arrière.',
+        'Un tableau fait avant les pictogrammes Dālt garde ses images. Réglages → Mots et images → Passer aux pictogrammes Dālt montre chaque image avant et après : vous confirmez ou annulez, et Remettre les anciennes images défait tout.',
+        'Les autres pictogrammes viennent de dix banques libres, utilisables sans frais : Mulberry (symboles de CAA) et OpenMoji d’abord, puis Fluent Emoji, Noto Emoji, Twemoji, Health Icons, Material Symbols, Phosphor, Lucide et Tabler. Environ 24 000 images, toutes dans l’application : pas besoin d’Internet.',
         'Un même mot a souvent plusieurs dessins : choisissez celui que l’enfant comprend le mieux, et gardez-le.',
         'Un astérisque (*) à côté d’un mot signale une « Traduction automatique : à vérifier » : regardez bien l’image avant de la choisir.',
         'Réglages → À propos → Crédits et licences des pictogrammes : les auteurs, les licences et leurs textes. La liste se met à jour toute seule ; le même bouton est sur la page d’accueil.',
         'Les logos de marques ne font pas partie de la bibliothèque ; les images d’alcool, de tabac ou d’armes ne sont jamais proposées automatiquement.',
       ],
       en: [
-        'The pictograms come from ten open libraries that are free to use: Mulberry (AAC symbols) and OpenMoji first, then Fluent Emoji, Noto Emoji, Twemoji, Health Icons, Material Symbols, Phosphor, Lucide and Tabler. About 24,000 pictures, all inside the app: no internet needed.',
+        'The Dālt pictograms come first: about 6,500 drawings, inside the app, no internet needed. The search understands French, English, Standard Arabic and Lebanese at the same time, and shows one picture per meaning. Filters: All, Neutral, Characters, Objects, Symbols; See the variants shows the other drawings of the same word. Other picture banks opens with a touch, or by itself when no Dālt drawing fits.',
+        'Characters: Settings → Words and pictures → Characters. Create Me, Mum, Dad…, then Make default. You choose where the change applies: to new cards only, or also to the cards linked to the profile (their number is shown). For one card only: two quick taps on the card → Replace the picture → Character of this card; Follow the profile again goes back.',
+        'A board made before the Dālt pictograms keeps its pictures. Settings → Words and pictures → Switch to the Dālt pictograms shows each picture before and after: you confirm or cancel, and Put the former pictures back undoes everything.',
+        'The other pictograms come from ten open libraries that are free to use: Mulberry (AAC symbols) and OpenMoji first, then Fluent Emoji, Noto Emoji, Twemoji, Health Icons, Material Symbols, Phosphor, Lucide and Tabler. About 24,000 pictures, all inside the app: no internet needed.',
         'One word often has several drawings: choose the one the child understands best, and keep it.',
         'An asterisk (*) next to a word means “Automatic translation: to check”: look at the picture carefully before choosing it.',
         'Settings → About → Pictogram credits & licences: the authors, the licences and their texts. The list updates by itself; the same button is on the welcome page.',
@@ -890,6 +896,9 @@ const AR: Record<string, { title: string; steps: string[]; tip?: string }> = {
   pictos: {
     title: 'من أين تأتي الرموز',
     steps: [
+      'صور دالت تأتي أولاً: حوالى 6500 رسم داخل التطبيق، بلا إنترنت. يفهم البحث الفرنسية والإنكليزية والعربية الفصحى واللبنانية في الوقت نفسه، ويعرض صورة لكل معنى. المرشّحات: الكل، محايدة، شخصيات، أشياء، رموز؛ وزر عرض البدائل يُظهر الرسوم الأخرى للكلمة نفسها. تُفتح مكتبات صور أخرى بلمسة، أو وحدها عندما لا يناسب أي رسم من دالت.',
+      'الشخصيات: الإعدادات ← الكلمات والصور ← الشخصيات. أنشئ أنا، ماما، بابا…، ثم اجعلها الأساسية. تختار أين يُطبَّق التغيير: على البطاقات الجديدة فقط، أو أيضاً على البطاقات المرتبطة بالملف (يظهر عددها). لبطاقة واحدة فقط: لمستان سريعتان على البطاقة ← تغيير الصورة ← شخصية هذه البطاقة؛ والعودة إلى شخصية الملف ترجع إلى ما كان.',
+      'اللوحة المصنوعة قبل صور دالت تحتفظ بصورها. الإعدادات ← الكلمات والصور ← الانتقال إلى صور دالت يعرض كل صورة قبل وبعد: تؤكد أو تلغي، وإعادة الصور السابقة تلغي كل شيء.',
       'تأتي الرموز من عشر مكتبات مفتوحة يمكن استعمالها مجاناً: Mulberry (رموز للتواصل البديل) و OpenMoji أولاً، ثم Fluent Emoji و Noto Emoji و Twemoji و Health Icons و Material Symbols و Phosphor و Lucide و Tabler. نحو 24 ألف صورة، كلها داخل التطبيق: لا حاجة إلى الإنترنت.',
       'للكلمة الواحدة غالباً عدة رسومات: اختر ما يفهمه الطفل أكثر، واحتفظ به.',
       'النجمة (*) بجانب كلمة تعني «ترجمة آلية: للتحقق»: انظر إلى الصورة جيداً قبل اختيارها.',

@@ -17,6 +17,7 @@ export type SetupHelpId =
   | 'voice'
   | 'comm'
   | 'activities'
+  | 'character'
   | 'visual'
   | 'feedback'
   | 'review'
@@ -154,6 +155,26 @@ export const SETUP_HELP: Record<SetupHelpId, SetupHelp> = {
       ],
     },
     guide: [{ chapter: 'folders', steps: [0, 1] }],
+  },
+  character: {
+    lines: {
+      fr: [
+        'Les pictogrammes Dālt qui montrent une personne (marcher, lire, jouer…) peuvent tous porter le même personnage : le vôtre, une version neutre, ou celui du dessin d’origine.',
+        'Rien n’est deviné à partir du prénom, de la langue ou du pays : l’âge, les cheveux, la peau, les lunettes, le couvre-chef et les couleurs se choisissent un par un.',
+        'Ce choix se change plus tard dans les Réglages, partie Mots et images, bouton Personnages. Vous pourrez y ajouter maman, papa ou une autre personne.',
+      ],
+      en: [
+        'The Dālt pictograms that show a person (walking, reading, playing…) can all wear the same character: yours, a neutral version, or the one of the original drawing.',
+        'Nothing is guessed from the first name, the language or the country: age, hair, skin, glasses, headwear and colours are chosen one by one.',
+        'It can be changed later in Settings, part Words and pictures, button Characters. You can add mum, dad or someone else there.',
+      ],
+      ar: [
+        'صور دالت التي فيها شخص (يمشي، يقرأ، يلعب…) يمكن أن تحمل كلها الشخصية نفسها: شخصيتك، أو نسخة محايدة، أو شخصية الرسم الأصلي.',
+        'لا يُستنتج شيء من الاسم أو اللغة أو البلد: يُختار العمر والشعر والبشرة والنظارات وغطاء الرأس والألوان واحداً واحداً.',
+        'يمكن تغيير ذلك لاحقاً من الإعدادات، قسم الكلمات والصور، زر الشخصيات. ويمكنك هناك إضافة ماما أو بابا أو شخص آخر.',
+      ],
+    },
+    guide: [{ chapter: 'pictos', steps: [1] }],
   },
   visual: {
     lines: {

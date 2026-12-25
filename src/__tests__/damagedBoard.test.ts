@@ -3,6 +3,7 @@
  * where a part of a saved profile cannot be read, and changes nothing that is sound.
  */
 import { createDefaultProfile } from '../data/defaults';
+import { encodeLook, presetAvatar } from '../lib/dalt';
 import { getConcept, label } from '../lib/lexicon';
 import { migrate } from '../lib/storage';
 import type { Profile } from '../model/types';
@@ -170,6 +171,24 @@ describe('a damaged profile still gives a board', () => {
     expect(m.firstThen).toBeUndefined();
     expect(m.lastTla).toBeUndefined();
     expect(m.activeSchedule).toBe(m.schedules[0].id);
+  });
+});
+
+describe('the Dālt pictures and characters', () => {
+  it('what cannot be read is left out, the card and the other characters stay', () => {
+    const look = encodeLook(presetAvatar('child'));
+    const m = damaged((p) => {
+      p.settings.dalt = { std: true, look: 'zz', main: 'gone', chars: [{ id: 'a', name: 'Moi', look }, { id: 'b', name: 'x', look: 'c12' }, 5, { id: 'a', name: 'double', look }], keep: ['eat', 4] };
+      p.boards.core.cells[0].pic = 7;
+      p.boards.core.cells[1].pic = { look: 'zz', art: 'nowhere', fixed: true };
+      p.boards.core.cells[2].pic = { look, fixed: true };
+    });
+    expect(m.settings.dalt).toEqual({ std: true, chars: [{ id: 'a', name: 'Moi', look }], keep: ['eat'] });
+    expect(m.boards.core.cells[0]).not.toHaveProperty('pic');
+    expect(m.boards.core.cells[1]).not.toHaveProperty('pic');
+    expect(m.boards.core.cells[2]!.pic).toEqual({ look, fixed: true });
+    expect(m.boards.core.cells.map((c) => c?.concept)).toEqual(saved().boards.core.cells.map((c) => c?.concept));
+    expect(damaged((p) => (p.settings.dalt = 'x')).settings.dalt).toEqual({ std: true });
   });
 });
 

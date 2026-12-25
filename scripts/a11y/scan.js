@@ -80,6 +80,9 @@ const results = [];
         // The parent's consent, on the follow-up step, before the profile can be kept.
         const agree = p.getByRole('checkbox', { name: /legal guardian/ });
         if ((await agree.count()) && (await agree.first().getAttribute('aria-checked')) !== 'true') { await scan('15c-consent'); await agree.first().click(); }
+        // The people of the pictograms: « My character » opens the whole form.
+        const mine = p.getByRole('radio', { name: /^My character/ });
+        if ((await mine.count()) && (await mine.first().getAttribute('aria-checked')) !== 'true') { await mine.first().click(); await scan('15d-setup-character'); }
         await btn('Continue').click(); await p.waitForTimeout(300);
       }
       await btn('Finish').click(); await p.getByText('The caregiver code protects', { exact: false }).first().waitFor();
@@ -140,6 +143,22 @@ const results = [];
       await btn('Create a new word').click(); await p.waitForTimeout(500); await scan('18c-new-word');
       await btn('Back').click(); await p.waitForTimeout(300); await btn('Back').click(); await p.waitForTimeout(400);
       const x = p.getByRole('button', { name: /^(close|Close)$/ }).first(); if (await x.count()) await x.click();
+    });
+    // The Dālt pictograms: one card's character, the search and its variants, the characters, the starting pictures.
+    await step('18d-card-picture', async () => {
+      const c = await centerOf('play'); await p.mouse.click(c.x, c.y); await p.waitForTimeout(1200); await p.getByText('Character of this card').first().waitFor(); await scan('18d-card-picture');
+      const v = p.getByRole('button', { name: /^See the variants/ }).first(); if (await v.count()) { await v.click(); await scan('18e-variants'); }
+      const x = p.getByRole('button', { name: /^(close|Close)$/ }).first(); if (await x.count()) await x.click();
+    });
+    await step('18f-characters', async () => {
+      await btn(L.settings).click(); await p.waitForTimeout(500); await p.getByRole('button', { name: /^Words and pictures/ }).first().click(); await p.waitForTimeout(300);
+      await btn('Characters').click(); await p.waitForTimeout(500); await scan('18f-characters');
+      await btn('New character').click(); await p.waitForTimeout(500); await scan('18g-new-character');
+      await btn('Save').click(); await p.waitForTimeout(400); await scan('18h-character-scope');
+      await p.getByRole('button', { name: 'Back', exact: true }).first().click(); await p.waitForTimeout(400);
+      const group = p.getByRole('button', { name: /^Words and pictures/ }).first(); if (!(await p.getByRole('button', { name: /Dālt/ }).count())) { await group.click(); await p.waitForTimeout(300); }
+      await p.getByRole('button', { name: /Dālt/ }).first().click(); await p.waitForTimeout(500); await scan('18i-starting-pictures');
+      await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     });
     await step('19-settings', async () => {
       await btn(L.settings).click(); await p.waitForTimeout(700); await scan('19-settings-board');

@@ -286,7 +286,7 @@ export function Grid({ board }: { board: Board }) {
       if (cell?.folder && a.profile.boards[cell.folder] && !a.playing && !a.recording) a.setOverlay({ kind: 'peek', folder: cell.folder });
       else if (cell && !cell.folder && a.profile.settings.bigOnHold !== false && !a.playing && !a.recording) {
         a.speakConcept(cell.concept);
-        a.setOverlay({ kind: 'bigWord', concept: cell.concept });
+        a.setOverlay({ kind: 'bigWord', concept: cell.concept, ...(cell.pic ? { pic: cell.pic } : {}) });
       } else onCellPress(index);
     },
     [board.id, onCellPress, dragXY],
@@ -463,7 +463,7 @@ export function Grid({ board }: { board: Board }) {
                 text={label(profile, cell.concept, lang)}
                 lang={lang}
                 rtl={isRtl(lang)}
-                symbol={symbolOf(profile, cell.concept)}
+                symbol={symbolOf(profile, cell.concept, cell.pic)}
                 cls={cell.folder ? 'folder' : wordClass(profile, cell.concept)}
                 display={profile.settings.showLabels ? display(profile, cell.concept) : 'image'}
                 isFolder={!!cell.folder}

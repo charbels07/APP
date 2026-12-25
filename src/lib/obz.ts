@@ -82,7 +82,7 @@ export interface ObzManifest {
 }
 
 /** A picture to read: a pictogram of the app's library, or a picture of the device's media store. */
-export type ObzPicture = { kind: 'picto'; key: string } | { kind: 'media'; name: string };
+export type ObzPicture = { kind: 'picto'; key: string; look?: string } | { kind: 'media'; name: string };
 
 export interface ObzPlan {
   /** The boards, the main board first. */
@@ -116,7 +116,7 @@ export function emojiPictoKey(emoji: string): string | undefined {
 
 /** The key of a word's picture in `ObzPlan.pictures`, and what to read; none for a word without a picture. */
 function pictureOf(symbol: SymbolRef): { key: string; picture: ObzPicture } | undefined {
-  if (symbol.kind === 'picto') return { key: `picto:${symbol.key}`, picture: { kind: 'picto', key: symbol.key } };
+  if (symbol.kind === 'picto') return { key: `picto:${symbol.key}${symbol.look ? ` ${symbol.look}` : ''}`, picture: { kind: 'picto', key: symbol.key, ...(symbol.look ? { look: symbol.look } : {}) } };
   if (symbol.kind === 'media') return { key: `media:${symbol.name}`, picture: { kind: 'media', name: symbol.name } };
   const key = emojiPictoKey(symbol.value);
   return key ? { key: `picto:${key}`, picture: { kind: 'picto', key } } : undefined;
@@ -159,7 +159,7 @@ export function planObz(profile: Profile, lang: Lang = profile.settings.lang): O
   for (const b of boards)
     for (const { cell } of cardsOf(b)) {
       if (display(profile, cell.concept) !== 'text') {
-        const p = pictureOf(symbolOf(profile, cell.concept));
+        const p = pictureOf(symbolOf(profile, cell.concept, cell.pic));
         if (p) pictures.set(p.key, p.picture);
       }
       const audio = !cell.folder && !isFolderName(profile, cell.concept) ? audioOf(profile, cell.concept, lang) : undefined;
@@ -215,6 +215,8 @@ function libraryLicense(lib: PictoLibraryInfo): ObfLicense {
  */
 function pictureLicense(picture: ObzPicture, credit: string | undefined): ObfLicense {
   if (picture.kind === 'picto') {
+    // The app's own drawings: not an open library, all rights kept.
+    if (picture.key.startsWith('dalt/')) return { type: 'private', author_name: 'Dālt (DALETH)' };
     const lib = PICTO_LIBRARIES.find((l) => l.id === picture.key.split('/')[0]);
     return lib ? libraryLicense(lib) : { type: 'private' };
   }
@@ -300,7 +302,7 @@ export function buildObz(
       const folder = !!cell.folder || isFolderName(profile, cell.concept);
       if (!folder) button.vocalization = text;
       if (display(profile, cell.concept) !== 'text') {
-        const p = pictureOf(symbolOf(profile, cell.concept));
+        const p = pictureOf(symbolOf(profile, cell.concept, cell.pic));
         const img = p && images.get(p.key);
         if (img) {
           button.image_id = img.id;

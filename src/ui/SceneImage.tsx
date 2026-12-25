@@ -2,9 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Image, Platform, Text, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { SYMBOL_IMAGES } from '../data/symbolMap';
+import { daltPicture, isDaltKey } from '../lib/dalt';
+import { daltSvg } from '../lib/daltDraw';
 import { pictoImageUriByKey } from '../lib/pictoLibrary';
 import { containRect, isDoubleTouch, markRadius, type Mark } from '../lib/sceneMarks';
 import type { SymbolRef } from '../model/types';
+import { SvgPicture } from './SvgPicture';
 import { useMediaUri } from './SymbolView';
 
 /**
@@ -28,20 +31,25 @@ export function SceneImage({
 }) {
   const media = useMediaUri(image.kind === 'media' ? image.name : undefined);
   const bundled = image.kind === 'picto' ? SYMBOL_IMAGES[image.key] : undefined;
+  const look = image.kind === 'picto' ? image.look : undefined;
   const [fromLibrary, setFromLibrary] = useState<string | undefined>();
   const key = image.kind === 'picto' && !bundled ? image.key : undefined;
   useEffect(() => {
     let alive = true;
     setFromLibrary(undefined);
     if (key)
-      pictoImageUriByKey(key)
+      pictoImageUriByKey(key, look)
         .then((u) => alive && setFromLibrary(u))
         .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [key]);
+  }, [key, look]);
   const source = image.kind === 'media' ? (media ? { uri: media } : undefined) : image.kind === 'picto' ? bundled ?? (fromLibrary ? { uri: fromLibrary } : undefined) : undefined;
+
+  // A Dālt drawing in lines: the tablet apps cannot draw it from an address.
+  const dalt = image.kind === 'picto' && isDaltKey(image.key) ? daltPicture(image.key, look) : undefined;
+  const drawn = Platform.OS !== 'web' && dalt?.kind === 'svg' ? daltSvg(dalt, look) : undefined;
 
   // The picture's own size, to know where it is drawn inside its place (and where the circles go).
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
@@ -52,7 +60,8 @@ export function SceneImage({
     if (typeof bundled === 'number') {
       const a = Image.resolveAssetSource(bundled);
       if (a?.width && a?.height) setNatural({ w: a.width, h: a.height });
-    } else if (uri)
+    } else if (drawn) setNatural({ w: 400, h: 400 });
+    else if (uri)
       Image.getSize(
         uri,
         (w, h) => alive && setNatural({ w, h }),
@@ -61,7 +70,7 @@ export function SceneImage({
     return () => {
       alive = false;
     };
-  }, [uri, bundled]);
+  }, [uri, bundled, drawn]);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const onLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
@@ -75,6 +84,10 @@ export function SceneImage({
       {image.kind === 'emoji' ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ fontSize: 160 }}>{image.value}</Text>
+        </View>
+      ) : drawn ? (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <SvgPicture svg={drawn} size={Math.min(box.w, box.h)} />
         </View>
       ) : source ? (
         <Image source={source} style={{ width: '100%', height: '100%' }} resizeMode="contain" accessibilityIgnoresInvertColors />

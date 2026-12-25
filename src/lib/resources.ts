@@ -10,6 +10,7 @@ import { randomUUID } from 'expo-crypto';
 import { createDefaultProfile } from '../data/defaults';
 import type { Board, Profile, Schedule } from '../model/types';
 import type { ResourceData, ResourceKind } from '../backend/types';
+import { plainPicture, stripPic } from './dalt';
 import { foreignOps, type Op } from './profileDiff';
 import { plain } from './safety';
 
@@ -81,7 +82,7 @@ function conceptsIn(boards: Board[], schedules: Schedule[], firstThen?: { first?
 function keepUsed(p: Pick<Profile, 'customConcepts' | 'overrides'>, used: Set<string>) {
   return {
     customConcepts: Object.fromEntries(Object.entries(p.customConcepts).filter(([id]) => used.has(id))),
-    overrides: Object.fromEntries(Object.entries(p.overrides).filter(([id]) => used.has(id))),
+    overrides: Object.fromEntries(Object.entries(p.overrides).filter(([id]) => used.has(id)).map(([id, o]) => [id, o.symbol ? { ...o, symbol: plainPicture(o.symbol) } : o])),
   };
 }
 
@@ -91,7 +92,12 @@ export function resourceFromSandbox(kind: ResourceKind, p: Profile, prev: Resour
   const schedules = kind === 'schedule' ? p.schedules : [];
   const firstThen = kind === 'firstThen' ? p.firstThen ?? {} : prev.firstThen;
   const used = conceptsIn(boards, schedules, firstThen, prev.cards);
-  return { ...prev, boards: JSON.parse(JSON.stringify(boards)), schedules: JSON.parse(JSON.stringify(schedules)), firstThen, ...keepUsed(p, used) };
+  // A material goes to other children: the precise drawing of a card stays, never a person's look.
+  const own: Pick<Board, 'cells'>[] = JSON.parse(JSON.stringify(boards));
+  const steps: Schedule[] = JSON.parse(JSON.stringify(schedules));
+  for (const b of own) for (const c of b.cells) if (c) stripPic(c);
+  for (const s of steps) for (const st of s.steps) stripPic(st);
+  return { ...prev, boards: own as Board[], schedules: steps, firstThen, ...keepUsed(p, used) };
 }
 
 /** For forms (cards): keeps the words used and their pictures. */

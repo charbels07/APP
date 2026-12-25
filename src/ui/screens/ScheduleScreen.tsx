@@ -331,7 +331,7 @@ function SequenceSheet({
                         {...pressed(on)}
                       >
                         <SymbolView
-                          symbol={symbolOf(profile, st.concept)}
+                          symbol={symbolOf(profile, st.concept, st.pic)}
                           size={pic}
                         />
                         <Text

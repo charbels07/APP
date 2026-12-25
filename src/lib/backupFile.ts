@@ -12,6 +12,7 @@
  */
 import { DEFAULT_SETTINGS } from '../data/defaults';
 import type { Profile } from '../model/types';
+import { withoutCharacters } from './dalt';
 import { mediaContent, saveMediaNamed } from './media';
 import { isSyncable, mediaNamesIn } from './mediaPlan';
 import { exportBytes } from './platform';
@@ -113,6 +114,8 @@ export function asReceived(profile: Profile): Profile {
   delete s.shareTerms;
   for (const o of Object.values(plain(p.overrides))) if (o && typeof o === 'object') delete (o as { app?: unknown }).app;
   for (const c of Object.values(plain(p.customConcepts))) if (c && typeof c === 'object') delete (c as { app?: unknown }).app;
+  // Their characters (names, a child's looks) stay with them.
+  withoutCharacters(p);
   p.help = { ...p.help, emergencyContact: '' };
   p.demos = [];
   delete p.bin;

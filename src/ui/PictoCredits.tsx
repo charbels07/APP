@@ -8,6 +8,7 @@
 import React, { createContext, useContext, useMemo, useState } from 'react';
 import { Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { DALT_COUNTS } from '../data/daltArts';
 import { pictoCreditLine } from '../data/pictoCredit';
 import { PICTO_BUILT, PICTO_LIBRARIES, PICTO_LICENSE_TEXTS, PICTO_TOTAL, PICTO_WORDS_SOURCE, type PictoLibraryInfo } from '../data/pictoLibraries';
 import type { UiLang } from '../model/types';
@@ -21,6 +22,7 @@ const T = {
     open: 'Crédits et licences des pictogrammes',
     intro: (n: number) =>
       `L’application contient ${n.toLocaleString('fr-FR')} pictogrammes issus de bibliothèques libres dont la licence permet l’usage commercial sans frais. Merci à leurs auteurs. Les pictogrammes ne sont pas vendus : ils restent librement disponibles auprès de chaque source ci-dessous.`,
+    dalt: (n: number) => `Pictogrammes Dālt : ${n.toLocaleString('fr-FR')} dessins propres à l’application, © DALETH. Ils ne font pas partie des bibliothèques libres ci-dessous.`,
     by: 'Auteur',
     site: 'Site officiel',
     licence: 'Licence',
@@ -43,6 +45,7 @@ const T = {
     open: 'Pictogram credits & licences',
     intro: (n: number) =>
       `The app contains ${n.toLocaleString('en-GB')} pictograms from open libraries whose licence allows commercial use at no cost. Thank you to their authors. The pictograms are not sold: they remain freely available from each source below.`,
+    dalt: (n: number) => `Dālt pictograms: ${n.toLocaleString('en-GB')} drawings of the app’s own, © DALETH. They are not part of the open libraries below.`,
     by: 'Author',
     site: 'Official website',
     licence: 'Licence',
@@ -65,6 +68,7 @@ const T = {
     open: 'حقوق وتراخيص الرموز',
     intro: (n: number) =>
       `يحتوي التطبيق على ${n.toLocaleString('en-GB')} رمزاً من مكتبات مفتوحة يسمح ترخيصها بالاستعمال التجاري من دون رسوم. شكراً لمؤلفيها. الرموز لا تُباع: تبقى متاحة مجاناً من كل مصدر أدناه.`,
+    dalt: (n: number) => `صور دالت: ${n.toLocaleString('en-GB')} رسماً خاصاً بالتطبيق، © DALETH. وهي ليست جزءاً من المكتبات الحرة أدناه.`,
     by: 'المؤلف',
     site: 'الموقع الرسمي',
     licence: 'الترخيص',
@@ -156,6 +160,7 @@ export function PictoCreditsBody({ lang }: { lang: UiLang }) {
   return (
     <View style={[{ gap: 12 }, rtl && st.rtl]}>
       <Text style={st.intro}>{t.intro(PICTO_TOTAL)}</Text>
+      <Text style={st.intro}>{t.dalt(DALT_COUNTS.drawings)}</Text>
       {PICTO_LIBRARIES.map((lib) => (
         <LibraryCard key={lib.id} lib={lib} t={t} />
       ))}

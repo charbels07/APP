@@ -86,6 +86,9 @@ function score(kw: Keyword, q: string, qWords: string[], pos: number): number {
   return 0;
 }
 
+/** One of the Dālt words (`withDalt`): the app takes it by itself only for its very name, never a near miss. */
+const isDalt = (index: PreparedIndex, id: number): boolean => !!index.byId.get(id)?.[10]?.startsWith('dalt/');
+
 /** Library id of a pictogram ("mulberry", "openmoji"…). */
 export const libraryOf = (index: PreparedIndex, id: number): string | undefined => index.raw.libs?.[index.byId.get(id)?.[9] ?? -1];
 
@@ -131,12 +134,14 @@ export function rankPictos(index: PreparedIndex, query: string, lang: Lang, max 
   const scored: { id: number; s: number; len: number }[] = [];
   for (const { id, kw } of index.norm) {
     if (onlyLib !== undefined && index.byId.get(id)?.[9] !== onlyLib) continue;
+    const exactOnly = isDalt(index, id);
     let best = 0;
     let len = 99;
     kw.forEach((list, l) => {
       const w = l === slot ? 1 : 0.8;
       list.forEach((k, pos) => {
-        const v = score(k, q, qWords, pos) * w;
+        const raw = score(k, q, qWords, pos);
+        const v = (exactOnly && k.k !== q && k.words.join(' ') !== qWords.join(' ') ? 0 : raw) * w;
         if (v > best || (v === best && v > 0 && k.k.length < len)) {
           best = v;
           len = k.k.length;
@@ -259,7 +264,7 @@ export function fuzzyPictos(index: PreparedIndex, query: string, lang: Lang, max
     if (hits < words.length && (words.length < 2 || hits * 2 < words.length)) continue;
     const id = index.norm[row].id;
     const it = index.byId.get(id);
-    if (onlyLib !== undefined && it?.[9] !== onlyLib) continue;
+    if (isDalt(index, id) || (onlyLib !== undefined && it?.[9] !== onlyLib)) continue;
     const s = (got.reduce((a, b) => a + b, 0) / words.length) * (hits === words.length ? 1 : 0.5);
     scored.push({ id, s, lib: it?.[9] ?? 99 });
   }
@@ -347,15 +352,15 @@ export function keywordPicto(index: PreparedIndex, word: string, lang: Lang): { 
   return best && { id: best.id, s: best.s };
 }
 
-/** Finds the pictogram for one exact keyword (used by the starter word lists). */
-export function exactPicto(index: PreparedIndex, keyword: string): number | undefined {
+/** Finds the pictogram for one exact keyword (used by the starter word lists). `others`: not a Dālt one (its meaning was not confirmed). */
+export function exactPicto(index: PreparedIndex, keyword: string, others = false): number | undefined {
   const q = normalize(keyword);
   const raw = keyword.trim().toLowerCase();
   let best: number | undefined;
   let bestScore = Infinity;
   for (const { id, kw } of index.norm) {
     const pos = kw[0].findIndex((x) => x.k === q);
-    if (pos === -1) continue;
+    if (pos === -1 || (others && isDalt(index, id))) continue;
     // Accents decide between homographs: « où » (where) is not « ou » (or).
     const accentsDiffer = index.byId.get(id)?.[4][pos]?.toLowerCase() !== raw;
     const score = pos + (accentsDiffer ? 50 : 0);
@@ -365,7 +370,7 @@ export function exactPicto(index: PreparedIndex, keyword: string): number | unde
       if (score === 0) break;
     }
   }
-  return best ?? searchPictos(index, keyword, 'fr', 1)[0];
+  return best ?? rankPictos(index, keyword, 'fr', 8).find((x) => !others || !isDalt(index, x.id))?.id ?? searchPictos(index, keyword, 'fr', 1)[0];
 }
 
 /**

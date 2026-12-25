@@ -4,6 +4,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 // The offline pictogram library is a bundled asset; tests only need its module shape.
 jest.mock('./src/data/pictoLibrary', () => ({ PICTO_INDEX: 0, PICTO_PACKS: [] }));
+jest.mock('./src/data/daltLibrary', () => ({ DALT_CATALOG: 0, DALT_PACKS: [] }));
 
 // The phone's secure storage (Keychain / Keystore): an in-memory stand-in for the tests.
 jest.mock('expo-secure-store', () => {

@@ -4,9 +4,11 @@
  * a known situation ("piscine": the activity boards' library), else pictures found for the name.
  * One suggestion per word; the family keeps, removes or adds.
  */
+import { DALT_SITUATION_WORDS } from '../data/daltWords';
 import { FOLDER_TOPICS, type FolderTopic } from '../data/folderTopics';
 import { situationWordKind } from '../data/situationKinds';
 import type { Lang } from '../model/types';
+import { daltKey } from './dalt';
 import { PICTO_SENSITIVE, type PreparedIndex } from './pictoSearch';
 import { normalize } from './search';
 import { pictoForWord, planAutomatically, planFromLibrary, resolveSituationWord, type PlanItem } from './tlaPlanner';
@@ -52,7 +54,7 @@ export function folderPlan(index: PreparedIndex, name: string, lang: Lang): Plan
     for (const w of topic.words) {
       const { label, id } = resolveSituationWord(index, w);
       // Only a picture the library names by this very word (or one pinned by hand): never a near miss.
-      const named = id !== undefined && (w.includes('#') || index.byId.get(id)?.[4].some((k) => normalize(k) === normalize(label)));
+      const named = id !== undefined && (w.includes('#') || index.byId.get(id)?.[10] === daltKey(DALT_SITUATION_WORDS[w] ?? '') || index.byId.get(id)?.[4].some((k) => normalize(k) === normalize(label)));
       if (id !== undefined && named) items.push({ id, labels: { fr: label }, cls: situationWordKind(label) });
     }
     return tidy(index, items);

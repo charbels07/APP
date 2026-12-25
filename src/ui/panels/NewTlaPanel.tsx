@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
+import { DALT_WORDS } from '../../data/daltWords';
 import { SYMBOL_DEFAULTS } from '../../data/symbolMap';
+import { daltArtOfKey, daltKey } from '../../lib/dalt';
+import { daltIndexNow, daltLabels } from '../../lib/daltSearch';
 import { TLA_CORE, TLA_FUNCTIONS } from '../../data/defaults';
 import { editStrings } from '../../i18n/edit';
 import { aiAvailable, askAiForPhoto, askAiForTla } from '../../lib/aiPlanner';
@@ -34,7 +37,7 @@ const MAX_STEPS = 12;
  */
 const NAME_OF_A_BOARD = /^[tsbf]_/;
 const byPictoKey = new Map<string, string>();
-for (const [concept, key] of Object.entries(SYMBOL_DEFAULTS)) {
+for (const [concept, key] of [...Object.entries(SYMBOL_DEFAULTS), ...Object.entries(DALT_WORDS).map(([c, art]) => [c, daltKey(art)])]) {
   const had = byPictoKey.get(key);
   if (!had || (NAME_OF_A_BOARD.test(had) && !NAME_OF_A_BOARD.test(concept))) byPictoKey.set(key, concept);
 }
@@ -85,11 +88,16 @@ export function conceptMaker(lib: PreparedIndex, profile: Profile, stamp: string
       return reuse;
     }
     const cid = `c_${stamp}_${n++}`;
+    const art = it[10] ? daltArtOfKey(it[10]) : undefined;
+    const dalt = daltIndexNow();
+    // A Dālt word has its own Lebanese label beside the Standard Arabic one.
+    const lb = art && dalt && !item.labels?.ar ? daltLabels(dalt, art.id)?.lb : undefined;
     newConcepts[cid] = {
       id: cid,
       cls: item.cls ?? guessClass(it[7] ?? [], it[10]),
       // Arabic from the library is Standard Arabic; AI proposals come in the family's dialect. Editable either way.
       labels,
+      ...(lb ? { lb } : {}),
       emoji: '⭐',
       custom: true,
     };

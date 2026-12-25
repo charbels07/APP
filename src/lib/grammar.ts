@@ -9,7 +9,7 @@
  * Arabic morphology (gender, person, dual…) must be specified with the
  * speech-language therapist and native speakers before it is implemented.
  */
-import type { Lang, Profile, StripItem } from '../model/types';
+import type { CellPic, Lang, Profile, StripItem } from '../model/types';
 import { EN_3SG, EN_BE, FR, VOWEL } from '../data/verbForms';
 import { en3sg, frPresent } from './conjugate';
 import { clipFor } from './dialectVoice';
@@ -25,6 +25,8 @@ export interface Token {
   lang: Lang;
   /** Concept the token came from (for "show me where" and recorded audio). */
   concept?: string;
+  /** The card's own picture (a character chosen for this card). */
+  pic?: CellPic;
   /** Recorded audio to play instead of synthesis, if the surface form is unchanged. */
   audio?: string;
   /** Voice pack that has a clip saying exactly this word (see lib/dialectVoice). */
@@ -72,6 +74,7 @@ export function renderStrip(items: StripItem[], profile: Profile): Token[] {
       text: label(profile, it.concept, it.lang),
       lang: it.lang,
       concept: it.concept,
+      ...(it.pic ? { pic: it.pic } : {}),
       audio: audioOf(profile, it.concept, it.lang),
     };
   });

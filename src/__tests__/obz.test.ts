@@ -1,7 +1,7 @@
 /** "Export for another AAC app (.obz)": the ZIP writer and the Open Board Format files. */
 import { createDefaultProfile } from '../data/defaults';
 import { PICTO_LIBRARIES } from '../data/pictoLibraries';
-import { label } from '../lib/lexicon';
+import { label, symbolOf } from '../lib/lexicon';
 import { buildObz, emojiPictoKey, OBF_FORMAT, obzBytes, obzFileName, planObz, type ObfBoard, type ObzLoaded } from '../lib/obz';
 import { crc32, unzipStore, zipStore } from '../lib/zip';
 import type { Profile } from '../model/types';
@@ -130,7 +130,7 @@ describe('Open Board Format export', () => {
   it('a picture that could not be read leaves the word with its label', () => {
     const iButton = core.buttons.find((b) => b.label === 'I')!;
     expect(iButton.image_id).toBeTruthy();
-    const without = buildObz(profile, loadAll(profile, ['picto:openmoji/1F64B'])).boards.find((b) => b.id === 'core')!;
+    const without = buildObz(profile, loadAll(profile, [`picto:${(symbolOf(profile, 'i') as { key: string }).key}`])).boards.find((b) => b.id === 'core')!;
     const again = without.buttons.find((b) => b.label === 'I')!;
     expect(again.image_id).toBeUndefined();
     expect(again.vocalization).toBe('I');

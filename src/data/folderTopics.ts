@@ -33,7 +33,7 @@ export const FOLDER_TOPICS: FolderTopic[] = [
   {
     id: 'colours',
     names: ['couleurs', 'couleur', 'colours', 'colour', 'colors', 'color', 'الوان', 'لون'],
-    words: ['rouge', 'bleu', 'jaune', 'vert', 'orange', 'rose', 'violet', 'marron', 'noir', 'blanc'],
+    words: ['rouge', 'bleu', 'jaune', 'vert', 'orange#dalt/n10.orange.symbol', 'rose', 'violet', 'marron', 'noir', 'blanc'],
   },
   {
     id: 'clothes',

@@ -2,6 +2,7 @@ import { GUIDE, GUIDE_TRACK_INTRO } from '../data/guide';
 import { createDefaultProfile } from '../data/defaults';
 import { migrate } from '../lib/storage';
 import { adminStrings } from '../i18n/admin';
+import { daltStrings } from '../i18n/dalt';
 import { dataStrings } from '../i18n/data';
 import { editStrings } from '../i18n/edit';
 import { onboardingStrings } from '../i18n/onboarding';
@@ -28,6 +29,15 @@ describe('in-app guide', () => {
     }
     expect(new Set(GUIDE.map((c) => c.id)).size).toBe(GUIDE.length);
     expect(GUIDE_TRACK_INTRO.start.fr && GUIDE_TRACK_INTRO.pro.en && GUIDE_TRACK_INTRO.pro.ar).toBeTruthy();
+  });
+
+  it('names the Dālt search, the characters and the starting pictures as they are on screen', () => {
+    for (const lang of ['fr', 'en', 'ar'] as const) {
+      const d = daltStrings(lang);
+      const text = GUIDE.find((c) => c.id === 'pictos')!.steps[lang].join(' ');
+      for (const label of [...Object.values(d.filters), d.others, d.characters, d.use, d.thisCard, d.followProfile, d.switchOpen, d.switchUndo, editStrings(lang).replaceImage, strings(lang).gWords, ...d.names.slice(0, 3), d.variants(2).replace(/ \(2\)/, '')])
+        expect(text).toContain(label);
+    }
   });
 
   it('names the whiteboard, the visual scenes and the spelling help as they are on screen', () => {

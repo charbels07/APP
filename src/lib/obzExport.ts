@@ -4,6 +4,8 @@
  */
 import { SYMBOL_IMAGES } from '../data/symbolMap';
 import type { Profile } from '../model/types';
+import { isDaltKey } from './dalt';
+import { daltFile } from './daltDraw';
 import { mediaDataUrl } from './media';
 import { obzBytes, obzFileName, planObz, type ObzData } from './obz';
 import { base64ToBytes, pictoBytesByKey } from './pictoLibrary';
@@ -37,7 +39,11 @@ async function mediaBytes(name: string): Promise<ObzData | undefined> {
 }
 
 /** A pictogram: one of the built-in pictures shipped with the app, or from the offline library. */
-async function pictoBytes(key: string): Promise<ObzData | undefined> {
+async function pictoBytes(key: string, look?: string): Promise<ObzData | undefined> {
+  if (isDaltKey(key)) {
+    const f = await daltFile(key, look);
+    return f && { bytes: f.bytes, contentType: f.type === 'svg' ? 'image/svg+xml' : 'image/webp' };
+  }
   const bundled = SYMBOL_IMAGES[key];
   const bytes = bundled !== undefined ? await readAssetBytes(bundled) : await pictoBytesByKey(key);
   return bytes ? { bytes, contentType: 'image/webp' } : undefined;
@@ -50,7 +56,7 @@ export async function exportObz(profile: Profile, childName: string | undefined)
   const sounds = new Map<string, ObzData>();
   for (const [key, p] of plan.pictures) {
     // A picture that cannot be read (a photo made on another device…) leaves the word with its label.
-    const data = await (p.kind === 'picto' ? pictoBytes(p.key) : mediaBytes(p.name)).catch(() => undefined);
+    const data = await (p.kind === 'picto' ? pictoBytes(p.key, p.look) : mediaBytes(p.name)).catch(() => undefined);
     if (data) pictures.set(key, data);
   }
   for (const [key, name] of plan.sounds) {

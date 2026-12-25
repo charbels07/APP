@@ -74,7 +74,7 @@ export function WeekView() {
                       accessibilityRole="button"
                       accessibilityLabel={label(profile, it.concept, lang)}
                     >
-                      <SymbolView symbol={symbolOf(profile, it.concept)} size={52} />
+                      <SymbolView symbol={symbolOf(profile, it.concept, it.pic)} size={52} />
                       <Text style={styles.itemText} numberOfLines={2}>
                         {label(profile, it.concept, lang)}
                       </Text>
@@ -177,7 +177,7 @@ export function MonthView() {
                     <Text style={[styles.dayNum, key === todayKey && { color: C.accent }]}>{d.getDate()}</Text>
                     <View style={styles.dayPictos}>
                       {evs.slice(0, 2).map((e) => (
-                        <SymbolView key={e.id} symbol={symbolOf(profile, e.concept)} size={26} />
+                        <SymbolView key={e.id} symbol={symbolOf(profile, e.concept, e.pic)} size={26} />
                       ))}
                       {evs.length > 2 && <Text style={styles.more}>+{evs.length - 2}</Text>}
                     </View>
@@ -200,7 +200,7 @@ export function MonthView() {
               accessibilityRole="button"
               accessibilityLabel={label(profile, e.concept, lang)}
             >
-              <SymbolView symbol={symbolOf(profile, e.concept)} size={64} />
+              <SymbolView symbol={symbolOf(profile, e.concept, e.pic)} size={64} />
               <Text style={[styles.itemText, { fontSize: 18, flex: 1 }]}>{label(profile, e.concept, lang)}</Text>
               {editMode && <Icon name="x" size={20} color={C.help} />}
             </Pressable>

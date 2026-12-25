@@ -9,6 +9,7 @@
  */
 import { LANGS, type Board, type Cell, type Concept, type ConceptOverride, type Demo, type HelpConfig, type Lang, type MonthEvent, type PlanItem, type Profile, type Schedule, type Settings, type SymbolRef, type WordClass, type BinItem } from '../model/types';
 import { boardFoldersOf } from './boardFolders';
+import { daltSettingsOf, lookOk, picOf } from './dalt';
 import { intBetween, plain } from './safety';
 
 type Obj = Record<string, unknown>;
@@ -25,6 +26,16 @@ export const idOk = (v: unknown): v is string => typeof v === 'string' && v !== 
 export const WORD_CLASSES: WordClass[] = ['pronoun', 'people', 'verb', 'descriptor', 'noun', 'little', 'question', 'social', 'negation', 'folder'];
 const isCls = (v: unknown): v is WordClass => WORD_CLASSES.includes(v as WordClass);
 
+/** What a place says about its own picture: kept when it can be read whole, else what can be. */
+function withPic<T extends object>(v: T): T {
+  const pic = (v as { pic?: unknown }).pic;
+  if (pic === undefined) return v;
+  const ok = picOf(pic);
+  if (ok && Object.keys(ok).length === Object.keys(pic as object).length) return v;
+  const { pic: _bad, ...rest } = v as T & { pic?: unknown };
+  return (ok ? { ...rest, pic: ok } : rest) as T;
+}
+
 /** A card: a word (its id), or nothing. Anything else is an empty place. */
 function cellOf(v: unknown): Cell | null {
   if (!isObj(v) || !idOk(v.concept)) return null;
@@ -38,7 +49,7 @@ function cellOf(v: unknown): Cell | null {
   if (v.size !== undefined && !(num(v.size) && v.size > 0 && v.size <= 1)) drop('size');
   if (v.span !== undefined && !(Array.isArray(v.span) && v.span.length === 2 && v.span.every((n) => Number.isInteger(n) && n >= 1 && n <= 40))) drop('span');
   if (v.intensity !== undefined && !num(v.intensity)) drop('intensity');
-  return c;
+  return withPic(c);
 }
 
 /** A board with its rows, columns and one place per slot; `null` when it cannot be read at all. */
@@ -86,7 +97,7 @@ const labelsOf = (v: unknown): Partial<Record<Lang, string>> | undefined => {
 
 export function symbolOk(v: unknown): v is SymbolRef {
   if (!isObj(v)) return false;
-  if (v.kind === 'picto') return str(v.key);
+  if (v.kind === 'picto') return str(v.key) && (v.look === undefined || lookOk(v.look));
   if (v.kind === 'emoji') return str(v.value);
   if (v.kind === 'media') return str(v.name);
   return false;
@@ -103,7 +114,7 @@ function conceptOf(id: string, v: unknown): Concept | null {
   const labels = { fr: given.fr ?? any, en: given.en ?? any, ar: given.ar ?? any };
   const sound =
     c.id === id && isCls(c.cls) && isObj(v.labels) && LANGS.every((l) => str((v.labels as Obj)[l])) && str(c.emoji) &&
-    (c.tags === undefined || (Array.isArray(c.tags) && c.tags.every(str))) && (c.labelsF === undefined || labelsOf(c.labelsF) === c.labelsF) && (c.app === undefined || appOk(c.app));
+    (c.tags === undefined || (Array.isArray(c.tags) && c.tags.every(str))) && (c.labelsF === undefined || labelsOf(c.labelsF) === c.labelsF) && (c.app === undefined || appOk(c.app)) && (c.lb === undefined || str(c.lb));
   if (sound) return c;
   const out: Concept = { ...c, id, cls: isCls(c.cls) ? c.cls : 'noun', labels, emoji: str(c.emoji) ? c.emoji : '⭐' };
   if (c.tags !== undefined) out.tags = Array.isArray(c.tags) ? c.tags.filter(str) : [];
@@ -113,6 +124,7 @@ function conceptOf(id: string, v: unknown): Concept | null {
     else delete out.labelsF;
   }
   if (c.app !== undefined && !appOk(c.app)) delete out.app;
+  if (c.lb !== undefined && !str(c.lb)) delete out.lb;
   return out;
 }
 
@@ -144,7 +156,7 @@ function scheduleOf(v: unknown): Schedule | null {
   const s = v as unknown as Schedule;
   const steps = Array.isArray(s.steps) ? s.steps : [];
   const good = steps.filter((st) => isObj(st) && str(st.id) && idOk(st.concept));
-  const tidy = good.map((st) => (typeof st.done === 'boolean' && (st.tla === undefined || idOk(st.tla)) && (st.timerMin === undefined || num(st.timerMin)) ? st : { id: st.id, concept: st.concept, done: st.done === true, ...(idOk(st.tla) ? { tla: st.tla } : {}), ...(num(st.timerMin) ? { timerMin: st.timerMin } : {}) }));
+  const tidy = good.map((st) => (typeof st.done === 'boolean' && (st.tla === undefined || idOk(st.tla)) && (st.timerMin === undefined || num(st.timerMin)) ? st : { id: st.id, concept: st.concept, done: st.done === true, ...(idOk(st.tla) ? { tla: st.tla } : {}), ...(num(st.timerMin) ? { timerMin: st.timerMin } : {}), ...(st.pic ? { pic: st.pic } : {}) })).map(withPic);
   const same = Array.isArray(s.steps) && tidy.length === steps.length && tidy.every((st, i) => st === steps[i]);
   if (same && str(s.title) && str(s.concept) && typeof s.recurring === 'boolean') return s;
   return { ...s, title: str(s.title) ? s.title : '', concept: str(s.concept) ? s.concept : '', recurring: s.recurring === true, steps: tidy };
@@ -192,10 +204,10 @@ export const demosOf = (v: unknown): Demo[] =>
   listOf(v, (x) => (isObj(x) && str(x.id) && str(x.title) && LANGS.includes(x.lang as Lang) && Array.isArray(x.steps) && x.steps.every((s) => isObj(s) && str(s.kind)) ? (x as unknown as Demo) : null), []);
 
 export function weekPlanOf(v: unknown): Record<string, PlanItem[]> {
-  return dictOf(v, (_day, x) => listOf(x, (i) => (isObj(i) && str(i.id) && idOk(i.concept) ? (i as unknown as PlanItem) : null), []));
+  return dictOf(v, (_day, x) => listOf(x, (i) => (isObj(i) && str(i.id) && idOk(i.concept) ? withPic(i as unknown as PlanItem) : null), []));
 }
 export function monthPlanOf(v: unknown): Record<string, MonthEvent> {
-  return dictOf(v, (_id, x) => (isObj(x) && str(x.id) && str(x.date) && idOk(x.concept) ? (x as unknown as MonthEvent) : null));
+  return dictOf(v, (_id, x) => (isObj(x) && str(x.id) && str(x.date) && idOk(x.concept) ? withPic(x as unknown as MonthEvent) : null));
 }
 
 export function binOf(v: unknown): BinItem[] | undefined {
@@ -265,6 +277,11 @@ export function settingsOf(v: unknown, defaults: Settings): Record<string, unkno
   }
   if (out.pin !== undefined && !(str(out.pin) && /^\d{4}$/.test(out.pin))) delete out.pin;
   for (const k of ['shareTerms', 'voicePitch']) if (out[k] !== undefined && !num(out[k])) delete out[k];
+  if (out.dalt !== undefined) {
+    const dalt = daltSettingsOf(out.dalt);
+    if (!dalt) delete out.dalt;
+    else if (JSON.stringify(dalt) !== JSON.stringify(out.dalt)) out.dalt = dalt;
+  }
   if (out.boardFolders !== undefined) {
     const folders = boardFoldersOf(out.boardFolders, symbolOk);
     if (!folders?.length) delete out.boardFolders;

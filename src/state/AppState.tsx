@@ -12,7 +12,7 @@ import { audioOf, isFolderName, label } from '../lib/lexicon';
 import { countFeature, setScreen, type Screen } from '../lib/product';
 import { locate, type Location } from '../lib/search';
 import { beep, prepareVoices, speakSegments, speakText, stopSpeech } from '../lib/speech';
-import type { Cell, DemoStep, Lang, Profile, StripItem, UiLang } from '../model/types';
+import type { CellPic, Cell, DemoStep, Lang, Profile, StripItem, UiLang } from '../model/types';
 import { typedChips, type TypedChip } from '../lib/typedWords';
 import type { UsageEvent } from './usageTracker';
 import type { TourPlace } from '../lib/guideTour';
@@ -102,8 +102,11 @@ export type Overlay =
   | { kind: 'guide'; back?: Overlay; at?: TourPlace | null }
   /** Words and activity boards deleted in the last 30 days (src/lib/wordBin.ts). */
   | { kind: 'wordBin'; back?: Overlay }
+  /** The characters of the child's profile, and an earlier board's starting pictures (src/ui/dalt). */
+  | { kind: 'characters'; back?: Overlay }
+  | { kind: 'daltSwitch'; back?: Overlay }
   /** Use mode, long press on a word: the word big over the board part of the screen (✕ returns). */
-  | { kind: 'bigWord'; concept: string }
+  | { kind: 'bigWord'; concept: string; pic?: CellPic }
   /** The visual scene of an activity board: its big picture, chosen or changed (caregiver mode). */
   | { kind: 'scene'; id: string; back?: Overlay }
   /** The picture of a folder of boards or of sequences (src/ui/BoardFolders.tsx). */
@@ -592,7 +595,10 @@ export function AppProvider({ initial, onChange, uiLang, setUiLang, subscribe, p
       });
       // For the app's team (families who agreed): "the board was used", "an activity board was used".
       if (!playingRef.current && !recordRef.current) countFeature(boardKind === 'tla' ? 'tla' : 'board');
-      const item: StripItem = { key: newKey(), kind: 'concept', concept: conceptId, lang: l };
+      // The sentence shows the card that was touched, with its own picture when it has one.
+      const touched = origin ? p.boards[origin.board]?.cells[origin.index] : undefined;
+      const pic = touched?.concept === conceptId ? touched.pic : undefined;
+      const item: StripItem = { key: newKey(), kind: 'concept', concept: conceptId, lang: l, ...(pic ? { pic } : {}) };
       if (p.settings.speakOnTap || !p.settings.addToStrip) {
         if (p.settings.addToStrip) {
           // Say the word as it appears in the sentence: "je" + "vouloir" → "veux".

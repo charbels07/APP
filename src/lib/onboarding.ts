@@ -5,6 +5,7 @@
  * first (its "reveal level"): hidden words keep their place and appear later without anything
  * moving, so the child's motor memory is never broken.
  */
+import { decodeLook, NEUTRAL, withoutCharacters } from './dalt';
 import { shareChoice } from './product';
 import { plainKind, voiceIn } from './voices';
 import type { Intake } from '../backend/types';
@@ -48,6 +49,11 @@ export interface Answers {
   /** …and the family's own (new words). */
   customActivities: string[];
   visual: VisualChoice;
+  /** The people of the pictograms: not answered (or « later ») = the original drawings. */
+  character?: 'mine' | 'neutral' | 'original' | 'later';
+  /** « My character »: its look (src/lib/dalt.ts) and its name in the gallery. */
+  characterLook?: string;
+  characterName?: string;
   feedback: FeedbackChoice;
   vocab: StartVocab;
   copyFrom?: string;
@@ -131,6 +137,8 @@ export interface CustomWord {
 export function applyAnswers(base: Profile, a: Answers, custom: CustomWord[] = []): Profile {
   const p: Profile = JSON.parse(JSON.stringify(base));
   const st = p.settings;
+  // A board copied from a brother or a sister does not bring their characters: each child has their own.
+  if (a.vocab === 'copy') withoutCharacters(p);
   if (a.arabic) st.arabic = a.arabic;
   // Arabic was not ticked among the languages: no Arabic in the app at all.
   if (!a.langs.includes('ar')) st.arabic = 'none';
@@ -153,6 +161,11 @@ export function applyAnswers(base: Profile, a: Answers, custom: CustomWord[] = [
     st.wiggle = false;
     st.reduceMotion = true;
     st.timer = { ...st.timer, sound: false };
+  }
+  if (a.character === 'neutral') st.dalt = { ...st.dalt, look: NEUTRAL };
+  else if (a.character === 'mine' && decodeLook(a.characterLook)) {
+    const me = { id: 'me', name: a.characterName?.trim() || 'Moi', look: a.characterLook! };
+    st.dalt = { ...st.dalt, chars: [me], main: me.id, look: me.look };
   }
   st.pictoSize = a.pictoSize;
   st.showLabels = a.showLabels;

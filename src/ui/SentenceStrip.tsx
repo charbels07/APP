@@ -4,11 +4,12 @@ import { renderStrip, tokenSegment } from '../lib/grammar';
 import { isRtl, symbolOf } from '../lib/lexicon';
 import { speakSegments } from '../lib/speech';
 import { spoken } from './a11y';
-import type { Profile, SymbolRef } from '../model/types';
+import type { CellPic, Profile, SymbolRef } from '../model/types';
 import { useApp } from '../state/AppState';
 import { useDwellTarget, useRestMs, useScanned } from '../state/access';
 import { DwellFill, ScanRing } from './AccessMarks';
 import { Icon } from './Icon';
+import { daltSymbol, isDaltKey } from '../lib/dalt';
 import { SymbolView } from './SymbolView';
 import { C, radius } from './theme';
 import { tourSpot } from './tourSpots';
@@ -106,10 +107,11 @@ export function SentenceStrip({ compact }: { compact: boolean }) {
 }
 
 /** Picture of a card of the sentence: its word of the boards, or the library pictogram of a typed word. */
-export function chipPicture(profile: Profile, tok: { concept?: string; picture?: { word?: string; picto?: string } }): SymbolRef {
+export function chipPicture(profile: Profile, tok: { concept?: string; pic?: CellPic; picture?: { word?: string; picto?: string } }): SymbolRef {
   const word = tok.concept ?? tok.picture?.word;
-  if (word) return symbolOf(profile, word);
-  return { kind: 'picto', key: tok.picture?.picto ?? '' };
+  if (word) return symbolOf(profile, word, tok.pic);
+  const key = tok.picture?.picto ?? '';
+  return isDaltKey(key) ? daltSymbol(profile.settings, key) : { kind: 'picto', key };
 }
 
 function ChipSymbol({ symbol, size, wiggleN }: { symbol: SymbolRef; size: number; wiggleN: number }) {

@@ -650,10 +650,9 @@
    "status": "confirmed"
   },
   "bag": {
-   "art": null,
-   "maybe": "n07.bag",
-   "status": "review",
-   "note": "le dessin est un sac à main ; pour l’école, voir « cartable »"
+   "art": "n07.bag",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; le dessin est un sac à main ; pour l’école, voir « cartable »"
   },
   "canteen": {
    "art": "cafeteria",
@@ -803,130 +802,109 @@
    "status": "confirmed"
   },
   "good": {
-   "art": null,
-   "maybe": "n06.good.person",
-   "status": "review",
-   "note": "« bien » ou « bon » (goût) : à choisir"
+   "art": "n06.good.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « bien » ou « bon » (goût) : à choisir"
   },
   "bad": {
-   "art": null,
-   "maybe": "n06.bad.person",
-   "status": "review",
-   "note": "« mal » ou « mauvais » : à choisir"
+   "art": "n06.bad.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « mal » ou « mauvais » : à choisir"
   },
   "gently": {
-   "art": null,
-   "maybe": "slow.symbol",
-   "status": "review",
-   "note": "« lentement » n’est pas « doucement »"
+   "art": "slow.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « lentement » n’est pas « doucement »"
   },
   "get_dressed": {
-   "art": null,
-   "maybe": "n07.wear.person",
-   "status": "review",
-   "note": "« enfiler » un vêtement, pas s’habiller en entier"
+   "art": "n07.wear.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « enfiler » un vêtement, pas s’habiller en entier"
   },
   "dance": {
-   "art": null,
-   "maybe": "n19.dance.person",
-   "status": "review",
-   "note": "« danse » (le nom) ; « danser » est annoncé dans le lot pilote absent"
+   "art": "n19.dance.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « danse » (le nom) ; « danser » est annoncé dans le lot pilote absent"
   },
   "eat": {
-   "art": null,
-   "maybe": "n12.meal.symbol",
-   "status": "review",
-   "note": "« repas » n’est pas « manger » ; « manger » n’est pas dans les lots reçus"
+   "art": "n12.meal.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « repas » n’est pas « manger » ; « manger » n’est pas dans les lots reçus"
   },
   "salad": {
-   "art": null,
-   "maybe": "n12.lettuce",
-   "status": "review",
-   "note": "une laitue, pas forcément une salade préparée"
+   "art": "n12.lettuce",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; une laitue, pas forcément une salade préparée"
   },
   "ball": {
-   "art": null,
-   "maybe": "n15.ball",
-   "status": "review",
-   "note": "balle sensorielle, pas un ballon de jeu"
+   "art": "n15.ball",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; balle sensorielle, pas un ballon de jeu"
   },
   "bath": {
-   "art": null,
-   "maybe": "n06.bath",
-   "status": "review",
-   "note": "la baignoire, pas le bain"
+   "art": "n06.bath",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; la baignoire, pas le bain"
   },
   "chair": {
-   "art": null,
-   "maybe": "chair",
-   "status": "review",
-   "note": "traduction à vérifier entre chaise et fauteuil"
+   "art": "chair",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; traduction à vérifier entre chaise et fauteuil"
   },
   "toys": {
-   "art": null,
-   "maybe": "n06.duck",
-   "status": "review",
-   "note": "un canard de bain, un seul jouet"
+   "art": "n06.duck",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; un canard de bain, un seul jouet"
   },
   "recess": {
-   "art": null,
-   "maybe": "schoolyard",
-   "status": "review",
-   "note": "la cour d’école, pas la récréation"
+   "art": "schoolyard",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; la cour d’école, pas la récréation"
   },
   "reward": {
-   "art": null,
-   "maybe": "n13.cup",
-   "status": "review",
-   "note": "un trophée ; « récompenser » existe aussi (n22.reward)"
+   "art": "n13.cup",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; un trophée ; « récompenser » existe aussi (n22.reward)"
   },
   "later": {
-   "art": null,
-   "maybe": "n31.ulterieurement.symbol",
-   "status": "review",
-   "note": "« ultérieurement » : à valider pour un enfant"
+   "art": "n31.ulterieurement.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « ultérieurement » : à valider pour un enfant"
   },
   "look_at": {
-   "art": null,
-   "maybe": "look.person",
-   "status": "review",
-   "note": "« regarder » : l’appel « regarde » est à valider"
+   "art": "look.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « regarder » : l’appel « regarde » est à valider"
   },
   "help_me": {
-   "art": null,
-   "maybe": "n11.help.person",
-   "status": "review",
-   "note": "quelqu’un qui aide, pas l’enfant qui demande de l’aide"
+   "art": "n11.help.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; quelqu’un qui aide, pas l’enfant qui demande de l’aide"
   },
   "disagree": {
-   "art": null,
-   "maybe": "n11.refusal.person",
-   "status": "review",
-   "note": "« refus » n’est pas tout à fait « pas d’accord »"
+   "art": "n11.refusal.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « refus » n’est pas tout à fait « pas d’accord »"
   },
   "want_leave": {
-   "art": null,
-   "maybe": "n09.leave.person",
-   "status": "review",
-   "note": "« partir » sans l’idée de « je veux »"
+   "art": "n09.leave.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « partir » sans l’idée de « je veux »"
   },
   "need_break": {
-   "art": null,
-   "maybe": "n15.rest.symbol",
-   "status": "review",
-   "note": "« se reposer » sans l’idée de « besoin d’une pause »"
+   "art": "n15.rest.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « se reposer » sans l’idée de « besoin d’une pause »"
   },
   "s_morning": {
-   "art": null,
-   "maybe": "n08.morning.symbol",
-   "status": "review",
-   "note": "la routine du matin : dessin du matin seul"
+   "art": "n08.morning.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; la routine du matin : dessin du matin seul"
   },
   "f_time": {
-   "art": null,
-   "maybe": "n08.morning.symbol",
-   "status": "review",
-   "note": "le dossier « temps » : à choisir"
+   "art": "clock",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "want": {
    "art": null,
@@ -1183,9 +1161,9 @@
    "status": "confirmed"
   },
   "manger": {
-   "art": null,
-   "maybe": "n12.meal.symbol",
-   "status": "review"
+   "art": "n12.meal.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "délicieux": {
    "art": "n18.delicious.person",
@@ -1196,10 +1174,9 @@
    "status": "confirmed"
   },
   "pâte": {
-   "art": null,
-   "maybe": "clay",
-   "status": "review",
-   "note": "pâte à modeler ; ici une pâte de cuisine"
+   "art": "clay",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; pâte à modeler ; ici une pâte de cuisine"
   },
   "tomate": {
    "art": "tomato",
@@ -1226,10 +1203,9 @@
    "status": "absent"
   },
   "étaler": {
-   "art": null,
-   "maybe": "n12.spread.person",
-   "status": "review",
-   "note": "étaler au rouleau ; ici aussi tartiner"
+   "art": "n12.spread.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; étaler au rouleau ; ici aussi tartiner"
   },
   "couper#mulberry/cut_,_to": {
    "art": "slice.person",
@@ -1284,10 +1260,9 @@
    "status": "absent"
   },
   "salade": {
-   "art": null,
-   "maybe": "n12.lettuce",
-   "status": "review",
-   "note": "une laitue, pas forcément une salade préparée"
+   "art": "n12.lettuce",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; une laitue, pas forcément une salade préparée"
   },
   "boire": {
    "art": null,
@@ -1302,10 +1277,9 @@
    "status": "confirmed"
   },
   "serviette": {
-   "art": null,
-   "maybe": "n16.pad",
-   "status": "review",
-   "note": "n16.pad est une protection hygiénique"
+   "art": "towel",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "eau": {
    "art": null,
@@ -1380,9 +1354,9 @@
    "status": "confirmed"
   },
   "dents": {
-   "art": null,
-   "maybe": "n06.tooth.person",
-   "status": "review"
+   "art": "n06.tooth.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "bouche": {
    "art": "n06.mouth.person",
@@ -1429,21 +1403,19 @@
    "status": "confirmed"
   },
   "jouet": {
-   "art": null,
-   "maybe": "n06.duck",
-   "status": "review",
-   "note": "un canard de bain"
+   "art": "n06.duck",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; un canard de bain"
   },
   "yeux": {
-   "art": null,
-   "maybe": "n06.eye.person",
-   "status": "review"
+   "art": "n06.eye.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "sortir": {
-   "art": null,
-   "maybe": "leave.person",
-   "status": "review",
-   "note": "sortir par une porte ; ici sortir du bain"
+   "art": "leave.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; sortir par une porte ; ici sortir du bain"
   },
   "se déshabiller": {
    "art": null,
@@ -1454,9 +1426,9 @@
    "status": "confirmed"
   },
   "toilettes": {
-   "art": null,
-   "maybe": "n16.flush",
-   "status": "review"
+   "art": "n16.flush",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "faire pipi": {
    "art": "n16.peeact.person",
@@ -1487,9 +1459,9 @@
    "note": "monter ; ici remonter un pantalon"
   },
   "aide": {
-   "art": null,
-   "maybe": "n11.help.person",
-   "status": "review"
+   "art": "n11.help.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "slip": {
    "art": "n07.briefs",
@@ -1552,9 +1524,9 @@
    "status": "absent"
   },
   "histoire#mulberry/read_book_,_to": {
-   "art": null,
-   "maybe": "n22.tale",
-   "status": "review"
+   "art": "n22.tale",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "livre": {
    "art": "book",
@@ -1609,15 +1581,14 @@
    "status": "confirmed"
   },
   "se lever#mulberry/get_up_,_to": {
-   "art": null,
-   "maybe": "stand.person",
-   "status": "review",
-   "note": "se mettre debout ; ici sortir du lit"
+   "art": "stand.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; se mettre debout ; ici sortir du lit"
   },
   "s'habiller": {
-   "art": null,
-   "maybe": "n07.wear.person",
-   "status": "review"
+   "art": "n07.wear.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "petit-déjeuner": {
    "art": "n12.breakfast",
@@ -1628,18 +1599,18 @@
    "status": "confirmed"
   },
   "se coiffer": {
-   "art": null,
-   "maybe": "comb.person",
-   "status": "review"
+   "art": "comb.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "sac à dos": {
    "art": "backpack",
    "status": "confirmed"
   },
   "gâteau d'anniversaire": {
-   "art": null,
-   "maybe": "n13.cake",
-   "status": "review"
+   "art": "n13.cake",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "bougie": {
    "art": "n10.candle",
@@ -1682,9 +1653,9 @@
    "status": "confirmed"
   },
   "danser": {
-   "art": null,
-   "maybe": "n19.dance.person",
-   "status": "review"
+   "art": "n19.dance.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "bonbon": {
    "art": "n25.candy",
@@ -1707,9 +1678,9 @@
    "status": "confirmed"
   },
   "au revoir": {
-   "art": null,
-   "maybe": "n36.bye.person",
-   "status": "review"
+   "art": "n36.bye.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "sapin de Noël": {
    "art": "n13.xmas",
@@ -1804,18 +1775,18 @@
    "status": "absent"
   },
   "mariés#openmoji/1F492": {
-   "art": null,
-   "maybe": "n13.wedding",
-   "status": "review"
+   "art": "n13.wedding",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "costume": {
    "art": null,
    "status": "absent"
   },
   "fleurs": {
-   "art": null,
-   "maybe": "n08.flower",
-   "status": "review"
+   "art": "n08.flower",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "gâteau de mariage": {
    "art": null,
@@ -1911,9 +1882,9 @@
    "status": "review"
   },
   "se baigner": {
-   "art": null,
-   "maybe": "n06.bathing.person",
-   "status": "review"
+   "art": "n06.bathing.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "coquillages": {
    "art": "n08.shell",
@@ -1941,9 +1912,9 @@
    "status": "confirmed"
   },
   "bac à sable": {
-   "art": null,
-   "maybe": "n15.sand",
-   "status": "review"
+   "art": "n15.sand",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "vélo": {
    "art": "bike",
@@ -2134,16 +2105,14 @@
    "status": "confirmed"
   },
   "fauteuil": {
-   "art": null,
-   "maybe": "armchair",
-   "status": "review",
-   "note": "fauteuil de salon ; ici cinéma ou coiffeur"
+   "art": "armchair",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; fauteuil de salon ; ici cinéma ou coiffeur"
   },
   "billet": {
-   "art": null,
-   "maybe": "n09.ticket",
-   "status": "review",
-   "note": "billet de train ; ici cinéma ou avion"
+   "art": "n09.ticket",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; billet de train ; ici cinéma ou avion"
   },
   "pop-corn": {
    "art": "n25.popcorn",
@@ -2222,10 +2191,9 @@
    "status": "confirmed"
   },
   "sac#mulberry/sack": {
-   "art": null,
-   "maybe": "n07.bag",
-   "status": "review",
-   "note": "un sac à main ; ici un sac de courses"
+   "art": "n07.bag",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; un sac à main ; ici un sac de courses"
   },
   "liste": {
    "art": "n18.list.symbol",
@@ -2312,9 +2280,9 @@
    "status": "confirmed"
   },
   "piqûre#mulberry/syringe": {
-   "art": null,
-   "maybe": "n06.syringe",
-   "status": "review"
+   "art": "n06.syringe",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "médicament": {
    "art": "n06.med",
@@ -2341,9 +2309,9 @@
    "status": "confirmed"
   },
   "récompense": {
-   "art": null,
-   "maybe": "n13.cup",
-   "status": "review"
+   "art": "n13.cup",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "dentiste": {
    "art": "n07.dentist.person",
@@ -2406,9 +2374,9 @@
    "status": "confirmed"
   },
   "récréation": {
-   "art": null,
-   "maybe": "schoolyard",
-   "status": "review"
+   "art": "schoolyard",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "lever la main": {
    "art": null,
@@ -2493,16 +2461,14 @@
    "status": "confirmed"
   },
   "monter#mulberry/climb_up_,_to": {
-   "art": null,
-   "maybe": "up.person",
-   "status": "review",
-   "note": "monter un escalier ; ici monter dans le bus"
+   "art": "up.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; monter un escalier ; ici monter dans le bus"
   },
   "descendre#mulberry/climb_down_,_to": {
-   "art": null,
-   "maybe": "down.person",
-   "status": "review",
-   "note": "descendre un escalier ; ici descendre du bus"
+   "art": "down.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; descendre un escalier ; ici descendre du bus"
   },
   "s'asseoir#mulberry/sit_,_to": {
    "art": "sit.person",
@@ -2657,10 +2623,9 @@
    "status": "confirmed"
   },
   "lancer#openmoji/1F3B2": {
-   "art": null,
-   "maybe": "throw.person",
-   "status": "review",
-   "note": "lancer un objet ; ici un dé"
+   "art": "throw.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; lancer un objet ; ici un dé"
   },
   "pion": {
    "art": "n19.pawn",
@@ -2699,9 +2664,9 @@
    "status": "absent"
   },
   "dessin": {
-   "art": null,
-   "maybe": "draw.person",
-   "status": "review"
+   "art": "draw.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "qui": {
    "art": "who.symbol",
@@ -2740,15 +2705,14 @@
    "status": "confirmed"
   },
   "fort#mulberry/loud": {
-   "art": null,
-   "maybe": "n06.intense.symbol",
-   "status": "review",
-   "note": "« intense » ; ici un son fort (voir « bruyant »)"
+   "art": "n06.intense.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « intense » ; ici un son fort (voir « bruyant »)"
   },
   "doucement#mulberry/quiet": {
-   "art": null,
-   "maybe": "slow.symbol",
-   "status": "review"
+   "art": "slow.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "écouter": {
    "art": "listen.person",
@@ -2787,9 +2751,9 @@
    "status": "confirmed"
   },
   "plante": {
-   "art": null,
-   "maybe": "n08.plant.person",
-   "status": "review"
+   "art": "n08.plant.person",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "planter": {
    "art": "n08.plant.person",
@@ -3180,10 +3144,9 @@
    "status": "confirmed"
   },
   "deux": {
-   "art": null,
-   "maybe": "n07.both.symbol",
-   "status": "review",
-   "note": "« les deux » (n07.both), pas le chiffre 2"
+   "art": "n07.both.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « les deux » (n07.both), pas le chiffre 2"
   },
   "trois": {
    "art": "n13.three.symbol",
@@ -3338,9 +3301,9 @@
    "status": "confirmed"
   },
   "course": {
-   "art": null,
-   "maybe": "n19.flag",
-   "status": "review"
+   "art": "n19.flag",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "tennis": {
    "art": "n19.tennis",
@@ -3383,15 +3346,14 @@
    "status": "absent"
   },
   "fort": {
-   "art": null,
-   "maybe": "n06.intense.symbol",
-   "status": "review",
-   "note": "« intense » ; ici un son fort (voir « bruyant »)"
+   "art": "n06.intense.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026 ; « intense » ; ici un son fort (voir « bruyant »)"
   },
   "doucement": {
-   "art": null,
-   "maybe": "slow.symbol",
-   "status": "review"
+   "art": "slow.symbol",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "bol": {
    "art": "bowl",
@@ -3448,9 +3410,9 @@
    "status": "confirmed"
   },
   "jus d'orange": {
-   "art": null,
-   "maybe": "juice",
-   "status": "review"
+   "art": "juice",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "jus de pomme": {
    "art": null,
@@ -3461,9 +3423,9 @@
    "status": "confirmed"
   },
   "limonade": {
-   "art": null,
-   "maybe": "n12.lemonade",
-   "status": "review"
+   "art": "n12.lemonade",
+   "status": "confirmed",
+   "note": "accepté le 25/12/2026"
   },
   "bouteille": {
    "art": "bottle",

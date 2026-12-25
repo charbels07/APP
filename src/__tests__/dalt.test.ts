@@ -52,9 +52,9 @@ describe('a new board', () => {
   const p = createDefaultProfile();
   it('uses the Dālt drawings for the words checked, and keeps the former picture of the others', () => {
     expect(keyOf(symbolOf(p, 'play'))).toBe('dalt/play.person');
-    // The pilot part of the kit (« eau », « manger »…) was not delivered: never a neighbour instead.
-    expect(DALT_WORDS.eat).toBeUndefined();
-    expect(keyOf(symbolOf(p, 'eat'))).not.toMatch(/^dalt/);
+    // The pilot part of the kit (« eau », « boire »…) was not delivered: never a neighbour instead.
+    expect(DALT_WORDS.drink).toBeUndefined();
+    expect(keyOf(symbolOf(p, 'drink'))).not.toMatch(/^dalt/);
   });
   it('a word that names someone never takes the character by itself', () => {
     const q = clone(p);

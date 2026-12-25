@@ -1,12 +1,12 @@
 /**
- * Settings → Words and pictures → Characters: the characters of this child's profile, the one the
+ * Settings → Personalisation → Character appearance: the characters of this child's profile, the one the
  * pictograms follow, and where a change of it applies. Each profile has its own.
  */
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { daltStrings } from '../../i18n/dalt';
 import {
-  applyLook, countFollowing, countWith, daltOf, decodeLook, encodeLook, MAX_CHARACTERS, NEUTRAL, newCharacterId, ORIGINAL,
+  applyLook, canRestore, countFollowing, countWith, daltOf, decodeLook, encodeLook, MAX_CHARACTERS, NEUTRAL, newCharacterId, ORIGINAL,
   presetAvatar, profileLook, removeCharacter, saveCharacter, type Avatar, type LookScope,
 } from '../../lib/dalt';
 import { wordPicture } from '../../lib/lexicon';
@@ -26,7 +26,7 @@ export function useMayChangePictures(): boolean {
 }
 
 /** Where a new look of the profile applies, with the number of cards it would change. */
-function Scope({ look, onApply, onCancel }: { look: string; onApply: (scope: LookScope) => void; onCancel: () => void }) {
+function Scope({ look, onApply, onCancel, preview = true }: { look: string; preview?: boolean; onApply: (scope: LookScope) => void; onCancel: () => void }) {
   const { profile } = useApp();
   const t = daltStrings(profile.settings.uiLang);
   const rtl = useNavRtl();
@@ -36,8 +36,8 @@ function Scope({ look, onApply, onCancel }: { look: string; onApply: (scope: Loo
   return (
     <View style={s.box}>
       <Text style={[s.head, side]} accessibilityRole="header">{t.scopeTitle}</Text>
-      <LookPreview look={look} ui={profile.settings.uiLang} size={64} />
-      {([['future', t.scopeFuture, t.scopeFutureNote], ['linked', t.scopeLinked, t.scopeLinkedNote(n)]] as const).map(([v, label, note]) => (
+      {preview && <LookPreview look={look} ui={profile.settings.uiLang} size={64} />}
+      {([['linked', t.scopeLinked, t.scopeLinkedNote(n)], ['future', t.scopeFuture, t.scopeFutureNote]] as const).map(([v, label, note]) => (
         <View key={v} style={{ gap: 2 }}>
           <Btn kind={scope === v ? 'primary' : 'secondary'} selected={scope === v} icon={scope === v ? 'check' : undefined} label={label} onPress={() => setScope(v)} />
           <Text style={[s.note, side]}>{note}</Text>
@@ -70,7 +70,7 @@ export function CharactersPanel() {
   const chars = d.chars ?? [];
   const look = profileLook(profile.settings);
   const [editing, setEditing] = useState<Editing | null>(null);
-  const [pending, setPending] = useState<{ look: string; main?: string } | null>(null);
+  const [pending, setPending] = useState<{ look: string; main?: string; restore?: boolean } | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
   const [cards, setCards] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -112,18 +112,18 @@ export function CharactersPanel() {
       else setMsg({ ok: true, text: t.done });
     };
     return (
-      <Panel title={editing.isNew ? t.newOne : editing.name || t.edit} onClose={() => app.setOverlay(null)} onBack={() => setEditing(null)} tone="edit">
+      <Panel title={editing.isNew ? t.newOne : editing.name || t.edit} onClose={() => app.setOverlay(null)} onBack={() => setEditing(null)} tone="edit" pinned={<LookPreview look={c.look} ui={ui} size={72} />}>
         <Field label={t.name} value={editing.name} onChangeText={(name) => setEditing({ ...editing, name })} maxLength={40} />
         <View style={[s.row, flip]}>
           {t.names.map((n) => (
             <Btn key={n} small label={n} onPress={() => setEditing({ ...editing, name: n })} />
           ))}
         </View>
-        {!asking && <CharacterForm value={editing.avatar} onChange={(avatar) => setEditing({ ...editing, avatar })} ui={ui} />}
+        {!asking && <CharacterForm preview={false} value={editing.avatar} onChange={(avatar) => setEditing({ ...editing, avatar })} ui={ui} />}
         {changed && made > 0 && <Toggle label={t.alsoCards(made)} value={cards} onChange={setCards} />}
         {msg && !msg.ok && <Text style={[s.error, side]} accessibilityLiveRegion="polite">{msg.text}</Text>}
         {asking ? (
-          <Scope look={c.look} onApply={keep} onCancel={() => setAsking(false)} />
+          <Scope preview={false} look={c.look} onApply={keep} onCancel={() => setAsking(false)} />
         ) : (
           <View style={[s.row, flip]}>
             <Btn
@@ -171,7 +171,7 @@ export function CharactersPanel() {
               </View>
             </View>
           )}
-          {pending && pending.look === value && pending.main === id && (
+          {pending && !pending.restore && pending.look === value && pending.main === id && (
             <Scope
               look={value}
               onCancel={() => setPending(null)}
@@ -194,6 +194,7 @@ export function CharactersPanel() {
         <Text style={[s.note, side]}>{t.onlyFamily}</Text>
       ) : (
         <>
+          {profile.settings.symbolSet === 'emoji' && <Text style={[s.note, side]}>{t.emojiNote}</Text>}
           {msg && <Text style={[msg.ok ? s.ok : s.error, side]} accessibilityLiveRegion="polite">{msg.text}</Text>}
           {Line({ name: t.original, value: ORIGINAL })}
           {Line({ name: t.neutral, value: NEUTRAL })}
@@ -205,6 +206,22 @@ export function CharactersPanel() {
           ) : (
             <Btn kind="primary" icon="plus" label={t.newOne} onPress={() => open({ id: newCharacterId(), name: chars.length ? '' : t.me, avatar: presetAvatar('child'), isNew: true })} />
           )}
+          {/* Back to the drawings as Dālt made them; the characters themselves are kept. */}
+          <View style={{ gap: 6 }}>
+            <Btn icon="undo" label={t.restore} disabled={!canRestore(profile, wordPicture)} onPress={() => { setMsg(null); setPending({ look: ORIGINAL, restore: true }); }} />
+            <Text style={[s.note, side]}>{t.restoreNote}</Text>
+            {pending?.restore && (
+              <Scope
+                look={ORIGINAL}
+                onCancel={() => setPending(null)}
+                onApply={(scope) => {
+                  app.update((p) => applyLook(p, ORIGINAL, undefined, scope, wordPicture));
+                  setPending(null);
+                  setMsg({ ok: true, text: t.done });
+                }}
+              />
+            )}
+          </View>
         </>
       )}
     </Panel>

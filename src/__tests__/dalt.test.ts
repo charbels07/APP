@@ -4,10 +4,12 @@ import { DALT_WORDS } from '../data/daltWords';
 import { drawSVG } from '../dalt/kit/characters';
 import { asReceived } from '../lib/backupFile';
 import {
-  applyLook, countFollowing, countWith, daltArt, daltArtIds, daltKey, daltPicture, daltSymbol, decodeLook, distinctFor, encodeLook, NEUTRAL, ORIGINAL, PRESET_IDS, presetAvatar, withPerson,
+  applyLook, canRestore, HAIR_LENGTH_IDS, hairLengthOf, LOOK_CHOICES, withHairLength, countFollowing, countWith, daltArt, daltArtIds, daltKey, daltPicture, daltSymbol, decodeLook, distinctFor, encodeLook, NEUTRAL, ORIGINAL, PRESET_IDS, presetAvatar, withPerson,
   profileLook, removeCharacter, replaceable, saveCharacter, undoDalt, useDaltFor,
 } from '../lib/dalt';
-import { daltSvg, hiddenParts } from '../lib/daltDraw';
+import { COMPANIONS, daltSvg, drawWith, hiddenParts } from '../lib/daltDraw';
+import { mergeOps } from '../lib/merge';
+import { diffProfiles } from '../lib/profileDiff';
 import { label, symbolOf, wordPicture } from '../lib/lexicon';
 import { applyAnswers, emptyAnswers } from '../lib/onboarding';
 import { migrate } from '../lib/storage';
@@ -200,6 +202,103 @@ describe('a board made before Dālt', () => {
     useDaltFor(p, replaceable(p));
     expect(symbolOf(p, id)).toEqual({ kind: 'media', name: 'a.jpg' });
   });
+});
+
+describe('the meaning of a drawing stays', () => {
+  const faces = (svg: string) => svg.split('data-part="head"').length - 1;
+  const people = daltArtIds().map((id) => daltArt(id)!).filter((a) => a.style === 'person');
+  it('with two people, only one is the character (the lots to come too: add them to COMPANIONS)', () => {
+    const a = presetAvatar('shemagh');
+    const agals = (svg: string) => svg.split('data-part="agal"').length - 1;
+    for (const art of people) {
+      const svg = drawWith(art.id, a, 'q');
+      // « jumeaux »: the same person twice is the word itself.
+      if (art.id !== 'n17.twin.person' && agals(svg) > 1) throw new Error(`${art.id} (${art.name ?? ''}) draws the character twice`);
+    }
+    for (const id of Object.keys(COMPANIONS)) {
+      const kit = drawSVG(daltArt(id)!.name ?? id, a, '', 'q');
+      const ours = drawWith(id, a, 'q');
+      expect([id, faces(kit), agals(kit)]).toEqual([id, 2, 2]);
+      expect([id, faces(ours), agals(ours)]).toEqual([id, 2, 1]);
+      // The same scene: as many parts, opened and closed.
+      expect((ours.match(/<g /g) ?? []).length).toBe((ours.match(/<\/g>/g) ?? []).length);
+    }
+  });
+  it('the original drawings are those of the kit, untouched', () => {
+    for (const id of Object.keys(COMPANIONS)) {
+      const pic = daltPicture(daltKey(id))!;
+      if (pic.kind !== 'svg') continue;
+      const bare = (x: string) => x.replace(/\bd\d+/g, 'q').replace(/<title>.*?<\/title>| role="img"/g, '');
+      expect(bare(daltSvg(pic))).toBe(bare(drawSVG(daltArt(id)!.name ?? id, pic.avatar, '', 'q')));
+    }
+  });
+  it('« haircut » and « shampoo » keep hair that is seen; chosen by hand, any character', () => {
+    const at = (look: string, id: string) => lookOf(daltSymbol({ dalt: { look } }, daltKey(id)));
+    for (const id of ['n41.haircut.person', 'n23.shampoo.person']) {
+      expect(at(ME, id)).toBe(ME);
+      expect(at(MUM, id)).toBeUndefined();
+      expect(at(encodeLook({ ...presetAvatar('pony'), hairStyle: 'bald' }), id)).toBeUndefined();
+      expect(at(NEUTRAL, id)).toBe(NEUTRAL);
+      expect(lookOf(daltSymbol({ dalt: {} }, daltKey(id), { look: MUM, fixed: true }))).toBe(MUM);
+    }
+  });
+  it('every drawing with a person changes with the character', () => {
+    const odd = { ...presetAvatar('pony'), colors: { ...presetAvatar('pony').colors, skin: '#111113', hair: '#111115' } };
+    expect(people.filter((a) => !/#11111[35]/.test(drawWith(a.id, odd, 'q'))).map((a) => a.id)).toEqual([]);
+  });
+  it('every hair style has one length', () => {
+    for (const h of LOOK_CHOICES.hairStyle) expect(HAIR_LENGTH_IDS).toContain(hairLengthOf(h));
+    const a = presetAvatar('child');
+    expect(withHairLength(a, 'short')).toBe(a);
+    for (const k of HAIR_LENGTH_IDS) expect(hairLengthOf(withHairLength(a, k).hairStyle)).toBe(k);
+  });
+});
+
+describe('two devices at the same time', () => {
+  const both = (a: (p: Profile) => void, b: (p: Profile) => void) => {
+    const base = createDefaultProfile();
+    saveCharacter(base, { id: 'me', name: 'Moi', look: ME });
+    const [ours, theirs] = [clone(base), clone(base)];
+    a(ours);
+    b(theirs);
+    return mergeOps(theirs, diffProfiles(base, ours));
+  };
+  it('two characters added: both are found', () => {
+    const m = both((p) => saveCharacter(p, { id: 'm', name: 'Maman', look: MUM }), (p) => saveCharacter(p, { id: 'd', name: 'Papa', look: MUM }));
+    expect(m.profile.settings.dalt?.chars?.map((c) => c.id).sort()).toEqual(['d', 'm', 'me']);
+    expect(m.dropped).toEqual([]);
+    expect(m.profile.settings.dalt?.std).toBe(true);
+  });
+  it('one adds, the other chooses the default: both are kept; one deletes: it stays deleted', () => {
+    const m = both((p) => applyLook(p, ME, 'me', 'linked', wordPicture), (p) => saveCharacter(p, { id: 'd', name: 'Papa', look: MUM }));
+    expect(m.profile.settings.dalt).toMatchObject({ look: ME, main: 'me' });
+    expect(m.profile.settings.dalt?.chars).toHaveLength(2);
+    const gone = both((p) => removeCharacter(p, 'me'), (p) => saveCharacter(p, { id: 'd', name: 'Papa', look: MUM }));
+    expect(gone.profile.settings.dalt?.chars?.map((c) => c.id)).toEqual(['d']);
+  });
+  it('the same character changed on both: theirs is kept, and it is said', () => {
+    const m = both((p) => saveCharacter(p, { id: 'me', name: 'Ici', look: ME }), (p) => saveCharacter(p, { id: 'me', name: 'Là', look: ME }));
+    expect(m.profile.settings.dalt?.chars?.[0].name).toBe('Là');
+    expect(m.dropped).toHaveLength(1);
+  });
+});
+
+it('« restore »: the original drawings again, the characters kept, the cards chosen by hand too', () => {
+  const p = createDefaultProfile();
+  const before = drawn(p);
+  expect(canRestore(p, wordPicture)).toBe(false);
+  saveCharacter(p, { id: 'me', name: 'Moi', look: ME });
+  applyLook(p, ME, 'me', 'linked', wordPicture);
+  applyLook(p, MUM, undefined, 'future', wordPicture);
+  expect(canRestore(p, wordPicture)).toBe(true);
+  applyLook(p, ORIGINAL, undefined, 'linked', wordPicture);
+  expect(drawn(p)).toEqual(before);
+  expect(canRestore(p, wordPicture)).toBe(false);
+  expect(p.settings.dalt?.chars).toHaveLength(1);
+  // « New pictograms only », then restoring again: the cards that kept a look can still go back.
+  applyLook(p, ME, 'me', 'linked', wordPicture);
+  applyLook(p, ORIGINAL, undefined, 'future', wordPicture);
+  expect(canRestore(p, wordPicture)).toBe(true);
 });
 
 describe('what leaves the family', () => {

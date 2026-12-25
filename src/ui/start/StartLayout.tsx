@@ -147,6 +147,7 @@ export function StartLayout({
   progress,
   error,
   children,
+  pinned,
   maxWidth = 560,
 }: {
   title?: string;
@@ -158,6 +159,8 @@ export function StartLayout({
   /** What stops the person: said just above the bar, always in view (the page itself can be long). */
   error?: string | null;
   children: React.ReactNode;
+  /** Stays in view above the page while it scrolls (the preview of a character being made). */
+  pinned?: React.ReactNode;
   maxWidth?: number;
 }) {
   const { s } = useSession();
@@ -180,6 +183,7 @@ export function StartLayout({
         <LangSwitch />
       </View>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        {pinned && !leaving ? <View style={st.pinned}>{pinned}</View> : null}
         <Animated.View style={{ flex: 1, transform: slide.shifts.map((translateX) => ({ translateX })) }}>
           <ScrollView contentContainerStyle={st.scroll} keyboardShouldPersistTaps="handled">
             <View ref={page} style={[st.page, { maxWidth }]} {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : null)}>
@@ -310,6 +314,7 @@ export const st = StyleSheet.create({
   form: { width: '100%', maxWidth: 440, alignSelf: 'center', gap: 16 },
   // The bar at the bottom: same height and place on every page.
   bottom: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 8, minHeight: 68 },
+  pinned: { paddingHorizontal: 12, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: C.border },
   errorLine: { paddingHorizontal: 20, paddingTop: 8 },
   barSide: { flex: 1 },
   barBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48, minWidth: 48, paddingHorizontal: 2 },

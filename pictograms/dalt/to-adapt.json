@@ -1,0 +1,28 @@
+{
+ "_": "Images of the library (WebP, one layer) that show a part of a person: they cannot take the character yet. Read by scripts/report-dalt.mjs. `twin`: a drawing of the same word that does take it.",
+ "images": {
+  "listen.symbol": "oreille",
+  "look.symbol": "œil (iris bleu)",
+  "comb.symbol": "cheveux",
+  "write.symbol": "main",
+  "write.board": "main",
+  "paint.wall": "main",
+  "cut.paper.fabric": "main",
+  "glue.sticker": "main",
+  "fold.shirt": "mains",
+  "build.wall": "mains",
+  "stop.palm": "main",
+  "more.plus": "main",
+  "turn.page": "main",
+  "wash.tap": "mains",
+  "wash.soap": "mains",
+  "n41.flush": "main",
+  "n41.haircut": "cheveux",
+  "turn.key": "main",
+  "turn.dial": "main",
+  "turn.steering": "mains",
+  "turn.doorknob": "main",
+  "open.box": "main",
+  "help.grip": "deux mains"
+ }
+}

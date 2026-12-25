@@ -35,6 +35,8 @@ export interface DaltArt {
   role: boolean;
   /** An example in a situation (not the word in general). */
   context: boolean;
+  /** About the hair itself: it must be seen for the word to be understood. */
+  hair?: boolean;
   /** Drawn by the app: the kit's character for it. */
   preset?: string;
   /** An image: pack, offset, length. */
@@ -69,6 +71,7 @@ export function daltArt(id: string): DaltArt | undefined {
     style,
     role: f[1].includes('r'),
     context: f[1].includes('x'),
+    ...(f[1].includes('h') ? { hair: true } : {}),
     ...(style === 'person' ? { preset: f[2] } : f[2] ? { image: placeOf(f[2]) } : {}),
     ...(f[3] ? { original: placeOf(f[3]) } : {}),
     ...(f[4] ? { name: f[4] } : {}),
@@ -123,6 +126,17 @@ export function decodeLook(look: string | undefined): Avatar | undefined {
 }
 export const lookOk = (v: unknown): v is string => v === ORIGINAL || v === NEUTRAL || (typeof v === 'string' && !!decodeLook(v));
 
+// ── Hair: the kit's styles, sorted by length ──
+
+export const HAIR_LENGTHS = { none: ['bald'], buzz: ['crop'], short: ['short', 'side', 'coils'], mid: ['bob'], long: ['long', 'pony'] } as const satisfies Record<string, readonly Avatar['hairStyle'][]>;
+export type HairLength = keyof typeof HAIR_LENGTHS;
+export const HAIR_LENGTH_IDS = Object.keys(HAIR_LENGTHS) as HairLength[];
+export const hairLengthOf = (style: Avatar['hairStyle']): HairLength => HAIR_LENGTH_IDS.find((k) => (HAIR_LENGTHS[k] as readonly string[]).includes(style))!;
+/** The same character with hair of this length (a style that already has it stays). */
+export const withHairLength = (a: Avatar, length: HairLength): Avatar => (hairLengthOf(a.hairStyle) === length ? a : { ...a, hairStyle: HAIR_LENGTHS[length][0] });
+/** Under these, the hair is not seen. */
+export const coversHair = (a: Avatar): boolean => a.headwear === 'hijab' || a.headwear === 'ghutra' || a.headwear === 'shemagh';
+
 /** The twelve starting characters of the kit, in its order. */
 export const PRESET_IDS = Object.keys(presets);
 export const presetAvatar = (id: string): Avatar => avatar(presets[id]);
@@ -149,9 +163,15 @@ export function daltPicture(key: string, look: string = ORIGINAL): DaltPicture |
 export const daltOf = (s: Pick<Settings, 'dalt'>): DaltSettings => s.dalt ?? {};
 export const profileLook = (s: Pick<Settings, 'dalt'>): string => daltOf(s).look ?? ORIGINAL;
 
-/** The look the profile gives to a drawing (a role keeps its own character). */
+/** The look the profile gives to a drawing: a role keeps its own character, and « haircut » keeps hair that is seen. */
 function followed(art: DaltArt, look: string): string {
-  return art.role && look !== NEUTRAL ? ORIGINAL : look;
+  if (look === NEUTRAL) return look;
+  if (art.role) return ORIGINAL;
+  if (art.hair) {
+    const a = decodeLook(look);
+    if (a && (a.headwear !== 'none' || a.hairStyle === 'bald')) return ORIGINAL;
+  }
+  return look;
 }
 
 /**
@@ -261,6 +281,9 @@ export function applyLook(p: Profile, look: string, main: string | undefined, sc
   p.settings.dalt = d;
 }
 
+/** Whether the original drawings are not already everywhere (cards chosen by hand apart). */
+export const canRestore = (p: Profile, keyOf: KeyOf): boolean => profileLook(p.settings) !== ORIGINAL || countFollowing(p, ORIGINAL, keyOf) > 0;
+
 /** Cards drawn by hand with this character. */
 export function countWith(p: Profile, who: string): number {
   let n = 0;
@@ -358,6 +381,29 @@ export function stripPic(place: { pic?: CellPic }): void {
   const art = place.pic.art;
   if (art && daltArt(art)) place.pic = { art, fixed: true };
   else delete place.pic;
+}
+
+/**
+ * Two devices changed the characters at the same time (src/lib/merge.ts): each character is merged by
+ * itself, the default one as a whole. `lost`: something both changed differently, theirs kept.
+ */
+export function mergeDalt(base: DaltSettings | undefined, ours: DaltSettings | undefined, theirs: DaltSettings | undefined): { value: DaltSettings | undefined; lost: boolean } {
+  const [b, o, t] = [base ?? {}, ours ?? {}, theirs ?? {}];
+  const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y);
+  let lost = false;
+  const pick = <T,>(x: T, y: T, z: T): T => {
+    if (same(y, x) || same(y, z)) return z;
+    if (same(z, x)) return y;
+    lost = true;
+    return z;
+  };
+  const byId = (d: DaltSettings) => new Map((d.chars ?? []).map((c) => [c.id, c]));
+  const [bc, oc, tc] = [byId(b), byId(o), byId(t)];
+  const chars = [...new Set([...tc.keys(), ...oc.keys()])].map((id) => pick(bc.get(id), oc.get(id), tc.get(id))).filter((c): c is DaltCharacter => !!c);
+  // The look and the character it comes from go together; so do the starting pictures and what they keep.
+  const [look, main] = pick([b.look, b.main], [o.look, o.main], [t.look, t.main]);
+  const [std, keep, former] = pick([b.std, b.keep, b.former] as const, [o.std, o.keep, o.former] as const, [t.std, t.keep, t.former] as const);
+  return { value: daltSettingsOf({ std, keep, former, look, main, ...(b.chars || o.chars || t.chars ? { chars } : {}) }), lost };
 }
 
 export const newCharacterId = (): string => `ch${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;

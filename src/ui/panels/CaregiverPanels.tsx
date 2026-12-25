@@ -1410,7 +1410,6 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
         />
         {st.symbolSet !== 'emoji' && (
           <View style={s.wrapRow}>
-            <Btn small icon="users" label={daltStrings(st.uiLang).characters} onPress={() => app.setOverlay({ kind: 'characters', back: { kind: 'settings' } })} />
             <Btn
               small
               icon="image"
@@ -1437,6 +1436,10 @@ export function BoardSettingsBody({ draft }: { draft: SettingsDraft }) {
             onPress={() => app.setOverlay({ kind: 'wordBin', back: { kind: 'settings' } })}
           />
         )}
+      </Group>
+
+      <Group title={daltStrings(st.uiLang).group} icon="users">
+        <Btn icon="users" label={daltStrings(st.uiLang).characters} onPress={() => app.setOverlay({ kind: 'characters', back: { kind: 'settings' } })} />
       </Group>
 
       <Group title={t.gDisplay} icon="eye">

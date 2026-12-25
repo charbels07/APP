@@ -30,4 +30,5 @@
   tableaux enregistrés s’ouvrent encore : l’ancienne version ignore les champs ajoutés (`settings.dalt`, `cell.pic`). Un mot
   créé avec un dessin Dālt perdrait seulement son image : à remplacer à la main.
 
-Un profil fait avant l’intégration ne change pas tant que personne n’a confirmé les remplacements proposés.
+Un profil fait avant l’intégration prend les images Dālt tout seul à l’ouverture (décision du 25 décembre 2026 : testeurs seulement).
+Les photos et les images choisies à la main ne changent pas, et une famille qui remet les anciennes images les garde.

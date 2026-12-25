@@ -140,8 +140,27 @@ describe('changing the default character', () => {
 });
 
 describe('a board made before Dālt', () => {
-  const old = () => migrate(clone(oldProfile) as unknown as Partial<Profile>);
-  it('keeps every picture until someone confirms, and can go back', () => {
+  const opened = () => migrate(clone(oldProfile) as unknown as Partial<Profile>);
+  const old = () => {
+    const p = opened();
+    undoDalt(p);
+    return p;
+  };
+  it('takes the Dālt pictures by itself; what was chosen by hand and the places stay', () => {
+    const raw = clone(oldProfile) as unknown as Profile;
+    raw.overrides.play = { ...raw.overrides.play, symbol: { kind: 'media', name: '1762000000001_ab12cd.jpg' } };
+    const p = migrate(raw);
+    expect(replaceable(p)).toEqual([]);
+    expect(JSON.stringify(drawn(p))).toContain('dalt/');
+    expect(symbolOf(p, 'play')).toEqual({ kind: 'media', name: '1762000000001_ab12cd.jpg' });
+    expect(p.boards.core.cells.map((c) => c?.concept)).toEqual(old().boards.core.cells.map((c) => c?.concept));
+  });
+  it('a family that put the former pictures back keeps them at the next opening', () => {
+    const p = old();
+    expect(drawn(migrate(clone(p)))).toEqual(drawn(p));
+    expect(JSON.stringify(drawn(p))).not.toContain('dalt/');
+  });
+  it('after going back, only the words confirmed in the preview change', () => {
     const p = old();
     const before = drawn(p);
     expect(JSON.stringify(before)).not.toContain('dalt/');

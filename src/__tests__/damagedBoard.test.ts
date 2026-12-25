@@ -188,7 +188,7 @@ describe('the Dālt pictures and characters', () => {
     expect(m.boards.core.cells[1]).not.toHaveProperty('pic');
     expect(m.boards.core.cells[2]!.pic).toEqual({ look, fixed: true });
     expect(m.boards.core.cells.map((c) => c?.concept)).toEqual(saved().boards.core.cells.map((c) => c?.concept));
-    expect(damaged((p) => (p.settings.dalt = 'x')).settings.dalt).toBeUndefined();
+    expect(damaged((p) => (p.settings.dalt = 'x')).settings.dalt).toEqual({ std: true });
   });
 });
 

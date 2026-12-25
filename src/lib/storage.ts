@@ -126,6 +126,10 @@ export function migrate(input: Partial<Profile> | null | undefined): Profile {
     monthPlan: monthPlanOf(p.monthPlan),
     migrations,
   };
+  // Boards made before the Dālt pictograms take them by themselves (owner's decision, 25 December 2026). Only the
+  // app's own pictures change: a photo or a picture chosen by hand is an override. A family that put the
+  // former pictures back (`std: false`) keeps them.
+  if (out.settings.dalt?.std === undefined) out.settings.dalt = { ...out.settings.dalt, std: true };
   if (!idOk(out.lastTla)) delete out.lastTla;
   const guide = guideOf(p.guide);
   if (guide) out.guide = guide;

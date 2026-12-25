@@ -3,9 +3,12 @@
 ## Ce qui a été reçu et intégré
 
 - 39 dossiers de lots (niveaux 01 à 40) : 3 828 mots, 6 580 dessins, tous au statut « draft » (gardé tel quel).
-- Annoncé mais **absent de l’archive** : le dossier fusionné `Dalt-CAA-Pictotheque-40` (3 871 mots, 6 692 dessins),
-  `LISEZ-MOI.md`, `outils/couverture.mjs` et le **lot pilote** (43 mots, 112 dessins : eau, pain, encore, fini, manger,
-  boire, clé, penser, réfléchir…). Aucun dessin de remplacement n’a été fait. Aucun fichier de licence n’était joint.
+- L’ajout du 25 décembre 2026 (`Dalt-CAA-Ajout-78`, 90 entrées : les 78 mots manquants, « manger », 11 corrections de sens) :
+  108 mots et 240 dessins nouveaux, dans le lot `dalt.add.42`. Il contient aussi les mots du lot pilote qui n’avait pas été livré
+  (danser, penser, tourner, clé, pleurer, sentir, oublier, pause, ballon, aide, moi, attendre, encore…), avec leurs quatre langues.
+- Laissées de côté dans cet ajout : les copies SVG de dessins déjà présents (mêmes dessins, 79 Mo). Aucun fichier de licence n’était joint.
+- Tous les mots de l’application (254) et des situations et dossiers (599) ont un dessin Dālt. Les anciens sens (pot pour enfant,
+  planète Terre, feuille de papier…) restent trouvables ; les nouveaux ne vont que là où ce sens est voulu (`word-map.json`).
 
 ## Fichiers
 
@@ -14,9 +17,9 @@
 - `inventaire-avant.json` : le vocabulaire, les tableaux et les images d’avant l’intégration.
 - `../../pictograms/dalt/word-map.json` : les correspondances (confirmé / à vérifier / absent), source des images par défaut.
 
-## Ajouter un lot (le lot pilote, un futur niveau)
+## Ajouter un lot
 
-1. Déposer le dossier du lot dans `pictograms/dalt/`, l’inscrire dans `pictograms/dalt/packs.json`.
+1. `npm run build:dalt -- --kit "<dossier>"` (un niveau du kit) ou `-- --add "<dossier>"` (un ajout : `ajout-78.json`). Le refaire ne change rien.
 2. Dans `word-map.json`, passer les mots concernés à `confirmed` avec leur dessin, après relecture.
 3. `npm run build:dalt`, puis `npm run typecheck` et `npm test`. Un identifiant déjà présent est refusé : pas de doublon.
    Les cases gardent leur identifiant de mot et de dessin : rien ne bouge.

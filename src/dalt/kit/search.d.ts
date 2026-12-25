@@ -6,12 +6,12 @@ export type Colors=Partial<Record<Part,string>>;
 export type Review='draft'|'approved';
 export interface ColorMap { file:string;channels:Part[];eyes:[number,number,number][] }
 export interface Drawing {
- id:string;file:string;style:Style;scope:'general'|'context';thoughtBubble:'none'|'empty'|'filled';
+ id:string;file:string;twin?:string;staticSvg?:boolean;style:Style;scope:'general'|'context';thoughtBubble:'none'|'empty'|'filled';
  localWord?:Partial<Localized<string>>;status:Review;caption:Localized<string>;terms:Localized<string[]>;persona?:string;vector?:string;color?:ColorMap;character?:{pose:string;preset:string};original?:{file:string;color:ColorMap};
 }
 export interface Concept {
  id:string;category:string;status:Review;label:Localized<string>;speech:Localized<string>;
- terms:Localized<string[]>;related:Localized<string[]>;variants:string[];topic?:string;wordOnly?:boolean;request?:Localized<string>;question?:Localized<string>;emptyThoughtOnly?:boolean;specific?:boolean;
+ terms:Localized<string[]>;related:Localized<string[]>;variants:string[];appLabel?:Localized<string>;appKey?:number;usage?:string;topic?:string;wordOnly?:boolean;request?:Localized<string>;question?:Localized<string>;emptyThoughtOnly?:boolean;specific?:boolean;
 }
 export interface Catalog { schemaVersion:1; version?:string; languages?:Language[]; assets:Drawing[];concepts:Concept[] }
 export interface Pack {
@@ -23,7 +23,7 @@ export interface Hit {
  matchLocale:Language|null;matchedBy:'browse'|'label'|'speech'|'alias'|'related'|'variant';score:number;priority:number;
 }
 export interface SearchOptions {
- locale?:string;language?:string;style?:Style|'all';contexts?:boolean;prefix?:boolean;
+ locale?:string;language?:string;messages?:boolean;shortcuts?:boolean;style?:Style|'all';contexts?:boolean;prefix?:boolean;
  category?:string;offset?:number;limit?:number;related?:boolean;
 }
 export interface Tile {

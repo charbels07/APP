@@ -25,8 +25,13 @@ it('« ou » and « où » are two words', () => {
   expect(a).not.toBe(b);
 });
 
-it('a word that is not in the kit has no exact Dālt result', () => {
-  for (const q of ['eau', 'encore', 'pain', 'fini', 'zzzz']) expect(daltSure(d, searchDalt(d, q, 'fr', 'lb'), q, 'fr').map((h) => h.id)).toEqual([]);
+it('a word that is not in the kit has no exact Dālt result; the bread is not the pain', () => {
+  const sure = (q: string) => daltSure(d, searchDalt(d, q, 'fr', 'lb'), q, 'fr').map((h) => h.id);
+  expect(sure('zzzz')).toEqual([]);
+  expect(sure('eau')).toEqual(['water']);
+  expect(sure('fini')).toContain('finished');
+  expect(sure('encore')).toEqual(expect.arrayContaining(['more', 'again']));
+  expect(sure('pain')).toEqual(['bread']);
   expect(daltSure(d, searchDalt(d, 'pain', 'en', 'lb'), 'pain', 'en').map((h) => h.id)).toEqual(['n06.pain']);
 });
 
@@ -64,7 +69,9 @@ it('a neighbour is found by who searches, never put on a card by itself', () => 
   for (const [q, near] of [['pain', 'n17.baker'], ['manger', 'n12.meal'], ['bois', 'n08.forest']]) {
     expect(exactPicto(lib, q)).not.toBe(lib.byKey.get(`dalt/${near}`));
     const id = exactPicto(lib, q);
-    if (id !== undefined) expect(lib.byId.get(id)![10]).not.toMatch(/^dalt/);
+    const own: Record<string, RegExp> = { pain: /^dalt\/bread\./, manger: /^dalt\/(eat\.|n41\.eat\.)/ };
+    if (own[q]) expect(lib.byId.get(id!)![10]).toMatch(own[q]);
+    else if (id !== undefined) expect(lib.byId.get(id)![10]).not.toMatch(/^dalt/);
   }
   expect(ownForm('boulangère', 'boulanger')).toBe(true);
   expect(ownForm('poisson', 'poissonnier')).toBe(false);
@@ -81,4 +88,18 @@ it('another drawing of « oncle » changes the automatic words only', () => {
   expect(word.labels.ar).toBe(daltLabels(d, own)!.labels.ar);
   relabel(d, word, own, plain);
   expect(word.labels.ar).toBe(l.labels.ar);
+});
+
+it('a word with several meanings: the new drawing and the earlier one are both found, each with its own words', () => {
+  const ids = (q: string) => searchDalt(d, q, 'fr', 'lb').map((h) => h.id);
+  for (const [q, now, before] of [
+    ['pot', 'n42.plantpot', 'n16.potty'], ['terre', 'n42.soil', 'n13.earth'], ['feuille', 'n42.leaf', 'paper'], ['ticket', 'n42.busticket', 'n18.receipt'],
+    ['bouton', 'n42.busbutton', 'n07.button'], ['tour', 'n42.tower', 'n11.turn'], ['retourner', 'n42.flipcrepe', 'n09.return'],
+    ['baisser', 'n42.trousersdown', 'n14.lower'], ['remonter', 'n42.trousersup', 'n21.up'],
+  ]) expect(ids(q)).toEqual(expect.arrayContaining([now, before]));
+  // The boards that need the new meaning take it; the sun cream and the sunglasses are two drawings.
+  expect(DALT_SITUATION_WORDS['pot#mulberry/plant']).toBe('n42.plantpot.object');
+  expect(DALT_SITUATION_WORDS['crème solaire']).not.toBe(DALT_SITUATION_WORDS['lunettes de soleil']);
+  // A drawing two words share keeps its first word.
+  expect(d.wordOf.get('n16.dental')).not.toBe('n41.dentistchair');
 });

@@ -38,7 +38,7 @@ export function daltIndexFrom(text: string): DaltIndex {
     })),
   };
   const wordOf = new Map<string, string>();
-  for (const c of db.concepts) for (const v of c.variants) wordOf.set(v, c.id);
+  for (const c of db.concepts) for (const v of c.variants) if (!wordOf.has(v)) wordOf.set(v, c.id); // a drawing two words share: the first one's
   return {
     search: createIndex(db, { approvedOnly: false }),
     concepts: new Map(db.concepts.map((c) => [c.id, c])),

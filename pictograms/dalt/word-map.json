@@ -822,14 +822,12 @@
    "note": "accepté le 25/12/2026 ; « enfiler » un vêtement, pas s’habiller en entier"
   },
   "dance": {
-   "art": "n19.dance.person",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026 ; « danse » (le nom) ; « danser » est annoncé dans le lot pilote absent"
+   "art": "dance.child",
+   "status": "confirmed"
   },
   "eat": {
-   "art": "n12.meal.symbol",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026 ; « repas » n’est pas « manger » ; « manger » n’est pas dans les lots reçus"
+   "art": "eat.coils",
+   "status": "confirmed"
   },
   "salad": {
    "art": "n12.lettuce",
@@ -837,9 +835,8 @@
    "note": "accepté le 25/12/2026 ; une laitue, pas forcément une salade préparée"
   },
   "ball": {
-   "art": "n15.ball",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026 ; balle sensorielle, pas un ballon de jeu"
+   "art": "ball.football",
+   "status": "confirmed"
   },
   "bath": {
    "art": "n06.bath",
@@ -877,9 +874,8 @@
    "note": "accepté le 25/12/2026 ; « regarder » : l’appel « regarde » est à valider"
   },
   "help_me": {
-   "art": "n11.help.person",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026 ; quelqu’un qui aide, pas l’enfant qui demande de l’aide"
+   "art": "help.raised",
+   "status": "confirmed"
   },
   "disagree": {
    "art": "n11.refusal.person",
@@ -892,9 +888,8 @@
    "note": "accepté le 25/12/2026 ; « partir » sans l’idée de « je veux »"
   },
   "need_break": {
-   "art": "n15.rest.symbol",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026 ; « se reposer » sans l’idée de « besoin d’une pause »"
+   "art": "break.coils",
+   "status": "confirmed"
   },
   "s_morning": {
    "art": "n08.morning.symbol",
@@ -907,151 +902,148 @@
    "note": "accepté le 25/12/2026"
   },
   "want": {
-   "art": null,
-   "status": "absent"
+   "art": "want.girl",
+   "status": "confirmed"
   },
   "go": {
-   "art": null,
-   "status": "absent"
+   "art": "go.coils",
+   "status": "confirmed"
   },
   "give": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.give.person",
+   "status": "confirmed"
   },
   "drink": {
-   "art": null,
-   "status": "absent"
+   "art": "drink.coils",
+   "status": "confirmed"
   },
   "sing": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.sing.person",
+   "status": "confirmed"
   },
   "more": {
-   "art": null,
-   "status": "absent"
+   "art": "more.plus",
+   "status": "confirmed"
   },
   "because": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.because.symbol",
+   "status": "confirmed"
   },
   "yes": {
-   "art": null,
-   "status": "absent"
+   "art": "yes.tick",
+   "status": "confirmed"
   },
   "no": {
-   "art": null,
-   "status": "absent"
+   "art": "no.cross",
+   "status": "confirmed"
   },
   "stop": {
-   "art": null,
-   "status": "absent",
-   "note": "« arrêter » (n09.stop) existe, pas l’ordre « stop ! »"
+   "art": "stop.sign",
+   "status": "confirmed"
   },
   "done": {
-   "art": null,
-   "status": "absent"
+   "art": "finished.list",
+   "status": "confirmed"
   },
   "bread": {
-   "art": null,
-   "status": "absent"
+   "art": "bread.pita",
+   "status": "confirmed"
   },
   "apple": {
-   "art": null,
-   "status": "absent"
+   "art": "apple.red",
+   "status": "confirmed"
   },
   "water": {
-   "art": null,
-   "status": "absent"
+   "art": "water.glass",
+   "status": "confirmed"
   },
   "milk": {
-   "art": null,
-   "status": "absent"
+   "art": "milk.bottle",
+   "status": "confirmed"
   },
   "hot_chocolate": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.hotcocoa",
+   "status": "confirmed"
   },
   "home": {
-   "art": null,
-   "status": "absent"
+   "art": "home.house",
+   "status": "confirmed"
   },
   "school": {
-   "art": null,
-   "status": "absent"
+   "art": "school.clock",
+   "status": "confirmed"
   },
   "toilet": {
-   "art": null,
-   "status": "absent",
-   "note": "seules la chasse d’eau et la cuvette liée à d’autres mots existent"
+   "art": "toilet.seat",
+   "status": "confirmed"
   },
   "waiting_room": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.waiting",
+   "status": "confirmed"
   },
   "dont_understand": {
-   "art": null,
-   "status": "absent",
-   "note": "seul le contraire « comprendre » existe"
+   "art": "n41.lostmeaning.person",
+   "status": "confirmed"
   },
   "not_that": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.notthat.person",
+   "status": "confirmed"
   },
   "i_meant": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.correct.person",
+   "status": "confirmed"
   },
   "me_too": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.metoo.person",
+   "status": "confirmed"
   },
   "and_you": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.you.person",
+   "status": "confirmed"
   },
   "leave_me": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.alone.person",
+   "status": "confirmed"
   },
   "is_it_done": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.doneq.symbol",
+   "status": "confirmed"
   },
   "how_long": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.duration.symbol",
+   "status": "confirmed"
   },
   "f_mine": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.words.symbol",
+   "status": "confirmed"
   },
   "f_apps": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.apps.symbol",
+   "status": "confirmed"
   },
   "app_youtube": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.youtube.symbol",
+   "status": "confirmed"
   },
   "app_whatsapp": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.whatsapp.symbol",
+   "status": "confirmed"
   },
   "app_spotify": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.spotify.symbol",
+   "status": "confirmed"
   },
   "app_anghami": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.anghami.symbol",
+   "status": "confirmed"
   },
   "b_core": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.mainboard.symbol",
+   "status": "confirmed"
   },
   "t_school": {
-   "art": null,
-   "status": "absent"
+   "art": "school.clock",
+   "status": "confirmed"
   }
  },
  "situations": {
@@ -1072,8 +1064,8 @@
    "status": "confirmed"
   },
   "lait": {
-   "art": null,
-   "status": "absent"
+   "art": "milk.bottle",
+   "status": "confirmed"
   },
   "chocolat": {
    "art": "n18.choco",
@@ -1084,16 +1076,16 @@
    "status": "confirmed"
   },
   "saladier": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.saladbowl",
+   "status": "confirmed"
   },
   "fouet": {
    "art": "n14.whisk",
    "status": "confirmed"
   },
   "cuillère en bois": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.woodenspoon",
+   "status": "confirmed"
   },
   "moule#mulberry/cake_tin": {
    "art": "n32.moule",
@@ -1128,8 +1120,8 @@
    "status": "confirmed"
   },
   "se laver les mains": {
-   "art": null,
-   "status": "absent"
+   "art": "wash.tap",
+   "status": "confirmed"
   },
   "tablier": {
    "art": "n17.apron",
@@ -1148,9 +1140,8 @@
    "status": "confirmed"
   },
   "retourner": {
-   "art": null,
-   "maybe": "n09.return.person",
-   "status": "review"
+   "art": "n42.flipcrepe.object",
+   "status": "confirmed"
   },
   "chaud": {
    "art": "hot.symbol",
@@ -1161,9 +1152,8 @@
    "status": "confirmed"
   },
   "manger": {
-   "art": "n12.meal.symbol",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026"
+   "art": "eat.coils",
+   "status": "confirmed"
   },
   "délicieux": {
    "art": "n18.delicious.person",
@@ -1199,8 +1189,8 @@
    "status": "confirmed"
   },
   "rouleau à pâtisserie": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.rollingpin",
+   "status": "confirmed"
   },
   "étaler": {
    "art": "n12.spread.person",
@@ -1256,8 +1246,8 @@
    "status": "confirmed"
   },
   "pain": {
-   "art": null,
-   "status": "absent"
+   "art": "bread.pita",
+   "status": "confirmed"
   },
   "salade": {
    "art": "n12.lettuce",
@@ -1265,8 +1255,8 @@
    "note": "accepté le 25/12/2026 ; une laitue, pas forcément une salade préparée"
   },
   "boire": {
-   "art": null,
-   "status": "absent"
+   "art": "drink.coils",
+   "status": "confirmed"
   },
   "verre": {
    "art": "glass",
@@ -1282,8 +1272,8 @@
    "note": "accepté le 25/12/2026"
   },
   "eau": {
-   "art": null,
-   "status": "absent"
+   "art": "water.glass",
+   "status": "confirmed"
   },
   "faim": {
    "art": "n06.hunger.person",
@@ -1298,12 +1288,12 @@
    "status": "confirmed"
   },
   "encore": {
-   "art": null,
-   "status": "absent"
+   "art": "more.plus",
+   "status": "confirmed"
   },
   "fini": {
-   "art": null,
-   "status": "absent"
+   "art": "finished.list",
+   "status": "confirmed"
   },
   "robinet": {
    "art": "n06.tap",
@@ -1338,12 +1328,12 @@
    "status": "confirmed"
   },
   "ouvrir le robinet": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.tapopen.person",
+   "status": "confirmed"
   },
   "fermer le robinet": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.tapclose.person",
+   "status": "confirmed"
   },
   "brosse à dents": {
    "art": "toothbrush",
@@ -1418,17 +1408,16 @@
    "note": "accepté le 25/12/2026 ; sortir par une porte ; ici sortir du bain"
   },
   "se déshabiller": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.undress.person",
+   "status": "confirmed"
   },
   "pyjama": {
    "art": "n07.pjs",
    "status": "confirmed"
   },
   "toilettes": {
-   "art": "n16.flush",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026"
+   "art": "toilet.seat",
+   "status": "confirmed"
   },
   "faire pipi": {
    "art": "n16.peeact.person",
@@ -1443,25 +1432,20 @@
    "status": "confirmed"
   },
   "tirer la chasse d'eau": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.handn41flush.person",
+   "status": "confirmed"
   },
   "baisser": {
-   "art": null,
-   "maybe": "n14.lower.person",
-   "status": "review",
-   "note": "baisser un store ; ici un pantalon"
+   "art": "n42.trousersdown.person",
+   "status": "confirmed"
   },
   "remonter": {
-   "art": null,
-   "maybe": "n21.up.person",
-   "status": "review",
-   "note": "monter ; ici remonter un pantalon"
+   "art": "n42.trousersup.person",
+   "status": "confirmed"
   },
   "aide": {
-   "art": "n11.help.person",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026"
+   "art": "help.raised",
+   "status": "confirmed"
   },
   "slip": {
    "art": "n07.briefs",
@@ -1520,8 +1504,8 @@
    "status": "confirmed"
   },
   "dormir": {
-   "art": null,
-   "status": "absent"
+   "art": "sleep.coils",
+   "status": "confirmed"
   },
   "histoire#mulberry/read_book_,_to": {
    "art": "n22.tale",
@@ -1569,8 +1553,8 @@
    "status": "confirmed"
   },
   "bonne nuit": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.night",
+   "status": "confirmed"
   },
   "fatigué": {
    "art": "tired.person",
@@ -1629,16 +1613,16 @@
    "status": "confirmed"
   },
   "ballon": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.partyballoon",
+   "status": "confirmed"
   },
   "chapeau de fête": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.partyhat",
+   "status": "confirmed"
   },
   "chanter": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.sing.person",
+   "status": "confirmed"
   },
   "fête": {
    "art": "n13.party",
@@ -1653,9 +1637,8 @@
    "status": "confirmed"
   },
   "danser": {
-   "art": "n19.dance.person",
-   "status": "confirmed",
-   "note": "accepté le 25/12/2026"
+   "art": "dance.child",
+   "status": "confirmed"
   },
   "bonbon": {
    "art": "n25.candy",
@@ -1666,8 +1649,8 @@
    "status": "confirmed"
   },
   "Joyeux Anniversaire !": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.happybirthday",
+   "status": "confirmed"
   },
   "photo": {
    "art": "n11.photo",
@@ -1687,12 +1670,12 @@
    "status": "confirmed"
   },
   "Père Noël": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.fatherchristmas.person",
+   "status": "confirmed"
   },
   "boule de Noël": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.bauble",
+   "status": "confirmed"
   },
   "étoile": {
    "art": "n08.star.symbol",
@@ -1771,8 +1754,8 @@
    "status": "confirmed"
   },
   "mariée": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.bride.person",
+   "status": "confirmed"
   },
   "mariés#openmoji/1F492": {
    "art": "n13.wedding",
@@ -1780,8 +1763,8 @@
    "note": "accepté le 25/12/2026"
   },
   "costume": {
-   "art": null,
-   "status": "absent"
+   "art": "n23.suit",
+   "status": "confirmed"
   },
   "fleurs": {
    "art": "n08.flower",
@@ -1789,8 +1772,8 @@
    "note": "accepté le 25/12/2026"
   },
   "gâteau de mariage": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.weddingcake",
+   "status": "confirmed"
   },
   "musique": {
    "art": "n19.music.symbol",
@@ -1809,12 +1792,12 @@
    "status": "confirmed"
   },
   "bonnet de bain": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.swimcap",
+   "status": "confirmed"
   },
   "lunettes de natation": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.goggles",
+   "status": "confirmed"
   },
   "brassards": {
    "art": "n10.armbands",
@@ -1825,8 +1808,8 @@
    "status": "confirmed"
   },
   "frite": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.noodle",
+   "status": "confirmed"
   },
   "nager": {
    "art": "n08.swim.person",
@@ -1841,12 +1824,12 @@
    "status": "confirmed"
   },
   "vestiaire": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.changing",
+   "status": "confirmed"
   },
   "sortir de l'eau": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.emerge.person",
+   "status": "confirmed"
   },
   "mer": {
    "art": "n08.sea",
@@ -1869,17 +1852,16 @@
    "status": "confirmed"
   },
   "château de sable": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.sandcastle",
+   "status": "confirmed"
   },
   "parasol": {
    "art": "n39.parasol",
    "status": "confirmed"
   },
   "crème solaire": {
-   "art": null,
-   "maybe": "n15.sunshield.symbol",
-   "status": "review"
+   "art": "n42.sunscreen.object",
+   "status": "confirmed"
   },
   "se baigner": {
    "art": "n06.bathing.person",
@@ -1899,9 +1881,8 @@
    "status": "confirmed"
   },
   "lunettes de soleil": {
-   "art": null,
-   "maybe": "n15.sunshield.symbol",
-   "status": "review"
+   "art": "n42.sunglasses.object",
+   "status": "confirmed"
   },
   "balançoire": {
    "art": "n15.swing",
@@ -2081,8 +2062,8 @@
    "status": "confirmed"
   },
   "trapéziste": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.trapeze.person",
+   "status": "confirmed"
   },
   "magicien": {
    "art": "n39.magicien.person",
@@ -2208,12 +2189,12 @@
    "status": "confirmed"
   },
   "couper les cheveux": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.haircut.person",
+   "status": "confirmed"
   },
   "laver les cheveux": {
-   "art": null,
-   "status": "absent"
+   "art": "n23.shampoo.person",
+   "status": "confirmed"
   },
   "ciseaux": {
    "art": "scissors",
@@ -2228,8 +2209,8 @@
    "status": "confirmed"
   },
   "tondeuse à cheveux": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.clipper",
+   "status": "confirmed"
   },
   "court": {
    "art": "n14.short.symbol",
@@ -2289,16 +2270,16 @@
    "status": "confirmed"
   },
   "salle d'attente": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.waiting",
+   "status": "confirmed"
   },
   "pansement": {
    "art": "n06.plaster",
    "status": "confirmed"
   },
   "fauteuil de dentiste": {
-   "art": null,
-   "status": "absent"
+   "art": "n16.dental",
+   "status": "confirmed"
   },
   "gants": {
    "art": "n07.gloves",
@@ -2379,8 +2360,8 @@
    "note": "accepté le 25/12/2026"
   },
   "lever la main": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.raise.person",
+   "status": "confirmed"
   },
   "choisir": {
    "art": "choose.person",
@@ -2403,8 +2384,8 @@
    "status": "confirmed"
   },
   "siège auto": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.carseat",
+   "status": "confirmed"
   },
   "conduire": {
    "art": "n09.drive.person",
@@ -2451,10 +2432,8 @@
    "status": "confirmed"
   },
   "ticket": {
-   "art": null,
-   "maybe": "n18.receipt",
-   "status": "review",
-   "note": "n18.receipt est un ticket de caisse ; ici le bus"
+   "art": "n42.busticket.object",
+   "status": "confirmed"
   },
   "chauffeur": {
    "art": "n07.driver.person",
@@ -2475,14 +2454,12 @@
    "status": "confirmed"
   },
   "être debout": {
-   "art": null,
-   "status": "absent"
+   "art": "n09.up.person",
+   "status": "confirmed"
   },
   "bouton": {
-   "art": null,
-   "maybe": "n07.button",
-   "status": "review",
-   "note": "bouton de vêtement ; ici le bouton du bus"
+   "art": "n42.busbutton.object",
+   "status": "confirmed"
   },
   "avion": {
    "art": "n09.plane",
@@ -2505,8 +2482,8 @@
    "status": "confirmed"
   },
   "hôtesse de l’air": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.attendant.person",
+   "status": "confirmed"
   },
   "décoller": {
    "art": "n09.takeoff.person",
@@ -2569,8 +2546,8 @@
    "status": "confirmed"
   },
   "boule": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.sphere",
+   "status": "confirmed"
   },
   "mou": {
    "art": "n12.soft.person",
@@ -2581,8 +2558,8 @@
    "status": "confirmed"
   },
   "jeu de construction": {
-   "art": null,
-   "status": "absent"
+   "art": "n26.blocks",
+   "status": "confirmed"
   },
   "blocs": {
    "art": "blocks",
@@ -2597,14 +2574,12 @@
    "status": "confirmed"
   },
   "tour": {
-   "art": null,
-   "maybe": "n11.turn.person",
-   "status": "review",
-   "note": "n11.turn est « à son tour » ; ici une tour à construire"
+   "art": "n42.tower.object",
+   "status": "confirmed"
   },
   "maison": {
-   "art": null,
-   "status": "absent"
+   "art": "home.house",
+   "status": "confirmed"
   },
   "tomber#mulberry/fall_over_,_to": {
    "art": "n06.fall.person",
@@ -2615,8 +2590,8 @@
    "status": "confirmed"
   },
   "jeux de société": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.boardgames",
+   "status": "confirmed"
   },
   "dé#openmoji/1F3B2": {
    "art": "die",
@@ -2660,8 +2635,8 @@
    "status": "confirmed"
   },
   "tourner la page": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.handturnpage.person",
+   "status": "confirmed"
   },
   "dessin": {
    "art": "draw.person",
@@ -2719,8 +2694,8 @@
    "status": "confirmed"
   },
   "stop": {
-   "art": null,
-   "status": "absent"
+   "art": "stop.sign",
+   "status": "confirmed"
   },
   "jardin": {
    "art": "garden",
@@ -2731,16 +2706,12 @@
    "status": "confirmed"
   },
   "terre": {
-   "art": null,
-   "maybe": "n13.earth",
-   "status": "review",
-   "note": "n13.earth est la planète"
+   "art": "n42.soil.object",
+   "status": "confirmed"
   },
   "pot#mulberry/plant": {
-   "art": null,
-   "maybe": "n16.potty",
-   "status": "review",
-   "note": "n16.potty est le pot de l’enfant"
+   "art": "n42.plantpot.object",
+   "status": "confirmed"
   },
   "arrosoir": {
    "art": "n15.can",
@@ -2784,20 +2755,20 @@
    "status": "confirmed"
   },
   "bonhomme de neige": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.snowman",
+   "status": "confirmed"
   },
   "boule de neige": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.snowball",
+   "status": "confirmed"
   },
   "luge": {
    "art": "n24.sled",
    "status": "confirmed"
   },
   "chocolat chaud": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.hotcocoa",
+   "status": "confirmed"
   },
   "pique-nique": {
    "art": "n20.picnic.person",
@@ -2852,8 +2823,8 @@
    "status": "confirmed"
   },
   "pomme": {
-   "art": null,
-   "status": "absent"
+   "art": "apple.red",
+   "status": "confirmed"
   },
   "banane": {
    "art": "banana",
@@ -2944,8 +2915,8 @@
    "status": "confirmed"
   },
   "haricots verts": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.greenbeans",
+   "status": "confirmed"
   },
   "courgette": {
    "art": "n12.zucchini",
@@ -3314,8 +3285,8 @@
    "status": "confirmed"
   },
   "gymnastique": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.gym.person",
+   "status": "confirmed"
   },
   "judo": {
    "art": "n35.judo.person",
@@ -3342,8 +3313,8 @@
    "status": "confirmed"
   },
   "casque audio": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.headphones",
+   "status": "confirmed"
   },
   "fort": {
    "art": "n06.intense.symbol",
@@ -3368,10 +3339,8 @@
    "status": "confirmed"
   },
   "feuille": {
-   "art": null,
-   "maybe": "paper",
-   "status": "review",
-   "note": "feuille de papier ; ici une feuille d’arbre"
+   "art": "n42.leaf.object",
+   "status": "confirmed"
   },
   "montagnes": {
    "art": "n08.mountain",
@@ -3415,8 +3384,8 @@
    "note": "accepté le 25/12/2026"
   },
   "jus de pomme": {
-   "art": null,
-   "status": "absent"
+   "art": "n41.applejuice",
+   "status": "confirmed"
   },
   "thé": {
    "art": "n12.tea",
@@ -3460,8 +3429,8 @@
    "status": "confirmed"
   },
   "école": {
-   "art": null,
-   "status": "absent"
+   "art": "school.clock",
+   "status": "confirmed"
   },
   "magasin": {
    "art": "n15.store",

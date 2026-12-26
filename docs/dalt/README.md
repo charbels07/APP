@@ -15,6 +15,9 @@
 - `src/dalt/kit/characters.js` est le moteur 43.2 du kit, avec les épaules, manches, coudes, avant-bras et mains refaits : le bras
   dessiné remplace le bras pendant (il se posait par-dessus), et la main n’est plus coupée ni retournée. Environ 1 140 dessins avec un personnage et autant
   de versions neutres. Visages, tenues, couleurs, objets et identifiants ne changent pas.
+- Deuxième relecture (« vouloir ») : une même personne a deux mains du même dessin et de la même taille, et le bras se voit jusqu’à la
+  main tenue derrière une feuille, un bol ou une planche. La main ouverte qui présente un objet (301 dessins), « je ne sais pas » et
+  « trouver » prennent la main commune (`handAt`) ; ne pas redessiner une main à part. Contrôle : `src/__tests__/dalt.test.ts`.
 - Le niveau 43.2 corrige aussi d’autres poses (marcher, fauteuil roulant, « prêter » et « rendre » avec deux personnes entières).
 - Ses 160 entrées nouvelles ne sont pas importées : seul le moteur a été repris (`kit-version.json`).
 - Importer un moteur non corrigé (`--kit`, `--add`, `--replace`) ferait revenir les anomalies : repartir du kit corrigé.

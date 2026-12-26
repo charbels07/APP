@@ -136,7 +136,7 @@ if (kit) {
 
 // ── 2. One catalogue ──
 const { mergePacks } = await import(pathToFileURL(join(vendored, 'search.js')).href);
-const { drawSVG, presetForArt, presets } = await import(pathToFileURL(join(vendored, 'characters.js')).href);
+const { drawSVG, poseIds, presetForArt, presets } = await import(pathToFileURL(join(vendored, 'characters.js')).href);
 const lots = readdirSync(lotsDir).filter((f) => f.endsWith('.json')).map((f) => readJson(join(lotsDir, f)));
 lots.sort((a, b) => (a.concepts?.length && !b.concepts?.length ? -1 : 0) || parseFloat(a.version) - parseFloat(b.version));
 const db = mergePacks(lots[0], ...lots.slice(1));
@@ -213,8 +213,10 @@ for (const a of db.assets) {
     preset = roles.presets[a.id] ?? a.character.preset ?? presetForArt(a.id);
     if (!presetIds.includes(preset)) throw new Error(`${a.id}: unknown character ${preset}`);
     // `.person` is always said: a pose whose own name ends in « person » (n15.approach.person) is
-    // read wrongly without it.
-    if (a.character.pose !== a.id) name = `${a.character.pose}.person`;
+    // read wrongly without it. Except where that makes the name of another pose: « n15.approach » (a door)
+    // would become « n15.approach.person » (someone).
+    const { pose } = a.character;
+    if (pose !== a.id) name = poseIds.includes(`${pose}.person`) ? pose : `${pose}.person`;
     drawSVG(name, presets[preset], '', 'x');
   } else how = place(a, 'items');
   // id | style (+ « r »: a role, « x »: an example in a situation, « h »: needs the hair to be seen) | character or image | original image | its name for the kit's code, when another | its version with / without a person, when the names do not say it

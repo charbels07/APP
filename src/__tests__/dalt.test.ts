@@ -225,6 +225,12 @@ describe('the meaning of a drawing stays', () => {
       expect((ours.match(/<g /g) ?? []).length).toBe((ours.match(/<\/g>/g) ?? []).length);
     }
   });
+  it('« approach » and « move away » show a door, not someone: their name is not taken for another pose', () => {
+    for (const id of ['n15.approach', 'n15.distance']) {
+      expect([id, faces(drawWith(`${id}.person`, presetAvatar('woman'), 'q'))]).toEqual([id, 1]);
+      expect([id, faces(drawWith(`${id}.person.person`, presetAvatar('woman'), 'q'))]).toEqual([id, 2]);
+    }
+  });
   it('the original drawings are those of the kit, untouched', () => {
     for (const id of Object.keys(COMPANIONS)) {
       const pic = daltPicture(daltKey(id))!;

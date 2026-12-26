@@ -11,7 +11,7 @@
 | sans personne | 2 428 | objets, symboles, lieux, animaux : rien à personnaliser |
 | à adapter | 23 | image d’un seul calque qui montre une main, une oreille, un œil ou des cheveux |
 
-Les dessins ne sont pas copiés : l’image est refaite à partir des calques du moteur (`src/dalt/kit/`, non modifié) et d’un texte court
+Les dessins ne sont pas copiés : l’image est refaite à partir des calques du moteur (`src/dalt/kit/`, jamais modifié à la main) et d’un texte court
 qui décrit le personnage. Un futur dessin livré avec un personnage suit donc le profil sans autre travail.
 
 ## Le sens passe avant la personnalisation

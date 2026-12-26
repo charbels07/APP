@@ -225,6 +225,15 @@ describe('the meaning of a drawing stays', () => {
       expect((ours.match(/<g /g) ?? []).length).toBe((ours.match(/<\/g>/g) ?? []).length);
     }
   });
+  it('the two hands of one person have the same size, drawn from the same hand', () => {
+    for (const id of ['want.girl', 'want.apple', 'want.ball', 'want.reach', 'write.person', 'slice.person', 'spread.person', 'mix.person', 'knead.person', 'dont.know.person', 'n09.seated.wheel.person'])
+      for (const preset of PRESET_IDS) {
+        const svg = drawSVG(daltArt(id)!.name ?? id, presetAvatar(preset), '', 'q');
+        const sizes = [...svg.matchAll(/scale\((-?[\d.]+) [\d.]+\)"><g data-part="hand"/g)].map((m) => Math.abs(Number(m[1])));
+        expect([id, sizes.length]).toEqual([id, 2]);
+        expect(Math.max(...sizes) / Math.min(...sizes)).toBeLessThan(1.16);
+      }
+  });
   it('« approach » and « move away » show a door, not someone: their name is not taken for another pose', () => {
     for (const id of ['n15.approach', 'n15.distance']) {
       expect([id, faces(drawWith(`${id}.person`, presetAvatar('woman'), 'q'))]).toEqual([id, 1]);

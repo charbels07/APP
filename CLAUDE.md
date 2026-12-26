@@ -60,11 +60,14 @@
   (`assets/symbols/`, `src/data/symbolMap.ts`; choices by hand in `pictograms/default-overrides.json`).
 - Dālt pictograms (owner's request, December 2026; `docs/dalt/README.md`): the owner's own drawings, first everywhere, before the
   libraries. `npm run build:dalt` rebuilds `assets/dalt/`, `src/data/dalt*.ts` from `pictograms/dalt/` (lots as delivered,
-  `src/dalt/kit/` unmodified, statuses kept; `-- --kit <folder>` for a level, `-- --add <folder>` for an addition like `Dalt-CAA-Ajout-78`). `word-map.json` says which word has which drawing: only `confirmed` ones are used by
+  `src/dalt/kit/` never edited by hand, statuses kept; `-- --kit <folder>` for a level, `-- --add <folder>` for an addition like `Dalt-CAA-Ajout-78`). `word-map.json` says which word has which drawing: only `confirmed` ones are used by
   default; never put a neighbouring meaning on a card by itself (`daltSure`, `ownForm`), a word without a drawing keeps its former
   picture. An earlier profile takes them by itself (`migrate`, owner's decision, 25 December 2026: testers only);
   so do the words of its activities, sequences and folders, once (`src/lib/daltFormer.ts`: only pictures the app had placed by itself, from a fixed checked list); photos and
   pictures chosen by hand stay, and a family that put the former pictures back (`undoDalt`, `std: false`) keeps them (`SwitchPanel` offers them again).
+- The people's bodies (owner's request, 26 December 2026): `src/dalt/kit/characters.js` is the kit's 43.2 engine with the corrected
+  shoulders, arms and hands (`docs/dalt/README.md`). Importing an older or uncorrected engine (`--kit`, `--add`, `--replace`) brings the
+  anomalies back: ask for the corrected one first. The 160 new words of level 43 are not imported.
 - The child's character (`src/lib/dalt.ts`, `src/ui/dalt/`): `settings.dalt` (default look, gallery), `cell.pic` (one card: `fixed` = chosen
   by hand, never changed by the default; without `fixed` = the look kept when a change was for new cards only). A word that names someone
   (`role`) never takes the character by itself. Never guess a look from a name, a language or a country. A board given to

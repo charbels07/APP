@@ -10,6 +10,15 @@
 - Tous les mots de l’application (254) et des situations et dossiers (599) ont un dessin Dālt. Les anciens sens (pot pour enfant,
   planète Terre, feuille de papier…) restent trouvables ; les nouveaux ne vont que là où ce sens est voulu (`word-map.json`).
 
+## Corps corrigés (26 décembre 2026)
+
+- `src/dalt/kit/characters.js` est le moteur 43.2 du kit, avec les épaules, manches, coudes, avant-bras et mains refaits : le bras
+  dessiné remplace le bras pendant (il se posait par-dessus), et la main n’est plus coupée ni retournée. Environ 1 140 dessins avec un personnage et autant
+  de versions neutres. Visages, tenues, couleurs, objets et identifiants ne changent pas.
+- Le niveau 43.2 corrige aussi d’autres poses (marcher, fauteuil roulant, « prêter » et « rendre » avec deux personnes entières).
+- Ses 160 entrées nouvelles ne sont pas importées : seul le moteur a été repris (`kit-version.json`).
+- Importer un moteur non corrigé (`--kit`, `--add`, `--replace`) ferait revenir les anomalies : repartir du kit corrigé.
+
 ## Fichiers
 
 - `couverture-vocabulaire.csv` : chaque mot actuel comparé à Dālt (UTF-8, séparateur « ; », à filtrer dans un tableur).

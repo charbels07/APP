@@ -19,3 +19,5 @@ export function avatar(input?:Look):Avatar;
 export function presetForArt(id:string):string;
 export function initialAvatar(key:string):Avatar;
 export function drawSVG(variant:string,profile?:Look,label?:string,instance?:string):string;
+
+export function profilNom43(k:string,label?:string):string|null;

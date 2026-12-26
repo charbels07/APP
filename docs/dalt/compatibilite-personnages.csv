@@ -552,13 +552,13 @@ win.person;gagner;win;أفوز;compatible;
 lose.game.neutral;perdre;lose;أخسر;version neutre;
 lose.game.person;perdre;lose;أخسر;compatible;
 lend.neutral;prêter;lend;أُعير;version neutre;
-lend.person;prêter;lend;أُعير;compatible;
+lend.person;prêter;lend;أُعير;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 lend.pencil.neutral;prêter;lend;أُعير;version neutre;
-lend.pencil.person;prêter;lend;أُعير;compatible;
+lend.pencil.person;prêter;lend;أُعير;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 give.back.neutral;rendre;return;أُعيد;version neutre;
-give.back.person;rendre;return;أُعيد;compatible;
+give.back.person;rendre;return;أُعيد;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 give.back.book.neutral;rendre;return;أُعيد;version neutre;
-give.back.book.person;rendre;return;أُعيد;compatible;
+give.back.book.person;rendre;return;أُعيد;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 slide.neutral;glisser;slide;أنزلق;version neutre;
 slide.person;glisser;slide;أنزلق;compatible;
 understand.neutral;comprendre;understand;أفهم;version neutre;

@@ -73,15 +73,15 @@ read.person;lire;read;أقرأ;compatible;
 read.symbol;lire;read;أقرأ;sans personne;
 read.tablet;lire;read;أقرأ;compatible;
 write.neutral;écrire;write;أكتب;version neutre;
-write.person;écrire;write;أكتب;compatible;
+write.person;écrire;write;أكتب;sans personne;
 write.symbol;écrire;write;أكتب;à adapter;image d’un seul calque : main
 write.board;écrire;write;أكتب;à adapter;image d’un seul calque : main
 erase.neutral;effacer;erase;أمحو;version neutre;
-erase.person;effacer;erase;أمحو;compatible;
+erase.person;effacer;erase;أمحو;sans personne;
 draw.neutral;dessiner;draw;أرسم;version neutre;
-draw.person;dessiner;draw;أرسم;compatible;
+draw.person;dessiner;draw;أرسم;sans personne;
 colour.neutral;colorier;colour in;ألوّن;version neutre;
-colour.person;colorier;colour in;ألوّن;compatible;
+colour.person;colorier;colour in;ألوّن;sans personne;
 paint.neutral;peindre;paint;أرسم بالفرشاة;version neutre;
 paint.person;peindre;paint;أرسم بالفرشاة;compatible;
 paint.wall;peindre;paint;أرسم بالفرشاة;à adapter;image d’un seul calque : main
@@ -280,9 +280,9 @@ need.quiet.person;j’ai besoin de calme;I need some quiet;أحتاج إلى ا�
 go.home.neutral;je veux rentrer;I want to go home;أريد العودة إلى البيت;version neutre;
 go.home.person;je veux rentrer;I want to go home;أريد العودة إلى البيت;compatible;
 my.turn.neutral;à mon tour;my turn;دوري;version neutre;
-my.turn.person;à mon tour;my turn;دوري;compatible;
+my.turn.person;à mon tour;my turn;دوري;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 your.turn.neutral;à ton tour;your turn;دورك;version neutre;
-your.turn.person;à ton tour;your turn;دورك;compatible;
+your.turn.person;à ton tour;your turn;دورك;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 lounge;salon;living room;غرفة الجلوس;sans personne;
 bedroom;chambre;bedroom;غرفة النوم;sans personne;
 bedroom.bunk;chambre;bedroom;غرفة النوم;sans personne;
@@ -504,11 +504,11 @@ tricycle;tricycle;tricycle;درّاجة ثلاثية;sans personne;
 scooter;trottinette;scooter;سكوتر;sans personne;
 earmuffs;casque;earmuffs;واقي الأذنين;sans personne;
 choose.neutral;choisir;choose;أختار;version neutre;
-choose.person;choisir;choose;أختار;compatible;
+choose.person;choisir;choose;أختار;compatible;une partie du corps : la peau ou les vêtements changent
 choose.game.neutral;choisir;choose;أختار;version neutre;
-choose.game.person;choisir;choose;أختار;compatible;
+choose.game.person;choisir;choose;أختار;compatible;une partie du corps : la peau ou les vêtements changent
 ask.neutral;demander;ask;أسأل;version neutre;
-ask.person;demander;ask;أسأل;compatible;
+ask.person;demander;ask;أسأل;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 answer.neutral;répondre;answer;أجيب;version neutre;
 answer.person;répondre;answer;أجيب;compatible;
 explain.neutral;expliquer;explain;أشرح;version neutre;
@@ -516,21 +516,21 @@ explain.person;expliquer;explain;أشرح;compatible;
 learn.neutral;apprendre;learn;أتعلّم;version neutre;
 learn.person;apprendre;learn;أتعلّم;compatible;
 count.neutral;compter;count;أعدّ;version neutre;
-count.person;compter;count;أعدّ;compatible;
+count.person;compter;count;أعدّ;compatible;une partie du corps : la peau ou les vêtements changent
 count.blocks.neutral;compter;count;أعدّ;version neutre;
-count.blocks.person;compter;count;أعدّ;compatible;
+count.blocks.person;compter;count;أعدّ;compatible;une partie du corps : la peau ou les vêtements changent
 repeat.neutral;répéter;repeat;أكرّر;version neutre;
 repeat.person;répéter;repeat;أكرّر;compatible;
 circle.item.neutral;entourer;circle;أحدّد بدائرة;version neutre;
-circle.item.person;entourer;circle;أحدّد بدائرة;compatible;
+circle.item.person;entourer;circle;أحدّد بدائرة;sans personne;
 underline.neutral;souligner;underline;أضع خطًا;version neutre;
-underline.person;souligner;underline;أضع خطًا;compatible;
+underline.person;souligner;underline;أضع خطًا;sans personne;
 sort.neutral;trier;sort;أصنّف;version neutre;
-sort.person;trier;sort;أصنّف;compatible;
+sort.person;trier;sort;أصنّف;sans personne;
 sort.colour.neutral;trier;sort;أصنّف;version neutre;
-sort.colour.person;trier;sort;أصنّف;compatible;
+sort.colour.person;trier;sort;أصنّف;sans personne;
 compare.neutral;comparer;compare;أقارن;version neutre;
-compare.person;comparer;compare;أقارن;compatible;
+compare.person;comparer;compare;أقارن;sans personne;
 assemble.neutral;assembler;assemble;أركّب;version neutre;
 assemble.person;assembler;assemble;أركّب;compatible;
 play.neutral;jouer;play;ألعب;version neutre;
@@ -538,15 +538,15 @@ play.person;jouer;play;ألعب;compatible;
 play.cards.neutral;jouer;play;ألعب;version neutre;
 play.cards.person;jouer;play;ألعب;compatible;
 throw.neutral;lancer;throw;أرمي;version neutre;
-throw.person;lancer;throw;أرمي;compatible;
+throw.person;lancer;throw;أرمي;compatible;une partie du corps : la peau ou les vêtements changent
 throw.die.neutral;lancer;throw;أرمي;version neutre;
-throw.die.person;lancer;throw;أرمي;compatible;
+throw.die.person;lancer;throw;أرمي;compatible;une partie du corps : la peau ou les vêtements changent
 catch.neutral;attraper;catch;ألتقط;version neutre;
-catch.person;attraper;catch;ألتقط;compatible;
+catch.person;attraper;catch;ألتقط;compatible;une partie du corps : la peau ou les vêtements changent
 roll.neutral;rouler;roll;أدحرج;version neutre;
-roll.person;rouler;roll;أدحرج;compatible;
+roll.person;rouler;roll;أدحرج;compatible;une partie du corps : la peau ou les vêtements changent
 roll.car.neutral;rouler;roll;أدحرج;version neutre;
-roll.car.person;rouler;roll;أدحرج;compatible;
+roll.car.person;rouler;roll;أدحرج;compatible;une partie du corps : la peau ou les vêtements changent
 win.neutral;gagner;win;أفوز;version neutre;
 win.person;gagner;win;أفوز;compatible;
 lose.game.neutral;perdre;lose;أخسر;version neutre;
@@ -566,7 +566,7 @@ understand.person;comprendre;understand;أفهم;compatible;
 pedal.neutral;pédaler;pedal;أدوس الدوّاسات;version neutre;
 pedal.person;pédaler;pedal;أدوس الدوّاسات;compatible;
 share.neutral;partager;share;أتشارك;version neutre;
-share.person;partager;share;أتشارك;compatible;
+share.person;partager;share;أتشارك;compatible;une partie du corps : la peau ou les vêtements changent
 n06.intense.symbol;fort;strong;قوي;sans personne;
 n06.weak.symbol;faible;weak;ضعيف;sans personne;
 n06.soft.symbol;doux;soft;ناعم;sans personne;
@@ -588,7 +588,7 @@ n06.dizzy.person;vertige;dizziness;دوار;compatible;
 n06.nausea.neutral;nausée;nausea;غثيان;version neutre;
 n06.nausea.person;nausée;nausea;غثيان;compatible;
 n06.itch.neutral;démangeaison;itch;حكّة;version neutre;
-n06.itch.person;démangeaison;itch;حكّة;compatible;
+n06.itch.person;démangeaison;itch;حكّة;compatible;une partie du corps : la peau ou les vêtements changent
 n06.fever.neutral;fièvre;fever;حمّى;version neutre;
 n06.fever.person;fièvre;fever;حمّى;compatible;
 n06.noise.neutral;bruit;noise;ضجيج;version neutre;
@@ -689,9 +689,9 @@ n06.can.person;pouvoir;can;أستطيع;compatible;
 n06.need.neutral;besoin;need;حاجة;version neutre;
 n06.need.person;besoin;need;حاجة;compatible;
 n06.touch.neutral;toucher;touch;ألمس;version neutre;
-n06.touch.person;toucher;touch;ألمس;compatible;
+n06.touch.person;toucher;touch;ألمس;compatible;une partie du corps : la peau ou les vêtements changent
 n06.show.neutral;montrer;show;أُري;version neutre;
-n06.show.person;montrer;show;أُري;compatible;
+n06.show.person;montrer;show;أُري;compatible;une partie du corps : la peau ou les vêtements changent
 n06.move.neutral;bouger;move;أتحرّك;version neutre;
 n06.move.person;bouger;move;أتحرّك;compatible;
 n06.rest.neutral;reposer;rest;أرتاح;version neutre;
@@ -705,27 +705,27 @@ n06.spit.person;cracher;spit;أبصق;compatible;
 n06.vomit.neutral;vomir;vomit;أتقيّأ;version neutre;
 n06.vomit.person;vomir;vomit;أتقيّأ;compatible;
 n06.scratch.neutral;gratter;scratch;أحكّ;version neutre;
-n06.scratch.person;gratter;scratch;أحكّ;compatible;
+n06.scratch.person;gratter;scratch;أحكّ;compatible;une partie du corps : la peau ou les vêtements changent
 n06.rub.neutral;frotter;rub;أفرك;version neutre;
-n06.rub.person;frotter;rub;أفرك;compatible;
+n06.rub.person;frotter;rub;أفرك;compatible;une partie du corps : la peau ou les vêtements changent
 n06.wipe.neutral;essuyer;wipe;أمسح;version neutre;
-n06.wipe.person;essuyer;wipe;أمسح;compatible;
+n06.wipe.person;essuyer;wipe;أمسح;compatible;une partie du corps : la peau ou les vêtements changent
 n06.dryoff.neutral;sécher;dry off;أجفّف;version neutre;
-n06.dryoff.person;sécher;dry off;أجفّف;compatible;
+n06.dryoff.person;sécher;dry off;أجفّف;compatible;une partie du corps : la peau ou les vêtements changent
 n06.showering.neutral;doucher;take a shower;أستحمّ;version neutre;
 n06.showering.person;doucher;take a shower;أستحمّ;compatible;
 n06.bathing.neutral;baigner;bathe;أستحمّ في الحوض;version neutre;
 n06.bathing.person;baigner;bathe;أستحمّ في الحوض;compatible;
 n06.treat.neutral;soigner;treat;أعالج;version neutre;
-n06.treat.person;soigner;treat;أعالج;compatible;
+n06.treat.person;soigner;treat;أعالج;compatible;une partie du corps : la peau ou les vêtements changent
 n06.heal.neutral;guérir;heal;أتعافى;version neutre;
 n06.heal.person;guérir;heal;أتعافى;compatible;
 n06.hurt.neutral;blesser;injure;أجرح;version neutre;
-n06.hurt.person;blesser;injure;أجرح;compatible;
+n06.hurt.person;blesser;injure;أجرح;compatible;une partie du corps : la peau ou les vêtements changent
 n06.fall.neutral;tomber;fall;أسقط;version neutre;
 n06.fall.person;tomber;fall;أسقط;compatible;
 n06.bleed.neutral;saigner;bleed;أنزف;version neutre;
-n06.bleed.person;saigner;bleed;أنزف;compatible;
+n06.bleed.person;saigner;bleed;أنزف;compatible;une partie du corps : la peau ou les vêtements changent
 n06.measure.neutral;mesurer;measure;أقيس;version neutre;
 n06.measure.person;mesurer;measure;أقيس;compatible;
 n06.weigh.neutral;peser;weigh;أزن;version neutre;
@@ -741,7 +741,7 @@ n06.pain.ear.person;douleur;pain;ألم;compatible;
 n06.pain.tooth.neutral;douleur;pain;ألم;version neutre;
 n06.pain.tooth.person;douleur;pain;ألم;compatible;
 n06.touch.hand.neutral;toucher;touch;ألمس;version neutre;
-n06.touch.hand.person;toucher;touch;ألمس;compatible;
+n06.touch.hand.person;toucher;touch;ألمس;compatible;une partie du corps : la peau ou les vêtements changent
 n06.measure.temp.neutral;mesurer;measure;أقيس;version neutre;
 n06.measure.temp.person;mesurer;measure;أقيس;compatible;
 n06.move.wheel.neutral;bouger;move;أتحرّك;version neutre;
@@ -865,7 +865,7 @@ n07.be.person;être;be;أكون;compatible;
 n07.have.neutral;avoir;have;عندي;version neutre;
 n07.have.person;avoir;have;عندي;compatible;
 n07.make.neutral;faire;do;أفعل;version neutre;
-n07.make.person;faire;do;أفعل;compatible;
+n07.make.person;faire;do;أفعل;compatible;une partie du corps : la peau ou les vêtements changent
 n07.meet.neutral;rencontrer;meet;ألتقي;version neutre;
 n07.meet.person;rencontrer;meet;ألتقي;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.visit.neutral;visiter;visit;أزور;version neutre;
@@ -877,15 +877,15 @@ n07.hug.person;câliner;hug;أعانق;compatible;"2 personnes : une seule est l
 n07.kiss.neutral;embrasser;kiss;أقبّل;version neutre;
 n07.kiss.person;embrasser;kiss;أقبّل;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.hold.neutral;tenir;hold;أمسك;version neutre;
-n07.hold.person;tenir;hold;أمسك;compatible;
+n07.hold.person;tenir;hold;أمسك;compatible;une partie du corps : la peau ou les vêtements changent
 n07.bring.neutral;apporter;bring;أحضر;version neutre;
-n07.bring.person;apporter;bring;أحضر;compatible;
+n07.bring.person;apporter;bring;أحضر;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.send.neutral;envoyer;send;أرسل;version neutre;
-n07.send.person;envoyer;send;أرسل;compatible;
+n07.send.person;envoyer;send;أرسل;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.receive.neutral;recevoir;receive;أتلقّى;version neutre;
-n07.receive.person;recevoir;receive;أتلقّى;compatible;
+n07.receive.person;recevoir;receive;أتلقّى;compatible;une partie du corps : la peau ou les vêtements changent
 n07.offer.neutral;offrir;offer;أقدّم;version neutre;
-n07.offer.person;offrir;offer;أقدّم;compatible;
+n07.offer.person;offrir;offer;أقدّم;compatible;une partie du corps : la peau ou les vêtements changent
 n07.help.neutral;accompagner;accompany;أرافق;version neutre;
 n07.help.person;accompagner;accompany;أرافق;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.join.neutral;rejoindre;join;أنضمّ;version neutre;
@@ -895,27 +895,27 @@ n07.wear.person;enfiler;put on;أرتدي;compatible;
 n07.remove.neutral;enlever;take off;أخلع;version neutre;
 n07.remove.person;enlever;take off;أخلع;compatible;
 n07.tie.neutral;nouer;tie;أربط;version neutre;
-n07.tie.person;nouer;tie;أربط;compatible;
+n07.tie.person;nouer;tie;أربط;compatible;une partie du corps : la peau ou les vêtements changent
 n07.untie.neutral;dénouer;untie;أفكّ;version neutre;
-n07.untie.person;dénouer;untie;أفكّ;compatible;
+n07.untie.person;dénouer;untie;أفكّ;compatible;une partie du corps : la peau ou les vêtements changent
 n07.buttoning.neutral;boutonner;button up;أزرّر;version neutre;
-n07.buttoning.person;boutonner;button up;أزرّر;compatible;
+n07.buttoning.person;boutonner;button up;أزرّر;compatible;une partie du corps : la peau ou les vêtements changent
 n07.hang.neutral;suspendre;hang;أعلّق;version neutre;
-n07.hang.person;suspendre;hang;أعلّق;compatible;
+n07.hang.person;suspendre;hang;أعلّق;sans personne;
 n07.change.neutral;changer;change;أغيّر;version neutre;
-n07.change.person;changer;change;أغيّر;compatible;
+n07.change.person;changer;change;أغيّر;sans personne;
 n07.wear.shoe.neutral;enfiler;put on;أرتدي;version neutre;
-n07.wear.shoe.person;enfiler;put on;أرتدي;compatible;
+n07.wear.shoe.person;enfiler;put on;أرتدي;compatible;une partie du corps : la peau ou les vêtements changent
 n07.remove.shoe.neutral;enlever;take off;أخلع;version neutre;
-n07.remove.shoe.person;enlever;take off;أخلع;compatible;
+n07.remove.shoe.person;enlever;take off;أخلع;compatible;une partie du corps : la peau ou les vêtements changent
 n07.hold.hand.neutral;tenir;hold;أمسك;version neutre;
-n07.hold.hand.person;tenir;hold;أمسك;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n07.hold.hand.person;tenir;hold;أمسك;compatible;une partie du corps : la peau ou les vêtements changent
 n07.bring.book.neutral;apporter;bring;أحضر;version neutre;
-n07.bring.book.person;apporter;bring;أحضر;compatible;
+n07.bring.book.person;apporter;bring;أحضر;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.send.mail.neutral;envoyer;send;أرسل;version neutre;
-n07.send.mail.person;envoyer;send;أرسل;compatible;
+n07.send.mail.person;envoyer;send;أرسل;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n07.receive.mail.neutral;recevoir;receive;أتلقّى;version neutre;
-n07.receive.mail.person;recevoir;receive;أتلقّى;compatible;
+n07.receive.mail.person;recevoir;receive;أتلقّى;compatible;une partie du corps : la peau ou les vêtements changent
 n07.help.wheel.neutral;accompagner;accompany;أرافق;version neutre;
 n07.help.wheel.person;accompagner;accompany;أرافق;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n08.never.symbol;jamais;never;أبدًا;sans personne;
@@ -1029,7 +1029,7 @@ n08.hear.person;entendre;hear;أسمع;compatible;
 n08.notice.neutral;remarquer;notice;ألاحظ;version neutre;
 n08.notice.person;remarquer;notice;ألاحظ;compatible;
 n08.prefer.neutral;préférer;prefer;أفضّل;version neutre;
-n08.prefer.person;préférer;prefer;أفضّل;compatible;
+n08.prefer.person;préférer;prefer;أفضّل;compatible;une partie du corps : la peau ou les vêtements changent
 n08.know.neutral;savoir;know;أعرف;version neutre;
 n08.know.person;savoir;know;أعرف;compatible;
 n08.remember.neutral;retenir;remember;أتذكّر;version neutre;
@@ -1043,13 +1043,13 @@ n08.finish.person;finir;finish;أنتهي;compatible;
 n08.swim.neutral;nager;swim;أسبح;version neutre;
 n08.swim.person;nager;swim;أسبح;compatible;
 n08.plant.neutral;planter;plant;أزرع;version neutre;
-n08.plant.person;planter;plant;أزرع;compatible;
+n08.plant.person;planter;plant;أزرع;sans personne;
 n08.water.neutral;arroser;water a plant;أسقي;version neutre;
-n08.water.person;arroser;water a plant;أسقي;compatible;
+n08.water.person;arroser;water a plant;أسقي;sans personne;
 n08.pick.neutral;cueillir;pick;أقطف;version neutre;
-n08.pick.person;cueillir;pick;أقطف;compatible;
+n08.pick.person;cueillir;pick;أقطف;compatible;une partie du corps : la peau ou les vêtements changent
 n08.dig.neutral;creuser;dig;أحفر;version neutre;
-n08.dig.person;creuser;dig;أحفر;compatible;
+n08.dig.person;creuser;dig;أحفر;sans personne;
 n08.feed.neutral;nourrir;feed;أطعم;version neutre;
 n08.feed.person;nourrir;feed;أطعم;compatible;
 n08.stroke.neutral;caresser;pet;أداعب;version neutre;
@@ -1071,13 +1071,13 @@ n08.continue.game.person;continuer;continue;أتابع;compatible;
 n08.finish.game.neutral;finir;finish;أنتهي;version neutre;
 n08.finish.game.person;finir;finish;أنتهي;compatible;
 n08.pick.fruit.neutral;cueillir;pick;أقطف;version neutre;
-n08.pick.fruit.person;cueillir;pick;أقطف;compatible;
+n08.pick.fruit.person;cueillir;pick;أقطف;compatible;une partie du corps : la peau ou les vêtements changent
 n08.feed.cat.neutral;nourrir;feed;أطعم;version neutre;
 n08.feed.cat.person;nourrir;feed;أطعم;compatible;
 n08.stroke.dog.neutral;caresser;pet;أداعب;version neutre;
 n08.stroke.dog.person;caresser;pet;أداعب;compatible;
 n08.water.tree.neutral;arroser;water a plant;أسقي;version neutre;
-n08.water.tree.person;arroser;water a plant;أسقي;compatible;
+n08.water.tree.person;arroser;water a plant;أسقي;sans personne;
 n08.feed.wheel.neutral;nourrir;feed;أطعم;version neutre;
 n08.feed.wheel.person;nourrir;feed;أطعم;compatible;
 n09.there.symbol;là;there;هناك;sans personne;
@@ -1109,17 +1109,17 @@ n09.still.person;immobile;still;ساكن;compatible;
 n09.careful.neutral;prudent;careful;حذر;version neutre;
 n09.careful.person;prudent;careful;حذر;compatible;
 n09.attention.neutral;attention;watch out;انتباه;version neutre;
-n09.attention.person;attention;watch out;انتباه;compatible;
+n09.attention.person;attention;watch out;انتباه;sans personne;
 n09.danger.neutral;danger;danger;خطر;version neutre;
-n09.danger.person;danger;danger;خطر;compatible;
+n09.danger.person;danger;danger;خطر;sans personne;
 n09.forbidden.neutral;interdit;forbidden;ممنوع;version neutre;
-n09.forbidden.person;interdit;forbidden;ممنوع;compatible;
+n09.forbidden.person;interdit;forbidden;ممنوع;sans personne;
 n09.allowed.neutral;autorisé;allowed;مسموح;version neutre;
-n09.allowed.person;autorisé;allowed;مسموح;compatible;
+n09.allowed.person;autorisé;allowed;مسموح;sans personne;
 n09.heavy.neutral;lourd;heavy;ثقيل;version neutre;
-n09.heavy.person;lourd;heavy;ثقيل;compatible;
+n09.heavy.person;lourd;heavy;ثقيل;sans personne;
 n09.light.neutral;léger;lightweight;خفيف;version neutre;
-n09.light.person;léger;lightweight;خفيف;compatible;
+n09.light.person;léger;lightweight;خفيف;sans personne;
 n09.bus;bus;bus;حافلة;sans personne;
 n09.minibus;minibus;minibus;حافلة صغيرة;sans personne;
 n09.truck;camion;truck;شاحنة;sans personne;
@@ -1189,7 +1189,7 @@ n09.pass.person;passer;pass;أمرّ;compatible;
 n09.detour.neutral;contourner;go around;ألتفّ حول;version neutre;
 n09.detour.person;contourner;go around;ألتفّ حول;compatible;
 n09.drive.neutral;conduire;drive;أقود;version neutre;
-n09.drive.person;conduire;drive;أقود;compatible;
+n09.drive.person;conduire;drive;أقود;compatible;une partie du corps : la peau ou les vêtements changent
 n09.travel.neutral;voyager;travel;أسافر;version neutre;
 n09.travel.person;voyager;travel;أسافر;compatible;
 n09.fly.neutral;voler;fly;أطير;version neutre;
@@ -1209,13 +1209,13 @@ n09.speed.person;accélérer;speed up;أسرع;compatible;
 n09.overtake.neutral;dépasser;overtake;أتجاوز;version neutre;
 n09.overtake.person;dépasser;overtake;أتجاوز;compatible;
 n09.carry.neutral;transporter;transport;أنقل;version neutre;
-n09.carry.person;transporter;transport;أنقل;compatible;
+n09.carry.person;transporter;transport;أنقل;compatible;une partie du corps : la peau ou les vêtements changent
 n09.fasten.neutral;attacher;fasten;أربط;version neutre;
 n09.fasten.person;attacher;fasten;أربط;compatible;
 n09.unfasten.neutral;détacher;unfasten;أفكّ;version neutre;
 n09.unfasten.person;détacher;unfasten;أفكّ;compatible;
 n09.stop.neutral;arrêter;stop moving;أتوقّف;version neutre;
-n09.stop.person;arrêter;stop moving;أتوقّف;compatible;
+n09.stop.person;arrêter;stop moving;أتوقّف;compatible;une partie du corps : la peau ou les vêtements changent
 n09.leave.home.neutral;partir;leave;أغادر;version neutre;
 n09.leave.home.person;partir;leave;أغادر;compatible;
 n09.arrive.school.neutral;arriver;arrive;أصل;version neutre;
@@ -1273,7 +1273,7 @@ n10.beautiful.person;beau;beautiful;جميل;compatible;
 n10.funny.neutral;drôle;funny;مضحك;version neutre;
 n10.funny.person;drôle;funny;مضحك;compatible;
 n10.favorite.neutral;préféré;favorite;مفضّل;version neutre;
-n10.favorite.person;préféré;favorite;مفضّل;compatible;
+n10.favorite.person;préféré;favorite;مفضّل;sans personne;
 n10.new.neutral;nouveau;new;جديد;version neutre;
 n10.new.person;nouveau;new;جديد;compatible;
 n10.old.neutral;vieux;old;قديم;version neutre;
@@ -1293,7 +1293,7 @@ n10.disappointed.person;déçu;disappointed;خائب الأمل;compatible;
 n10.interesting.neutral;intéressant;interesting;شيّق;version neutre;
 n10.interesting.person;intéressant;interesting;شيّق;compatible;
 n10.click.neutral;cliquer;click;أنقر;version neutre;
-n10.click.person;cliquer;click;أنقر;compatible;
+n10.click.person;cliquer;click;أنقر;sans personne;
 n10.computer;ordinateur;computer;حاسوب;sans personne;
 n10.click.mouse;cliquer;click;أنقر;sans personne;
 n10.keyboard;clavier;keyboard;لوحة مفاتيح;sans personne;
@@ -1345,19 +1345,19 @@ n10.cart;chariot;shopping cart;عربة تسوّق;sans personne;
 n10.phone.neutral;téléphoner;make a call;أتّصل;version neutre;
 n10.phone.person;téléphoner;make a call;أتّصل;compatible;
 n10.film.neutral;filmer;film;أصوّر فيديو;version neutre;
-n10.film.person;filmer;film;أصوّر فيديو;compatible;
+n10.film.person;filmer;film;أصوّر فيديو;compatible;une partie du corps : la peau ou les vêtements changent
 n10.photo.neutral;photographier;take a photo;ألتقط صورة;version neutre;
 n10.photo.person;photographier;take a photo;ألتقط صورة;compatible;
 n10.type.neutral;taper;type;أكتب على لوحة المفاتيح;version neutre;
 n10.type.person;taper;type;أكتب على لوحة المفاتيح;compatible;
 n10.print.neutral;imprimer;print;أطبع;version neutre;
-n10.print.person;imprimer;print;أطبع;compatible;
+n10.print.person;imprimer;print;أطبع;compatible;une partie du corps : la peau ou les vêtements changent
 n10.connect.neutral;brancher;plug in;أوصل القابس;version neutre;
-n10.connect.person;brancher;plug in;أوصل القابس;compatible;
+n10.connect.person;brancher;plug in;أوصل القابس;compatible;une partie du corps : la peau ou les vêtements changent
 n10.disconnect.neutral;débrancher;unplug;أفصل القابس;version neutre;
-n10.disconnect.person;débrancher;unplug;أفصل القابس;compatible;
+n10.disconnect.person;débrancher;unplug;أفصل القابس;compatible;une partie du corps : la peau ou les vêtements changent
 n10.charge.neutral;recharger;recharge;أشحن;version neutre;
-n10.charge.person;recharger;recharge;أشحن;compatible;
+n10.charge.person;recharger;recharge;أشحن;compatible;une partie du corps : la peau ou les vêtements changent
 n10.try.neutral;essayer;try;أحاول;version neutre;
 n10.try.person;essayer;try;أحاول;compatible;
 n10.succeed.neutral;réussir;succeed;أنجح;version neutre;
@@ -1365,49 +1365,49 @@ n10.succeed.person;réussir;succeed;أنجح;compatible;
 n10.fail.neutral;rater;miss;أُخطئ;version neutre;
 n10.fail.person;rater;miss;أُخطئ;compatible;
 n10.buy.neutral;acheter;buy;أشتري;version neutre;
-n10.buy.person;acheter;buy;أشتري;compatible;
+n10.buy.person;acheter;buy;أشتري;compatible;une partie du corps : la peau ou les vêtements changent
 n10.pay.neutral;payer;pay;أدفع المال;version neutre;
-n10.pay.person;payer;pay;أدفع المال;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n10.pay.person;payer;pay;أدفع المال;compatible;une partie du corps : la peau ou les vêtements changent
 n10.cost.neutral;coûter;cost;يكلّف;version neutre;
 n10.cost.person;coûter;cost;يكلّف;compatible;
 n10.spend.neutral;dépenser;spend;أنفق;version neutre;
-n10.spend.person;dépenser;spend;أنفق;compatible;
+n10.spend.person;dépenser;spend;أنفق;compatible;une partie du corps : la peau ou les vêtements changent
 n10.save.neutral;économiser;save money;أدّخر;version neutre;
 n10.save.person;économiser;save money;أدّخر;compatible;
 n10.wrap.neutral;emballer;wrap;أغلّف;version neutre;
-n10.wrap.person;emballer;wrap;أغلّف;compatible;
+n10.wrap.person;emballer;wrap;أغلّف;compatible;une partie du corps : la peau ou les vêtements changent
 n10.unwrap.neutral;déballer;unwrap;أفتح الغلاف;version neutre;
-n10.unwrap.person;déballer;unwrap;أفتح الغلاف;compatible;
+n10.unwrap.person;déballer;unwrap;أفتح الغلاف;compatible;une partie du corps : la peau ou les vêtements changent
 n10.repair.neutral;réparer;repair;أصلح;version neutre;
-n10.repair.person;réparer;repair;أصلح;compatible;
+n10.repair.person;réparer;repair;أصلح;compatible;une partie du corps : la peau ou les vêtements changent
 n10.break.neutral;casser;break;أكسر;version neutre;
-n10.break.person;casser;break;أكسر;compatible;
+n10.break.person;casser;break;أكسر;compatible;une partie du corps : la peau ou les vêtements changent
 n10.hide.neutral;cacher;hide;أخبّئ;version neutre;
-n10.hide.person;cacher;hide;أخبّئ;compatible;
+n10.hide.person;cacher;hide;أخبّئ;compatible;une partie du corps : la peau ou les vêtements changent
 n10.discover.neutral;découvrir;discover;أكتشف;version neutre;
 n10.discover.person;découvrir;discover;أكتشف;compatible;
 n10.use.neutral;utiliser;use;أستخدم;version neutre;
-n10.use.person;utiliser;use;أستخدم;compatible;
+n10.use.person;utiliser;use;أستخدم;compatible;une partie du corps : la peau ou les vêtements changent
 n10.work.neutral;travailler;work;أعمل;version neutre;
 n10.work.person;travailler;work;أعمل;compatible;
 n10.phone.video.neutral;téléphoner;make a call;أتّصل;version neutre;
 n10.phone.video.person;téléphoner;make a call;أتّصل;compatible;
 n10.photo.phone.neutral;photographier;take a photo;ألتقط صورة;version neutre;
-n10.photo.phone.person;photographier;take a photo;ألتقط صورة;compatible;
+n10.photo.phone.person;photographier;take a photo;ألتقط صورة;compatible;une partie du corps : la peau ou les vêtements changent
 n10.type.phone.neutral;taper;type;أكتب على لوحة المفاتيح;version neutre;
-n10.type.phone.person;taper;type;أكتب على لوحة المفاتيح;compatible;
+n10.type.phone.person;taper;type;أكتب على لوحة المفاتيح;compatible;une partie du corps : la peau ou les vêtements changent
 n10.charge.battery.neutral;recharger;recharge;أشحن;version neutre;
-n10.charge.battery.person;recharger;recharge;أشحن;compatible;
+n10.charge.battery.person;recharger;recharge;أشحن;compatible;une partie du corps : la peau ou les vêtements changent
 n10.try.game.neutral;essayer;try;أحاول;version neutre;
-n10.try.game.person;essayer;try;أحاول;compatible;
+n10.try.game.person;essayer;try;أحاول;compatible;une partie du corps : la peau ou les vêtements changent
 n10.succeed.game.neutral;réussir;succeed;أنجح;version neutre;
-n10.succeed.game.person;réussir;succeed;أنجح;compatible;
+n10.succeed.game.person;réussir;succeed;أنجح;compatible;une partie du corps : la peau ou les vêtements changent
 n10.fail.game.neutral;rater;miss;أُخطئ;version neutre;
-n10.fail.game.person;rater;miss;أُخطئ;compatible;
+n10.fail.game.person;rater;miss;أُخطئ;compatible;une partie du corps : la peau ou les vêtements changent
 n10.buy.food.neutral;acheter;buy;أشتري;version neutre;
-n10.buy.food.person;acheter;buy;أشتري;compatible;
+n10.buy.food.person;acheter;buy;أشتري;compatible;une partie du corps : la peau ou les vêtements changent
 n10.pay.card.neutral;payer;pay;أدفع المال;version neutre;
-n10.pay.card.person;payer;pay;أدفع المال;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n10.pay.card.person;payer;pay;أدفع المال;compatible;une partie du corps : la peau ou les vêtements changent
 n10.repair.toy.neutral;réparer;repair;أصلح;version neutre;
 n10.repair.toy.person;réparer;repair;أصلح;compatible;
 n10.hide.self.neutral;cacher;hide;أخبّئ;version neutre;
@@ -1454,7 +1454,7 @@ n11.hi.person;salut;hi;مرحبًا;compatible;
 n11.welcome.neutral;bienvenue;welcome;أهلاً وسهلاً;version neutre;
 n11.welcome.person;bienvenue;welcome;أهلاً وسهلاً;compatible;
 n11.well.neutral;bravo;well done;أحسنت;version neutre;
-n11.well.person;bravo;well done;أحسنت;compatible;
+n11.well.person;bravo;well done;أحسنت;compatible;une partie du corps : la peau ou les vêtements changent
 n11.sorry.neutral;désolé;sorry;آسف;version neutre;
 n11.sorry.person;désolé;sorry;آسف;compatible;
 n11.ok.neutral;accord;agreement;موافقة;version neutre;
@@ -1468,7 +1468,7 @@ n11.idea.person;idée;idea;فكرة;compatible;
 n11.voice.neutral;voix;voice;صوت;version neutre;
 n11.voice.person;voix;voice;صوت;compatible;
 n11.secret.neutral;secret;secret;سرّ;version neutre;
-n11.secret.person;secret;secret;سرّ;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.secret.person;secret;secret;سرّ;compatible;
 n11.gesture.neutral;geste;gesture;إيماءة;version neutre;
 n11.gesture.person;geste;gesture;إيماءة;compatible;
 n11.opinion.neutral;avis;opinion;رأي;version neutre;
@@ -1514,11 +1514,11 @@ n11.eraser;effaceur;board eraser;ممحاة السبورة;sans personne;
 n11.poster;affiche;poster;ملصق;sans personne;
 n11.desk;pupitre;school desk;مقعد دراسي;sans personne;
 n11.help.neutral;aider;help;أساعد;version neutre;
-n11.help.person;aider;help;أساعد;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.help.person;aider;help;أساعد;compatible;une partie du corps : la peau ou les vêtements changent
 n11.accept.neutral;accepter;accept;أوافق;version neutre;
-n11.accept.person;accepter;accept;أوافق;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.accept.person;accepter;accept;أوافق;compatible;
 n11.refuse.neutral;refuser;refuse;أرفض;version neutre;
-n11.refuse.person;refuser;refuse;أرفض;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.refuse.person;refuser;refuse;أرفض;compatible;
 n11.say.neutral;dire;say;أقول;version neutre;
 n11.say.person;dire;say;أقول;compatible;
 n11.talk.neutral;communiquer;communicate;أتواصل;version neutre;
@@ -1526,13 +1526,13 @@ n11.talk.person;communiquer;communicate;أتواصل;compatible;"2 personnes : u
 n11.chat.neutral;discuter;discuss;أتحاور;version neutre;
 n11.chat.person;discuter;discuss;أتحاور;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.tell.neutral;raconter;tell a story;أروي;version neutre;
-n11.tell.person;raconter;tell a story;أروي;compatible;
+n11.tell.person;raconter;tell a story;أروي;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.whisper.neutral;chuchoter;whisper;أهمس;version neutre;
 n11.whisper.person;chuchoter;whisper;أهمس;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.shout.neutral;crier;shout;أصرخ;version neutre;
 n11.shout.person;crier;shout;أصرخ;compatible;
 n11.sign.neutral;signer;sign;أوقّع;version neutre;
-n11.sign.person;signer;sign;أوقّع;compatible;
+n11.sign.person;signer;sign;أوقّع;sans personne;
 n11.point.neutral;pointer;point;أشير;version neutre;
 n11.point.person;pointer;point;أشير;compatible;
 n11.invite.neutral;inviter;invite;أدعو;version neutre;
@@ -1552,15 +1552,15 @@ n11.interrupt.person;interrompre;interrupt;أقاطع;compatible;"2 personnes : 
 n11.participate.neutral;participer;participate;أشارك;version neutre;
 n11.participate.person;participer;participate;أشارك;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.copy.neutral;copier;copy;أنسخ;version neutre;
-n11.copy.person;copier;copy;أنسخ;compatible;
+n11.copy.person;copier;copy;أنسخ;sans personne;
 n11.imitate.neutral;imiter;imitate;أقلّد;version neutre;
 n11.imitate.person;imiter;imitate;أقلّد;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.match.neutral;associer;match;أطابق;version neutre;
-n11.match.person;associer;match;أطابق;compatible;
+n11.match.person;associer;match;أطابق;sans personne;
 n11.find.neutral;identifier;identify;أحدّد;version neutre;
-n11.find.person;identifier;identify;أحدّد;compatible;
+n11.find.person;identifier;identify;أحدّد;sans personne;
 n11.correct.neutral;corriger;correct;أصحّح;version neutre;
-n11.correct.person;corriger;correct;أصحّح;compatible;
+n11.correct.person;corriger;correct;أصحّح;sans personne;
 n11.check.neutral;vérifier;check;أتحقّق;version neutre;
 n11.check.person;vérifier;check;أتحقّق;compatible;
 n11.study.neutral;étudier;study;أدرس;version neutre;
@@ -1568,15 +1568,15 @@ n11.study.person;étudier;study;أدرس;compatible;
 n11.read.neutral;épeler;spell;أتهجّى;version neutre;
 n11.read.person;épeler;spell;أتهجّى;compatible;
 n11.answerverb.neutral;cocher;tick;أضع علامة;version neutre;
-n11.answerverb.person;cocher;tick;أضع علامة;compatible;
+n11.answerverb.person;cocher;tick;أضع علامة;sans personne;
 n11.help.box.neutral;aider;help;أساعد;version neutre;
 n11.help.box.person;aider;help;أساعد;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.help.wheelchair.neutral;aider;help;أساعد;version neutre;
-n11.help.wheelchair.person;aider;help;أساعد;compatible;"2 personnes : une seule est le personnage (séparées par l’application) ; teint et couleur de cheveux partagés"
+n11.help.wheelchair.person;aider;help;أساعد;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n11.accept.toy.neutral;accepter;accept;أوافق;version neutre;
-n11.accept.toy.person;accepter;accept;أوافق;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.accept.toy.person;accepter;accept;أوافق;compatible;
 n11.refuse.toy.neutral;refuser;refuse;أرفض;version neutre;
-n11.refuse.toy.person;refuser;refuse;أرفض;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.refuse.toy.person;refuser;refuse;أرفض;compatible;
 n11.talk.tablet.neutral;communiquer;communicate;أتواصل;version neutre;
 n11.talk.tablet.person;communiquer;communicate;أتواصل;compatible;
 n11.talk.sign.neutral;communiquer;communicate;أتواصل;version neutre;
@@ -1590,9 +1590,9 @@ n11.sign.hand.person;signer;sign;أوقّع;compatible;
 n11.point.device.neutral;pointer;point;أشير;version neutre;
 n11.point.device.person;pointer;point;أشير;compatible;
 n11.copy.shape.neutral;copier;copy;أنسخ;version neutre;
-n11.copy.shape.person;copier;copy;أنسخ;compatible;
+n11.copy.shape.person;copier;copy;أنسخ;sans personne;
 n11.match.color.neutral;associer;match;أطابق;version neutre;
-n11.match.color.person;associer;match;أطابق;compatible;
+n11.match.color.person;associer;match;أطابق;sans personne;
 n12.half.symbol;moitié;half;نصف;sans personne;
 n12.whole.symbol;entier;whole;كامل;sans personne;
 n12.quarter.symbol;quart;quarter;ربع;sans personne;
@@ -1854,7 +1854,7 @@ n13.plan.person;prévoir;plan;أخطّط;compatible;
 n13.organize.neutral;organiser;organize;أنظّم;version neutre;
 n13.organize.person;organiser;organize;أنظّم;compatible;
 n13.note.neutral;noter;note down;أدوّن;version neutre;
-n13.note.person;noter;note down;أدوّن;compatible;
+n13.note.person;noter;note down;أدوّن;sans personne;
 n13.reserve.neutral;réserver;book;أحجز;version neutre;
 n13.reserve.person;réserver;book;أحجز;compatible;
 n13.delay.neutral;reporter;postpone;أؤجّل;version neutre;
@@ -1902,7 +1902,7 @@ n13.come.person;accueillir;welcome someone;أستقبل;compatible;"2 personnes 
 n13.plan.trip.neutral;prévoir;plan;أخطّط;version neutre;
 n13.plan.trip.person;prévoir;plan;أخطّط;compatible;
 n13.note.day.neutral;noter;note down;أدوّن;version neutre;
-n13.note.day.person;noter;note down;أدوّن;compatible;
+n13.note.day.person;noter;note down;أدوّن;sans personne;
 n13.reserve.table.neutral;réserver;book;أحجز;version neutre;
 n13.reserve.table.person;réserver;book;أحجز;compatible;
 n13.delay.meet.neutral;reporter;postpone;أؤجّل;version neutre;
@@ -2396,7 +2396,7 @@ n16.press.person;comprimer;compress;أضغط;compatible;
 n16.squeeze.neutral;serrer;squeeze;أشدّ;version neutre;
 n16.squeeze.person;serrer;squeeze;أشدّ;compatible;
 n16.release.neutral;relâcher;release;أُرخي;version neutre;
-n16.release.person;relâcher;release;أُرخي;compatible;
+n16.release.person;relâcher;release;أُرخي;compatible;une partie du corps : la peau ou les vêtements changent
 n16.pinch.neutral;pincer;pinch;أقرص;version neutre;
 n16.pinch.person;pincer;pinch;أقرص;compatible;
 n16.itch.neutral;chatouiller;tickle;أدغدغ;version neutre;
@@ -2738,7 +2738,7 @@ n18.return.person;rapporter;bring back;أُعيد;compatible;"2 personnes : une 
 n18.scan.neutral;scanner;scan;أمسح الرمز;version neutre;
 n18.scan.person;scanner;scan;أمسح الرمز;compatible;
 n18.order.neutral;classer;sort out;أصنّف;version neutre;
-n18.order.person;classer;sort out;أصنّف;compatible;
+n18.order.person;classer;sort out;أصنّف;sans personne;
 n18.fill.neutral;charger;load;أحمّل;version neutre;
 n18.fill.person;charger;load;أحمّل;compatible;
 n18.unload.neutral;décharger;unload;أفرغ الحمولة;version neutre;
@@ -2940,23 +2940,23 @@ n19.collect.person;collectionner;collect;أجمع;compatible;
 n19.perform.neutral;interpréter;perform;أؤدّي;version neutre;
 n19.perform.person;interpréter;perform;أؤدّي;compatible;
 n19.aim.ball.neutral;viser;aim;أصوّب;version neutre;
-n19.aim.ball.person;viser;aim;أصوّب;compatible;
+n19.aim.ball.person;viser;aim;أصوّب;compatible;une partie du corps : la peau ou les vêtements changent
 n19.aim.wheel.neutral;viser;aim;أصوّب;version neutre;
 n19.aim.wheel.person;viser;aim;أصوّب;compatible;
 n19.scorev.basket.neutral;marquer;score a goal;أسجّل هدفًا;version neutre;
 n19.scorev.basket.person;marquer;score a goal;أسجّل هدفًا;compatible;
 n19.scorev.paper.neutral;marquer;score a goal;أسجّل هدفًا;version neutre;
-n19.scorev.paper.person;marquer;score a goal;أسجّل هدفًا;compatible;
+n19.scorev.paper.person;marquer;score a goal;أسجّل هدفًا;sans personne;
 n19.dribble.hand.neutral;dribbler;dribble;أراوغ بالكرة;version neutre;
 n19.dribble.hand.person;dribbler;dribble;أراوغ بالكرة;compatible;
 n19.bounce.ball.neutral;rebondir;bounce;أرتدّ;version neutre;
-n19.bounce.ball.person;rebondir;bounce;أرتدّ;compatible;
+n19.bounce.ball.person;rebondir;bounce;أرتدّ;compatible;une partie du corps : la peau ou les vêtements changent
 n19.block.goal.neutral;bloquer;block;أصدّ;version neutre;
 n19.block.goal.person;bloquer;block;أصدّ;compatible;
 n19.cheer.aac.neutral;encourager;cheer;أشجّع;version neutre;
 n19.cheer.aac.person;encourager;cheer;أشجّع;compatible;
 n19.practice.toss.neutral;exercer;practice;أتمرّن;version neutre;
-n19.practice.toss.person;exercer;practice;أتمرّن;compatible;
+n19.practice.toss.person;exercer;practice;أتمرّن;compatible;une partie du corps : la peau ou les vêtements changent
 n19.stretch.legs.neutral;étirer;stretch;أمدّد;version neutre;
 n19.stretch.legs.person;étirer;stretch;أمدّد;compatible;
 n19.bend.wheel.neutral;pencher;lean;أميل;version neutre;
@@ -3240,7 +3240,7 @@ n21.pop.person;éclater;burst;أفجّر;compatible;
 n21.fall.neutral;chuter;fall down;أسقط;version neutre;
 n21.fall.person;chuter;fall down;أسقط;compatible;
 n21.drop.neutral;lâcher;let go;أُفلت;version neutre;
-n21.drop.person;lâcher;let go;أُفلت;compatible;
+n21.drop.person;lâcher;let go;أُفلت;compatible;une partie du corps : la peau ou les vêtements changent
 n21.lean.neutral;s’appuyer;lean on;أستند;version neutre;
 n21.lean.person;s’appuyer;lean on;أستند;compatible;
 n21.reach.neutral;atteindre;reach;أبلغ;version neutre;
@@ -3288,7 +3288,7 @@ n21.lift.box.person;lever;raise;أرفع;compatible;
 n21.hang.shirt.neutral;pendre;hang;أعلّق;version neutre;
 n21.hang.shirt.person;pendre;hang;أعلّق;compatible;
 n21.drop.ball.neutral;lâcher;let go;أُفلت;version neutre;
-n21.drop.ball.person;lâcher;let go;أُفلت;compatible;
+n21.drop.ball.person;lâcher;let go;أُفلت;compatible;une partie du corps : la peau ou les vêtements changent
 n21.lean.table.neutral;s’appuyer;lean on;أستند;version neutre;
 n21.lean.table.person;s’appuyer;lean on;أستند;compatible;
 n21.reach.wheel.neutral;atteindre;reach;أبلغ;version neutre;
@@ -3418,7 +3418,7 @@ n22.list.person;énumérer;list;أعدّد;compatible;
 n22.pass.neutral;transmettre;pass on;أنقل;version neutre;
 n22.pass.person;transmettre;pass on;أنقل;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n22.draw.neutral;tracer;trace;أرسم خطًّا;version neutre;
-n22.draw.person;tracer;trace;أرسم خطًّا;compatible;
+n22.draw.person;tracer;trace;أرسم خطًّا;sans personne;
 n22.translate.neutral;traduire;translate;أترجم;version neutre;
 n22.translate.person;traduire;translate;أترجم;compatible;
 n22.complete.neutral;compléter;complete;أُكمل;version neutre;
@@ -3438,7 +3438,7 @@ n22.get.person;obtenir;get;أحصل على;compatible;"2 personnes : une seule e
 n22.own.neutral;posséder;own;أملك;version neutre;
 n22.own.person;posséder;own;أملك;compatible;
 n22.order.neutral;ordonner;put in order;أرتّب;version neutre;
-n22.order.person;ordonner;put in order;أرتّب;compatible;
+n22.order.person;ordonner;put in order;أرتّب;sans personne;
 n22.represent.neutral;représenter;represent;أمثّل;version neutre;
 n22.represent.person;représenter;represent;أمثّل;compatible;
 n22.yell.neutral;vociférer;yell;أصيح;version neutre;
@@ -3464,9 +3464,9 @@ n22.list.cards.person;énumérer;list;أعدّد;compatible;
 n22.pass.note.neutral;transmettre;pass on;أنقل;version neutre;
 n22.pass.note.person;transmettre;pass on;أنقل;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n22.draw.line.neutral;tracer;trace;أرسم خطًّا;version neutre;
-n22.draw.line.person;tracer;trace;أرسم خطًّا;compatible;
+n22.draw.line.person;tracer;trace;أرسم خطًّا;sans personne;
 n22.complete.form.neutral;compléter;complete;أُكمل;version neutre;
-n22.complete.form.person;compléter;complete;أُكمل;compatible;
+n22.complete.form.person;compléter;complete;أُكمل;sans personne;
 n22.start.game.neutral;débuter;begin;أبدأ;version neutre;
 n22.start.game.person;débuter;begin;أبدأ;compatible;
 n22.gather.people.neutral;rassembler;gather;أجمع;version neutre;
@@ -4026,13 +4026,13 @@ n26.unclear.person;incompréhensible;incomprehensible;غير مفهوم;compatib
 n26.instruction.neutral;consigne;instruction;تعليمة;version neutre;
 n26.instruction.person;consigne;instruction;تعليمة;compatible;
 n26.exercise.neutral;exercice;exercise;تمرين;version neutre;
-n26.exercise.person;exercice;exercise;تمرين;compatible;
+n26.exercise.person;exercice;exercise;تمرين;sans personne;
 n26.dictation.neutral;dictée;dictation;إملاء;version neutre;
-n26.dictation.person;dictée;dictation;إملاء;compatible;
+n26.dictation.person;dictée;dictation;إملاء;sans personne;
 n26.adjustment.neutral;adaptation;adaptation;تكييف;version neutre;
 n26.adjustment.person;adaptation;adaptation;تكييف;compatible;
 n26.exam.neutral;contrôle;test;اختبار;version neutre;
-n26.exam.person;contrôle;test;اختبار;compatible;
+n26.exam.person;contrôle;test;اختبار;sans personne;
 n26.pupil.neutral;collégien;middle school student;تلميذ إعدادي;version neutre;
 n26.pupil.person;collégien;middle school student;تلميذ إعدادي;compatible;
 n26.student.neutral;étudiant;student;طالب جامعيّ;version neutre;
@@ -4096,9 +4096,9 @@ n26.add.person;additionner;add up;أجمع الأعداد;compatible;
 n26.group.neutral;grouper;group;أجمع في مجموعات;version neutre;
 n26.group.person;grouper;group;أجمع في مجموعات;compatible;
 n26.cross.neutral;barrer;cross out;أشطب;version neutre;
-n26.cross.person;barrer;cross out;أشطب;compatible;
+n26.cross.person;barrer;cross out;أشطب;sans personne;
 n26.list.neutral;lister;make a list;أُعدّ قائمة;version neutre;
-n26.list.person;lister;make a list;أُعدّ قائمة;compatible;
+n26.list.person;lister;make a list;أُعدّ قائمة;sans personne;
 n26.adapt.neutral;adapter;adapt;أُعدّل;version neutre;
 n26.adapt.person;adapter;adapt;أُعدّل;compatible;
 n26.staple.neutral;agrafer;staple;أدبّس;version neutre;
@@ -4108,7 +4108,7 @@ n26.laminate.person;plastifier;laminate;أغلّف بالبلاستيك;compatib
 n26.tell.neutral;informer;inform;أُعلِم;version neutre;
 n26.tell.person;informer;inform;أُعلِم;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n26.rewrite.neutral;réécrire;rewrite;أعيد الكتابة;version neutre;
-n26.rewrite.person;réécrire;rewrite;أعيد الكتابة;compatible;
+n26.rewrite.person;réécrire;rewrite;أعيد الكتابة;sans personne;
 n26.include.neutral;inclure;include;أُشرك;version neutre;
 n26.include.person;inclure;include;أُشرك;compatible;
 n26.cheat.neutral;tricher;cheat;أغشّ;version neutre;
@@ -4130,13 +4130,13 @@ n26.interact.aac.person;interagir;interact;أتفاعل;compatible;"2 personnes 
 n26.imagine.wheel.neutral;imaginer;imagine;أتخيّل;version neutre;
 n26.imagine.wheel.person;imaginer;imagine;أتخيّل;compatible;
 n26.approve.work.neutral;approuver;approve;أوافق;version neutre;
-n26.approve.work.person;approuver;approve;أوافق;compatible;
+n26.approve.work.person;approuver;approve;أوافق;sans personne;
 n26.add.items.neutral;additionner;add up;أجمع الأعداد;version neutre;
 n26.add.items.person;additionner;add up;أجمع الأعداد;compatible;
 n26.group.cards.neutral;grouper;group;أجمع في مجموعات;version neutre;
 n26.group.cards.person;grouper;group;أجمع في مجموعات;compatible;
 n26.cross.word.neutral;barrer;cross out;أشطب;version neutre;
-n26.cross.word.person;barrer;cross out;أشطب;compatible;
+n26.cross.word.person;barrer;cross out;أشطب;sans personne;
 n26.adapt.text.neutral;adapter;adapt;أُعدّل;version neutre;
 n26.adapt.text.person;adapter;adapt;أُعدّل;compatible;
 n26.tell.class.neutral;informer;inform;أُعلِم;version neutre;
@@ -5000,7 +5000,7 @@ n31.remettre.main.person;remettre;put back;أُعيد إلى مكانه;compatib
 n31.stocker.pc.neutral;stocker;store;أخزّن;version neutre;
 n31.stocker.pc.person;stocker;store;أخزّن;compatible;
 n31.renvoyer.balle.neutral;renvoyer;send back;أُعيد الإرسال;version neutre;
-n31.renvoyer.balle.person;renvoyer;send back;أُعيد الإرسال;compatible;
+n31.renvoyer.balle.person;renvoyer;send back;أُعيد الإرسال;compatible;une partie du corps : la peau ou les vêtements changent
 n31.reguler.son.neutral;réguler;regulate;أضبط;version neutre;
 n31.reguler.son.person;réguler;regulate;أضبط;compatible;
 n31.reguler.soi.neutral;réguler;regulate;أضبط;version neutre;
@@ -5298,13 +5298,13 @@ n33.papoter.person;papoter;chat;أدردش;compatible;"2 personnes : une seule e
 n33.conter.neutral;conter;tell a story;أحكي قصّة;version neutre;
 n33.conter.person;conter;tell a story;أحكي قصّة;compatible;
 n33.composer.neutral;composer;compose;أُؤلّف;version neutre;
-n33.composer.person;composer;compose;أُؤلّف;compatible;
+n33.composer.person;composer;compose;أُؤلّف;sans personne;
 n33.diffuser.neutral;diffuser;broadcast;أبثّ;version neutre;
 n33.diffuser.person;diffuser;broadcast;أبثّ;compatible;
 n33.dupliquer.neutral;dupliquer;duplicate;أنسخ نسخة ثانية;version neutre;
 n33.dupliquer.person;dupliquer;duplicate;أنسخ نسخة ثانية;compatible;
 n33.numeroter.neutral;numéroter;number items;أُرقّم;version neutre;
-n33.numeroter.person;numéroter;number items;أُرقّم;compatible;
+n33.numeroter.person;numéroter;number items;أُرقّم;sans personne;
 n33.etiqueter.neutral;étiqueter;label;أضع ملصقًا;version neutre;
 n33.etiqueter.person;étiqueter;label;أضع ملصقًا;compatible;
 n33.tinter.neutral;tinter;chime;يَرِنّ;version neutre;
@@ -5342,7 +5342,7 @@ n33.conter.livre.person;conter;tell a story;أحكي قصّة;compatible;
 n33.composer.numero.neutral;composer;compose;أُؤلّف;version neutre;
 n33.composer.numero.person;composer;compose;أُؤلّف;compatible;
 n33.composer.texte.neutral;composer;compose;أُؤلّف;version neutre;
-n33.composer.texte.person;composer;compose;أُؤلّف;compatible;
+n33.composer.texte.person;composer;compose;أُؤلّف;sans personne;
 n33.diffuser.radio.neutral;diffuser;broadcast;أبثّ;version neutre;
 n33.diffuser.radio.person;diffuser;broadcast;أبثّ;compatible;
 n33.siffler.sifflet.neutral;siffler;whistle;أصفّر;version neutre;
@@ -5352,7 +5352,7 @@ n33.senregistrer.video.person;s’enregistrer;record oneself;أسجّل صوتي
 n33.former.groupe.neutral;former;train someone;أدرّب;version neutre;
 n33.former.groupe.person;former;train someone;أدرّب;compatible;
 n33.projeter.balle.neutral;projeter;project;أعرض على الشاشة;version neutre;
-n33.projeter.balle.person;projeter;project;أعرض على الشاشة;compatible;
+n33.projeter.balle.person;projeter;project;أعرض على الشاشة;compatible;une partie du corps : la peau ou les vêtements changent
 n33.danseuse.roue.neutral;danseuse;dancer;راقصة;version neutre;
 n33.danseuse.roue.person;danseuse;dancer;راقصة;rôle : garde son personnage;le personnage se choisit à la main sur la case
 n33.interviewer.micro.neutral;interviewer;interview;أُجري مقابلة;version neutre;
@@ -6396,7 +6396,7 @@ n39.annoncer.score.person;annoncer;announce;أُعلن;compatible;
 n39.chahuter.neutral;chahuter;mess around;أشاغب;version neutre;
 n39.chahuter.person;chahuter;mess around;أشاغب;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
 n39.relancer.neutral;relancer;throw back;أرمي مجددًا;version neutre;
-n39.relancer.person;relancer;throw back;أرمي مجددًا;compatible;
+n39.relancer.person;relancer;throw back;أرمي مجددًا;compatible;une partie du corps : la peau ou les vêtements changent
 n39.relancer.jeu.neutral;relancer;throw back;أرمي مجددًا;version neutre;
 n39.relancer.jeu.person;relancer;throw back;أرمي مجددًا;compatible;
 n39.relayer.neutral;relayer;take over;أحلّ محلّ;version neutre;
@@ -6819,3 +6819,248 @@ n41.handturnsteering.neutral;tourner le volant;turn the steering wheel;أدير 
 n41.handturnsteering.person;tourner le volant;turn the steering wheel;أدير المقود;compatible;une partie du corps : la peau ou les vêtements changent
 n41.handopenbox.neutral;ouvrir une boîte;open a box;أفتح علبة;version neutre;
 n41.handopenbox.person;ouvrir une boîte;open a box;أفتح علبة;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w001.neutral;se tromper;make a mistake;أخطئ;version neutre;
+n43.w001.person;se tromper;make a mistake;أخطئ;compatible;
+n43.w002.neutral;se blottir;curl up;أتكوّر;version neutre;
+n43.w002.person;se blottir;curl up;أتكوّر;compatible;
+n43.w003.neutral;se tenir la main;hold hands;نمسك بأيدي بعضنا;version neutre;
+n43.w003.person;se tenir la main;hold hands;نمسك بأيدي بعضنا;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w004.symbol;disparaître;disappear;أختفي;sans personne;
+n43.w006.neutral;se fâcher;get angry;أغضب;version neutre;
+n43.w006.person;se fâcher;get angry;أغضب;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n43.w007.neutral;se réjouir;rejoice;أفرح;version neutre;
+n43.w007.person;se réjouir;rejoice;أفرح;compatible;
+n43.w008.symbol;espoir;hope;أمل;sans personne;
+n43.w009.symbol;liberté;freedom;حرية;sans personne;
+n43.w010.symbol;échelle des émotions;emotion scale;مقياس المشاعر;sans personne;
+n43.w011.neutral;perdre sa concentration;lose focus;أفقد تركيزي;version neutre;
+n43.w011.person;perdre sa concentration;lose focus;أفقد تركيزي;compatible;
+n43.w012.neutral;réaliser;realize;أُدرك;version neutre;
+n43.w012.person;réaliser;realize;أُدرك;compatible;
+n43.w013.neutral;embarrasser;embarrass;أُحرِج;version neutre;
+n43.w013.person;embarrasser;embarrass;أُحرِج;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n43.w015.symbol;plainte;complaint;شكوى;sans personne;
+n43.w016.neutral;victime;victim;ضحية;version neutre;
+n43.w016.person;victime;victim;ضحية;rôle : garde son personnage;le personnage se choisit à la main sur la case
+n43.w017.neutral;meilleur ami;best friend;أعز صديق;version neutre;
+n43.w017.person;meilleur ami;best friend;أعز صديق;rôle : garde son personnage;"le personnage se choisit à la main sur la case ; 2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n43.w018.symbol;divorce;divorce;طلاق;sans personne;
+n43.w019.neutral;enfance;childhood;طفولة;version neutre;
+n43.w019.person;enfance;childhood;طفولة;rôle : garde son personnage;"le personnage se choisit à la main sur la case ; 3 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n43.w020.neutral;estime de soi;self-esteem;تقدير الذات;version neutre;
+n43.w020.person;estime de soi;self-esteem;تقدير الذات;compatible;
+n43.w021.neutral;se réchauffer;warm up;أتدفّأ;version neutre;
+n43.w021.person;se réchauffer;warm up;أتدفّأ;compatible;
+n43.w022.neutral;se redresser;sit up straight;أعتدل;version neutre;
+n43.w022.person;se redresser;sit up straight;أعتدل;compatible;
+n43.w023.neutral;se baisser;bend down;أنحني;version neutre;
+n43.w023.person;se baisser;bend down;أنحني;compatible;
+n43.w024.neutral;s’asseoir par terre;sit on the floor;أجلس على الأرض;version neutre;
+n43.w024.person;s’asseoir par terre;sit on the floor;أجلس على الأرض;compatible;
+n43.w025.neutral;allongé sur le dos;lying on my back;مستلقٍ على ظهري;version neutre;
+n43.w025.person;allongé sur le dos;lying on my back;مستلقٍ على ظهري;compatible;
+n43.w026.neutral;allongé sur le ventre;lying on my stomach;مستلقٍ على بطني;version neutre;
+n43.w026.person;allongé sur le ventre;lying on my stomach;مستلقٍ على بطني;compatible;
+n43.w027.neutral;urgence urinaire;urgent need to pee;حاجة ملحّة للتبوّل;version neutre;
+n43.w027.person;urgence urinaire;urgent need to pee;حاجة ملحّة للتبوّل;compatible;
+n43.w028.neutral;s’asseoir sur les toilettes;sit on the toilet;أجلس على المرحاض;version neutre;
+n43.w028.person;s’asseoir sur les toilettes;sit on the toilet;أجلس على المرحاض;compatible;
+n43.w030.neutral;mettre du dentifrice;put on toothpaste;أضع معجون الأسنان;version neutre;
+n43.w030.person;mettre du dentifrice;put on toothpaste;أضع معجون الأسنان;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w031.object;gel douche;shower gel;جل الاستحمام;sans personne;
+n43.w032.object;brosse à ongles;nail brush;فرشاة الأظافر;sans personne;
+n43.w033.object;chemise de nuit;nightdress;قميص نوم;sans personne;
+n43.w034.object;boucles d’oreilles;earrings;أقراط;sans personne;
+n43.w035.neutral;enfiler ses chaussettes;put on socks;أرتدي جواربي;version neutre;
+n43.w035.person;enfiler ses chaussettes;put on socks;أرتدي جواربي;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w036.symbol;enlever les chaussures;take off shoes;أخلع حذائي;sans personne;
+n43.w037.neutral;accrocher le manteau;hang up a coat;أعلّق معطفي;version neutre;
+n43.w037.person;accrocher le manteau;hang up a coat;أعلّق معطفي;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w038.neutral;enlever son sac à dos;take off a backpack;أخلع حقيبة الظهر;version neutre;
+n43.w038.person;enlever son sac à dos;take off a backpack;أخلع حقيبة الظهر;compatible;
+n43.w039.neutral;descendre la fermeture éclair;unzip;أفتح السحّاب;version neutre;
+n43.w039.person;descendre la fermeture éclair;unzip;أفتح السحّاب;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w040.object;changer la serviette hygiénique;change a sanitary pad;أغيّر الفوطة الصحية;sans personne;
+n43.w041.neutral;boire à la paille;drink through a straw;أشرب بالمصّاصة;version neutre;
+n43.w041.person;boire à la paille;drink through a straw;أشرب بالمصّاصة;compatible;
+n43.w042.neutral;boire au biberon;drink from a baby bottle;أشرب من الرضّاعة;version neutre;
+n43.w042.person;boire au biberon;drink from a baby bottle;أشرب من الرضّاعة;compatible;
+n43.w043.object;eau gazeuse;sparkling water;مياه غازية;sans personne;
+n43.w044.object;glaçon;ice cube;مكعّب ثلج;sans personne;
+n43.w045.object;assiette creuse;soup plate;طبق عميق;sans personne;
+n43.w046.neutral;mettre la table;set the table;أُعدّ المائدة;version neutre;
+n43.w046.person;mettre la table;set the table;أُعدّ المائدة;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w047.object;pâte à tartiner;chocolate spread;كريمة الشوكولاتة للدهن;sans personne;
+n43.w048.object;barre de céréales;cereal bar;لوح حبوب;sans personne;
+n43.w049.object;beurre de cacahuètes;peanut butter;زبدة الفول السوداني;sans personne;
+n43.w051.object;gâteau au chocolat;chocolate cake;كعكة الشوكولاتة;sans personne;
+n43.w052.object;cornet de glace;ice cream cone;بوظة في قُمع;sans personne;
+n43.w053.object;barbe à papa;cotton candy;غزل البنات;sans personne;
+n43.w054.object;chocolat noir;dark chocolate;شوكولاتة داكنة;sans personne;
+n43.w055.object;œufs brouillés;scrambled eggs;بيض مخفوق;sans personne;
+n43.w056.object;haricots blancs;white beans;فاصوليا بيضاء;sans personne;
+n43.w057.object;blanc de poulet;chicken breast;صدر دجاج;sans personne;
+n43.w058.object;lasagne;lasagna;لازانيا;sans personne;
+n43.w059.object;soja;soy;فول الصويا;sans personne;
+n43.w060.object;alcool;alcohol;مشروب كحولي;sans personne;
+n43.w061.symbol;voix de synthèse;synthesized voice;صوت اصطناعي;sans personne;
+n43.w062.object;cahier de communication;communication book;دفتر التواصل;sans personne;
+n43.w063.symbol;tableau de lettres;alphabet board;لوحة الحروف;sans personne;
+n43.w063.symbol.v2;tableau de lettres;alphabet board;لوحة الحروف;sans personne;
+n43.w064.symbol;tableau oui/non;yes/no board;لوحة نعم ولا;sans personne;
+n43.w065.object;contacteur de tablette;tablet switch;مفتاح تحكم بالجهاز اللوحي;sans personne;
+n43.w066.object;souris adaptée;adaptive mouse;فأرة حاسوب مكيّفة;sans personne;
+n43.w067.symbol;lecteur d’écran;screen reader;قارئ الشاشة;sans personne;
+n43.w068.symbol;bouton de recherche;search button;زر البحث;sans personne;
+n43.w069.symbol;mot de passe;password;كلمة المرور;sans personne;
+n43.w070.symbol;couper le son;mute;أكتم الصوت;sans personne;
+n43.w071.symbol;monter le son;turn up the volume;أرفع الصوت;sans personne;
+n43.w072.symbol;plein écran;full screen;ملء الشاشة;sans personne;
+n43.w073.symbol;mise à jour;update;تحديث;sans personne;
+n43.w074.object;clé USB;USB flash drive;ذاكرة يو إس بي;sans personne;
+n43.w075.object;fauteuil roulant électrique;power wheelchair;كرسي متحرك كهربائي;sans personne;
+n43.w076.neutral;aide à domicile;home care aide;مساعد منزلي;version neutre;
+n43.w076.person;aide à domicile;home care aide;مساعد منزلي;rôle : garde son personnage;"le personnage se choisit à la main sur la case ; 2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n43.w077.symbol;dyslexie;dyslexia;عسر القراءة;sans personne;
+n43.w077.symbol.v2;dyslexie;dyslexia;عسر القراءة;sans personne;
+n43.w078.symbol;épilepsie;epilepsy;الصرع;sans personne;
+n43.w079.neutral;convulsions;convulsions;تشنّجات;version neutre;
+n43.w079.person;convulsions;convulsions;تشنّجات;compatible;
+n43.w080.symbol;symptômes;symptoms;أعراض;sans personne;
+n43.w081.neutral;monter dans le bus;get on the bus;أصعد إلى الحافلة;version neutre;
+n43.w081.person;monter dans le bus;get on the bus;أصعد إلى الحافلة;compatible;
+n43.w082.neutral;descendre du bus;get off the bus;أنزل من الحافلة;version neutre;
+n43.w082.person;descendre du bus;get off the bus;أنزل من الحافلة;compatible;
+n43.w083.object;piste cyclable;bike lane;مسار الدراجات;sans personne;
+n43.w084.object;gare routière;bus station;محطة الحافلات;sans personne;
+n43.w085.object;centre commercial;shopping mall;مركز تسوّق;sans personne;
+n43.w086.object;parc d’attractions;amusement park;مدينة الملاهي;sans personne;
+n43.w087.object;arts plastiques;visual arts;الفنون التشكيلية;sans personne;
+n43.w088.object;EPS;PE;التربية البدنية;sans personne;
+n43.w089.object;faire l’appel;take attendance;أتفقّد الحضور;sans personne;
+n43.w090.neutral;exposé;class presentation;عرض شفهي;version neutre;
+n43.w090.person;exposé;class presentation;عرض شفهي;compatible;
+n43.w091.symbol;vingt-et-un;twenty-one;واحد وعشرون;sans personne;
+n43.w092.symbol;trente;thirty;ثلاثون;sans personne;
+n43.w093.symbol;quarante;forty;أربعون;sans personne;
+n43.w094.symbol;cinquante;fifty;خمسون;sans personne;
+n43.w095.symbol;soixante;sixty;ستون;sans personne;
+n43.w096.symbol;soixante-dix;seventy;سبعون;sans personne;
+n43.w097.symbol;quatre-vingts;eighty;ثمانون;sans personne;
+n43.w098.symbol;quatre-vingt-dix;ninety;تسعون;sans personne;
+n43.w099.symbol;cent;one hundred;مئة;sans personne;
+n43.w100.symbol;mille;one thousand;ألف;sans personne;
+n43.w101.symbol;nord;north;الشمال;sans personne;
+n43.w102.symbol;sud;south;الجنوب;sans personne;
+n43.w103.symbol;ouest;west;الغرب;sans personne;
+n43.w104.object;énergie;energy;طاقة;sans personne;
+n43.w105.object;biologie;biology;علم الأحياء;sans personne;
+n43.w106.object;physique;physics;الفيزياء;sans personne;
+n43.w107.object;chimie;chemistry;الكيمياء;sans personne;
+n43.w108.object;laboratoire;laboratory;مختبر;sans personne;
+n43.w109.object;poésie;poetry;الشِّعر;sans personne;
+n43.w110.object;paroles;song lyrics;كلمات الأغنية;sans personne;
+n43.w111.object;culture;culture;ثقافة;sans personne;
+n43.w112.object;loi;law;قانون;sans personne;
+n43.w113.neutral;maire;mayor;رئيس البلدية;version neutre;
+n43.w113.person;maire;mayor;رئيس البلدية;rôle : garde son personnage;le personnage se choisit à la main sur la case
+n43.w114.neutral;président;president;رئيس الجمهورية;version neutre;
+n43.w114.person;président;president;رئيس الجمهورية;rôle : garde son personnage;le personnage se choisit à la main sur la case
+n43.w115.object;guerre;war;حرب;sans personne;
+n43.w116.symbol;télétravail;remote work;العمل عن بُعد;sans personne;
+n43.w117.neutral;retraite;retirement;التقاعد;version neutre;
+n43.w117.person;retraite;retirement;التقاعد;rôle : garde son personnage;le personnage se choisit à la main sur la case
+n43.w118.symbol;religion;religion;دين;sans personne;
+n43.w118.symbol.v2;religion;religion;دين;sans personne;
+n43.w119.object;cigarette;cigarette;سيجارة;sans personne;
+n43.w120.neutral;fumer;smoke;أدخّن;version neutre;
+n43.w120.person;fumer;smoke;أدخّن;compatible;
+n43.w131.symbol;que;that;أنّ;sans personne;
+n43.w132.neutral;cours;class;درس;version neutre;
+n43.w132.person;cours;class;درس;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w133.object;bois;wood;خشب;sans personne;
+n43.w134.symbol;est;east;الشرق;sans personne;
+n43.w135.symbol;lettre;letter;حرف;sans personne;
+n43.w135.symbol.v2;lettre;letter;حرف;sans personne;
+n43.w136.object;rue;street;شارع;sans personne;
+n43.w137.neutral;récréation;recess;استراحة المدرسة;version neutre;
+n43.w137.person;récréation;recess;استراحة المدرسة;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n43.w138.neutral;prénom;first name;الاسم الأول;version neutre;
+n43.w138.person;prénom;first name;الاسم الأول;compatible;
+n43.w139.object;jeu vidéo;video game;لعبة فيديو;sans personne;
+n43.w141.neutral;chez;at someone’s place;عند;version neutre;
+n43.w141.person;chez;at someone’s place;عند;compatible;
+n43.w142.symbol;donc;therefore;لذلك;sans personne;
+n43.w143.symbol;alors;then;حينئذٍ;sans personne;
+n43.w144.symbol;ce;this;هذا;sans personne;
+n43.w145.neutral;se;oneself;نفسه;version neutre;
+n43.w145.person;se;oneself;نفسه;compatible;
+n43.w146.neutral;celui;the one;الذي;version neutre;
+n43.w146.person;celui;the one;الذي;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w147.symbol;dès;starting from;ابتداءً من;sans personne;
+n43.w148.neutral;voici;here is;ها هو;version neutre;
+n43.w148.person;voici;here is;ها هو;compatible;une partie du corps : la peau ou les vêtements changent
+n43.w149.symbol;reprendre;resume;أستأنف;sans personne;
+n43.w150.neutral;espérer;to hope;آمل;version neutre;
+n43.w150.person;espérer;to hope;آمل;compatible;
+n43.w151.symbol;devenir;become;أصبح;sans personne;
+n43.w152.symbol;falloir;be necessary;يجب;sans personne;
+n43.w153.symbol;ressembler;look like;أُشبه;sans personne;
+n43.w154.symbol;suffire;be enough;يكفي;sans personne;
+n43.w155.neutral;sembler;seem;يبدو;version neutre;
+n43.w155.person;sembler;seem;يبدو;compatible;
+n43.w156.object;image;image;صورة;sans personne;
+n43.w157.symbol;habitude;habit;عادة;sans personne;
+n43.w158.symbol;mémoire;memory;ذاكرة;sans personne;
+n43.w159.symbol;rôle;role;دور;sans personne;
+n43.w160.object;affaire;personal item;غرض شخصي;sans personne;
+n07.bring.closeup.neutral;apporter;bring;أحضر;version neutre;
+n07.bring.closeup.person;apporter;bring;أحضر;compatible;
+n07.bring.book.closeup.neutral;apporter;bring;أحضر;version neutre;
+n07.bring.book.closeup.person;apporter;bring;أحضر;compatible;
+n07.send.hand.neutral;envoyer;send;أرسل;version neutre;
+n07.send.hand.person;envoyer;send;أرسل;compatible;une partie du corps : la peau ou les vêtements changent
+n07.send.mail.hand.neutral;envoyer;send;أرسل;version neutre;
+n07.send.mail.hand.person;envoyer;send;أرسل;compatible;une partie du corps : la peau ou les vêtements changent
+n07.offer.disc.neutral;offrir;offer;أقدّم;version neutre;
+n07.offer.disc.person;offrir;offer;أقدّم;compatible;une partie du corps : la peau ou les vêtements changent
+n07.remove.object.neutral;enlever;take off;أخلع;version neutre;
+n07.remove.object.person;enlever;take off;أخلع;compatible;une partie du corps : la peau ou les vêtements changent
+n07.tie.shoe;nouer;tie;أربط;sans personne;
+n07.untie.shoe;dénouer;untie;أفكّ;sans personne;
+n07.buttoning.shirt;boutonner;button up;أزرّر;sans personne;
+n07.hang.bag;suspendre;hang;أعلّق;sans personne;
+n07.change.replace;changer;change;أغيّر;sans personne;
+n08.plant.pot;planter;plant;أزرع;sans personne;
+n10.connect.cable.neutral;brancher;plug in;أوصل القابس;version neutre;
+n10.connect.cable.person;brancher;plug in;أوصل القابس;compatible;une partie du corps : la peau ou les vêtements changent
+n10.disconnect.cable.neutral;débrancher;unplug;أفصل القابس;version neutre;
+n10.disconnect.cable.person;débrancher;unplug;أفصل القابس;compatible;une partie du corps : la peau ou les vêtements changent
+n10.spend.coins.neutral;dépenser;spend;أنفق;version neutre;
+n10.spend.coins.person;dépenser;spend;أنفق;compatible;une partie du corps : la peau ou les vêtements changent
+n10.wrap.paper.neutral;emballer;wrap;أغلّف;version neutre;
+n10.wrap.paper.person;emballer;wrap;أغلّف;compatible;une partie du corps : la peau ou les vêtements changent
+n11.i.chest.neutral;je;I;أنا;version neutre;
+n11.i.chest.person;je;I;أنا;compatible;
+n11.you.point.neutral;tu;you;أنتَ;version neutre;
+n11.you.point.person;tu;you;أنتَ;compatible;
+n11.hi.hand.neutral;salut;hi;مرحبًا;version neutre;
+n11.hi.hand.person;salut;hi;مرحبًا;compatible;une partie du corps : la peau ou les vêtements changent
+n11.welcome.door.neutral;bienvenue;welcome;أهلاً وسهلاً;version neutre;
+n11.welcome.door.person;bienvenue;welcome;أهلاً وسهلاً;compatible;
+n11.well.thumb.neutral;bravo;well done;أحسنت;version neutre;
+n11.well.thumb.person;bravo;well done;أحسنت;compatible;
+n11.sorry.dialogue.neutral;désolé;sorry;آسف;version neutre;
+n11.sorry.dialogue.person;désolé;sorry;آسف;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.wish.gesture.neutral;envie;desire;رغبة;version neutre;
+n11.wish.gesture.person;envie;desire;رغبة;compatible;
+n11.idea.face.neutral;idée;idea;فكرة;version neutre;
+n11.idea.face.person;idée;idea;فكرة;compatible;
+n11.secret.whisper.neutral;secret;secret;سرّ;version neutre;
+n11.secret.whisper.person;secret;secret;سرّ;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.opinion.different.neutral;avis;opinion;رأي;version neutre;
+n11.opinion.different.person;avis;opinion;رأي;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n11.partner.team.neutral;partenaire;partner;شريك;version neutre;
+n11.partner.team.person;partenaire;partner;شريك;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"
+n10.fun.together.neutral;amusant;fun;ممتع;version neutre;
+n10.fun.together.person;amusant;fun;ممتع;compatible;"2 personnes : une seule est le personnage ; teint et couleur de cheveux partagés"

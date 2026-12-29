@@ -65,9 +65,10 @@
   picture. An earlier profile takes them by itself (`migrate`, owner's decision, 25 December 2026: testers only);
   so do the words of its activities, sequences and folders, once (`src/lib/daltFormer.ts`: only pictures the app had placed by itself, from a fixed checked list); photos and
   pictures chosen by hand stay, and a family that put the former pictures back (`undoDalt`, `std: false`) keeps them (`SwitchPanel` offers them again).
-- The people's bodies (owner's request, 26 December 2026): `src/dalt/kit/characters.js` is the kit's 43.2 engine with the corrected
-  shoulders, arms and hands (`docs/dalt/README.md`). Importing an older or uncorrected engine (`--kit`, `--add`, `--replace`) brings the
-  anomalies back: ask for the corrected one first. The 160 new words of level 43 are not imported.
+- The final Dālt kit, 43.12ae (owner's decision, 29 December 2026; `docs/dalt/README.md`): 4 096 words, 7 065 drawings, imported with
+  `build:dalt -- --final <folder>`. Each drawing has its own version of the code (`src/dalt/kit/routes.js`, `dessiner.js`): draw through `kitSvg`
+  (`src/lib/daltDraw.ts`), never `drawSVG` alone, which brings the old arms back; same for importing an older engine (`--kit`, `--add`, `--replace`).
+  Every word must have a picture, Dālt's or else the one used before (checked word by word in `dalt.test.ts`).
 - The child's character (`src/lib/dalt.ts`, `src/ui/dalt/`): `settings.dalt` (default look, gallery), `cell.pic` (one card: `fixed` = chosen
   by hand, never changed by the default; without `fixed` = the look kept when a change was for new cards only). A word that names someone
   (`role`) never takes the character by itself. Never guess a look from a name, a language or a country. A board given to

@@ -4,6 +4,7 @@
  *
  *   npm run build:dalt -- --kit "/path/to/the/unzipped/kit"     (a folder of lots, or one lot)
  *   npm run build:dalt -- --add "/path/to/Dalt-CAA-Ajout-78"    (an addition: `ajout-78.json`, `complements-svg.json`, `moteur/`)
+ *   npm run build:dalt -- --final "/path/to/Dalt-CAA-43.12ae"   (the final kit: `index43.json`, `selection.json`, `variantes.json`, `moteur/`)
  *   npm run build:dalt                                          (only rebuilds the tables)
  *
  * Lots are kept one by one (`pictograms/dalt/lots/<packId>.json`): a later lot is added to those
@@ -18,7 +19,7 @@
  *   assets/dalt/catalog.pidx      the words, in the kit's four languages, for the search
  *   src/data/daltLibrary.ts       the files shipped with the app
  *   src/data/daltArts.ts          one line per drawing: how to draw it
- *   src/dalt/kit/                 the kit's own search and character drawing, untouched
+ *   src/dalt/kit/                 the kit's own search and character drawing, untouched (`routes.js`: without the titles, not used here)
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -79,21 +80,45 @@ function additionToLot(dir) {
   const assets = [...byId.values()].filter((a) => used.has(a.id) && !arts.has(a.id));
   return { schemaVersion: 1, version: `${id.split('.').pop()}.0.0`, packId: id, languages: langs, concepts, ...(extend.length ? { extend } : {}), assets };
 }
-const kit = arg('--kit') ?? arg('--add');
+/**
+ * The final kit (43.12ae): its 160 words and 50 other drawings of existing words become a lot; the drawings it
+ * corrects are drawn by its code (`dessiner.js`: each drawing has its version in `routes.js`) or come as an image.
+ */
+function finalToLot(dir) {
+  const [selection, more, index] = ['selection.json', 'variantes.json', 'index43.json'].map((f) => readJson(join(dir, f)));
+  const id = 'dalt.words.43';
+  const arts = new Set(readdirSync(lotsDir).filter((f) => f !== `${id}.json`).flatMap((f) => (readJson(join(lotsDir, f)).assets ?? []).map((a) => a.id)));
+  const assets = [...selection.assets, ...more.assets].filter((a) => !arts.has(a.id));
+  const extend = new Map();
+  for (const l of more.liens) extend.set(l.id, [...(extend.get(l.id) ?? []), l.variantId]);
+  const lot = {
+    schemaVersion: 1, version: selection.version, packId: id, languages: selection.languages, concepts: selection.concepts,
+    extend: [...extend].map(([k, variants]) => ({ id: k, variants })),
+    // Other names of drawings already here, for the search.
+    artTerms: more.synonymes,
+    assets,
+  };
+  // Drawings that are only an image, those of the earlier lots included when this kit corrects them.
+  const images = index.ressources.filter((x) => !x.dynamique && x.type !== 'appui').map((x) => ({ id: x.id, file: x.file }));
+  return { lot, images, version: index.version };
+}
+const finalKit = arg('--final');
+const kit = arg('--kit') ?? arg('--add') ?? finalKit;
 if (kit) {
   const base = resolve(kit);
   const adding = process.argv.includes('--add');
-  const folders = adding || existsSync(join(base, 'catalog.json'))
+  const last = finalKit && finalToLot(base);
+  const folders = adding || last || existsSync(join(base, 'catalog.json'))
     ? [base]
     : readdirSync(base).sort().map((d) => join(base, d)).filter((d) => existsSync(join(d, 'catalog.json')));
   if (!folders.length) throw new Error(`No lot (catalog.json) in ${base}`);
   let newest;
   for (const dir of folders) {
-    const lot = adding ? additionToLot(dir) : JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'));
-    const src = adding ? 'moteur' : 'src';
+    const lot = last ? last.lot : adding ? additionToLot(dir) : JSON.parse(readFileSync(join(dir, 'catalog.json'), 'utf8'));
+    const src = adding || last ? 'moteur' : 'src';
     const id = lot.packId ?? `dalt.${lot.version ?? 'base'}`;
     if (!/^[a-z0-9.-]+$/.test(id)) throw new Error(`Unexpected lot name: ${id}`);
-    if (existsSync(join(dir, src, 'characters.js')) && (!newest || parseFloat(lot.version) > parseFloat(newest.version))) newest = { dir: join(dir, src), version: lot.version };
+    if (!last && existsSync(join(dir, src, 'characters.js')) && (!newest || parseFloat(lot.version) > parseFloat(newest.version))) newest = { dir: join(dir, src), version: lot.version };
     const text = JSON.stringify(lot);
     const file = join(lotsDir, `${id}.json`);
     if (existsSync(file)) {
@@ -115,7 +140,8 @@ if (kit) {
       return place;
     };
     const entry = { items: {}, originals: {} };
-    for (const a of lot.assets ?? []) {
+    if (last) for (const a of last.images) entry.items[a.id] = await take(a.file);
+    else for (const a of lot.assets ?? []) {
       if (!a.vector && !a.character) entry.items[a.id] = await take(a.file);
       if (a.original) entry.originals[a.id] = await take(a.original.file);
     }
@@ -131,15 +157,32 @@ if (kit) {
     for (const f of ['search.js', 'search.d.ts', 'characters.js', 'characters.d.ts']) writeFileSync(join(vendored, f), readFileSync(join(newest.dir, f)));
     writeFileSync(join(store, 'kit-version.json'), JSON.stringify({ version: newest.version }) + '\n');
   }
+  if (last) {
+    const from = join(base, 'moteur');
+    for (const f of readdirSync(from).filter((x) => /^(m43\w+|characters|search|dessiner|dispatcher)\.js$|^(characters|search)\.d\.ts$/.test(x))) writeFileSync(join(vendored, f), readFileSync(join(from, f)));
+    const { default: routes } = await import(pathToFileURL(join(from, 'routes.js')).href);
+    const lines = Object.entries(routes).map(([id, { titre: _t, instance: _i, ...how }]) => `${JSON.stringify(id)}:${JSON.stringify(how)}`);
+    writeFileSync(join(vendored, 'routes.js'), `// Which version of the kit's code draws each drawing (written by scripts/build-dalt.mjs from the kit's routes.js).\nexport default {\n${lines.join(',\n')}\n};\n`);
+    writeFileSync(join(store, 'kit-version.json'), JSON.stringify({ version: last.version }) + '\n');
+  }
   writeFileSync(packsFile, JSON.stringify(packs) + '\n');
 }
 
 // ── 2. One catalogue ──
 const { mergePacks } = await import(pathToFileURL(join(vendored, 'search.js')).href);
 const { drawSVG, poseIds, presetForArt, presets } = await import(pathToFileURL(join(vendored, 'characters.js')).href);
+const { dessiner } = await import(pathToFileURL(join(vendored, 'dessiner.js')).href);
+const { default: routes } = await import(pathToFileURL(join(vendored, 'routes.js')).href);
+/** The kit's newest version of a drawing, when it has one made by its code. */
+const routed = (id) => (routes[id] && (routes[id].k !== '432' || routes[id].pose) ? routes[id] : undefined);
 const lots = readdirSync(lotsDir).filter((f) => f.endsWith('.json')).map((f) => readJson(join(lotsDir, f)));
 lots.sort((a, b) => (a.concepts?.length && !b.concepts?.length ? -1 : 0) || parseFloat(a.version) - parseFloat(b.version));
 const db = mergePacks(lots[0], ...lots.slice(1));
+for (const lot of lots) for (const [id, terms] of Object.entries(lot.artTerms ?? {})) {
+  const a = db.assets.find((x) => x.id === id);
+  if (!a) throw new Error(`${lot.packId} gives names to a drawing that is not in the kit: ${id}`);
+  a.terms = Object.fromEntries(Object.entries(a.terms).map(([l, list]) => [l, [...new Set([...list, ...(terms[l] ?? [])])]]));
+}
 const lotOf = new Map(lots.flatMap((l) => (l.assets ?? []).map((a) => [a.id, l.packId ?? `dalt.${l.version ?? 'base'}`])));
 
 // ── 3. How to draw each one ──
@@ -177,7 +220,8 @@ const packBytes = (id) => {
 const starter = [];
 let starterAt = 0;
 const place = (a, where) => {
-  const lot = lotOf.get(a.id);
+  // The newest image of this drawing.
+  const lot = lots.map((l) => l.packId ?? `dalt.${l.version ?? 'base'}`).filter((id) => packs[id]?.[where]?.[a.id]).pop() ?? lotOf.get(a.id);
   const at = packs[lot]?.[where]?.[a.id];
   if (!at) throw new Error(`No image for ${a.id}`);
   const [n, from, length] = at;
@@ -202,11 +246,29 @@ for (const c of db.concepts) {
   }
 }
 const lines = [];
+/** Drawings « with a person » that now show an object only: the character does nothing there. */
+const thing = [];
 for (const a of db.assets) {
   let how = '';
   let preset = '';
   let name = a.id;
-  if (a.vector) {
+  const route = routed(a.id);
+  if (route) {
+    if (route.style === 'person') {
+      if (a.style !== 'person') throw new Error(`${a.id}: a person in the kit's code, not in its catalogue`);
+      preset = roles.presets[a.id] ?? route.p;
+      if (!presetIds.includes(preset)) throw new Error(`${a.id}: unknown character ${preset}`);
+    }
+    // Drawings with the same pose are one and the same (« eat », seven people).
+    if (route.k === '432' && route.pose !== a.id) name = route.pose;
+    // « write » is now a pencil and a sheet: nothing of a person is left to change.
+    if (a.style === 'person' && !preset) {
+      thing.push(a.id);
+      const bare = a.id.replace(/person$/, 'neutral');
+      if (byArt.has(bare) && dessiner(a.id, {}, 'x', 'x') === dessiner(bare, {}, 'x', 'x')) name = bare;
+    }
+    if (!dessiner(a.id, preset ? { avatar: presets[preset] } : {}, 'x', 'x')) throw new Error(`${a.id}: not drawn`);
+  } else if (a.vector) {
     name = a.vector;
     drawSVG(name, undefined, '', 'x');
   } else if (a.character) {
@@ -220,7 +282,7 @@ for (const a of db.assets) {
     drawSVG(name, presets[preset], '', 'x');
   } else how = place(a, 'items');
   // id | style (+ « r »: a role, « x »: an example in a situation, « h »: needs the hair to be seen) | character or image | original image | its name for the kit's code, when another | its version with / without a person, when the names do not say it
-  lines.push([a.id, STYLE[a.style] + (roleArts.has(a.id) ? 'r' : '') + (a.scope === 'context' ? 'x' : '') + (hairArts.has(a.id) ? 'h' : ''), preset || how, a.original ? place(a, 'originals') : '', name === a.id ? '' : name, twins.get(a.id) ?? ''].join('|').replace(/\|+$/, ''));
+  lines.push([a.id, (thing.includes(a.id) ? 'o' : STYLE[a.style]) + (roleArts.has(a.id) ? 'r' : '') + (a.scope === 'context' ? 'x' : '') + (hairArts.has(a.id) ? 'h' : ''), preset || how, a.original && !route ? place(a, 'originals') : '', name === a.id ? '' : name, twins.get(a.id) ?? ''].join('|').replace(/\|+$/, ''));
 }
 writeFileSync(join(out, 'starter.pack'), Buffer.concat(starter).toString('base64'));
 
@@ -274,4 +336,5 @@ export const DALT_SITUATION_WORDS: Record<string, string> = ${JSON.stringify(sit
 export const DALT_UNSURE: string[] = ${JSON.stringify(unsure, null, 2)};
 `,
 );
+console.log(`${thing.length} drawings of a person's action show an object only`);
 console.log(`${db.concepts.length} words, ${db.assets.length} drawings, ${lots.length} lots; ${Object.keys(chosen).length} of the app's words and ${Object.keys(situ).length} situation words with a Dālt drawing`);

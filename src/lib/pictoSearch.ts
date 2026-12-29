@@ -61,7 +61,8 @@ export function prepareIndex(raw: PictoIndex): PreparedIndex {
   return {
     raw,
     byId: new Map(raw.items.map((it) => [it[0], it])),
-    byKey: new Map(raw.items.flatMap((it) => (it[10] ? [[it[10], it[0]] as [string, number]] : []))),
+    // Two words can share a drawing (« mon », « mes »): the first one names it.
+    byKey: new Map(raw.items.flatMap((it) => (it[10] ? [[it[10], it[0]] as [string, number]] : [])).reverse()),
     norm: raw.items.map((it) => ({ id: it[0], kw: [prep(it[4]), prep(it[5]), prep(it[6])] })),
   };
 }

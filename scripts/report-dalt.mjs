@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(root, f), 'utf8');
 const { drawSVG, presets } = await import(pathToFileURL(join(root, 'src/dalt/kit/characters.js')).href);
+const { dessiner } = await import(pathToFileURL(join(root, 'src/dalt/kit/dessiner.js')).href);
 const table = JSON.parse(read('src/data/daltArts.ts').match(/DALT_ARTS = (".*");\n/)[1]);
 const { concepts } = JSON.parse(read('assets/dalt/catalog.pidx'));
 const { images } = JSON.parse(read('pictograms/dalt/to-adapt.json'));
@@ -26,7 +27,7 @@ for (const row of table.split('\n')) {
   let status;
   let note = '';
   if (flags[0] === 'p') {
-    const faces = drawSVG(name || id, presets[preset], '', 'x').split('data-part="head"').length - 1;
+    const faces = (dessiner(id, { avatar: presets[preset] }, 'x', 'x') ?? drawSVG(name || id, presets[preset], '', 'x')).split('data-part="head"').length - 1;
     status = flags.includes('r') ? 'rôle : garde son personnage' : 'compatible';
     if (flags.includes('r')) note = 'le personnage se choisit à la main sur la case';
     else if (flags.includes('h')) note = 'dessin d’origine si le personnage est voilé, couvert ou chauve';

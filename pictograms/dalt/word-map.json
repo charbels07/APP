@@ -854,9 +854,9 @@
    "note": "accepté le 25/12/2026 ; un canard de bain, un seul jouet"
   },
   "recess": {
-   "art": "schoolyard",
+   "art": "n43.w137.person",
    "status": "confirmed",
-   "note": "accepté le 25/12/2026 ; la cour d’école, pas la récréation"
+   "note": "kit final 43.12ae (29/12/2026) : la pause entre les cours"
   },
   "reward": {
    "art": "n13.cup",
@@ -1982,8 +1982,9 @@
    "status": "confirmed"
   },
   "nourrir": {
-   "art": "n08.feed.person",
-   "status": "confirmed"
+   "art": "n08.feed.cat.person",
+   "status": "confirmed",
+   "note": "zoo et ferme : nourrir un animal (le dessin général montre un enfant nourri)"
   },
   "grand": {
    "art": "big.symbol",
@@ -2355,9 +2356,9 @@
    "status": "confirmed"
   },
   "récréation": {
-   "art": "schoolyard",
+   "art": "n43.w137.person",
    "status": "confirmed",
-   "note": "accepté le 25/12/2026"
+   "note": "kit final 43.12ae (29/12/2026) : la pause entre les cours"
   },
   "lever la main": {
    "art": "n41.raise.person",

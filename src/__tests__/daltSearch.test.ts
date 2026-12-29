@@ -19,6 +19,15 @@ it('statuses are kept as delivered (drafts), and drafts are found', () => {
   expect([...d.assets.values()].every((a) => a.status === 'draft')).toBe(true);
 });
 
+it('the final kit: each of its 160 words is found first in French, with its own meaning', () => {
+  const added = [...d.concepts.values()].filter((c) => c.id.startsWith('n43.w'));
+  expect(added).toHaveLength(160);
+  for (const c of added) expect([c.label.fr, first(c.label.fr).id]).toEqual([c.label.fr, c.id]);
+  // Two words, one drawing: the word written keeps its own translations.
+  expect(daltLabels(d, 'n12.disgust.person', 'dégoûtant')!.labels.en).toBe('disgusting');
+  expect(daltLabels(d, 'n12.disgust.person')!.labels.en).not.toBe('disgusting');
+});
+
 it('« ou » and « où » are two words', () => {
   const a = daltExact(searchDalt(d, 'où', 'fr', 'lb'))[0]?.id;
   const b = daltExact(searchDalt(d, 'ou', 'fr', 'lb'))[0]?.id;
@@ -69,7 +78,7 @@ it('a neighbour is found by who searches, never put on a card by itself', () => 
   for (const [q, near] of [['pain', 'n17.baker'], ['manger', 'n12.meal'], ['bois', 'n08.forest']]) {
     expect(exactPicto(lib, q)).not.toBe(lib.byKey.get(`dalt/${near}`));
     const id = exactPicto(lib, q);
-    const own: Record<string, RegExp> = { pain: /^dalt\/bread\./, manger: /^dalt\/(eat\.|n41\.eat\.)/ };
+    const own: Record<string, RegExp> = { pain: /^dalt\/bread\./, manger: /^dalt\/(eat\.|n41\.eat\.)/, bois: /^dalt\/n43\.w133\./ };
     if (own[q]) expect(lib.byId.get(id!)![10]).toMatch(own[q]);
     else if (id !== undefined) expect(lib.byId.get(id)![10]).not.toMatch(/^dalt/);
   }

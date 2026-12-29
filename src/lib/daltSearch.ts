@@ -112,9 +112,11 @@ export function daltSure(d: DaltIndex, hits: DaltHit[], query: string, lang: Lan
 /** The drawing shown for a word found: with a person when there is one, so that it can follow the character. */
 export const shownArt = (h: DaltHit, filter: DaltFilter): string => (filter === 'all' || filter === 'person' ? withPerson(h.choice.id) : h.choice.id);
 
-/** The labels a new word takes from a drawing: the app's three languages, and the Lebanese word. */
-export function daltLabels(d: DaltIndex, artId: string): { labels: Record<Lang, string>; lb?: string; cls: 'verb' | 'noun' | 'descriptor' } | undefined {
-  const c = d.concepts.get(d.wordOf.get(artId) ?? '');
+/** The labels a new word takes from a drawing: the app's three languages, and the Lebanese word. `typed`: among the words that share the drawing (« dégoût », « dégoûtant »), the one written. */
+export function daltLabels(d: DaltIndex, artId: string, typed?: string): { labels: Record<Lang, string>; lb?: string; cls: 'verb' | 'noun' | 'descriptor' } | undefined {
+  const q = typed && normalize(typed);
+  const same = q ? [...d.concepts.values()].find((x) => x.variants.includes(artId) && Object.values(x.label).some((w) => normalize(w) === q)) : undefined;
+  const c = same ?? d.concepts.get(d.wordOf.get(artId) ?? '');
   const a = d.assets.get(artId);
   if (!c || !a) return undefined;
   // « oncle »: the drawing of the mother's brother has its own Arabic word (خال), not عمّ.

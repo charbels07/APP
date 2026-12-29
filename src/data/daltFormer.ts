@@ -1012,7 +1012,7 @@ métro|mulberry/underground_train|n09.metro
 nappe|mulberry/table_cloth|n32.nappe
 natation|openmoji/1F3CA-200D-2640-FE0F|n10.swimming
 neige|mulberry/snow|n08.snow.symbol
-nourrir|mulberry/feed_someone_,_to|n08.feed.person
+nourrir|mulberry/feed_someone_,_to|n08.feed.cat.person
 nuage|openmoji/2601|n08.cloud.symbol
 olive|openmoji/1FAD2|olives
 orage|mulberry/thunder_storm|n08.storm.symbol
@@ -1062,7 +1062,7 @@ rond|openmoji/1F534|n10.round.symbol
 rouler|openmoji/1F6B4|roll.person
 règle|openmoji/1F4CF|ruler
 récompense|mulberry/medal|n13.cup
-récréation|mulberry/break_time_1|schoolyard
+récréation|mulberry/break_time_1|n43.w137.person
 s'asseoir|mulberry/sit_,_to|sit.person
 s'habiller|mulberry/get_dressed_,_to|n07.wear.person
 sable|openmoji/231B|n15.sand

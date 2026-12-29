@@ -1,13 +1,15 @@
 /** The Dālt pictograms: which words use them, the child's character, what a change of it touches. */
 import { createDefaultProfile } from '../data/defaults';
-import { DALT_WORDS } from '../data/daltWords';
-import { drawSVG } from '../dalt/kit/characters';
+import { readFileSync } from 'fs';
+import { BUILTIN_CONCEPTS } from '../data/concepts';
+import { DALT_SITUATION_WORDS, DALT_WORDS } from '../data/daltWords';
+import { SYMBOL_DEFAULTS } from '../data/symbolMap';
 import { asReceived } from '../lib/backupFile';
 import {
-  applyLook, canRestore, HAIR_LENGTH_IDS, hairLengthOf, LOOK_CHOICES, withHairLength, countFollowing, countWith, daltArt, daltArtIds, daltKey, daltPicture, daltSymbol, decodeLook, distinctFor, encodeLook, NEUTRAL, ORIGINAL, PRESET_IDS, presetAvatar, withPerson,
+  applyLook, canChangeLook, canRestore, HAIR_LENGTH_IDS, hairLengthOf, LOOK_CHOICES, withHairLength, countFollowing, countWith, daltArt, daltArtIds, daltKey, daltPicture, daltSymbol, decodeLook, distinctFor, encodeLook, NEUTRAL, ORIGINAL, PRESET_IDS, presetAvatar, withPerson,
   profileLook, removeCharacter, replaceable, saveCharacter, undoDalt, useDaltFor,
 } from '../lib/dalt';
-import { COMPANIONS, daltSvg, drawWith, hiddenParts } from '../lib/daltDraw';
+import { COMPANIONS, daltSvg, drawWith, hiddenParts, kitSvg } from '../lib/daltDraw';
 import { mergeOps } from '../lib/merge';
 import { diffProfiles } from '../lib/profileDiff';
 import { label, symbolOf, wordPicture } from '../lib/lexicon';
@@ -40,8 +42,33 @@ describe('looks', () => {
   it('every word of the app names a drawing of the library, and every person can be drawn with every model', () => {
     for (const art of Object.values(DALT_WORDS)) expect(daltPicture(daltKey(art))).toBeDefined();
     const people = [...new Set(Object.values(DALT_WORDS).map((x) => x.split('@')[0]))].filter((x) => daltArt(x)?.style === 'person');
-    for (const id of PRESET_IDS) for (const art of people) expect(drawSVG(daltArt(art)!.name ?? art, presetAvatar(id))).toMatch(/^<svg/);
-    expect(daltArtIds()).toHaveLength(6820);
+    for (const id of PRESET_IDS) for (const art of people) expect(kitSvg(art, presetAvatar(id), 'q')).toMatch(/^<svg/);
+    expect(daltArtIds()).toHaveLength(7065);
+  });
+
+  it('every word of the app has a picture that can be drawn: Dālt’s, else the one used before', () => {
+    const packs = [...readFileSync('src/data/daltLibrary.ts', 'utf8').matchAll(/assets\/dalt\/([^']+\.pack)/g)].map((m) => m[1]);
+    const bytes = packs.map((f) => Buffer.from(readFileSync(`assets/dalt/${f}`, 'utf8'), 'base64'));
+    const p = createDefaultProfile();
+    const without = clone(p);
+    without.settings.dalt = { std: false };
+    const drawable = (key: string) => {
+      const pic = daltPicture(key);
+      if (pic?.kind === 'svg') return /<(path|circle|rect|ellipse)/.test(daltSvg(pic));
+      return !!pic && bytes[pic.at[0]].subarray(pic.at[1], pic.at[1] + 4).toString('latin1') === 'RIFF' && bytes[pic.at[0]].length >= pic.at[1] + pic.at[2];
+    };
+    const missing: string[] = [];
+    for (const id of Object.keys(BUILTIN_CONCEPTS)) {
+      const key = keyOf(symbolOf(p, id));
+      if (!key || (key.startsWith('dalt/') ? !drawable(key) : !SYMBOL_DEFAULTS[id])) missing.push(id);
+      // The former picture stays within reach.
+      const former = keyOf(symbolOf(without, id));
+      if (!former || former.startsWith('dalt/')) missing.push(`${id} (former)`);
+    }
+    for (const art of Object.values(DALT_SITUATION_WORDS)) if (!drawable(daltKey(art))) missing.push(art);
+    expect(missing).toEqual([]);
+    // All the library too.
+    expect(daltArtIds().filter((id) => !drawable(daltKey(id)))).toEqual([]);
   });
 
   it('says what a drawing cannot show', () => {
@@ -213,11 +240,11 @@ describe('the meaning of a drawing stays', () => {
     const agals = (svg: string) => svg.split('data-part="agal"').length - 1;
     for (const art of people) {
       const svg = drawWith(art.id, a, 'q');
-      // « jumeaux »: the same person twice is the word itself.
-      if (art.id !== 'n17.twin.person' && agals(svg) > 1) throw new Error(`${art.id} (${art.name ?? ''}) draws the character twice`);
+      // « jumeaux », « se fâcher » (calm, then angry), « enfance » (growing up): the same person twice is the word itself.
+      if (!['n17.twin.person', 'n43.w006.person', 'n43.w019.person'].includes(art.id) && agals(svg) > 1) throw new Error(`${art.id} (${art.name ?? ''}) draws the character twice`);
     }
     for (const id of Object.keys(COMPANIONS)) {
-      const kit = drawSVG(daltArt(id)!.name ?? id, a, '', 'q');
+      const kit = kitSvg(id, a, 'q');
       const ours = drawWith(id, a, 'q');
       expect([id, faces(kit), agals(kit)]).toEqual([id, 2, 2]);
       expect([id, faces(ours), agals(ours)]).toEqual([id, 2, 1]);
@@ -225,14 +252,15 @@ describe('the meaning of a drawing stays', () => {
       expect((ours.match(/<g /g) ?? []).length).toBe((ours.match(/<\/g>/g) ?? []).length);
     }
   });
-  it('the two hands of one person have the same size, drawn from the same hand', () => {
-    for (const id of ['want.girl', 'want.apple', 'want.ball', 'want.reach', 'write.person', 'slice.person', 'spread.person', 'mix.person', 'knead.person', 'dont.know.person', 'n09.seated.wheel.person'])
-      for (const preset of PRESET_IDS) {
-        const svg = drawSVG(daltArt(id)!.name ?? id, presetAvatar(preset), '', 'q');
-        const sizes = [...svg.matchAll(/scale\((-?[\d.]+) [\d.]+\)"><g data-part="hand"/g)].map((m) => Math.abs(Number(m[1])));
-        expect([id, sizes.length]).toEqual([id, 2]);
-        expect(Math.max(...sizes) / Math.min(...sizes)).toBeLessThan(1.16);
-      }
+  it('the final kit: « write » is a pencil and a sheet, without a character to choose', () => {
+    for (const id of ['write.person', 'n09.danger.person', 'compare.person']) {
+      expect([id, daltArt(id)!.style, canChangeLook(id), canChangeLook(id.replace('person', 'neutral'))]).toEqual([id, 'object', false, false]);
+      expect(distinctFor({ dalt: {} }, [id, id.replace('person', 'neutral')])).toHaveLength(1);
+      expect(lookOf(daltSymbol({ dalt: { look: ME } }, daltKey(id)))).toBeUndefined();
+    }
+  });
+  it('the other person of a scene is never the very same child', () => {
+    for (const id of ['n07.kiss.person', 'n07.bring.person']) expect(kitSvg(id, presetAvatar('child'), 'q')).not.toBe(kitSvg(id, { ...presetAvatar('child'), colors: { ...presetAvatar('child').colors, clothes: '#ffca17' } }, 'q').replace(/#ffca17/g, '#ffca16'));
   });
   it('« approach » and « move away » show a door, not someone: their name is not taken for another pose', () => {
     for (const id of ['n15.approach', 'n15.distance']) {
@@ -245,7 +273,7 @@ describe('the meaning of a drawing stays', () => {
       const pic = daltPicture(daltKey(id))!;
       if (pic.kind !== 'svg') continue;
       const bare = (x: string) => x.replace(/\bd\d+/g, 'q').replace(/<title>.*?<\/title>| role="img"/g, '');
-      expect(bare(daltSvg(pic))).toBe(bare(drawSVG(daltArt(id)!.name ?? id, pic.avatar, '', 'q')));
+      expect(bare(daltSvg(pic))).toBe(bare(kitSvg(id, pic.avatar, 'q')));
     }
   });
   it('« haircut » and « shampoo » keep hair that is seen; chosen by hand, any character', () => {

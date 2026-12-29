@@ -10,17 +10,17 @@
 - Tous les mots de l’application (254) et des situations et dossiers (599) ont un dessin Dālt. Les anciens sens (pot pour enfant,
   planète Terre, feuille de papier…) restent trouvables ; les nouveaux ne vont que là où ce sens est voulu (`word-map.json`).
 
-## Corps corrigés (26 décembre 2026)
+## Le kit final 43.12ae (29 décembre 2026)
 
-- `src/dalt/kit/characters.js` est le moteur 43.2 du kit, avec les épaules, manches, coudes, avant-bras et mains refaits : le bras
-  dessiné remplace le bras pendant (il se posait par-dessus), et la main n’est plus coupée ni retournée. Environ 1 140 dessins avec un personnage et autant
-  de versions neutres. Visages, tenues, couleurs, objets et identifiants ne changent pas.
-- Deuxième relecture (« vouloir ») : une même personne a deux mains du même dessin et de la même taille, et le bras se voit jusqu’à la
-  main tenue derrière une feuille, un bol ou une planche. La main ouverte qui présente un objet (301 dessins), « je ne sais pas » et
-  « trouver » prennent la main commune (`handAt`) ; ne pas redessiner une main à part. Contrôle : `src/__tests__/dalt.test.ts`.
-- Le niveau 43.2 corrige aussi d’autres poses (marcher, fauteuil roulant, « prêter » et « rendre » avec deux personnes entières).
-- Ses 160 entrées nouvelles ne sont pas importées : seul le moteur a été repris (`kit-version.json`).
-- Importer un moteur non corrigé (`--kit`, `--add`, `--replace`) ferait revenir les anomalies : repartir du kit corrigé.
+- Reçu et intégré en entier (`npm run build:dalt -- --final "<dossier Dalt-CAA-43.12ae>"`) : 160 mots, 195 dessins et 50 variantes de plus
+  (lot `dalt.words.43`), et 3 980 dessins corrigés, les 204 gestes validés compris. En tout 4 096 mots et 7 065 dessins.
+- Il remplace les corrections de bras et de mains faites ici le 26 décembre. `src/dalt/kit/dessiner.js` choisit pour chaque dessin la bonne
+  version du code (`routes.js`) ; un dessin qui n’y est pas est fait par `drawSVG`, comme avant. Dans l’application, toujours passer par
+  `kitSvg` (`src/lib/daltDraw.ts`), jamais par `drawSVG` seul : il rendrait les anciens bras. Les fichiers du dossier vont ensemble.
+- 50 dessins « avec une personne » ne montrent plus qu’un objet (écrire, dessiner, danger, comparer…) : aucun personnage n’y est proposé.
+- « récréation » montre maintenant la pause entre les cours (c’était la cour d’école) et « nourrir » (zoo, ferme) un animal nourri. Les autres mots gardent leur correspondance.
+- Un mot sans dessin Dālt garde l’image d’avant (`SYMBOL_DEFAULTS`) ; aujourd’hui aucun n’est dans ce cas. `dalt.test.ts` le vérifie, mot par mot.
+- Importer un moteur plus ancien (`--kit`, `--add`, `--replace`) ferait revenir les anomalies.
 
 ## Fichiers
 

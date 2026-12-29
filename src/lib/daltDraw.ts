@@ -1,6 +1,7 @@
 /** Draws a Dālt picture: a person as SVG (made on the device), an object from the offline packs. */
 import { DALT_PACKS } from '../data/daltLibrary';
-import { avatar, drawSVG } from '../dalt/kit/characters';
+import { avatar, drawSVG, presets } from '../dalt/kit/characters';
+import { dessiner } from '../dalt/kit/dessiner';
 import { daltArt, daltPicture, encodeLook, LOOK_CHOICES, LOOK_FIELDS, type Avatar, type DaltPicture, type LookColor, type LookField } from './dalt';
 import { base64ToBytes, bytesToBase64 } from './base64';
 import { bytesToImageUri, readAssetText } from './platform';
@@ -12,7 +13,6 @@ import { bytesToImageUri, readAssetText } from './platform';
  */
 export const COMPANIONS: Record<string, number> = {
   'n09.follow.person': 0,
-  'n11.help.wheelchair.person': 0,
   'n15.approach.person.person': 1,
   'n15.distance.person.person': 1,
   'n17.train.person': 4,
@@ -22,6 +22,13 @@ export const COMPANIONS: Record<string, number> = {
   'n27.ignore.person': 0,
   'n33.auxiliaire.person': 3,
 };
+const CHILD = encodeLook(avatar(presets.child));
+/** Drawn by the kit's newest version of this drawing, else by its general code. */
+export function kitSvg(artId: string, a: Avatar | undefined, instance: string): string {
+  // « x »: these versions want a title; it is never shown. The other person of these scenes is the kit's « child »: another one beside that very child.
+  const view = a ? { avatar: a, ...(encodeLook(a) === CHILD ? { partenaire: 'school' } : {}) } : {};
+  return dessiner(artId, view, 'x', instance) ?? drawSVG(daltArt(artId)?.name ?? artId, a, '', instance);
+}
 const COMPANION_CLOTHES = '#ff9826';
 /** The other person beside a character: nothing of what makes the character recognisable (scarf, glasses, beard, haircut). */
 function companionOf(a: Avatar): Avatar {
@@ -55,12 +62,11 @@ function layers(svg: string): { before: string; parts: string[]; after: string }
 
 /** A drawing with a chosen character: the other person of the scene keeps a look of their own. */
 export function drawWith(artId: string, a: Avatar, instance: string): string {
-  const name = daltArt(artId)?.name ?? artId;
-  const svg = drawSVG(name, a, '', instance);
+  const svg = kitSvg(artId, a, instance);
   const at = COMPANIONS[artId];
   if (at === undefined) return svg;
   const mine = layers(svg);
-  const theirs = layers(drawSVG(name, companionOf(a), '', instance));
+  const theirs = layers(kitSvg(artId, companionOf(a), instance));
   mine.parts[at] = theirs.parts[at];
   return mine.before + mine.parts.join('') + mine.after;
 }
@@ -76,7 +82,7 @@ export function daltSvg(pic: Extract<DaltPicture, { kind: 'svg' }>, look = ''): 
   if (!svg) {
     // The name of the drawing is not said twice: the card has its own label.
     const instance = `d${++seq}`;
-    svg = (pic.avatar && look.startsWith('c') ? drawWith(pic.id, pic.avatar, instance) : drawSVG(daltArt(pic.id)?.name ?? pic.id, pic.avatar, '', instance)).replace(/<title>[^<]*<\/title>/, '').replace(' role="img"', '');
+    svg = (pic.avatar && look.startsWith('c') ? drawWith(pic.id, pic.avatar, instance) : kitSvg(pic.id, pic.avatar, instance)).replace(/<title>[^<]*<\/title>/, '').replace(' role="img"', '');
     if (svgs.size >= MAX_SVG) svgs.delete(svgs.keys().next().value!);
     svgs.set(key, svg);
   }
@@ -131,7 +137,7 @@ export function hiddenParts(artId: string, a: Avatar): (LookField | LookColor)[]
   const key = `${artId} ${encodeLook(a)}`;
   const had = shown.get(key);
   if (had) return had;
-  const draw = (x: Avatar) => drawSVG(daltArt(artId)?.name ?? artId, x, '', 'q');
+  const draw = (x: Avatar) => kitSvg(artId, x, 'q');
   const now = draw(a);
   // The other values of a setting are tried until one changes the drawing.
   const fields = LOOK_FIELDS.filter((k) => k !== 'gender' && (LOOK_CHOICES[k] as readonly string[]).every((v) => draw({ ...a, [k]: v } as Avatar) === now));

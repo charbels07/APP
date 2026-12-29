@@ -854,7 +854,7 @@ function PickerPanel({ title, onPick }: { title?: string; onPick: (id: string) =
     // Lebanese one apart from the Standard Arabic one.
     const dalt = daltIndexNow();
     const art = symbol?.kind === 'picto' ? daltArtOfKey(symbol.key) : undefined;
-    const words = dalt && art ? daltLabels(dalt, art.id) : undefined;
+    const words = dalt && art ? daltLabels(dalt, art.id, name) : undefined;
     const credit = ownPicture?.name ? ownPicture.credit : picto !== undefined ? await pictoCredit(picto).catch(() => undefined) : undefined;
     app.update((d) => {
       d.customConcepts[id] = {

@@ -9,8 +9,8 @@
  * to the device copy of the child's profile: they leave with it (`caa.media.<profile id>` lists them).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { clearMedia, deleteMedia } from './media';
-import { eraseLater, LATER_KEY } from './mediaKeep';
+import { clearMedia, deleteMedia, mediaHere } from './media';
+import { eraseLater, LATER_KEY, readLater } from './mediaKeep';
 import { mediaNamesIn as namesIn, readBook } from './mediaPlan';
 import { clearExports } from './platform';
 
@@ -97,6 +97,31 @@ export async function forgetOthers(keep: string[]): Promise<string[]> {
     out.push(m[1]);
   }
   return out;
+}
+
+/**
+ * The photos and recordings of this device that no child's account is known to have: a file not sent
+ * yet, or one of a professional's own materials (those are sent only when shared with a child). Said
+ * before a sign-out that erases them, because nobody would have them any more. The ones a board stopped
+ * using (waiting to be erased) do not count.
+ */
+export async function onlyHere(): Promise<string[]> {
+  try {
+    const here = await mediaHere();
+    if (!here.length) return [];
+    const safe = new Set(Object.keys(readLater(await AsyncStorage.getItem(LATER_KEY))));
+    const books = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith('caa.media.'));
+    for (const [, v] of await AsyncStorage.multiGet(books)) {
+      try {
+        for (const n of readBook(JSON.parse(v ?? '{}')).sent) safe.add(n);
+      } catch {
+        /* unreadable: what it sent is not known */
+      }
+    }
+    return here.filter((n) => !safe.has(n));
+  } catch {
+    return [];
+  }
 }
 
 const CHILD_DATA = /^caa\.(child|usage|product|media|onboarding)\./;

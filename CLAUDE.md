@@ -168,7 +168,8 @@
 - A profile leaves a device through `src/lib/deviceData.ts` (`forgetEverything`, `forgetChild`), never
   by removing one storage key by hand. Photos and recordings are copied through the account (`src/state/mediaSync.ts`, pure part
   `src/lib/mediaPlan.ts`): same file name on every device and in `profile-media/<profile id>/<name>`; only names
-  that pass `isSyncable` travel or become paths. Sent by those who may change the board or propose words or
+  that pass `isSyncable` travel or become paths. What waits is also sent when the board closes; a sign-out that erases says how many files the
+  account is not known to have (`onlyHere`: a professional's own materials are sent only when shared with a child). Sent by those who may change the board or propose words or
   materials (a professional's draft board opens a send-only `MediaSync`, `fetch: false`), received by the whole
   team, photos shrunk before sending; it never blocks the board (waits and retries). Files received from the
   account leave the device with the child's copy (`forgetChild`, `forgetEverything`); files made on the device

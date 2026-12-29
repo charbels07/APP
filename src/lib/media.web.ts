@@ -200,6 +200,22 @@ export async function hasMedia(name: string): Promise<boolean> {
   });
 }
 
+/** The names of every photo and recording kept in this browser. */
+export async function mediaHere(): Promise<string[]> {
+  const db = await openDb();
+  if (!db) return [...memory.keys()];
+  return new Promise((resolve) => {
+    const known = () => resolve([...memory.keys()]);
+    try {
+      const req = db.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys();
+      req.onsuccess = () => resolve([...new Set([...memory.keys(), ...req.result.map(String)])]);
+      req.onerror = known;
+    } catch {
+      known();
+    }
+  });
+}
+
 /** The file as it is (sent to the account), without keeping it in memory. */
 export async function mediaContent(name: string): Promise<Uint8Array | Blob | undefined> {
   return get(name, false);

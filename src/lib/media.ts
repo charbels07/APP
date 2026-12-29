@@ -73,6 +73,13 @@ export async function hasMedia(name: string): Promise<boolean> {
   return new File(dir(), name).exists;
 }
 
+/** The names of every photo and recording kept on this device. */
+export async function mediaHere(): Promise<string[]> {
+  return dir()
+    .list()
+    .flatMap((f) => (f instanceof File ? [f.name] : []));
+}
+
 /** The file as it is (sent to the account): bytes here, a Blob in a browser; undefined when it is not here. */
 export async function mediaContent(name: string): Promise<Uint8Array | Blob | undefined> {
   const f = new File(dir(), name);

@@ -42,6 +42,25 @@ export const FR: Record<string, [string, string, string, string, string, string]
     'vous brossez les dents',
     'se brossent les dents',
   ],
+  run: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
+  walk_v: ['marche', 'marches', 'marche', 'marchons', 'marchez', 'marchent'],
+  jump: ['saute', 'sautes', 'saute', 'sautons', 'sautez', 'sautent'],
+  sit: ["m'assieds", "t'assieds", "s'assied", 'nous asseyons', 'vous asseyez', "s'asseyent"],
+  stand: ['me lève', 'te lèves', 'se lève', 'nous levons', 'vous levez', 'se lèvent'],
+  sleep: ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
+  see: ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
+  listen: ['écoute', 'écoutes', 'écoute', 'écoutons', 'écoutez', 'écoutent'],
+  talk: ['parle', 'parles', 'parle', 'parlons', 'parlez', 'parlent'],
+  think: ['pense', 'penses', 'pense', 'pensons', 'pensez', 'pensent'],
+  push: ['pousse', 'pousses', 'pousse', 'poussons', 'poussez', 'poussent'],
+  pull: ['tire', 'tires', 'tire', 'tirons', 'tirez', 'tirent'],
+  throw: ['lance', 'lances', 'lance', 'lançons', 'lancez', 'lancent'],
+  close: ['ferme', 'fermes', 'ferme', 'fermons', 'fermez', 'ferment'],
+  cut: ['coupe', 'coupes', 'coupe', 'coupons', 'coupez', 'coupent'],
+  wash: ['lave', 'laves', 'lave', 'lavons', 'lavez', 'lavent'],
+  cook: ['cuisine', 'cuisines', 'cuisine', 'cuisinons', 'cuisinez', 'cuisinent'],
+  laugh: ['ris', 'ris', 'rit', 'rions', 'riez', 'rient'],
+  cry: ['pleure', 'pleures', 'pleure', 'pleurons', 'pleurez', 'pleurent'],
 };
 
 /** English: [3rd person singular] (+ special forms for "be"). */
@@ -51,6 +70,10 @@ export const EN_3SG: Record<string, string> = {
   play: 'plays', put: 'puts', open: 'opens', stop_v: 'stops', finish: 'finishes', read: 'reads',
   write: 'writes', wait: 'waits', sing: 'sings', dance: 'dances', draw: 'draws', spit: 'spits',
   wake_up: 'wakes up', get_dressed: 'gets dressed', brush_teeth: 'brushes teeth',
+  run: 'runs', walk_v: 'walks', jump: 'jumps', sit: 'sits', stand: 'stands up', sleep: 'sleeps',
+  see: 'sees', listen: 'listens', talk: 'talks', think: 'thinks', push: 'pushes', pull: 'pulls',
+  throw: 'throws', close: 'closes', cut: 'cuts', wash: 'washes', cook: 'cooks', laugh: 'laughs',
+  cry: 'cries',
 };
 export const EN_BE = ['am', 'are', 'is', 'are', 'are', 'are'];
 

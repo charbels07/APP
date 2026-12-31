@@ -40,6 +40,7 @@ const L1 = new Set([
   'i', 'you', 'want', 'go', 'like', 'help', 'eat', 'drink', 'play', 'more', 'not', 'big', 'small',
   'what', 'where', 'yes', 'no', 'stop', 'done',
   'f_people', 'f_food', 'f_drinks', 'f_activities', 'f_feelings', 'f_mine',
+  'f_actions', 'f_animals', 'f_colors',
 ]);
 const L2 = new Set([
   'he', 'she', 'do', 'have', 'be', 'can', 'give', 'look', 'come', 'put', 'open', 'stop_v', 'finish',
@@ -76,7 +77,7 @@ const CORE: Board = {
       folder('f_body', 'body'),
       folder('f_activities', 'activities'),
     ],
-    [folder('f_chat', 'chat'), folder('f_time', 'time'), folder('f_mine', 'mine'), folder('f_apps', 'apps'), null, null, null],
+    [folder('f_chat', 'chat'), folder('f_time', 'time'), folder('f_mine', 'mine'), folder('f_apps', 'apps'), folder('f_actions', 'actions'), folder('f_animals', 'animals'), folder('f_colors', 'colors')],
   ]),
 };
 
@@ -129,11 +130,31 @@ const FOLDERS: Board[] = [
     'today', 'yesterday', 'tomorrow', 'now', 'first', 'then', 'before', 'after', 'later', 'morning', 'evening', 'night',
   ]),
   folderBoard('mine', 'f_mine', 3, 4, []),
+  folderBoard('actions', 'f_actions', 4, 6, [
+    'walk_v', 'run', 'jump', 'sit', 'stand', 'sleep',
+    'see', 'listen', 'talk', 'think', 'laugh', 'cry',
+    'push', 'pull', 'throw', 'close', 'cut', 'wash',
+    'cook', 'draw', 'read', 'write', 'sing', 'dance',
+  ]),
+  folderBoard('animals', 'f_animals', 4, 6, [
+    'dog', 'cat', 'bird', 'fish', 'rabbit', 'horse',
+    'cow', 'sheep', 'pig', 'hen', 'duck', 'donkey',
+    'lion', 'elephant', 'monkey', 'giraffe', 'bear', 'tiger',
+    'turtle', 'mouse', 'frog', 'snake', 'butterfly', 'bee',
+  ]),
+  folderBoard('colors', 'f_colors', 2, 6, [
+    'red', 'blue', 'yellow', 'green', 'orange_c', 'pink',
+    'purple', 'brown', 'black', 'white', 'grey',
+  ]),
   folderBoard('apps', 'f_apps', 2, 4, ['app_youtube', 'app_whatsapp', 'app_spotify', 'app_anghami']),
 ];
 
 /** Where the apps folder sits on the core board (an empty slot: nothing else moves). */
 export const APPS_FOLDER_SLOT = 3 * 12 + 11;
+
+/** Actions, animals and colors (owner's request, 31 December 2026): under the apps folder, in the last empty slots. */
+export const WORD_FOLDERS = ['actions', 'animals', 'colors'] as const;
+export const WORD_FOLDER_SLOTS = [4, 5, 6].map((row) => row * 12 + 11);
 
 export { TLA_CORE, TLA_FUNCTIONS } from './tlaCore';
 
@@ -285,7 +306,7 @@ export function createDefaultProfile(): Profile {
     demos: [],
     weekPlan: {},
     monthPlan: {},
-    migrations: ['apps', 'daltBoards'],
+    migrations: ['apps', 'wordFolders', 'daltBoards'],
   };
   // The starter activity boards follow the main board: each kind of word in its own column.
   for (const t of TLAS) Object.assign(profile.boards[t.id], tlaLayout(profile, t.cells.map((c) => c!.concept)));

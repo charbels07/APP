@@ -37,6 +37,25 @@ sing,sing,"mulberry/sing_,_to","Mulberry, same name"
 dance,dance,"mulberry/dance_,_to","Mulberry, same name"
 draw,draw,"mulberry/draw_,_to","Mulberry, same name"
 spit,spit,openmoji/1F4A6,OpenMoji drawing of the emoji
+run,run,"mulberry/run_,_to","Mulberry, same name"
+walk_v,walk,"mulberry/walk_,_to","Mulberry, same name"
+jump,jump,"mulberry/jump_,_to","Mulberry, same name"
+sit,sit,"mulberry/sit_,_to","Mulberry, same name"
+stand,stand up,openmoji/1F9CD,OpenMoji drawing of the emoji
+sleep,sleep,openmoji/1F634,OpenMoji drawing of the emoji
+see,see,openmoji/1F441,OpenMoji drawing of the emoji
+listen,listen,openmoji/1F442,OpenMoji drawing of the emoji
+talk,talk,"mulberry/talk_1_,_to","Mulberry, same name"
+think,think,"mulberry/think_,_to","Mulberry, same name"
+push,push,"mulberry/push_,_to","Mulberry, same name"
+pull,pull,"mulberry/pull_,_to","Mulberry, same name"
+throw,throw,openmoji/1F93E,OpenMoji drawing of the emoji
+close,close,"mulberry/close_,_to","Mulberry, same name"
+cut,cut,mulberry/cut,"Mulberry, same name"
+wash,wash,openmoji/1F9FC,OpenMoji drawing of the emoji
+cook,cook,"mulberry/cook_,_to","Mulberry, same name"
+laugh,laugh,openmoji/1F602,OpenMoji drawing of the emoji
+cry,cry,openmoji/1F62D,OpenMoji drawing of the emoji
 more,more,mulberry/more,"Mulberry, same name"
 not,not,openmoji/1F6AB,OpenMoji drawing of the emoji
 with,with,openmoji/1F91D,OpenMoji drawing of the emoji
@@ -195,6 +214,41 @@ recess,recess,mulberry/break_time_1,chosen by hand
 canteen,canteen,openmoji/1F371,OpenMoji drawing of the emoji
 breakfast,breakfast,mulberry/breakfast_1,"Mulberry, same name"
 reward,reward,mulberry/star,chosen by hand
+dog,dog,mulberry/dog,"Mulberry, same name"
+cat,cat,mulberry/cat,"Mulberry, same name"
+bird,bird,mulberry/bird,"Mulberry, same name"
+fish,fish,mulberry/fish,"Mulberry, same name"
+rabbit,rabbit,mulberry/rabbit,"Mulberry, same name"
+horse,horse,mulberry/horse,"Mulberry, same name"
+cow,cow,mulberry/cow,"Mulberry, same name"
+sheep,sheep,mulberry/sheep,"Mulberry, same name"
+pig,pig,openmoji/1F437,OpenMoji drawing of the emoji
+hen,hen,openmoji/1F414,OpenMoji drawing of the emoji
+duck,duck,mulberry/duck,"Mulberry, same name"
+donkey,donkey,mulberry/donkey,"Mulberry, same name"
+lion,lion,mulberry/lion,"Mulberry, same name"
+elephant,elephant,mulberry/elephant,"Mulberry, same name"
+monkey,monkey,openmoji/1F435,OpenMoji drawing of the emoji
+giraffe,giraffe,mulberry/giraffe,"Mulberry, same name"
+bear,bear,mulberry/bear,"Mulberry, same name"
+tiger,tiger,mulberry/tiger,"Mulberry, same name"
+turtle,turtle,mulberry/turtle,"Mulberry, same name"
+mouse,mouse,mulberry/mouse,"Mulberry, same name"
+frog,frog,mulberry/frog,"Mulberry, same name"
+snake,snake,mulberry/snake,"Mulberry, same name"
+butterfly,butterfly,mulberry/butterfly,"Mulberry, same name"
+bee,bee,openmoji/1F41D,OpenMoji drawing of the emoji
+red,red,mulberry/red,"Mulberry, same name"
+blue,blue,mulberry/blue,"Mulberry, same name"
+yellow,yellow,mulberry/yellow,"Mulberry, same name"
+green,green,mulberry/green,"Mulberry, same name"
+orange_c,orange,mulberry/orange,"Mulberry, same name"
+pink,pink,mulberry/pink,"Mulberry, same name"
+purple,purple,mulberry/purple,"Mulberry, same name"
+brown,brown,mulberry/brown,"Mulberry, same name"
+black,black,mulberry/black,"Mulberry, same name"
+white,white,mulberry/white,"Mulberry, same name"
+grey,gray,openmoji/1FA76,OpenMoji drawing of the emoji
 today,today,mulberry/today,"Mulberry, same name"
 yesterday,yesterday,mulberry/yesterday,"Mulberry, same name"
 tomorrow,tomorrow,mulberry/tomorrow,"Mulberry, same name"
@@ -242,6 +296,9 @@ f_activities,activities,openmoji/1F3A8,OpenMoji drawing of the emoji
 f_chat,chat,openmoji/1F4AC,OpenMoji drawing of the emoji
 f_time,time,mulberry/clock,chosen by hand
 f_mine,my words,openmoji/2B50,OpenMoji drawing of the emoji
+f_actions,actions,openmoji/1F3C3,OpenMoji drawing of the emoji
+f_animals,animals,openmoji/1F43E,OpenMoji drawing of the emoji
+f_colors,colors,openmoji/1F3A8,OpenMoji drawing of the emoji
 f_apps,apps,openmoji/1F4F1,OpenMoji drawing of the emoji
 app_youtube,YouTube,openmoji/25B6,OpenMoji drawing of the emoji
 app_whatsapp,WhatsApp,openmoji/1F4AC,OpenMoji drawing of the emoji

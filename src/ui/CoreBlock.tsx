@@ -8,16 +8,18 @@ import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { folderStrings } from '../i18n/folders';
 import { display, isRtl, label, symbolOf, wordClass } from '../lib/lexicon';
+import { GAP, HEAD } from '../lib/folderGrid';
 import { useApp } from '../state/AppState';
 import { CellView } from './Grid';
 
-const GAP = 6;
-/** `across` cards per line on `lines` lines: chosen by the folder's screen so that these cards are exactly as big as the folder's own. */
-export function CoreBlock({ words, across, lines, width, height }: { words: string[]; across: number; lines: number; width: number; height: number }) {
+/**
+ * `card`: the main board's card size; `width`, `height`: the block, `src/lib/folderGrid.ts`. Its first
+ * places are left to the way back and the folder's name (`FolderHead`), drawn by the folder's screen.
+ */
+export function CoreBlock({ words, card, width, height }: { words: string[]; card: { w: number; h: number }; width: number; height: number }) {
   const app = useApp();
   const { profile, lang, editMode, wiggle } = app;
-  const w = (width - GAP * (across - 1)) / across;
-  const h = (height - GAP * (lines - 1)) / lines;
+  const { w, h } = card;
   const press = useCallback(
     (i: number) => {
       // Caregiver mode changes the board's own cards: these are not cards of the folder.
@@ -28,10 +30,13 @@ export function CoreBlock({ words, across, lines, width, height }: { words: stri
   if (w <= 0 || h <= 0) return null;
   return (
     <View
-      style={{ width, height, flexDirection: 'row', flexWrap: 'wrap', gap: GAP, opacity: editMode ? 0.55 : 1 }}
+      // Half a point more: rounding must not send the last card of a line to the next one.
+      style={{ width: width + 0.5, height, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'flex-start', gap: GAP, opacity: editMode ? 0.55 : 1 }}
+      pointerEvents="box-none"
       accessibilityLabel={folderStrings(profile.settings.uiLang).coreWords}
       role="group"
     >
+      <View pointerEvents="none" style={{ width: HEAD * (w + GAP) - GAP, height: h }} />
       {words.map((id, i) => (
         <CellView
           key={id}

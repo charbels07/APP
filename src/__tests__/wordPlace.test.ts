@@ -57,10 +57,10 @@ describe('where a new word goes', () => {
 describe('simple words the board does not have', () => {
   const p = createDefaultProfile();
   it.each([
-    ['chien', 'fr'],
-    ['dog', 'en'],
+    ['zèbre', 'fr'],
+    ['zebra', 'en'],
     ['crocodile', 'fr'],
-    ['كلب', 'ar'],
+    ['تمساح', 'ar'],
   ] as const)('"%s" is offered from the library', (q, lang) => {
     expect(search(p, q).filter((r) => r.locations.length)).toHaveLength(0);
     const found = libraryWords(index, q, lang);
@@ -83,11 +83,11 @@ describe('simple words the board does not have', () => {
   });
 
   it('typing a long sentence stays fast (the pictures are looked up, not searched one by one)', () => {
-    typedChips(p, 'chien', 'fr', index);
+    typedChips(p, 'zèbre', 'fr', index);
     const t = Date.now();
-    const chips = typedChips(p, 'le chien et le crocodile mangent une pomme dans le jardin avec un ballon rouge', 'fr', index);
+    const chips = typedChips(p, 'le zèbre et le crocodile mangent une pomme dans le jardin avec un ballon rouge', 'fr', index);
     expect(Date.now() - t).toBeLessThan(150);
-    expect(chips.find((c) => c.text === 'chien')?.picto).toBeTruthy();
+    expect(chips.find((c) => c.text === 'zèbre')?.picto).toBeTruthy();
     expect(chips.find((c) => c.text === 'crocodile')?.picto).toBeTruthy();
   });
 });

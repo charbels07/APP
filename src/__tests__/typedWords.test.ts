@@ -37,12 +37,12 @@ describe('keyboard: typed words become picture cards', () => {
   });
 
   it('looks in the offline library for words that are not on the boards', () => {
-    const [une, girafe] = typedChips(profile, 'une girafe', 'fr', index);
-    expect(une).toEqual({ text: 'une' });
-    expect(girafe.word).toBeUndefined();
-    expect(index.byKey.has(girafe.picto!)).toBe(true);
+    const [un, crocodile] = typedChips(profile, 'un crocodile', 'fr', index);
+    expect(un).toEqual({ text: 'un' });
+    expect(crocodile.word).toBeUndefined();
+    expect(index.byKey.has(crocodile.picto!)).toBe(true);
     // Without the library (not loaded yet), the word is still added, without a picture.
-    expect(read('une girafe', 'fr', false)).toEqual(['une→-', 'girafe→-']);
+    expect(read('un crocodile', 'fr', false)).toEqual(['un→-', 'crocodile→-']);
     // Accents typed on purpose are respected: « maïs » is corn, « mais » is the board word.
     expect(read('maïs mais')[0]).not.toBe('maïs→mais');
     expect(read('maïs mais')[1]).toBe('mais→mais');
@@ -53,8 +53,8 @@ describe('keyboard: typed words become picture cards', () => {
   });
 
   it('works in English and in Arabic', () => {
-    expect(read('I want a giraffe', 'en').slice(0, 3)).toEqual(['I→je', 'want→vouloir', 'a→-']);
-    expect(typedChips(profile, 'I want a giraffe', 'en', index)[3].picto).toMatch(/giraffe|1F992/);
+    expect(read('I want a crocodile', 'en').slice(0, 3)).toEqual(['I→je', 'want→vouloir', 'a→-']);
+    expect(typedChips(profile, 'I want a crocodile', 'en', index)[3].picto).toMatch(/croc|1F40A/);
     expect(read(label(profile, 'apple', 'ar'), 'ar')).toEqual([`${label(profile, 'apple', 'ar')}→pomme`]);
     // Standard Arabic that is not the Lebanese word of the board is found in the library.
     expect(typedChips(profile, 'يأكل', 'ar', index)[0].picto).toBe('mulberry/eat_,_to');

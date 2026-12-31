@@ -390,8 +390,9 @@
   by switch scanning yet.
 - A folder is drawn on the main board's own grid (owner's request, 31 December 2026: "match the size and format of the
   initial board, don't make it smaller"; `src/lib/folderGrid.ts`): cards exactly as big as the main board's on every screen.
-  No header above it: Back and the folder's name take the first three places of the core block (`FolderHead.tsx`; in caregiver
-  mode the name is "Folder name and picture"). The block is beside the folder, or above it where the main board slides sideways;
+  Back and the folder's name are the grid's first line, as high as a card (`FolderHead.tsx`; in caregiver mode the name is
+  "Folder name and picture"); the core words and the folder's cards start together on the second line (owner's photo, same
+  day: "fix the alignments"). On a narrow screen the core words follow the name on its line, to save room. The block is beside the folder, or above it where the main board slides sideways;
   a folder with more lines or columns than the room slides (`card` of `Grid`), never smaller cards.
 - Folders "actions", "animals", "colors" (owner's request, 31 December 2026): in the last three empty places of the main board
   (`WORD_FOLDER_SLOTS`), shown at every level; added once to saved boards by `migrate` (`src/lib/wordFolders.ts`), never over a card.

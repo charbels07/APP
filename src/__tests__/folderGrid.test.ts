@@ -17,9 +17,9 @@ describe('a folder is drawn on the main board’s grid (owner’s request, 31 De
     const g = folderGrid({ w, h }, MAIN, FOLDER_CORE.length);
     expect(g.card).toEqual(cardSize({ w, h }, MAIN));
     const lines = Math.round((g.block.h + GAP) / (g.card.h + GAP));
-    expect(g.across * lines).toBeGreaterThanOrEqual(HEAD + FOLDER_CORE.length);
+    expect(g.across * lines).toBeGreaterThanOrEqual((g.stacked ? HEAD : 0) + FOLDER_CORE.length);
     expect(g.block.w).toBeLessThanOrEqual(w + 1);
-    expect(g.block.h).toBeLessThanOrEqual(h + 1);
+    expect(g.block.h + (g.stacked ? 0 : g.card.h + GAP)).toBeLessThanOrEqual(h + 1);
     // Room for at least three lines of the folder under the block, or eight columns beside it.
     if (g.stacked) expect(h - g.block.h - GAP).toBeGreaterThan(3 * g.card.h);
     else expect(w - g.block.w - GAP).toBeGreaterThan(8 * g.card.w);

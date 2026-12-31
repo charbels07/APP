@@ -125,6 +125,8 @@ const fr = {
   signOut: 'Se déconnecter',
   signOutNote: 'Les tableaux des enfants quittent cet appareil ; ils restent dans votre compte.',
   signOutErase: 'Effacer aussi les photos et les enregistrements faits sur cet appareil',
+  signOutUnsent: (n: number) =>
+    `Photos ou enregistrements de cet appareil peut-être pas encore copiés dans le compte : ${n}. Si vous les effacez, ils peuvent être perdus.`,
 
   children: 'Enfants',
   open: 'Ouvrir',
@@ -326,6 +328,7 @@ const en: Dict = {
   signOut: 'Sign out',
   signOutNote: 'The children’s boards leave this device; they stay in your account.',
   signOutErase: 'Also erase the photos and recordings made on this device',
+  signOutUnsent: (n) => `Photos or recordings on this device that may not be copied to the account yet: ${n}. If you erase them, they may be lost.`,
 
   children: 'Children',
   open: 'Open',
@@ -525,6 +528,7 @@ const ar: Dict = {
   signOut: 'تسجيل الخروج',
   signOutNote: 'تغادر لوحات الأطفال هذا الجهاز وتبقى في حسابكم.',
   signOutErase: 'امسح أيضاً الصور والتسجيلات التي صُنعت على هذا الجهاز',
+  signOutUnsent: (n) => `صور أو تسجيلات على هذا الجهاز قد لا تكون نُسخت إلى الحساب بعد: ${n}. إذا مسحتموها فقد تضيع.`,
 
   children: 'الأطفال',
   open: 'فتح',

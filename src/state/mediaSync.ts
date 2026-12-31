@@ -233,6 +233,8 @@ export class MediaSync {
     this.leaving = true;
     try {
       await this.run();
+      // Something was added during the round under way: it has a round of its own.
+      if (this.running) await this.running;
     } finally {
       this.leaving = false;
     }
@@ -267,7 +269,9 @@ export class MediaSync {
         if (codeOf(e) === 'forbidden') return this.publish();
       }
     }
-    const plan = planMedia(this.book, this.used(), (n) => this.here.get(n) === true, this.now(), {
+    // A name added since `look` (a picture taken during this round) counts as here: `sendOne` checks. Taken
+    // for missing, it was asked from the account, failed, and waited before being sent.
+    const plan = planMedia(this.book, this.used(), (n) => this.here.get(n) !== false, this.now(), {
       canSend: this.canSend(),
       canRemove: this.canRemove(),
     });

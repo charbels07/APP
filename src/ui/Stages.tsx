@@ -254,7 +254,10 @@ function BoardStage({ profileId }: { profileId: string }) {
         product.current.close();
         product.current = null;
       }
-      files?.close();
+      // A picture added just before the board closes is still copied to the account (it stayed on this
+      // device only, until the board opened here again).
+      const m = files;
+      if (m) void m.flush().finally(() => m.close());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [api, profileId]);
@@ -326,6 +329,7 @@ function BoardStage({ profileId }: { profileId: string }) {
         media?.soon();
       } else {
         void sync.flush();
+        void media?.flush();
         void tracker?.flush();
         void product.current?.flush();
       }

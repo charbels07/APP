@@ -29,7 +29,7 @@ import { C } from '../theme';
 import { ObzExportButton } from './ObzExport';
 import { Note, ss } from './SettingsScreen';
 import { Row, when } from './TeamTab';
-import { eraseMediaOf } from '../../lib/deviceData';
+import { eraseMediaOf, onlyHere } from '../../lib/deviceData';
 import { useProof } from '../ProveItsYou';
 import { TwoStepCard } from '../TwoStep';
 import { BoardVersions, ProfileBin } from './Backups';
@@ -84,6 +84,20 @@ export function MyAccount({ x }: { x: SettingsStrings }) {
   const [name, setName] = useState(account?.displayName ?? '');
   const [leaving, setLeaving] = useState(false);
   const [erase, setErase] = useState(true);
+  // Photos and recordings the account does not have yet: erased here, they would be lost. Counted again
+  // while the question is on screen (an open board is still sending).
+  const [unsent, setUnsent] = useState(0);
+  useEffect(() => {
+    if (!leaving) return;
+    let alive = true;
+    const count = () => void onlyHere().then((n) => alive && setUnsent(n.length));
+    count();
+    const id = setInterval(count, 2000);
+    return () => {
+      alive = false;
+      clearInterval(id);
+    };
+  }, [leaving]);
   const [cur, setCur] = useState('');
   const [next, setNext] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -153,6 +167,7 @@ export function MyAccount({ x }: { x: SettingsStrings }) {
         <View style={ss.card}>
           <Note text={x.signOutNote} />
           <Toggle label={x.signOutErase} value={erase} onChange={setErase} />
+          <Msg text={erase && unsent > 0 ? x.signOutUnsent(unsent) : null} />
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Btn small label={x.back} onPress={() => setLeaving(false)} />
             <Btn small kind="danger" icon="logout" label={x.signOut} onPress={() => void sess.signOut({ eraseMedia: erase })} />

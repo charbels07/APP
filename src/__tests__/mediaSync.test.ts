@@ -8,8 +8,9 @@ import type { Backend } from '../backend/Backend';
 import { BackendError } from '../backend/Backend';
 import { LocalBackend } from '../backend/local';
 import { createDefaultProfile } from '../data/defaults';
-import { forgetChild, forgetEverything, mediaNamesIn, remember } from '../lib/deviceData';
+import { forgetChild, forgetEverything, mediaNamesIn, onlyHere, remember } from '../lib/deviceData';
 import { onMediaArrived } from '../lib/mediaArrivals';
+import { LATER_KEY } from '../lib/mediaKeep';
 import {
   afterList,
   afterRemoval,
@@ -36,6 +37,7 @@ import { MediaSync, sendFilesFor, type MediaFiles } from '../state/mediaSync';
 const mockStore = new Set<string>();
 jest.mock('../lib/media', () => ({
   hasMedia: async (n: string) => mockStore.has(n),
+  mediaHere: async () => [...mockStore],
   deleteMedia: async (n: string) => void mockStore.delete(n),
   clearMedia: async () => mockStore.clear(),
   saveMediaFrom: async (_url: string, n: string) => void mockStore.add(n),
@@ -281,6 +283,21 @@ describe('copying in the background', () => {
     m.close();
   });
 
+  it('a picture added while a round is under way is sent before the board closes', async () => {
+    const server = fakeServer();
+    const phone = deviceStore();
+    phone.names.add(PHOTO);
+    phone.names.add(VOICE);
+    const m = await open(server.api, 'child', { files: phone, delay: 10_000 });
+    m.see(withPhoto(PHOTO));
+    const round = m.run();
+    m.see(withPhoto(PHOTO, VOICE));
+    await m.flush();
+    m.close();
+    await round;
+    expect([...server.files.keys()].sort()).toEqual([PHOTO, VOICE].sort());
+  });
+
   it('a use-only tablet keeps its own files; a file too big is not tried again', async () => {
     const server = fakeServer();
     const tablet = deviceStore();
@@ -437,6 +454,23 @@ describe('copying in the background', () => {
     expect([...mockStore].sort()).toEqual([VOICE, OTHER].sort());
     await forgetEverything({ media: true });
     expect(mockStore.size).toBe(0);
+  });
+
+  it('before a sign-out: the files the account is not known to have are counted', async () => {
+    await AsyncStorage.clear();
+    mockStore.clear();
+    expect(await onlyHere()).toEqual([]);
+    const replaced = '1762000000004_ab12cd.jpg';
+    for (const n of [PHOTO, VOICE, OTHER, replaced]) mockStore.add(n);
+    await AsyncStorage.multiSet([
+      ['caa.media.a', JSON.stringify({ sent: [PHOTO] })],
+      ['caa.media.b', 'not json'],
+      [LATER_KEY, JSON.stringify({ [replaced]: 1 })],
+    ]);
+    // PHOTO is in the account; the replaced picture is waiting to be erased: neither is lost.
+    expect((await onlyHere()).sort()).toEqual([VOICE, OTHER].sort());
+    await AsyncStorage.clear();
+    mockStore.clear();
   });
 });
 

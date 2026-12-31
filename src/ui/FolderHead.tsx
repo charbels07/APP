@@ -31,7 +31,7 @@ export function FolderHead({ board, card }: { board: Board; card: { w: number; h
   const edit = folderStrings(profile.settings.uiLang).editFolder;
   const textW = nameW - picture - 20;
   return (
-    <View style={{ position: 'absolute', left: 0, top: 0, flexDirection: 'row', gap: GAP }}>
+    <View style={{ flexDirection: 'row', gap: GAP }}>
       <Pressable
         onPress={goBack}
         onHoverIn={rest.onHoverIn}

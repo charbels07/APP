@@ -20,29 +20,44 @@ export function BoardScreen() {
   const [area, setArea] = useState({ w: 0, h: 0 });
   // A folder keeps the main board's grid: same place, same cards, same size (src/lib/folderGrid.ts).
   const g = folderGrid(area, profile.boards.core, FOLDER_CORE.length);
+  const words = <CoreBlock words={core} card={g.card} width={g.block.w} height={g.block.h} lead={g.stacked} />;
+  const head = <FolderHead board={board} card={g.card} />;
+  const cards = (
+    <View style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
+      <Grid board={board} card={g.card} />
+    </View>
+  );
   return (
     <View ref={tourSpot('grid')} style={{ flex: 1, gap: GAP }}>
       {inFolder && <FullBoard board={board} />}
       {inFolder ? (
-        // Back, the folder's name and the core words first (beside the folder's cards, or above them on a narrow screen).
+        // Back and the folder's name, then the core words and the folder's cards, side by side from the same line
+        // (one above the other on a narrow screen).
         <View
-          style={{ flex: 1, flexDirection: g.stacked ? 'column' : 'row', gap: GAP }}
+          style={{ flex: 1, gap: GAP }}
           onLayout={(e: LayoutChangeEvent) => {
             const { width, height } = e.nativeEvent.layout;
             if (Math.abs(width - area.w) > 1 || Math.abs(height - area.h) > 1) setArea({ w: width, h: height });
           }}
         >
-          {area.w > 0 && (
-            <>
-              <View style={{ width: g.block.w, height: g.block.h }}>
-                <FolderHead board={board} card={g.card} />
-                <CoreBlock words={core} card={g.card} width={g.block.w} height={g.block.h} />
-              </View>
-              <View style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
-                <Grid board={board} card={g.card} />
-              </View>
-            </>
-          )}
+          {area.w > 0 &&
+            (g.stacked ? (
+              <>
+                <View style={{ width: g.block.w, height: g.block.h }}>
+                  <View style={{ position: 'absolute', left: 0, top: 0 }}>{head}</View>
+                  {words}
+                </View>
+                {cards}
+              </>
+            ) : (
+              <>
+                {head}
+                <View style={{ flex: 1, flexDirection: 'row' }}>
+                  <View style={{ width: g.block.w + GAP }}>{words}</View>
+                  {cards}
+                </View>
+              </>
+            ))}
         </View>
       ) : (
         <Grid board={board} />

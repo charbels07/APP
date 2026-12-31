@@ -13,10 +13,10 @@ import { useApp } from '../state/AppState';
 import { CellView } from './Grid';
 
 /**
- * `card`: the main board's card size; `width`, `height`: the block, `src/lib/folderGrid.ts`. Its first
- * places are left to the way back and the folder's name (`FolderHead`), drawn by the folder's screen.
+ * `card`: the main board's card size; `width`, `height`: the block, `src/lib/folderGrid.ts`. `lead`:
+ * its first places are left to the way back and the folder's name (`FolderHead`), drawn by the folder's screen.
  */
-export function CoreBlock({ words, card, width, height }: { words: string[]; card: { w: number; h: number }; width: number; height: number }) {
+export function CoreBlock({ words, card, width, height, lead }: { words: string[]; lead: boolean; card: { w: number; h: number }; width: number; height: number }) {
   const app = useApp();
   const { profile, lang, editMode, wiggle } = app;
   const { w, h } = card;
@@ -36,7 +36,7 @@ export function CoreBlock({ words, card, width, height }: { words: string[]; car
       accessibilityLabel={folderStrings(profile.settings.uiLang).coreWords}
       role="group"
     >
-      <View pointerEvents="none" style={{ width: HEAD * (w + GAP) - GAP, height: h }} />
+      {lead && <View pointerEvents="none" style={{ width: HEAD * (w + GAP) - GAP, height: h }} />}
       {words.map((id, i) => (
         <CellView
           key={id}

@@ -14,6 +14,7 @@ const SY: Words = {
   teacher: 'الآنسة', doctor: 'الدكتور', yummy: 'طيّب|طيّبة', ear: 'إدن', cup: 'كاسة',
   pool: 'المسبح', breakfast: 'فطور', canteen: 'المقصف', not_that: 'مو هيك',
   disagree: 'مو موافق|مو موافقة', want_leave: 'بدّي روح',
+  cat: 'بسّة', listen: 'اسمع', run: 'اركض', sit: 'اقعد', laugh: 'اضحك', cry: 'ابكي', cook: 'اطبخ', push: 'ادفش', orange_c: 'برتقالي',
 };
 
 const JO: Words = {
@@ -28,6 +29,7 @@ const JO: Words = {
   ear: 'دان', slide: 'سحسيلة', shoes: 'كندرة', cup: 'كاسة', canteen: 'المقصف', breakfast: 'فطور',
   look_at: 'شوف!', i_like_it: 'بحبّه', dont_like: 'ما بحبّه', leave_me: 'اتركني', joking: 'بمزح',
   want_leave: 'بدّي أروّح', how_long: 'قدّيش ضايل؟',
+  run: 'اركض', sit: 'اقعد', listen: 'اسمع', push: 'ادفش', throw: 'ارمي', laugh: 'اضحك', cry: 'ابكي', cook: 'اطبخ', cat: 'بسّة', mouse: 'فار', orange_c: 'برتقالي',
 };
 
 const EG: Words = {
@@ -58,6 +60,8 @@ const EG: Words = {
   need_break: 'عايز أرتاح|عايزة أرتاح', look_at: 'بُصّ!', i_like_it: 'بحبّه', dont_like: 'مش بحبّه',
   want_leave: 'عايز أمشي|عايزة أمشي', is_it_done: 'خلاص؟', how_long: 'فاضل قدّ إيه؟',
   f_chat: 'كلام', b_core: 'اللوحة الرئيسية', t_park: 'الجنينة',
+  run: 'اجري', sit: 'اقعد', stand: 'اقف', listen: 'اسمع', talk: 'اتكلّم', push: 'زُقّ', throw: 'ارمي', close: 'اقفل', wash: 'اغسل', cook: 'اطبخ', laugh: 'اضحك', cry: 'عيّط',
+  cat: 'قطّة', hen: 'فرخة', mouse: 'فار', snake: 'تعبان', orange_c: 'برتقالي', pink: 'بمبي', grey: 'رصاصي',
 };
 
 const SA: Words = {
@@ -87,6 +91,8 @@ const SA: Words = {
   funny: 'يضحّك', look_at: 'شوف!', i_like_it: 'أحبّه', dont_like: 'ما أحبّه', it_hurts: 'يوجعني',
   want_leave: 'أبغى أروح', is_it_done: 'خلاص؟', how_long: 'كم باقي؟',
   f_chat: 'كلام', b_core: 'اللوحة الرئيسية', t_dentist: 'دكتور الأسنان',
+  run: 'اركض', sit: 'اجلس', stand: 'اوقف', listen: 'اسمع', talk: 'تكلّم', push: 'ادفع', pull: 'اسحب', throw: 'ارمي', wash: 'اغسل', cook: 'اطبخ', laugh: 'اضحك', cry: 'ابكي',
+  cat: 'قطّة', mouse: 'فار', snake: 'ثعبان', orange_c: 'برتقالي', pink: 'وردي', grey: 'رصاصي',
 };
 
 const GULF: Words = {
@@ -116,6 +122,8 @@ const GULF: Words = {
   funny: 'يضحّك', look_at: 'شوف!', i_like_it: 'أحبّه', dont_like: 'ما أحبّه', it_hurts: 'يعوّرني',
   want_leave: 'أبي أروح', is_it_done: 'خلاص؟', how_long: 'كم باقي؟',
   f_chat: 'سوالف', b_core: 'اللوحة الرئيسية', t_dentist: 'دكتور الأسنان',
+  run: 'اركض', sit: 'اقعد', stand: 'اوقف', listen: 'اسمع', talk: 'تكلّم', push: 'ادفع', pull: 'اسحب', throw: 'ارمي', wash: 'اغسل', cook: 'اطبخ', laugh: 'اضحك', cry: 'ابكي',
+  cat: 'قطوة', mouse: 'فار', orange_c: 'برتقالي', pink: 'وردي', grey: 'رصاصي',
 };
 
 const IQ: Words = {
@@ -146,6 +154,8 @@ const IQ: Words = {
   dont_like: 'ما أحبّه', it_hurts: 'يوجعني', im_scared: 'آني خايف|آني خايفة', want_leave: 'أريد أروح',
   how_long: 'شگد باقي؟',
   f_chat: 'سوالف', b_core: 'اللوحة الرئيسية', t_dentist: 'دكتور الأسنان',
+  run: 'اركض', sit: 'اگعد', stand: 'اوگف', listen: 'اسمع', talk: 'احچي', push: 'ادفع', pull: 'اسحب', throw: 'ذبّ', wash: 'اغسل', close: 'سدّ', cook: 'اطبخ', laugh: 'اضحك', cry: 'ابچي', jump: 'اطفر',
+  dog: 'چلب', cat: 'بزّونة', fish: 'سمچة', mouse: 'فار', orange_c: 'برتقالي', pink: 'وردي', grey: 'رصاصي',
 };
 
 const MSA: Words = {
@@ -185,6 +195,8 @@ const MSA: Words = {
   want_leave: 'أريد أن أذهب', is_it_done: 'هل انتهى؟', how_long: 'كم بقي؟',
   f_people: 'أشخاص', f_food: 'طعام', f_activities: 'أنشطة', f_chat: 'محادثة', b_core: 'اللوحة الرئيسية',
   t_meal: 'وجبة', t_dentist: 'طبيب الأسنان', s_morning: 'روتين الصباح',
+  run: 'اركض', walk_v: 'امشِ', jump: 'اقفز', sit: 'اجلس', stand: 'قف', sleep: 'نَم', see: 'شاهد', listen: 'استمع', talk: 'تكلّم', push: 'ادفع', pull: 'اسحب', throw: 'ارمِ', close: 'أغلق', wash: 'اغسل',
+  cook: 'اطبخ', laugh: 'اضحك', cry: 'ابكِ', cat: 'قطّة', mouse: 'فأر', snake: 'أفعى', orange_c: 'برتقالي', pink: 'وردي',
 };
 
 export const DIALECT_WORDS: Record<Exclude<ArabicDialect, 'none'>, Words> = { lb: {}, sy: SY, jo: JO, eg: EG, sa: SA, gulf: GULF, iq: IQ, msa: MSA };

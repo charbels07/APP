@@ -1044,6 +1044,234 @@
   "t_school": {
    "art": "school.clock",
    "status": "confirmed"
+  },
+  "run": {
+   "art": "run.person",
+   "status": "confirmed"
+  },
+  "walk_v": {
+   "art": "walk.person",
+   "status": "confirmed"
+  },
+  "jump": {
+   "art": "jump.person",
+   "status": "confirmed"
+  },
+  "sit": {
+   "art": "sit.person",
+   "status": "confirmed"
+  },
+  "stand": {
+   "art": "stand.person",
+   "status": "confirmed"
+  },
+  "sleep": {
+   "art": "sleep.original",
+   "status": "confirmed"
+  },
+  "see": {
+   "art": "n08.see.person",
+   "status": "confirmed"
+  },
+  "listen": {
+   "art": "listen.person",
+   "status": "confirmed"
+  },
+  "talk": {
+   "art": "speak.person",
+   "status": "confirmed"
+  },
+  "think": {
+   "art": "think.boy",
+   "status": "confirmed"
+  },
+  "push": {
+   "art": "push.person",
+   "status": "confirmed"
+  },
+  "pull": {
+   "art": "pull.person",
+   "status": "confirmed"
+  },
+  "throw": {
+   "art": "throw.person",
+   "status": "confirmed"
+  },
+  "close": {
+   "art": "close.person",
+   "status": "confirmed"
+  },
+  "cut": {
+   "art": "cut.paper.person",
+   "status": "confirmed"
+  },
+  "wash": {
+   "art": "n12.wash.person",
+   "status": "confirmed"
+  },
+  "cook": {
+   "art": "n12.cook.person",
+   "status": "confirmed"
+  },
+  "laugh": {
+   "art": "laugh.person",
+   "status": "confirmed"
+  },
+  "cry": {
+   "art": "cry.child",
+   "status": "confirmed"
+  },
+  "dog": {
+   "art": "n08.dog",
+   "status": "confirmed"
+  },
+  "cat": {
+   "art": "n08.cat",
+   "status": "confirmed"
+  },
+  "bird": {
+   "art": "n08.bird",
+   "status": "confirmed"
+  },
+  "fish": {
+   "art": "n08.fish",
+   "status": "confirmed"
+  },
+  "rabbit": {
+   "art": "n08.rabbit",
+   "status": "confirmed"
+  },
+  "horse": {
+   "art": "n08.horse",
+   "status": "confirmed"
+  },
+  "cow": {
+   "art": "n08.cow",
+   "status": "confirmed"
+  },
+  "sheep": {
+   "art": "n08.sheep",
+   "status": "confirmed"
+  },
+  "pig": {
+   "art": "n20.pig",
+   "status": "confirmed"
+  },
+  "hen": {
+   "art": "n08.hen",
+   "status": "confirmed"
+  },
+  "duck": {
+   "art": "n08.duck",
+   "status": "confirmed"
+  },
+  "donkey": {
+   "art": "n20.donkey",
+   "status": "confirmed"
+  },
+  "lion": {
+   "art": "n08.lion",
+   "status": "confirmed"
+  },
+  "elephant": {
+   "art": "n08.elephant",
+   "status": "confirmed"
+  },
+  "monkey": {
+   "art": "n08.monkey",
+   "status": "confirmed"
+  },
+  "giraffe": {
+   "art": "n08.giraffe",
+   "status": "confirmed"
+  },
+  "bear": {
+   "art": "n08.bear",
+   "status": "confirmed"
+  },
+  "tiger": {
+   "art": "n08.tiger",
+   "status": "confirmed"
+  },
+  "turtle": {
+   "art": "n08.turtle",
+   "status": "confirmed"
+  },
+  "mouse": {
+   "art": "n08.mouse",
+   "status": "confirmed"
+  },
+  "frog": {
+   "art": "n08.frog",
+   "status": "confirmed"
+  },
+  "snake": {
+   "art": "n20.snake",
+   "status": "confirmed"
+  },
+  "butterfly": {
+   "art": "n08.butterfly",
+   "status": "confirmed"
+  },
+  "bee": {
+   "art": "n08.bee",
+   "status": "confirmed"
+  },
+  "red": {
+   "art": "n10.red.symbol",
+   "status": "confirmed"
+  },
+  "blue": {
+   "art": "n10.blue.symbol",
+   "status": "confirmed"
+  },
+  "yellow": {
+   "art": "n10.yellow.symbol",
+   "status": "confirmed"
+  },
+  "green": {
+   "art": "n10.green.symbol",
+   "status": "confirmed"
+  },
+  "orange_c": {
+   "art": "n10.orange.symbol",
+   "status": "confirmed"
+  },
+  "pink": {
+   "art": "n10.pink.symbol",
+   "status": "confirmed"
+  },
+  "purple": {
+   "art": "n10.purple.symbol",
+   "status": "confirmed"
+  },
+  "brown": {
+   "art": "n10.brown.symbol",
+   "status": "confirmed"
+  },
+  "black": {
+   "art": "n10.black.symbol",
+   "status": "confirmed"
+  },
+  "white": {
+   "art": "n10.white.symbol",
+   "status": "confirmed"
+  },
+  "grey": {
+   "art": "n10.grey.symbol",
+   "status": "confirmed"
+  },
+  "f_actions": {
+   "art": "n26.action.person",
+   "status": "confirmed"
+  },
+  "f_animals": {
+   "art": "n29.animal.symbol",
+   "status": "confirmed"
+  },
+  "f_colors": {
+   "art": "n10.color.symbol",
+   "status": "confirmed"
   }
  },
  "situations": {

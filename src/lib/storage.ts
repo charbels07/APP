@@ -5,6 +5,7 @@
 import { TAKEN, takeDaltOnBoards } from './daltFormer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { APPS_FOLDER_SLOT, createDefaultProfile, DEFAULT_SETTINGS } from '../data/defaults';
+import { placeWordFolders, WORD_FOLDERS_ADDED } from './wordFolders';
 import { LANGS, type Board, type Lang, type Profile, type Settings } from '../model/types';
 import { binOf, boardOf, conceptsOf, idOk, demosOf, guideOf, helpOf, monthPlanOf, overridesOf, schedulesOf, settingsOf, weekPlanOf } from './profileShape';
 import { plain, safeLink } from './safety';
@@ -56,6 +57,11 @@ export function migrate(input: Partial<Profile> | null | undefined): Profile {
       cells[APPS_FOLDER_SLOT] = base.boards.core.cells[APPS_FOLDER_SLOT];
       boards.core = { ...core, cells };
     }
+  }
+  // Actions, animals and colors: once, in empty slots only (src/lib/wordFolders.ts).
+  if (!migrations.includes(WORD_FOLDERS_ADDED)) {
+    migrations.push(WORD_FOLDERS_ADDED);
+    boards.core = placeWordFolders(boards.core, base.boards.core, conceptsOf(p.customConcepts));
   }
   // A folder card always has its board to open: the app's own (a folder added by an update, a
   // board lost in a damaged copy), or an empty one for a folder the family made.

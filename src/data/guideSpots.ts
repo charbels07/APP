@@ -18,7 +18,7 @@ export const GUIDE_SPOTS: Record<string, string | string[]> = {
   screen: ['bar', 'strip', 'grid|bar:caa', 'grid|bar:caa'],
   sentence: ['word:i+word:want+word:play|strip', 'strip', 'strip:speak', 'strip:edit', 'word:want+word:i|grid|strip'],
   folders: [
-    'folder:people+folder:food+folder:drinks+folder:places+folder:feelings+folder:body+folder:activities+folder:chat+folder:time+folder:mine+folder:apps|bar:caa',
+    'folder:people+folder:food+folder:drinks+folder:places+folder:feelings+folder:body+folder:activities+folder:chat+folder:time+folder:mine+folder:apps+folder:actions+folder:animals+folder:colors|bar:caa',
     'folder:food+folder:body|bar:caa',
     'bar:caa',
   ],

@@ -5,6 +5,7 @@ import { appLinkOf } from '../lib/appLinks';
 import { compactPlaces, coveredSlots, moveCell } from '../lib/boardOps';
 import { display, isFolderName, isRtl, label, symbolOf, wordClass } from '../lib/lexicon';
 import { dwellMs } from '../lib/dwell';
+import { GAP, MIN_CELL_W } from '../lib/folderGrid';
 import { boardRows, cardIndex, type PlacedCard } from '../lib/scanning';
 import { createLandingChoice, landingTouch } from '../lib/touchChoice';
 import type { Board, CellDisplay, SymbolRef, WordClass } from '../model/types';
@@ -18,8 +19,6 @@ import { tourSpot } from './tourSpots';
 import { useWiggle } from './wiggle';
 import { pressed, spoken } from './a11y';
 
-const GAP = 6;
-const MIN_CELL_W = 56;
 /** Caregiver mode: a second tap within this time opens the card's menu. */
 const DOUBLE_TAP_MS = 320;
 /** Dragging a card near the left or right edge scrolls a wide board. */
@@ -31,7 +30,8 @@ const FAR = { top: 4000, left: 4000, right: 4000, bottom: 4000 };
 const NOOP = () => {};
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-export function Grid({ board }: { board: Board }) {
+/** `card`: the size of a card, given by the screen (a folder: the main board's); the board then slides if it needs more room. Without it, the cards fill the place. */
+export function Grid({ board, card }: { board: Board; card?: { w: number; h: number } }) {
   const app = useApp();
   const { profile, editMode, highlight, lang, pointer, moveSource, wiggle, selection } = app;
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -145,6 +145,8 @@ export function Grid({ board }: { board: Board }) {
   const containerX = useRef(0);
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const scrollOffset = useRef(0);
+  const scrollYRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const scrollYOffset = useRef(0);
   const autoScroll = useRef<ReturnType<typeof setInterval> | null>(null);
   const [moved, setMoved] = useState<{ from: number; to: number } | null>(null);
 
@@ -305,15 +307,17 @@ export function Grid({ board }: { board: Board }) {
   );
   const cols = board.cols;
   const rows = board.rows;
-  let cellW = size.w ? (size.w - GAP * (cols - 1)) / cols : 0;
-  const scrollX = cellW > 0 && cellW < MIN_CELL_W;
-  if (scrollX) cellW = MIN_CELL_W;
-  const cellH = size.h ? (size.h - GAP * (rows - 1)) / rows : 0;
+  let cellW = card?.w ?? (size.w ? (size.w - GAP * (cols - 1)) / cols : 0);
+  const scrollX = card ? size.w > 0 && cellW * cols + GAP * (cols - 1) > size.w + 1 : cellW > 0 && cellW < MIN_CELL_W;
+  if (scrollX && !card) cellW = MIN_CELL_W;
+  const cellH = card?.h ?? (size.h ? (size.h - GAP * (rows - 1)) / rows : 0);
+  const totalH = card ? cellH * rows + GAP * (rows - 1) : size.h;
+  const scrollY = size.h > 0 && totalH > size.h + 1;
   const level = profile.settings.revealLevel;
   const totalW = cellW * cols + GAP * (cols - 1);
   geo.current = { cellW, cellH, cols, rows, viewW: size.w, totalW, scrolls: scrollX };
   coveredRef.current = covered;
-  landStill.current = land && !scrollX;
+  landStill.current = land && !scrollX && !scrollY;
   /** Where a card is drawn: its place on screen (without holes outside caregiver mode) and its size. */
   const slotFrame = (index: number) => {
     const slot = places?.get(index) ?? index;
@@ -378,6 +382,16 @@ export function Grid({ board }: { board: Board }) {
     scrollRef.current?.scrollTo({ x: next, animated: !st.reduceMotion });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [litOne, scrollX, size.w]);
+  useEffect(() => {
+    if (litOne === null || !scrollY) return;
+    const f = slotFrame(litOne);
+    const at = scrollYOffset.current;
+    const next = f.top < at ? Math.max(0, f.top - GAP) : f.top + f.height > at + size.h ? f.top + f.height - size.h + GAP : at;
+    if (next === at) return;
+    scrollYOffset.current = next;
+    scrollYRef.current?.scrollTo({ y: next, animated: !st.reduceMotion });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [litOne, scrollY, size.h]);
   let scanMark: React.ReactNode = null;
   if (litCards.length && size.w > 0) {
     const frames = litCards.map(slotFrame);
@@ -412,7 +426,7 @@ export function Grid({ board }: { board: Board }) {
 
   const grid =
     size.w > 0 ? (
-      <View style={{ width: totalW, height: size.h }}>
+      <View style={{ width: totalW, height: totalH }}>
         {order.map((index) => {
           const cell = board.cells[index];
           if (covered.has(index)) return null;
@@ -496,24 +510,32 @@ export function Grid({ board }: { board: Board }) {
     ) : null;
 
   const e = editStrings(profile.settings.uiLang);
+  const wide = scrollX ? (
+    <ScrollView
+      ref={scrollRef}
+      horizontal
+      showsHorizontalScrollIndicator
+      scrollEnabled={!drag}
+      scrollEventThrottle={16}
+      onScroll={(ev) => {
+        if (!autoScroll.current) scrollOffset.current = ev.nativeEvent.contentOffset.x;
+      }}
+      contentContainerStyle={{ paddingBottom: 4 }}
+    >
+      {grid}
+    </ScrollView>
+  ) : (
+    grid
+  );
   return (
     <View ref={containerRef} style={{ flex: 1 }} onLayout={onLayout} {...pan.panHandlers}>
-      {scrollX ? (
-        <ScrollView
-          ref={scrollRef}
-          horizontal
-          showsHorizontalScrollIndicator
-          scrollEnabled={!drag}
-          scrollEventThrottle={16}
-          onScroll={(ev) => {
-            if (!autoScroll.current) scrollOffset.current = ev.nativeEvent.contentOffset.x;
-          }}
-          contentContainerStyle={{ paddingBottom: 4 }}
-        >
-          {grid}
+      {scrollY ? (
+        // A folder with more lines than the place left: it slides, its cards keep their size.
+        <ScrollView ref={scrollYRef} scrollEnabled={!drag} scrollEventThrottle={16} onScroll={(ev) => (scrollYOffset.current = ev.nativeEvent.contentOffset.y)}>
+          {wide}
         </ScrollView>
       ) : (
-        grid
+        wide
       )}
       {editMode && moved && (
         <View style={styles.movedToast} accessibilityLiveRegion="polite">

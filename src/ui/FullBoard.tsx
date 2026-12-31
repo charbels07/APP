@@ -1,6 +1,7 @@
 /**
  * Caregiver mode, a folder or an activity board with no free place (owner's request, 1 December
- * 2026): one more line or one more column can be added, the pictograms get a little smaller.
+ * 2026): one more line or one more column can be added. The pictograms of an activity board get a little
+ * smaller; a folder's keep the main board's size (src/lib/folderGrid.ts).
  * Never on the main board. Pure part: `growBoard` in src/lib/cellActions.ts.
  */
 import React from 'react';
@@ -21,7 +22,7 @@ export function FullBoard({ board }: { board: Board }) {
   const col = canGrow(board, 'col');
   return (
     <View style={styles.box} accessibilityLiveRegion="polite">
-      <Text style={styles.text}>{row || col ? f.full : f.fullMax}</Text>
+      <Text style={styles.text}>{row || col ? (board.kind === 'folder' ? f.fullFolder : f.full) : f.fullMax}</Text>
       {row && <Btn small icon="plus" label={f.addRow} onPress={() => grow('row')} />}
       {col && <Btn small icon="plus" label={f.addCol} onPress={() => grow('col')} />}
     </View>
